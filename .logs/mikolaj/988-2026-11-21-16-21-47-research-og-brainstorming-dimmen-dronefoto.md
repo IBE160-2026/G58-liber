@@ -68,6 +68,18 @@ Fortsette brainstormingen om nettsiden til Dimmen Dronefoto fra pausen i Sensory
 - Få priser per tjeneste (Boligfoto, Video, Tomt/næringsbygg) og hva hver tjeneste dekker.
 - Definere kontaktskjemaets felt og innholdet i FAQ-en i bunnen.
 - Få fra Andreas: profilbilde, liste over sertifikater og erfaring, og om det finnes et bilde av ham ute med dronen.
+- **Etter PRD-en (commits `b3d9db1`, `45d286a`, `7260ed9`, `339b303`, `a080414` og seinere revertering, `503c635`):**
+  - Andreas' tekst om erfaring og utstyr inn i FR-20. Betalte oppdrag gir justert Q-11 og Q-13 og ny Q-19 (omtale, kundenavn og bilder fra tidligere kunder). Opphavsrett til bildene er avklart med Andreas, boligeiernes samtykke (Q-4) er det ikke. `bilder/` ligger i sporing igjen.
+  - Meldingen til Andreas (16 punkter) er skrevet i chatten, men ikke sendt.
+  - **`bmad-ux` (fast path):** `DESIGN.md` og `EXPERIENCE.md` i `.docs/planning-artifacts/ux-designs/ux-dimmen-dronefoto-2026-11-22/` (utkast, 26 `[ASSUMPTION]`). Bestillingsvisning er egen side (`/bestill`), logoen i farger på lys bakgrunn er hovedutgave. D-formet dronekropp ble prøvd og fjernet igjen (misforståelse av «tilbake til forrige»). Rubric-gjennomgang (0 kritiske, 14 mellom, 25 lave) og tilgjengelighet (3 høye, 15 mellom, 8 lave) i `review-*.md` og `validation-report.md`. Fire skisser (Tjenester, Om oss, Prosess, Kontakt) i `.working/`, omgjort etter tilbakemelding (større bilder, droneikon i aktiv meny, ingen stiplede plassholdere). Andreas' e-post og telefon er ikke i UX-filene; de ble også fjernet fra PRD-digesten (de står fortsatt i briefens tillegg, som ligger på `origin/main`).
+  - **Ikke gjort:** pasted oppgaveliste med åtte endringer i `key-kontakt.html` (se åpne punkter).
+
+### Åpne punkter (UX og skisser)
+- Gjøre de åtte endringene i `.working/key-kontakt.html` fra oppgavelisten din. Spør før tre av dem: gul «Send melding» (bryter FR-13), «svarer innen 24 timer» (Q-17) og chips/adresse i kontaktskjemaet (blir bestillingsskjema).
+- Rette de tre høye tilgjengelighetsfunnene og de mekaniske funnene i `DESIGN.md`/`EXPERIENCE.md`; velge fargen som skal erstatte dus blå (test ligger i scratchpad, ikke avgjort); lukke UX (`status: final`) og oppdatere spinene med droneikon i menyen.
+- Avgjøre fem punkter etter skissene: pronomen, profilbilde-plassholder, miniatyrer på mobil, faktaliste per tjeneste, av-bryter for lysshow.
+
+### Åpne punkter (fra før)
 - Oppdatere briefen med endringene fra brainstormingen og PRD-en (pris ikke på forsiden, sidestruktur, leveringstid 2–3 dager, Andreas bare på Om oss). PRD-en gjelder foran briefen der de er uenige.
 - Før noe pushes: `bilder/` i brainstorming-mappen inneholder bilder av ekte boliger i et offentlig repo uten dokumentert samtykke (PRD Q-4). Fjern dem fra sporing eller bytt til plassholdere først.
 - Svar fra Andreas på de åtte lanseringsblokkerne i PRD §8 (Q-1, 3, 4, 7, 8, 10, 11, 13) og de åtte B-spørsmålene.
