@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Skisse: Om oss (Dimmen Dronefoto)</title>
+<style>
+/* ============================================================
+   KEY SCREEN: Om oss  (versjon 2, etter tilbakemelding fra ML)
+   Styrende spine-seksjoner: Information Architecture (Om oss), Component Patterns (Profilkort, Faktaliste/spesifikasjonstabell, Navigasjon), State Patterns (Profilbilde mangler), DESIGN Components (info-card, footer); FR-20, NFR-8
+   Tokens under er eksakte verdier fra DESIGN.md. Bytt én farge ved å endre variabelen her.
+   Forside-prototypen (farger-og-logo-v2.html) er visuell referanse: lys topp som blir mørk bunn, dus blå bånd, én gylden knapp.
+   Nye komponentforslag i denne versjonen: aktiv meny med droneikon (.ndr), sidetopp med stort bilde (.page-head + .hero),
+   tjenestekort med pris, spesifikasjonstabell (.spec), nummererte steg med linje (.steps), kontaktkort (.ccard).
+   ============================================================ */
+:root{
+  --background:#F7F5F0;
+  --surface:#FFFFFF;
+  --ink:#1A1A1A;
+  --grey:#5C5C5C;
+  --line:#DAD6CB;
+  --blue:#A9BCD0;
+  --sky:#C9D5E3;
+  --sky-soft:#E2E8EE;
+  --dusk:#5E6B7E;
+  --row-hover:#A9BCD047;
+  --gold:#E8A33D;
+  --night:#1C1F26;
+  --night-field:#252932;
+  --on-night:#F7F5F0;
+  --muted-on-night:#B9BEC8;
+  --subtle-on-night:#9AA0AB;
+  --line-on-night:#3A404B;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --frame-h-m:844px;   /* mobilramme: 390 x 844 */
+  --frame-h-d:880px;   /* skrivebordsramme: 1100 bred */
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--background);color:var(--ink);font:16px/1.55 var(--font);-webkit-text-size-adjust:100%}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+/* ---- Skisseark rundt rammene (ikke del av nettsiden) ---- */
+.doc{padding:28px 24px 48px;max-width:1640px;margin:0 auto}
+.doc-head{margin:0 0 22px}
+.kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 6px}
+.doc-head h1{font-size:26px;line-height:1.15;margin:0 0 8px;font-weight:600}
+.doc-head p{margin:0 0 6px;max-width:100ch;font-size:15px;color:var(--grey)}
+.frames{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.fwrap.m{width:392px;flex:0 0 auto}
+.fwrap.d{width:1102px;flex:0 0 auto}
+.flabel{font-size:13px;color:var(--grey);margin:0 0 8px}
+.frame{border:1px solid #CFCABD;border-radius:18px;overflow:hidden;background:var(--background);box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px rgba(28,31,38,.10)}
+.frame-scroll{height:var(--frame-h-m);overflow-x:hidden;overflow-y:auto;container-type:inline-size;container-name:site;background:var(--background);scrollbar-width:thin}
+.fwrap.d .frame-scroll{height:var(--frame-h-d)}
+.notes{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);max-width:1100px}
+.notes h2{margin:0 0 10px;font-size:15px;font-weight:600}
+.notes ol,.notes ul{margin:0;padding-left:20px;font-size:14px;color:var(--grey)}
+.notes li{margin:0 0 6px}
+.notes b{color:var(--ink);font-weight:600}
+.notes p{margin:0 0 10px;font-size:14px;color:var(--grey);max-width:100ch}
+.sk{font-weight:600;color:var(--ink)}
+
+/* Utkast-merke i selve designet: et lite hevet * (forklares i notatet under rammene) */
+.utk{font-size:.85em;font-weight:600;line-height:0;vertical-align:super;margin-left:2px;text-decoration:none}
+
+/* ---- Nettsiden ---- */
+.site{font-size:16px;line-height:1.5}
+.site svg{--ink:#1A1A1A;--sub:#5C5C5C;--sun:#E8A33D}
+.top{background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 52%,var(--background) 100%);padding-bottom:28px}
+.site-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.site .lockup{width:168px;height:auto;display:block}
+.menu{display:none;gap:28px;align-items:center}
+.menu a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none;font-size:16px}
+.menu a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.menu a[aria-current="page"]{font-weight:600;text-decoration:none}
+.ndr{width:18px;height:18px;flex:0 0 18px;display:block}
+.burger{width:48px;height:48px;border:1px solid var(--line);background:transparent;border-radius:10px;color:var(--ink);display:grid;place-items:center}
+.menu-panel{padding:0 20px 6px}
+.menu-panel a{position:relative;display:flex;align-items:center;min-height:48px;padding:12px 0 12px 30px;border-top:1px solid var(--line);text-decoration:none;font-size:17px}
+.menu-panel a[aria-current="page"]{font-weight:600}
+.menu-panel .ndr{position:absolute;left:0;top:50%;margin-top:-9px}
+
+.page-head{padding:20px 20px 0}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+.page-title{font-size:32px;line-height:1.1;letter-spacing:-.012em;margin:0 0 14px;font-weight:600}
+.page-lead{margin:0;max-width:52ch}
+.hero{margin:26px 20px 0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--blue)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+
+/* Seksjoner, overskrifter og tynne skillelinjer */
+.sec{padding:48px 20px 0}
+.sec.first{padding-top:24px}
+.sec.ruled{margin:48px 20px 0;padding:28px 0 0;border-top:1px solid var(--line)}
+.sec-head{margin:0 0 22px}
+.sec-head .eyebrow{margin:0 0 8px}
+.h2{font-size:24px;line-height:1.25;letter-spacing:-.005em;margin:0;font-weight:600}
+.h2.big{font-size:32px;line-height:1.1;letter-spacing:-.012em}
+.band{background:var(--blue);margin-top:56px;padding:44px 20px 48px;color:var(--ink)}
+.band .eyebrow{color:var(--ink)}
+.body-lg{font-size:17px;margin:0 0 14px}
+.link{font-weight:600}
+
+/* Tjenestekort (nytt): bilde øverst, tittel, kort tekst, pris */
+.cards{display:grid;gap:18px}
+.card{display:flex;flex-direction:column;background:var(--background);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card:hover{background:var(--surface)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--sky)}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+.card .cb{display:flex;flex-direction:column;gap:6px;flex:1;padding:20px 22px 22px}
+.card h3{margin:0;font-size:20px;line-height:1.25;font-weight:600}
+.card p{margin:0;font-size:15px;color:var(--grey)}
+.card .price-row{margin-top:auto;padding-top:16px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid var(--line)}
+.card .cb .pr{margin-top:12px}
+.price{font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.005em}
+.per{font-size:14px;color:var(--grey);margin-left:6px;font-weight:400;letter-spacing:0}
+.go{font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+
+/* Spesifikasjonstabell (nytt): etikett, tydelig hovedlinje, støttetekst */
+.spec{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+.spec .row{display:grid;gap:8px;padding:20px 0;border-top:1px solid var(--line)}
+.spec .row:first-child{border-top:0}
+.spec dt{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding-top:3px}
+.spec dd{margin:0}
+.spec .main{display:block;font-size:18px;line-height:1.3;font-weight:600;color:var(--ink)}
+.spec .more{display:block;margin-top:5px;font-size:15px;color:var(--grey)}
+.two{display:grid;gap:40px}
+
+/* Om oss */
+.profile{display:grid;gap:28px}
+.portrait{position:relative;border-radius:14px;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(165deg,var(--sky) 0%,var(--sky-soft) 55%,var(--blue) 100%);display:grid;place-items:center}
+.portrait svg{width:42%;height:auto;display:block}
+.portrait .utk{position:absolute;right:16px;top:12px;font-size:18px}
+.profile .eyebrow{margin-bottom:8px}
+.profile p{margin:0 0 14px;font-size:17px}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.facts3 b{display:block;font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.facts3 span{display:block;margin-top:4px;font-size:14px;color:var(--grey);line-height:1.35}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;display:block}
+.shots img:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.shot-link{margin:18px 0 0}
+
+/* Steg med linje (nytt) */
+.steps{display:grid;gap:44px;--gap:44px}
+.step{position:relative;padding-left:92px;min-height:68px}
+.step .num{position:absolute;left:0;top:0;width:68px;height:68px;border:1.5px solid var(--ink);border-radius:50%;background:var(--background);display:grid;place-items:center;font-size:28px;font-weight:600;letter-spacing:-.01em}
+.step:not(:last-child)::after{content:"";position:absolute;left:34px;top:80px;bottom:calc(-1 * var(--gap) + 12px);width:1.5px;background:var(--dusk)}
+.step h3{margin:6px 0 8px;font-size:24px;line-height:1.25;letter-spacing:-.005em;font-weight:600}
+.step p{margin:0;font-size:16px}
+.step p + p{margin-top:8px}
+.step .meta{font-size:15px;color:var(--grey)}
+.infos{display:grid;gap:16px}
+.info{background:var(--background);border-radius:12px;padding:22px}
+.info h3{margin:0 0 6px;font-size:20px;line-height:1.25;font-weight:600}
+.info p{margin:0;font-size:15px;color:var(--grey)}
+
+/* Kontakt */
+.cgrid{display:grid;gap:14px}
+.ccard{display:flex;flex-direction:column;gap:6px;min-height:150px;padding:22px 24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.ccard:hover{background:var(--row-hover)}
+.ccard .lab{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.ccard .val{font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-.005em}
+.ccard .hint{font-size:15px;color:var(--grey)}
+.ccard .go{margin-top:auto;padding-top:10px}
+.area{display:grid;gap:28px}
+.area .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--sky)}
+.area .pic img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.tag{background:var(--background);color:var(--ink);font-size:13px;font-weight:600;line-height:1.5;padding:4px 12px;border-radius:999px}
+
+/* Overgang og bunnseksjon (fra prototypen, med DESIGN.md-endringer: feltkant subtle-on-night) */
+.fade{height:110px;margin-top:48px;background:linear-gradient(to bottom,var(--background) 0%,var(--blue) 34%,var(--dusk) 70%,var(--night) 100%)}
+.fade.after-band{margin-top:0;background:linear-gradient(to bottom,var(--blue) 0%,var(--dusk) 52%,var(--night) 100%)}
+.foot{background:var(--night);color:var(--on-night);padding:6px 20px 112px}
+.foot-grid{display:grid;gap:34px}
+.foot h4{margin:0 0 10px;font-size:20px;line-height:1.25;font-weight:600}
+.foot-lead{margin:0 0 16px;color:var(--muted-on-night);font-size:15px}
+.cform{display:grid;gap:12px}
+.cform label{display:grid;gap:5px;font-size:14px}
+.cform input,.cform textarea{font:inherit;color:var(--on-night);background:var(--night-field);border:1px solid var(--subtle-on-night);border-radius:8px;padding:12px;min-height:48px;width:100%}
+.cform input::placeholder,.cform textarea::placeholder{color:var(--subtle-on-night)}
+.send{justify-self:start;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--on-night);background:transparent;color:var(--on-night);font:600 17px/1.1 var(--font)}
+.priv{margin:0;font-size:14px;color:var(--muted-on-night)}
+.foot details{border-top:1px solid var(--line-on-night)}
+.foot details:last-of-type{border-bottom:1px solid var(--line-on-night)}
+.foot summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;position:relative;font-size:16px}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:22px;color:var(--muted-on-night)}
+.foot details[open] summary::after{content:"\2212"}
+.foot details p{margin:0 0 16px;color:var(--muted-on-night);font-size:15px}
+.legal{margin:34px 0 0;font-size:13px;color:var(--subtle-on-night)}
+.legal a{color:var(--subtle-on-night)}
+
+/* Sticky bestillingsknapp: den eneste gylne flaten */
+.sticky-order{position:sticky;bottom:0;height:0;z-index:5}
+.order{position:absolute;bottom:16px;left:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1.1 var(--font);box-shadow:0 8px 22px rgba(28,31,38,.30)}
+
+@container site (min-width:640px){
+  .site-top{padding:22px 40px}
+  .site .lockup{width:200px}
+  .menu{display:flex}
+  .burger,.menu-panel{display:none}
+  .top{padding-bottom:44px}
+  .sec.first{padding-top:44px}
+  .page-head{padding:34px 40px 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:end}
+  .page-title{font-size:44px;margin:0}
+  .page-lead{font-size:18px;padding-bottom:6px}
+  .hero{margin:40px 40px 0;border-radius:28px;aspect-ratio:16/9}
+  .sec{padding:80px 40px 0}
+  .sec.ruled{margin:80px 40px 0;padding:36px 0 0}
+  .sec-head{margin-bottom:28px}
+  .h2.big{font-size:44px}
+  .band{margin-top:80px;padding:64px 40px 68px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:24px}
+  .card .cb{padding:22px 24px 24px}
+  .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;align-items:start}
+  .two.even{grid-template-columns:1fr 1fr;gap:48px}
+  .spec{padding:6px 32px}
+  .spec .row{grid-template-columns:190px minmax(0,1fr);gap:32px;padding:26px 0}
+  .two.even .spec{padding:4px 26px}
+  .two.even .spec .row{grid-template-columns:104px minmax(0,1fr);gap:20px;padding:22px 0}
+  .spec .main{font-size:20px}
+  .spec .more{font-size:16px}
+  .profile{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+  .profile p{font-size:18px}
+  .portrait{border-radius:28px;aspect-ratio:4/5}
+  .facts3 b{font-size:36px}
+  .shots{grid-template-columns:repeat(3,1fr);gap:20px}
+  .shots img:first-child{grid-column:auto;aspect-ratio:16/10}
+  .steps{grid-template-columns:repeat(3,1fr);gap:44px;--gap:44px}
+  .step{padding-left:0;padding-top:96px;min-height:0}
+  .step:not(:last-child)::after{left:84px;right:calc(-1 * var(--gap) + 16px);top:34px;bottom:auto;width:auto;height:1.5px}
+  .step h3{margin:0 0 10px;font-size:26px}
+  .step p{font-size:17px}
+  .infos{grid-template-columns:repeat(3,1fr);gap:24px}
+  .info{padding:28px}
+  .cgrid{grid-template-columns:repeat(3,1fr);gap:24px}
+  .ccard{padding:28px 28px 26px;min-height:190px}
+  .ccard .val{font-size:26px}
+  .area{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:center}
+  .area .pic{border-radius:28px;aspect-ratio:4/3}
+  .fade{height:150px;margin-top:80px}
+  .fade.after-band{margin-top:0}
+  .foot{padding:6px 40px 120px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .order{left:auto;right:28px;bottom:22px;min-width:240px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="droneshape">
+      <g style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
+        <circle cx="12" cy="12" r="9"/><circle cx="52" cy="12" r="9"/>
+        <circle cx="12" cy="52" r="9"/><circle cx="52" cy="52" r="9"/>
+        <path d="M19 19L26 26M45 19L38 26M19 45L26 38M45 45L38 38"/>
+        <rect x="24" y="24" width="16" height="16" rx="5"/>
+      </g>
+      <circle cx="32" cy="32" r="4.2" style="fill:var(--sun)"/>
+    </g>
+    <!-- Menyikon: samme symbol, men kraftigere strek og større linse så det leses på 18 px -->
+    <g id="droneicon">
+      <g style="fill:none;stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round">
+        <circle cx="12" cy="12" r="9"/><circle cx="52" cy="12" r="9"/>
+        <circle cx="12" cy="52" r="9"/><circle cx="52" cy="52" r="9"/>
+        <path d="M19 19L26 26M45 19L38 26M19 45L26 38M45 45L38 38"/>
+        <rect x="24" y="24" width="16" height="16" rx="5"/>
+      </g>
+      <circle cx="32" cy="32" r="5.2" style="fill:var(--sun)"/>
+    </g>
+    <symbol id="lockup" viewBox="0 0 272 64">
+      <g transform="translate(2 5) scale(.87)"><use href="#droneshape"/></g>
+      <text x="84" y="37" textLength="184" lengthAdjust="spacing" style="fill:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:30px">DIMMEN</text>
+      <text x="84" y="57" textLength="104" lengthAdjust="spacing" style="fill:var(--sub);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:15px">Dronefoto</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="doc">
+  <header class="doc-head">
+    <p class="kicker">Dimmen Dronefoto &middot; key screen &middot; forslag til layout &middot; versjon 2</p>
+    <h1>Om oss</h1>
+    <p>Stort bilde i toppen, profilfelt for Andreas med presentasjon og tre nøkkeltall, erfaring og utstyr i to kolonner på dus blå flate, og en bildestripe til Galleri.</p>
+    <p>Et lite hevet <span class="sk">*</span> i rammene betyr utkast: teksten er skrevet ut slik den kan stå, men er ikke avklart med Andreas. Forklaring under rammene. Layoutvalg er forslag.</p>
+  </header>
+  <div class="frames">
+    <div class="fwrap m"><p class="flabel">Mobil, 390 px. Rull i rammen: den gylne knappen følger med.</p>
+      <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Om oss, mobilvisning">
+<div class="site">
+<div class="top">
+  <header class="site-top">
+    <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside"><svg class="lockup" viewBox="0 0 272 64" aria-hidden="true"><use href="#lockup"/></svg></a>
+    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
+    <button class="burger" type="button" aria-expanded="false" aria-label="Meny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
+  </header>
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">Dimmen Dronefoto</p>
+      <h1 class="page-title">Om Andreas</h1>
+    </div>
+    <p class="page-lead">Dimmen Dronefoto er nytt. Se bildene, og les om Andreas.</p>
+  </section>
+  <figure class="hero" style="--pos:50% 55%;margin-bottom:0"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-10.jpg" alt="Skyer og skog over et boligområde, sett fra luften"></figure>
+</div>
+  <section class="sec first">
+    <div class="profile">
+      <div class="portrait" role="img" aria-label="Profilbilde av Andreas">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneshape"/></svg><sup class="utk" aria-hidden="true">*</sup>
+      </div>
+      <div>
+        <p class="eyebrow">Innehaver</p>
+        <h2 class="h2 big" style="margin:0 0 18px">Andreas Dimmen</h2>
+        <p>Hei, jeg er Andreas, og jeg driver Dimmen Dronefoto. Jeg har erfaring med foto og video fra drone til eiendomssalg, og har vært droneoperatør i over fire år.<sup class="utk" aria-hidden="true">*</sup></p>
+        <p>Du bestiller hos meg, og jeg tar bildene selv.</p>
+        <div class="facts3">
+          <div><b>4+ år</b><span>som droneoperatør</span></div>
+          <div><b>A1/A3</b><span>kurs og eksamen gjennomført<sup class="utk" aria-hidden="true">*</sup></span></div>
+          <div><b>48 MP</b><span>bilder i RAW og JPG</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="two even">
+      <div>
+        <div class="sec-head"><p class="eyebrow">Bakgrunn</p><h2 class="h2">Erfaring og kurs</h2></div>
+        <dl class="spec">
+          <div class="row"><dt>Erfaring</dt><dd><span class="main">Foto og video fra drone</span><span class="more">Til eiendomssalg, i over fire år som droneoperatør.</span></dd></div>
+          <div class="row"><dt>Kurs</dt><dd><span class="main">A1/A3</span><span class="more">Gjennomført kurs og eksamen.<sup class="utk" aria-hidden="true">*</sup></span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-head"><p class="eyebrow">Hovedutstyr</p><h2 class="h2">Utstyr</h2></div>
+        <dl class="spec">
+          <div class="row"><dt>Drone</dt><dd><span class="main">DJI Mini 4 Pro<sup class="utk" aria-hidden="true">*</sup></span><span class="more">Hoveddronen til alle oppdrag.</span></dd></div>
+          <div class="row"><dt>Bilder</dt><dd><span class="main">Opptil 48 MP, RAW og JPG</span><span class="more">Dobbel nativ ISO-fusjon for bedre dynamisk omfang.</span></dd></div>
+          <div class="row"><dt>Video</dt><dd><span class="main">Opptil 4K/60 fps HDR</span><span class="more">Sakte film i 4K/100 fps og FHD/200 fps, med opptil 150 Mbps.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><p class="eyebrow">Eksempler</p><h2 class="h2">Noen av bildene</h2></div>
+    <div class="shots">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Villa med skifertak og flaggstang i et boligstrøk, sett fra luften" loading="lazy">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" alt="Bolig mot horisonten, sett fra luften" loading="lazy" style="object-position:50% 40%">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Bolig sett rett ovenfra" loading="lazy">
+    </div>
+    <p class="shot-link"><a class="link" href="#">Se flere bilder i galleriet</a></p>
+  </section>
+  <div class="fade" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="foot-grid">
+      <section>
+        <h4>Kontakt</h4>
+        <p class="foot-lead">Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.</p>
+        <form class="cform" onsubmit="return false">
+          <label>Navn<input type="text" autocomplete="off" placeholder="Fornavn Etternavn"></label>
+          <label>E-post<input type="email" autocomplete="off" placeholder="navn@eksempel.no"></label>
+          <label>Melding<textarea rows="3" placeholder="Hva lurer du på?"></textarea></label>
+          <button class="send" type="submit">Send melding</button>
+          <p class="priv"><a href="#">Personvernerklæring</a></p>
+        </form>
+      </section>
+      <section>
+        <h4>Ofte stilte spørsmål</h4>
+        <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
+        <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Nytt tidspunkt avtales sammen med deg.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 2–3 dager etter bekreftet tidspunkt.<sup class="utk" aria-hidden="true">*</sup></p></details>
+      </section>
+    </div>
+    <p class="legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
+  </footer>
+  <div class="sticky-order"><button class="order" type="button">Bestill foto</button></div>
+</div>
+      </div></div></div>
+    <div class="fwrap d"><p class="flabel">Skrivebord, 1100 px</p>
+      <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Om oss, skrivebordsvisning">
+<div class="site">
+<div class="top">
+  <header class="site-top">
+    <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside"><svg class="lockup" viewBox="0 0 272 64" aria-hidden="true"><use href="#lockup"/></svg></a>
+    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
+    <button class="burger" type="button" aria-expanded="false" aria-label="Meny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
+  </header>
+  <section class="page-head">
+    <div>
+      <p class="eyebrow">Dimmen Dronefoto</p>
+      <h1 class="page-title">Om Andreas</h1>
+    </div>
+    <p class="page-lead">Dimmen Dronefoto er nytt. Se bildene, og les om Andreas.</p>
+  </section>
+  <figure class="hero" style="--pos:50% 55%;margin-bottom:0"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-10.jpg" alt="Skyer og skog over et boligområde, sett fra luften"></figure>
+</div>
+  <section class="sec first">
+    <div class="profile">
+      <div class="portrait" role="img" aria-label="Profilbilde av Andreas">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneshape"/></svg><sup class="utk" aria-hidden="true">*</sup>
+      </div>
+      <div>
+        <p class="eyebrow">Innehaver</p>
+        <h2 class="h2 big" style="margin:0 0 18px">Andreas Dimmen</h2>
+        <p>Hei, jeg er Andreas, og jeg driver Dimmen Dronefoto. Jeg har erfaring med foto og video fra drone til eiendomssalg, og har vært droneoperatør i over fire år.<sup class="utk" aria-hidden="true">*</sup></p>
+        <p>Du bestiller hos meg, og jeg tar bildene selv.</p>
+        <div class="facts3">
+          <div><b>4+ år</b><span>som droneoperatør</span></div>
+          <div><b>A1/A3</b><span>kurs og eksamen gjennomført<sup class="utk" aria-hidden="true">*</sup></span></div>
+          <div><b>48 MP</b><span>bilder i RAW og JPG</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="two even">
+      <div>
+        <div class="sec-head"><p class="eyebrow">Bakgrunn</p><h2 class="h2">Erfaring og kurs</h2></div>
+        <dl class="spec">
+          <div class="row"><dt>Erfaring</dt><dd><span class="main">Foto og video fra drone</span><span class="more">Til eiendomssalg, i over fire år som droneoperatør.</span></dd></div>
+          <div class="row"><dt>Kurs</dt><dd><span class="main">A1/A3</span><span class="more">Gjennomført kurs og eksamen.<sup class="utk" aria-hidden="true">*</sup></span></dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="sec-head"><p class="eyebrow">Hovedutstyr</p><h2 class="h2">Utstyr</h2></div>
+        <dl class="spec">
+          <div class="row"><dt>Drone</dt><dd><span class="main">DJI Mini 4 Pro<sup class="utk" aria-hidden="true">*</sup></span><span class="more">Hoveddronen til alle oppdrag.</span></dd></div>
+          <div class="row"><dt>Bilder</dt><dd><span class="main">Opptil 48 MP, RAW og JPG</span><span class="more">Dobbel nativ ISO-fusjon for bedre dynamisk omfang.</span></dd></div>
+          <div class="row"><dt>Video</dt><dd><span class="main">Opptil 4K/60 fps HDR</span><span class="more">Sakte film i 4K/100 fps og FHD/200 fps, med opptil 150 Mbps.</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sec-head"><p class="eyebrow">Eksempler</p><h2 class="h2">Noen av bildene</h2></div>
+    <div class="shots">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Villa med skifertak og flaggstang i et boligstrøk, sett fra luften" loading="lazy">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" alt="Bolig mot horisonten, sett fra luften" loading="lazy" style="object-position:50% 40%">
+      <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Bolig sett rett ovenfra" loading="lazy">
+    </div>
+    <p class="shot-link"><a class="link" href="#">Se flere bilder i galleriet</a></p>
+  </section>
+  <div class="fade" aria-hidden="true"></div>
+  <footer class="foot">
+    <div class="foot-grid">
+      <section>
+        <h4>Kontakt</h4>
+        <p class="foot-lead">Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.</p>
+        <form class="cform" onsubmit="return false">
+          <label>Navn<input type="text" autocomplete="off" placeholder="Fornavn Etternavn"></label>
+          <label>E-post<input type="email" autocomplete="off" placeholder="navn@eksempel.no"></label>
+          <label>Melding<textarea rows="3" placeholder="Hva lurer du på?"></textarea></label>
+          <button class="send" type="submit">Send melding</button>
+          <p class="priv"><a href="#">Personvernerklæring</a></p>
+        </form>
+      </section>
+      <section>
+        <h4>Ofte stilte spørsmål</h4>
+        <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
+        <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Nytt tidspunkt avtales sammen med deg.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 2–3 dager etter bekreftet tidspunkt.<sup class="utk" aria-hidden="true">*</sup></p></details>
+      </section>
+    </div>
+    <p class="legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
+  </footer>
+  <div class="sticky-order"><button class="order" type="button">Bestill foto</button></div>
+</div>
+      </div></div></div>
+  </div>
+  <aside class="notes" aria-label="Notat til skissen">
+    <h2>Notat til skissen (utenfor designet)</h2>
+    <p>Disse stedene er merket med <span class="sk">*</span> i rammene. Merket hører bare til skissen og forsvinner når teksten er avklart.</p>
+    <ol><li><b>Profilbildefeltet</b> Andreas' profilbilde (eller bilde ute med dronen) er ikke levert (Q-15). Feltet viser dronesymbolet til bildet finnes. Ifølge State Patterns vises seksjonen uten bilde, ikke med plassholder, hvis bildet ikke kommer.</li><li><b>Presentasjonen i førsteperson</b> Skrevet om fra Andreas' egne opplysninger (FR-20). Andreas godkjenner teksten før lansering (Q-15).</li><li><b>«A1/A3»</b> Andreas bekrefter om flere sertifikater skal listes (Q-15). Ingen andre sertifikater er nevnt, og registreringsnummer vises ikke.</li><li><b>«DJI Mini 4 Pro»</b> Andreas skrev «DJI Mini Pro 4». Modellnavnet bekreftes (Q-15).</li><li><b>«Innen 2–3 dager etter bekreftet tidspunkt» (FAQ i bunnseksjonen)</b> Samme forbehold som leveringstid over (Q-2).</li></ol>
+  </aside>
+</div>
+</body>
+</html>

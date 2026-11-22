@@ -77,7 +77,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **Megler** — eiendomsmegler som bestiller. **Boligselger** — privatperson som selger egen bolig. **Kunde** — samlebegrep for begge.
 - **Tjeneste** — en av tre: **Boligfoto**, **Video**, **Tomt/næringsbygg**.
 - **Bestilling** — en kundes forespørsel om en tjeneste på en adresse og dato, sendt via **bestillingsvisningen**.
-- **Bestillingsvisning** — visningen med bestillingsskjemaet. Den er ikke i menyen og åpnes fra bestillingsknappen eller fra en Tjeneste. Om den er en egen side eller en dialog avgjøres i arkitekturen.
+- **Bestillingsvisning** — visningen med bestillingsskjemaet. Den er ikke i menyen og åpnes fra bestillingsknappen eller fra en Tjeneste. Den er en egen side (`/bestill`), ikke en dialog (UX, avgjort 2026-11-22).
 - **Bestillingsskjema** — feltene i bestillingsvisningen: adresse, ønsket dato, navn, e-post og telefon, pluss den forhåndsvalgte tjenesten.
 - **Bestillingsknapp** — den gylne inngangsknappen som følger kunden gjennom siden og åpner bestillingsvisningen. **Send-knapp** — knappen i bestillingsskjemaet som sender bestillingen. Begge er gylne, men bare én gylden knapp er synlig om gangen (FR-13).
 - **Bekreftelse** — meldingen «Bestilling sendt kl. HH:MM» som send-knappen blir til etter vellykket sending, og e-posten kunden får.

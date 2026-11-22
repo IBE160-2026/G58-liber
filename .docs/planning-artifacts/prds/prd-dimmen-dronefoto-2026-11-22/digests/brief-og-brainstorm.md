@@ -16,7 +16,7 @@ Merking: **[ASSUMPTION]** = markert som antakelse i kilden. **[BI-ARBEIDSANTAKEL
 - Andreas: over 4 års erfaring som droneoperatør, kurs og eksamen A1/A3, har levert foto og video til eiendomssalg. Ser seg selv som «fortsatt på amatørnivå». Starter uten logo, nettside og sosiale medier. (B, A)
 - Utstyr: DJI Mini 4 Pro. Foto opptil 48 MP (RAW/JPG). Video opptil 4K/60fps HDR. Sakte film 4K/100fps og FHD/200fps. (A)
 - Navn: «Dimmen Dronefoto» (full form), «Dimmen» (kort). «Dronefoto» må være med utad. «Dimmen» er Andreas' etternavn. (BI)
-- Kontaktinfo: e-post andreas.dimmen@gmail.com, telefon +47 979 71 139. (A)
+- Kontaktinfo: e-post og telefon oppgitt av Andreas (står i briefens tillegg; ikke gjentatt her). (A)
 - Firma er ikke registrert nå, kommer senere. Ansvarsforsikring for droneflyging finnes. Droneoperatør-registrering: dokumentasjon sendes senere. (A)
 
 ### Hvem som bygger og drifter
