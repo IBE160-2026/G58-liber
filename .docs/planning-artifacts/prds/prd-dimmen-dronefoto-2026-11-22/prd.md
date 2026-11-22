@@ -446,7 +446,7 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 
 - **Q-1 Pris:** Stemmer 2 000 kr for alle tre tjenester, og er det inkl. eller eks. mva.? Hva er inkludert (antall bilder, redigering)? Skal siden vise pris med og uten mva.? (Ingen standardtekst: prisen vises ikke før mva er avklart.)
 - **Q-3 Bruksrett:** Ordlyd for hva megleren får bruke bildene til (hvem, hva, hvor lenge). Ordet «fritt» må defineres.
-- **Q-4 Samtykke:** Har boligeierne i Galleri-bildene samtykket til publisering, eller må bildene anonymiseres eller byttes? Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
+- **Q-4 Samtykke:** Andreas har gitt ML tilgang til bildene og tillatelse til å bruke dem på siden (opphavsrett er avklart). Gjenstår: har eierne av de to boligene som kan kjennes igjen samtykket til at bildene vises på nettsiden, eller må bildene anonymiseres eller byttes? Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
 - **Q-7 Hosting (ML og Andreas):** Hvilken produksjonsvert? Vercel Hobby er ikke tillatt for kommersiell bruk.
 - **Q-8 Domene (ML og Andreas):** Hvem eier og betaler `dimmendronefoto.no`?
 - **Q-10 Skjematjeneste (ML):** Hvilken tjeneste, og lagres data i EU/EØS? Hva må personvernerklæringen inneholde?
