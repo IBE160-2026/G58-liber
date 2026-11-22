@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dimmen Dronefoto – farger og logo</title>
+<style>
+:root{
+  --bg:#F7F5F0;
+  --ink:#1A1A1A;
+  --grey:#5C5C5C;
+  --blue:#A9BCD0;
+  --gold:#E8A33D;
+  --night:#1C1F26;
+  --muted-dark:#B9BEC8;
+  --line-dark:#3A404B;
+  --field-dark:#252932;
+  --hair:#DAD6CB;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:50}
+
+/* Dokumentoppsett */
+.doc-head{padding:48px 0 28px;border-bottom:1px solid var(--hair)}
+.doc-head .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+.doc-head h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+.doc-head p{max-width:64ch;color:var(--grey);margin:0 0 8px}
+.doc-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}
+.doc-nav a{text-decoration:none;border-bottom:1px solid var(--ink)}
+section.block{padding:52px 0 8px}
+section.block > .wrap > h2{font-size:26px;margin:0 0 6px;font-weight:600;letter-spacing:-.005em}
+.lead{color:var(--grey);max-width:68ch;margin:0 0 26px}
+h3.sub{font-size:17px;margin:34px 0 12px;font-weight:600}
+.note{font-size:14px;color:var(--grey);max-width:72ch}
+
+/* Palett */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px}
+.sw{background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.sw-chip{height:104px;border-bottom:1px solid var(--hair);display:flex;align-items:flex-end;padding:10px 12px;font-size:13px}
+.sw-chip span{background:rgba(255,255,255,.0)}
+.sw-body{padding:12px 14px 14px}
+.sw-body h4{margin:0 0 2px;font-size:16px;font-weight:600}
+.sw-hex{font:13px var(--mono);color:var(--grey);margin:0 0 8px}
+.sw-body p{margin:0 0 6px;font-size:14px}
+.sw-body .c{font-size:13px;color:var(--grey)}
+.sw-rule{font-size:13px;margin-top:6px;padding-top:8px;border-top:1px solid var(--hair)}
+.support{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px}
+.support div{display:flex;align-items:center;gap:10px;font-size:14px}
+.support i{width:26px;height:26px;border-radius:6px;border:1px solid var(--hair);display:inline-block}
+.support code,.sw-hex code{font:13px var(--mono)}
+.prop{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--hair);margin-top:6px}
+.prop span{display:block}
+
+table.ct{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+table.ct th,table.ct td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--hair);vertical-align:middle}
+table.ct th{font-weight:600;background:#fff;font-size:13px;color:var(--grey)}
+table.ct tr:last-child td{border-bottom:0}
+.pair{display:inline-flex;align-items:center;justify-content:center;width:64px;height:30px;border-radius:6px;font-weight:600;font-size:14px;border:1px solid rgba(0,0,0,.12)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--ink);white-space:nowrap}
+.badge.no{border-style:dashed;color:var(--grey);border-color:var(--grey)}
+.tscroll{overflow-x:auto}
+table.ct{min-width:640px}
+
+/* Logo */
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.lg{border-radius:12px;border:1px solid var(--hair);overflow:hidden;background:#fff}
+.lg-stage{display:flex;align-items:center;justify-content:center;padding:42px 20px;min-height:170px}
+.lg-stage svg{width:min(100%,330px);height:auto;display:block}
+.lg-cap{padding:12px 14px;font-size:13px;color:var(--grey);border-top:1px solid var(--hair);background:#fff}
+.lg-cap b{color:var(--ink);font-weight:600;display:block;font-size:14px}
+.v-light{--ink:#1A1A1A;--sub:#5C5C5C;--sun:#E8A33D;background:#F7F5F0}
+.v-dark{--ink:#F7F5F0;--sub:#B9BEC8;--sun:#E8A33D;background:#1C1F26}
+.v-pos{--ink:#000;--sub:#000;--sun:#000;background:#fff}
+.v-neg{--ink:#fff;--sub:#fff;--sun:#fff;background:#000}
+.small-row{display:flex;flex-wrap:wrap;gap:26px;align-items:center}
+.icon-tile{width:64px;height:64px;border-radius:14px;background:#1C1F26;display:grid;place-items:center;--ink:#F7F5F0;--sun:#E8A33D}
+.icon-tile svg{width:46px;height:auto}
+.icon-tile.l{background:#F7F5F0;border:1px solid var(--hair);--ink:#1A1A1A}
+.credit-demo{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:24px;align-items:start}
+@media (max-width:640px){.credit-demo{grid-template-columns:1fr}}
+.ph{aspect-ratio:4/3;border-radius:10px 10px 0 0;background:repeating-linear-gradient(135deg,rgba(26,26,26,.05) 0 10px,transparent 10px 20px),linear-gradient(160deg,#C9D5E3,#A9BCD0);display:flex;align-items:flex-end;padding:12px;font-size:13px;color:var(--ink)}
+.credit{margin:0;padding:6px 2px 0;font-size:12px;color:var(--grey)}
+
+/* Mockup-rammer */
+.frames{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.fwrap{min-width:0}
+.fwrap.m{width:390px;max-width:100%;flex:0 0 auto}
+.fwrap.d{flex:1 1 560px}
+.flabel{font-size:13px;color:var(--grey);margin:0 0 8px}
+.frame{border:1px solid #CFCAbd;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px rgba(28,31,38,.10)}
+.frame-scroll{height:740px;overflow-x:hidden;overflow-y:auto;container-type:inline-size;container-name:site;background:var(--bg);scrollbar-width:thin}
+.fwrap.d .frame-scroll{height:640px}
+.frame-scroll:focus-visible{outline-offset:-3px}
+
+/* Selve nettsiden (mockup) */
+.site{font-size:16px;line-height:1.5}
+.site-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px}
+.site .lockup{width:168px;height:auto;display:block;--ink:#1A1A1A;--sub:#5C5C5C;--sun:#E8A33D}
+.menu{display:none;gap:26px}
+.menu a{text-decoration:none;font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:var(--ink)}
+.burger{width:48px;height:48px;border:1px solid var(--hair);background:transparent;border-radius:10px;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.menu-panel{padding:0 20px 8px}
+.menu-panel[hidden]{display:none}
+.menu-panel a{display:block;padding:13px 0;border-top:1px solid var(--hair);text-decoration:none;font-size:17px}
+.hero{padding:22px 20px 8px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin:0 0 10px}
+.hero-title{font-size:32px;line-height:1.1;letter-spacing:-.012em;margin:0 0 14px;font-weight:600}
+.hero-text{margin:0 0 22px;max-width:52ch}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{margin:0;border-radius:10px;aspect-ratio:1/1;position:relative;padding:10px;display:flex;flex-direction:column;justify-content:space-between;background:repeating-linear-gradient(135deg,rgba(26,26,26,.05) 0 10px,transparent 10px 20px),linear-gradient(160deg,#C9D5E3,#A9BCD0);color:var(--ink)}
+.tile-lg{grid-column:1/-1;aspect-ratio:16/10}
+.tile .tag{align-self:flex-start;background:var(--bg);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.tile figcaption{font-size:12px}
+.what{padding:30px 20px 10px;display:grid;gap:18px}
+.what-item h4{margin:0 0 2px;font-size:17px;font-weight:600}
+.what-item p{margin:0;color:var(--grey);font-size:15px}
+.what-link{margin:0}
+.what-link a{font-weight:600}
+.fade{height:150px;margin-top:10px;background:linear-gradient(to bottom,#F7F5F0 0%,#A9BCD0 34%,#5E6B7E 70%,#1C1F26 100%)}
+.foot{background:var(--night);color:var(--bg);padding:6px 20px 112px}
+.foot-grid{display:grid;gap:34px}
+.foot h4{margin:0 0 10px;font-size:20px;font-weight:600}
+.foot-lead{margin:0 0 16px;color:var(--muted-dark);font-size:15px}
+.cform{display:grid;gap:12px}
+.cform label{display:grid;gap:5px;font-size:14px}
+.cform input,.cform textarea{font:inherit;color:var(--bg);background:var(--field-dark);border:1px solid var(--line-dark);border-radius:8px;padding:12px;min-height:48px;width:100%}
+.cform input::placeholder,.cform textarea::placeholder{color:#9AA0AB}
+.cform input:focus-visible,.cform textarea:focus-visible,.send:focus-visible,.foot summary:focus-visible{outline:3px solid var(--bg);outline-offset:2px}
+.send{justify-self:start;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--bg);background:transparent;color:var(--bg);font:600 16px var(--font);cursor:pointer}
+.foot details{border-top:1px solid var(--line-dark)}
+.foot details:last-of-type{border-bottom:1px solid var(--line-dark)}
+.foot summary{list-style:none;cursor:pointer;padding:15px 30px 15px 0;position:relative;font-size:16px}
+.foot summary::-webkit-details-marker{display:none}
+.foot summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:22px;color:var(--muted-dark)}
+.foot details[open] summary::after{content:"\2212"}
+.foot details p{margin:0 0 16px;color:var(--muted-dark);font-size:15px}
+.legal{margin:34px 0 0;font-size:13px;color:#9AA0AB}
+.sticky-order{position:sticky;bottom:0;height:0;z-index:5}
+.order{position:absolute;bottom:16px;left:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1.1 var(--font);cursor:pointer;box-shadow:0 8px 22px rgba(28,31,38,.30)}
+.order:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg),0 8px 22px rgba(28,31,38,.30)}
+.chk[hidden]{display:none}
+
+@container site (min-width:640px){
+  .site-top{padding:22px 40px}
+  .site .lockup{width:200px}
+  .menu{display:flex}
+  .burger,.menu-panel{display:none}
+  .hero{padding:34px 40px 8px;display:grid;grid-template-columns:minmax(0,1fr)}
+  .hero-title{font-size:48px;max-width:16ch}
+  .hero-text{font-size:18px}
+  .shots{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .shots{grid-auto-rows:250px}
+  .tile,.tile-lg{grid-column:auto;aspect-ratio:auto}
+  .what{grid-template-columns:repeat(3,1fr);padding:44px 40px 10px;gap:28px}
+  .what-link{grid-column:1/-1}
+  .fade{height:190px}
+  .foot{padding:6px 40px 120px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:56px}
+  .order{left:auto;right:28px;bottom:22px;min-width:240px}
+}
+
+/* Tjenester-rad */
+.tj{max-width:640px;background:#fff;border:1px solid var(--hair);border-radius:14px;overflow:hidden}
+.tj-row{display:flex;align-items:center;gap:14px;padding:14px 16px;text-decoration:none;border-top:1px solid var(--hair);min-height:84px}
+.tj-row:first-child{border-top:0}
+.tj-row:hover{background:rgba(169,188,208,.28)}
+.tj-thumb{flex:0 0 56px;height:56px;border-radius:8px;background:repeating-linear-gradient(135deg,rgba(26,26,26,.05) 0 8px,transparent 8px 16px),linear-gradient(160deg,#C9D5E3,#A9BCD0)}
+.tj-main{flex:1;min-width:0}
+.tj-main b{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.tj-main span{display:block;font-size:14px;color:var(--grey)}
+.tj-price{font-size:18px;font-weight:600;white-space:nowrap}
+.tj-arrow{flex:0 0 auto;color:var(--grey)}
+@media (max-width:420px){.tj-thumb{display:none}}
+
+.rules{margin:0;padding-left:20px;max-width:74ch}
+.rules li{margin:0 0 6px}
+footer.doc-foot{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--hair);font-size:14px;color:var(--grey)}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .order{transition:transform .25s ease,box-shadow .25s ease}
+  .order:hover{transform:translateY(-2px)}
+  .order.pop{animation:pop .8s ease-out}
+  @keyframes pop{0%{transform:scale(1)}30%{transform:scale(1.045) translateY(-3px)}60%{transform:scale(.99)}100%{transform:scale(1)}}
+  .tj-row{transition:background-color .2s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#palett">Hopp til innhold</a>
+
+<!-- Gjenbrukbare logo-deler. Farger styres med CSS-variablene --ink, --sub og --sun. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="sunshape">
+      <path d="M19.35 28A14 14 0 1 1 44.65 28Z" style="fill:var(--sun)"/>
+      <line x1="2" y1="28.8" x2="62" y2="28.8" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <symbol id="sun" viewBox="0 6 64 26"><use href="#sunshape"/></symbol>
+    <symbol id="lockup" viewBox="0 0 272 64">
+      <g transform="translate(0 18)"><use href="#sunshape"/></g>
+      <text x="84" y="37" textLength="184" lengthAdjust="spacing" style="fill:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:30px">DIMMEN</text>
+      <text x="84" y="57" textLength="104" lengthAdjust="spacing" style="fill:var(--sub);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:15px">Dronefoto</text>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="doc-head">
+  <div class="wrap">
+    <p class="kicker">Dimmen Dronefoto &middot; forslag, utkast 22.11.2026</p>
+    <h1>Farger og logo</h1>
+    <p>Dronefoto for meglere, drevet av Andreas Dimmen. Forslaget følger Andreas' ønske om stilrent og enkelt: svart og grått tekst på lyse flater, med gull som eneste sterke farge. Gull brukes bare på bestillingsknappen og i logosymbolet (sola).</p>
+    <p>Alt i denne filen er plassholdere og forslag. Priser, leveringstid og bilder er ikke ekte.</p>
+    <nav class="doc-nav" aria-label="Innhold">
+      <a href="#palett">Fargepalett</a>
+      <a href="#logo">Logo</a>
+      <a href="#forside">Forside</a>
+      <a href="#tjenester">Tjenester-rad</a>
+      <a href="#regler">Regler</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="block" id="palett">
+  <div class="wrap">
+    <h2>Fargepalett</h2>
+    <p class="lead">Seks farger. Lys og rolig i toppen, mørk bunnseksjon som «kvelden». Dus blå og gull er hentet fra lysshowet i brainstormingen: gyllen sol og dus himmel.</p>
+
+    <div class="swatches">
+      <div class="sw">
+        <div class="sw-chip" style="background:#F7F5F0"></div>
+        <div class="sw-body"><h4>Off-white</h4><p class="sw-hex">#F7F5F0</p><p>Bakgrunn på hele siden over bunnseksjonen.</p><p class="c">Tekst #1A1A1A på denne: 16,0:1</p></div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#1A1A1A"></div>
+        <div class="sw-body"><h4>Tekst, nesten svart</h4><p class="sw-hex">#1A1A1A</p><p>Overskrifter og brødtekst. Også tekst på gullknappen og på dus blå flater.</p><p class="c">På off-white: 16,0:1</p></div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#5C5C5C"></div>
+        <div class="sw-body"><h4>Grå tekst</h4><p class="sw-hex">#5C5C5C</p><p>Underlinjer, beskrivelser, «Dronefoto» i logoen på lys bakgrunn.</p><p class="c">På off-white: 6,1:1</p><p class="sw-rule">Ikke på dus blå (3,4:1).</p></div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#A9BCD0"></div>
+        <div class="sw-body"><h4>Dus blå</h4><p class="sw-hex">#A9BCD0</p><p>Lyse flater: bildeplassholdere, hover på rader, overgangen mot bunnen.</p><p class="c">Tekst #1A1A1A på denne: 8,9:1</p></div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#E8A33D"></div>
+        <div class="sw-body"><h4>Gyllen</h4><p class="sw-hex">#E8A33D</p><p>Fyll på bestillingsknappen, med tekst #1A1A1A. Også sola i logoen.</p><p class="c">Tekst #1A1A1A på denne: 8,1:1</p><p class="sw-rule"><b>Aldri som tekstfarge på lys bakgrunn</b> (kun 2,0:1 mot off-white).</p></div>
+      </div>
+      <div class="sw">
+        <div class="sw-chip" style="background:#1C1F26"></div>
+        <div class="sw-body"><h4>Natta</h4><p class="sw-hex">#1C1F26</p><p>Mørk bunnseksjon med kontaktskjema og FAQ.</p><p class="c">Off-white på denne: 15,1:1</p><p class="c">Gull mot denne: 7,6:1</p></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Støttefarger (avledet, kun der de trengs)</h3>
+    <div class="support">
+      <div><i style="background:#B9BEC8"></i><span><code>#B9BEC8</code> dempet tekst på natta (8,8:1)</span></div>
+      <div><i style="background:#9AA0AB"></i><span><code>#9AA0AB</code> plassholder og småtekst på natta (6,3:1)</span></div>
+      <div><i style="background:#3A404B"></i><span><code>#3A404B</code> streker i bunnseksjonen</span></div>
+      <div><i style="background:#DAD6CB"></i><span><code>#DAD6CB</code> tynne streker på lys bakgrunn</span></div>
+    </div>
+
+    <h3 class="sub">Omtrentlig fordeling</h3>
+    <div class="prop" role="img" aria-label="Fordeling: off-white størst, deretter natta, dus blå, og en liten smule gull">
+      <span style="flex:52;background:#F7F5F0"></span>
+      <span style="flex:15;background:#A9BCD0"></span>
+      <span style="flex:30;background:#1C1F26"></span>
+      <span style="flex:2;background:#E8A33D;min-width:12px"></span>
+    </div>
+    <p class="note">Gull er et lite, bevisst lysglimt. Det gjør at knappen er det første øyet finner.</p>
+
+    <h3 class="sub">Kontrastforhold (WCAG)</h3>
+    <div class="tscroll">
+    <table class="ct">
+      <thead><tr><th>Par</th><th>Prøve</th><th>Forhold</th><th>Vurdering</th></tr></thead>
+      <tbody>
+        <tr><td>Tekst på bakgrunn</td><td><span class="pair" style="background:#F7F5F0;color:#1A1A1A">Aa</span></td><td>16,0:1</td><td><span class="badge">AAA</span></td></tr>
+        <tr><td>Grå tekst på bakgrunn</td><td><span class="pair" style="background:#F7F5F0;color:#5C5C5C">Aa</span></td><td>6,1:1</td><td><span class="badge">AA</span></td></tr>
+        <tr><td>Tekst på dus blå</td><td><span class="pair" style="background:#A9BCD0;color:#1A1A1A">Aa</span></td><td>8,9:1</td><td><span class="badge">AAA</span></td></tr>
+        <tr><td>Grå tekst på dus blå</td><td><span class="pair" style="background:#A9BCD0;color:#5C5C5C">Aa</span></td><td>3,4:1</td><td><span class="badge no">Brukes ikke</span></td></tr>
+        <tr><td>Mørk tekst på gull (knappen)</td><td><span class="pair" style="background:#E8A33D;color:#1A1A1A">Aa</span></td><td>8,1:1</td><td><span class="badge">AAA</span></td></tr>
+        <tr><td>Gull som tekst på off-white</td><td><span class="pair" style="background:#F7F5F0;color:#E8A33D">Aa</span></td><td>2,0:1</td><td><span class="badge no">Aldri som tekst</span></td></tr>
+        <tr><td>Off-white tekst på natta</td><td><span class="pair" style="background:#1C1F26;color:#F7F5F0">Aa</span></td><td>15,1:1</td><td><span class="badge">AAA</span></td></tr>
+        <tr><td>Dempet tekst på natta</td><td><span class="pair" style="background:#1C1F26;color:#B9BEC8">Aa</span></td><td>8,8:1</td><td><span class="badge">AAA</span></td></tr>
+        <tr><td>Småtekst på natta</td><td><span class="pair" style="background:#1C1F26;color:#9AA0AB">Aa</span></td><td>6,3:1</td><td><span class="badge">AA</span></td></tr>
+        <tr><td>Gullknapp mot natta (flate)</td><td><span class="pair" style="background:#1C1F26;color:#E8A33D">&#9679;</span></td><td>7,6:1</td><td><span class="badge">Over 3:1</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Forholdene er regnet ut etter WCAG 2.x. På off-white bakgrunn skiller knappen seg ut med form, skygge og den mørke teksten, ikke med fargen alene.</p>
+  </div>
+</section>
+
+<section class="block" id="logo">
+  <div class="wrap">
+    <h2>Logo</h2>
+    <p class="lead">Ordmerket DIMMEN i store bokstaver med bred bokstavavstand, «Dronefoto» mindre og grått under. Symbolet er en gylden sirkel som synker bak en tynn horisontlinje: sola ved horisonten. Det henger sammen med navnet («Dimmen» ligner på «dimme») og med bestillingsknappen som siste lys.</p>
+
+    <div class="logos">
+      <figure class="lg" style="margin:0">
+        <div class="lg-stage v-light"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, farge på lys bakgrunn"><use href="#lockup"/></svg></div>
+        <figcaption class="lg-cap"><b>Farge på lys bakgrunn</b>Hovedversjon. Standard i topp av siden, på e-post og i faktura.</figcaption>
+      </figure>
+      <figure class="lg" style="margin:0">
+        <div class="lg-stage v-dark"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, farge på mørk bakgrunn"><use href="#lockup"/></svg></div>
+        <figcaption class="lg-cap"><b>Farge på mørk bakgrunn</b>For bunnseksjonen, mørke bilder og video. Ordmerket blir off-white, sola beholder gullet.</figcaption>
+      </figure>
+      <figure class="lg" style="margin:0">
+        <div class="lg-stage v-pos"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, sort på hvit, uten gull"><use href="#lockup"/></svg></div>
+        <figcaption class="lg-cap"><b>Sort på hvit, uten gull</b>Til lakkering/folie på varebil, stempel og trykk i én farge. Alt i ren sort.</figcaption>
+      </figure>
+      <figure class="lg" style="margin:0">
+        <div class="lg-stage v-neg"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, hvit på sort, uten gull"><use href="#lockup"/></svg></div>
+        <figcaption class="lg-cap"><b>Hvit på sort, uten gull</b>Til mørk varebil, mørke flater og én-fargestrykk.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub">Symbolet alene og små størrelser</h3>
+    <div class="small-row">
+      <div class="icon-tile" title="Favicon / profilbilde"><svg viewBox="0 0 64 26" aria-label="Symbol, mørk"><use href="#sun"/></svg></div>
+      <div class="icon-tile l" title="Lys variant"><svg viewBox="0 0 64 26" aria-label="Symbol, lys"><use href="#sun"/></svg></div>
+      <div class="v-light" style="padding:14px 16px;border-radius:10px;border:1px solid var(--hair)"><svg viewBox="0 0 272 64" width="150" role="img" aria-label="Lite ordmerke"><use href="#lockup"/></svg></div>
+      <p class="note" style="margin:0;max-width:34ch">Symbolet fungerer som favicon og profilbilde. Lås minstebredden på ordmerket til ca. 150 px, så er «Dronefoto» fortsatt lesbart.</p>
+    </div>
+
+    <h3 class="sub">Kreditering under bilde</h3>
+    <div class="credit-demo">
+      <figure style="margin:0">
+        <div class="ph">Plassholderbilde</div>
+        <figcaption class="credit">Foto: Dimmen Dronefoto</figcaption>
+      </figure>
+      <p class="note" style="margin:0">Krediteringen er ren tekst i grått (#5C5C5C), 12 px, uten logo. Den er kort nok til å stå under et bilde i en Finn-annonse og leses likt høyt og på trykk.</p>
+    </div>
+    <p class="note" style="margin-top:22px">Skriften i logoen er systemfonten i dette utkastet. Ved endelig logo bør bokstavene tegnes om til kurver (outlines), slik at logoen ser lik ut overalt.</p>
+  </div>
+</section>
+
+<section class="block" id="forside">
+  <div class="wrap">
+    <h2>Forside</h2>
+    <p class="lead">Rull inni rammene. Toppen er lys med logo og meny, deretter selskapsbeskrivelse og bildeeksempler. Mot bunnen går siden rolig over til natta, med kontaktskjema og FAQ. Den gylne bestillingsknappen følger med hele veien og havner nederst, som sola ved horisonten. Ingen pris på forsiden.</p>
+    <div class="frames">
+      <div class="fwrap m">
+        <p class="flabel">Mobil, 390 px. Trykk på menyknappen og på «Bestill foto».</p>
+        <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Forside, mobilvisning">
+<div class="site">
+  <header class="site-top">
+    <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside" onclick="return false">
+      <svg class="lockup" viewBox="0 0 272 64" role="img" aria-hidden="true"><use href="#lockup"/></svg>
+    </a>
+    <nav class="menu" aria-label="Hovedmeny">
+      <a href="#" onclick="return false">Tjenester</a>
+      <a href="#" onclick="return false">Prosess</a>
+      <a href="#" onclick="return false">Galleri</a>
+      <a href="#" onclick="return false">Om oss</a>
+      <a href="#" onclick="return false">Kontakt</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-label="Meny">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </header>
+  <nav class="menu-panel" aria-label="Mobilmeny" hidden>
+    <a href="#" onclick="return false">Tjenester</a>
+    <a href="#" onclick="return false">Prosess</a>
+    <a href="#" onclick="return false">Galleri</a>
+    <a href="#" onclick="return false">Om oss</a>
+    <a href="#" onclick="return false">Kontakt</a>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
+    <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
+    <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
+    <div class="shots">
+      <figure class="tile tile-lg"><span class="tag">Boligfoto</span><figcaption>Bildeeksempel</figcaption></figure>
+      <figure class="tile"><span class="tag">Video</span><figcaption>Bildeeksempel</figcaption></figure>
+      <figure class="tile"><span class="tag">Tomt/næringsbygg</span><figcaption>Bildeeksempel</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="what">
+    <div class="what-item"><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div>
+    <div class="what-item"><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div>
+    <div class="what-item"><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div>
+    <p class="what-link"><a href="#" onclick="return false">Se alle tjenester</a></p>
+  </section>
+
+  <div class="fade" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <section class="foot-col">
+        <h4>Kontakt</h4>
+        <p class="foot-lead">Spørsmål før du bestiller? Send en melding, så svarer vi på e-post.</p>
+        <form class="cform" onsubmit="return false">
+          <label>Navn<input type="text" autocomplete="off" placeholder="Fornavn Etternavn"></label>
+          <label>E-post<input type="email" autocomplete="off" placeholder="navn@eksempel.no"></label>
+          <label>Melding<textarea rows="3" placeholder="Hva lurer du på?"></textarea></label>
+          <button class="send" type="submit">Send melding</button>
+        </form>
+      </section>
+      <section class="foot-col">
+        <h4>Ofte stilte spørsmål</h4>
+        <details><summary>Hvordan får jeg bildene?</summary><p>Bildene sendes til deg på e-post som en lenke.</p></details>
+        <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Vi avtaler nytt tidspunkt sammen med deg.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>[Svar kommer. Leveringstid må bekreftes av Andreas.]</p></details>
+      </section>
+    </div>
+    <p class="legal">&copy; 2026 Dimmen Dronefoto</p>
+  </footer>
+
+  <div class="sticky-order">
+    <button class="order" type="button" aria-live="polite">
+      <svg class="chk" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span class="order-label">Bestill foto</span>
+    </button>
+  </div>
+</div>
+</div></div>
+      </div>
+      <div class="fwrap d">
+        <p class="flabel">Skrivebord</p>
+        <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Forside, skrivebordsvisning">
+<div class="site">
+  <header class="site-top">
+    <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside" onclick="return false">
+      <svg class="lockup" viewBox="0 0 272 64" role="img" aria-hidden="true"><use href="#lockup"/></svg>
+    </a>
+    <nav class="menu" aria-label="Hovedmeny">
+      <a href="#" onclick="return false">Tjenester</a>
+      <a href="#" onclick="return false">Prosess</a>
+      <a href="#" onclick="return false">Galleri</a>
+      <a href="#" onclick="return false">Om oss</a>
+      <a href="#" onclick="return false">Kontakt</a>
+    </nav>
+    <button class="burger" type="button" aria-expanded="false" aria-label="Meny">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+    </button>
+  </header>
+  <nav class="menu-panel" aria-label="Mobilmeny" hidden>
+    <a href="#" onclick="return false">Tjenester</a>
+    <a href="#" onclick="return false">Prosess</a>
+    <a href="#" onclick="return false">Galleri</a>
+    <a href="#" onclick="return false">Om oss</a>
+    <a href="#" onclick="return false">Kontakt</a>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
+    <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
+    <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
+    <div class="shots">
+      <figure class="tile tile-lg"><span class="tag">Boligfoto</span><figcaption>Bildeeksempel</figcaption></figure>
+      <figure class="tile"><span class="tag">Video</span><figcaption>Bildeeksempel</figcaption></figure>
+      <figure class="tile"><span class="tag">Tomt/næringsbygg</span><figcaption>Bildeeksempel</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="what">
+    <div class="what-item"><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div>
+    <div class="what-item"><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div>
+    <div class="what-item"><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div>
+    <p class="what-link"><a href="#" onclick="return false">Se alle tjenester</a></p>
+  </section>
+
+  <div class="fade" aria-hidden="true"></div>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <section class="foot-col">
+        <h4>Kontakt</h4>
+        <p class="foot-lead">Spørsmål før du bestiller? Send en melding, så svarer vi på e-post.</p>
+        <form class="cform" onsubmit="return false">
+          <label>Navn<input type="text" autocomplete="off" placeholder="Fornavn Etternavn"></label>
+          <label>E-post<input type="email" autocomplete="off" placeholder="navn@eksempel.no"></label>
+          <label>Melding<textarea rows="3" placeholder="Hva lurer du på?"></textarea></label>
+          <button class="send" type="submit">Send melding</button>
+        </form>
+      </section>
+      <section class="foot-col">
+        <h4>Ofte stilte spørsmål</h4>
+        <details><summary>Hvordan får jeg bildene?</summary><p>Bildene sendes til deg på e-post som en lenke.</p></details>
+        <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Vi avtaler nytt tidspunkt sammen med deg.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>[Svar kommer. Leveringstid må bekreftes av Andreas.]</p></details>
+      </section>
+    </div>
+    <p class="legal">&copy; 2026 Dimmen Dronefoto</p>
+  </footer>
+
+  <div class="sticky-order">
+    <button class="order" type="button" aria-live="polite">
+      <svg class="chk" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="#1A1A1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span class="order-label">Bestill foto</span>
+    </button>
+  </div>
+</div>
+</div></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Når knappen trykkes, blir den stående på samme sted og viser klokkeslettet bestillingen ble sendt (her bare en demonstrasjon). Teksten sier kun at bestillingen er sendt, ikke noe om levering av droner: Dimmen tar bildene selv og sender dem til megleren.</p>
+  </div>
+</section>
+
+<section class="block" id="tjenester">
+  <div class="wrap">
+    <h2>Tjenester-rad</h2>
+    <p class="lead">Tre rader med pris til høyre. Et trykk på raden går til bestillingsskjemaet for den tjenesten.</p>
+    <div class="tj">
+      <a class="tj-row" href="#tjenester" onclick="return false">
+        <span class="tj-thumb" aria-hidden="true"></span>
+        <span class="tj-main"><b>Boligfoto</b><span>Oversiktsbilder av bolig og tomt fra luften</span></span>
+        <span class="tj-price">kr XXX</span>
+        <svg class="tj-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="tj-row" href="#tjenester" onclick="return false">
+        <span class="tj-thumb" aria-hidden="true"></span>
+        <span class="tj-main"><b>Video</b><span>Kort film av eiendommen og nærområdet</span></span>
+        <span class="tj-price">kr XXX</span>
+        <svg class="tj-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="tj-row" href="#tjenester" onclick="return false">
+        <span class="tj-thumb" aria-hidden="true"></span>
+        <span class="tj-main"><b>Tomt/næringsbygg</b><span>Oversikt over tomt eller større bygg</span></span>
+        <span class="tj-price">kr XXX</span>
+        <svg class="tj-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 3l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <p class="note" style="margin-top:12px">«kr XXX» er plassholder. Prisene må avklares med Andreas før noe publiseres.</p>
+  </div>
+</section>
+
+<section class="block" id="regler">
+  <div class="wrap">
+    <h2>Regler for bruk</h2>
+    <ul class="rules">
+      <li>Gull brukes som fyll på bestillingsknappen (med mørk tekst #1A1A1A) og i logosymbolet. Aldri som tekstfarge på lys bakgrunn, og ikke til lenker eller overskrifter.</li>
+      <li>Tekst er svart eller grå på lyse flater, off-white på natta. Grå tekst legges ikke på dus blå.</li>
+      <li>Bestillingsknappen er sticky og følger med. Bare én gylden knapp synlig om gangen.</li>
+      <li>Bevegelse er forsiktig og kan skrus av: knappen løfter seg litt ved hover og gir et lite, mykt sprett ved trykk, men bare når nettleseren ikke ber om redusert bevegelse. Ingen video, ingen lyd som starter av seg selv.</li>
+      <li>Ordlyd: Dimmen Dronefoto tar bildene med egen drone og sender dem til megleren. Siden må aldri antyde at vi leverer droner.</li>
+      <li>Åpne punkter å avklare med Andreas: priser per tjeneste, leveringstid (arbeidsantakelse 72 timer er ikke bekreftet), og innhold i kontaktskjemaets felt.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer class="doc-foot">Forslag til farger og logo for Dimmen Dronefoto. Enkeltstående fil uten eksterne avhengigheter.</footer></div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.site').forEach(function(site){
+    var burger = site.querySelector('.burger');
+    var panel = site.querySelector('.menu-panel');
+    if(burger && panel){
+      burger.addEventListener('click', function(){
+        var open = burger.getAttribute('aria-expanded') === 'true';
+        burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.hidden = open;
+      });
+    }
+    var btn = site.querySelector('.order');
+    var label = site.querySelector('.order-label');
+    var chk = site.querySelector('.chk');
+    var timer = null;
+    function reset(){
+      label.textContent = 'Bestill foto';
+      chk.hidden = true;
+    }
+    btn.addEventListener('click', function(){
+      if(timer){ clearTimeout(timer); timer = null; reset(); return; }
+      var t = new Date().toLocaleTimeString('nb-NO', {hour:'2-digit', minute:'2-digit'});
+      label.textContent = 'Bestilling sendt kl. ' + t;
+      chk.hidden = false;
+      if(!reduce){
+        btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+      }
+      timer = setTimeout(function(){ timer = null; reset(); }, 6000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
