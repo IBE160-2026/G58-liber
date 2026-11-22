@@ -1,0 +1,26 @@
+# Avstemming PRD mot research
+
+Dato: 2026-11-22. Gjennomgått: `prd.md`, `addendum.md` og `digests/research.md`. Stikkprøver (5) mot hovedrapportene: konkurranse (prisliste og prisspenn), regelverk (mva/B2B, Datatilsynet og sletting), teknisk (Turnstile og cookies), samt digestens gjengivelse av bruksrett og leveringstid. Kontaktopplysninger og Andreas' registreringsstatus er bevisst utelatt fra PRD-en og er ikke meldt som hull.
+
+Kilder: DR = regelverk-rapporten, TR = teknisk, UV = kundestemme, KR = konkurranse.
+
+## Gjengitt feil eller ikke støttet av research
+
+1. **Prisspennet i addendum §4 er feil gjengitt.** Addendum sier «frittstående dronepriser ligger mellom ca. 1 900 og 5 000 kr, så 2 000 kr ligger i nedre ende». KR sier noe annet: 1 900 (Kvadratfoto) gjelder bare som tillegg til en boligfotopakke, og frittstående priser starter på 3 000 (eks. mva) hos Eiendomsfotografen, med 4 500–8 900 hos Follo og fra 5 000 hos Oslo Drone og Foto. KR konkluderer at 2 000 kr ligger under alle frittstående priser og på nivå med tilleggspriser. Rettes til: «under alle frittstående priser vi fant».
+2. **«Uforpliktende» i FR-3 har ingen støtte.** FR-3 bruker «at bestillingen er uforpliktende» som eksempel på et løfte Andreas kan holde. Research sier ingenting om dette. UV viser at avbestilling, bomtur og vær er friksjonspunkter i norske vilkår, og PRD-en har ikke bestemt noen regel (Q-12, FR-19 Out of Scope). Bestillingen er samtidig en direkte bestilling til fast pris (addendum §5, «Be om tilbud» forkastet). Eksemplet bør tas ut eller markeres `[ASSUMPTION]` til Andreas har bestemt en regel.
+3. **Addendum §5 kaller «innen 2–3 dager» «Andreas' bekreftede».** Digesten (§3) sier at «2-3 dager» er et forslag fra research. PRD-en sier at ML bekreftet det 2026-11-22. Kilden til bekreftelsen står ikke i PRD-en eller research; Q-2 ber dessuten om avklaring av arbeidsdager. Bør oppgis med kilde (brief-tillegg eller ML-bekreftelse).
+4. **Turnstile i addendum §2.** FR-14 krever vern uten cookies, men addendum foreslår Resend og Turnstile som alternativ. TR (linje 66) sier at Turnstiles cookiebruk ikke er undersøkt. Bare honeypot og tidsjekk er belagt som cookiefrie. Gjør Turnstile betinget av en test, eller fjern det som alternativ.
+
+## Funn som bør styre krav, men mangler eller er svakt dekket
+
+1. **Pris inkl. mva overfor forbrukere er ikke et krav.** DR belegger (middels) at priser mot forbrukere skal vises inkl. mva (prisopplysningsforskriften § 3, e-handelsloven § 9). Boligselger er en av to målgrupper, og FR-4 sier bare «2 000 kr». Mva-spørsmålet står kun i Q-1, formulert som «Skal siden vise pris med og uten mva.?». Det bør bli en testbar konsekvens i FR-4: pris vist inkl. mva, eventuelt med eks. mva for meglere slik Oslo Drone og Foto gjør. DR sier at B2B-regelen ikke er belagt.
+2. **Samtykkets omfang og sletting mangler i FR-18.** DR (avsnitt 5 og 91) og Datatilsynet sier at opptak bør slettes når huset er solgt, og at dette står i spenning med et galleri som viser gamle oppdrag. DR anbefaler at samtykket uttrykkelig tillater visning i markedsføring (og for hvor lenge). FR-18 og Q-4 krever samtykke eller anonymisering, men sier ikke hva samtykket må dekke (visning i markedsføring, varighet, tilbaketrekking). Opphavsrett og § 104 står i addendum, men ikke i noe krav.
+3. **Vilkår (vær, avbestilling, dato-endring) er skjøvet ut, selv om UV peker dem ut som valgkriterier og friksjon.** Digesten §3 foreslår «kort værpolicy og avbestillingspolicy». PRD-en har dem som Out of Scope (FR-19) og Q-12, mens FR-23 krever FAQ-svar om «dårlig vær». PRD-en bør si hva FAQ-svaret om vær skal være så lenge Andreas ikke har bestemt noen regel, for eksempel «avtales per oppdrag». Digesten §3 anbefaler også en erklæring om at bildene ikke styles digitalt; den står i Constraints, men ikke som et testbart FR.
+4. **Hvordan dronefoto fungerer ved siden av boligfoto er ikke forklart.** KR/digest §4 (hypotese, lav tillit) sier at dronefoto ofte selges som tillegg til en boligfotopakke, og at siden bør forklare dette. FR-5 sier ikke at 2 000 kr gjelder dronefoto som eget oppdrag, uavhengig av eventuelt boligfoto. Lav prioritet, men det påvirker hvordan 2 000 kr oppfattes.
+5. **Personvernerklæringens innhold (FR-24) er uspesifisert.** DR og TR flagger at GDPR art. 13-innhold og EU/EØS-lagring ikke er undersøkt. FR-24 har ingen testbar konsekvens, for eksempel behandlingsansvarlig, formål, lagringstid, databehandler (skjematjenesten) og rettigheter. Q-10 dekker kun valg av tjeneste. Samtidig skal e-post og kontaktdata ikke stå i PRD-en (offentlig repo), så erklæringen må få dem fra innholdsfilen ved bygging.
+
+## Stikkprøver som stemte
+
+- Forbud mot kommersiell bruk på Vercel Hobby, Formspree 50 per måned og Resend 3 000 per måned stemmer med TR.
+- Forsikring ikke lovpålagt under 250 g, R102 og 5 km-sone, mva-grensen på 50 000 kr og Datatilsynets samtykkeråd er riktig gjengitt (DR). Kryssjekket mot DR: fire av fem stikkprøver treffer riktig, og pris/mva-punktet er riktig gjengitt i addendum, men ikke ført inn i FR.
+- «De fleste konkurrenter viser pris åpent» er riktig gjengitt (KR, høy tillit for tre direkte Oslo-konkurrenter, middels for «de fleste»).
