@@ -450,8 +450,8 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - **Q-7 Hosting (ML og Andreas):** Hvilken produksjonsvert? Vercel Hobby er ikke tillatt for kommersiell bruk.
 - **Q-8 Domene (ML og Andreas):** Hvem eier og betaler `dimmendronefoto.no`?
 - **Q-10 Skjematjeneste (ML):** Hvilken tjeneste, og lagres data i EU/EØS? Hva må personvernerklæringen inneholde?
-- **Q-11 Foretak:** Foretak og organisasjonsnummer finnes ikke ennå; når kommer de, og hva skal stå på siden?
-- **Q-13 Tillatelser (Andreas):** Hvilke registreringer og tillatelser krever Luftfartstilsynet for å ta betalt, og når foreligger dokumentasjonen? Andreas avklarer skriftlig med Luftfartstilsynet.
+- **Q-11 Foretak:** Har Andreas foretak og organisasjonsnummer, eller kommer de? Hvordan har han fakturert tidligere oppdrag? Hva skal stå på siden?
+- **Q-13 Tillatelser (Andreas):** Andreas har hatt betalte oppdrag. Hvilken operatørregistrering og hvilke tillatelser har han i dag, og krever Luftfartstilsynet noe mer for å ta betalt? Når foreligger dokumentasjonen? Andreas avklarer skriftlig med Luftfartstilsynet.
 
 ### Kan bygges med standardtekst, bekreftes før lansering (B)
 
@@ -466,6 +466,7 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 
 ### Kan vente til etter lansering (C)
 
+- **Q-19 Tidligere oppdrag:** Andreas har hatt betalte oppdrag. Kan noen av kundene (meglere eller selgere) gi en kort omtale, la seg nevne ved navn eller godkjenne bilder fra oppdraget til Galleriet? Hvilken pris tok han? Siden viser ingen omtale eller kundenavn før noen har sagt ja (FR-3, §5).
 - **Q-9 Redigering:** Hvordan skal Andreas selv endre tekst, priser og bilder etter prosjektet?
 - **Q-18 Mål:** Hva er Andreas' egne mål og tall for de første månedene, og teller telefonhenvendelser?
 
