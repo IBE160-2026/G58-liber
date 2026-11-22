@@ -27,3 +27,37 @@ Før PRD-en skrives: kjøre research (regelverk, teknisk løsning, kundenes beho
 - Avgjøre produksjonshosting før lansering: Vercel Pro (20 USD/mnd) eller Cloudflare Pages etter at vilkårene er lest i fulltekst. Hold siden vertsuavhengig.
 - Kjøre bmad-review og sitatsjekk på de tre nye research-rapportene, og avgjøre om de skal committes.
 - Vurdere 2–3 meglerintervjuer for ekte kundestemme.
+
+## 2026-11-22 kl. 13:43 — Mikolaj
+
+### Oppgave
+Fortsette brainstormingen om nettsiden til Dimmen Dronefoto fra pausen i Sensory Exploration, komme til navn og struktur, konvergere og lage utdata.
+
+### Plan
+- Gjenoppta fra `.memlog.md` (Facilitator-modus, samme stance), fullføre lysshowet og kjøre Metaphor Mapping.
+- Etter ønske fra bruker: hoppe rett til navn og struktur (Si det høyt, Fem sekunder i bilen, sidene en for en).
+- Konvergere med MoSCoW på 18 samlede ideer, bruker dømmer.
+- Synteseavslutning: coach foreslår farger og logo (bruker ga fri hånd; Andreas ønsker svart/grått på lyse farger). Intent-dokument og HTML-prøve laget av to underagenter fra `.memlog.md`.
+
+### Resultat
+- **Brainstormingen er avsluttet** (`status: complete`, 110 oppføringer). Mappe: `.docs/brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/`.
+- **Avgjørelser:**
+  - Navn: Dimmen Dronefoto (full) og Dimmen (kort). «Dronefoto» må være med utad, og Dimmen er Andreas' etternavn.
+  - Sider: Forside, Tjenester, Prosess, Galleri, Om oss og Kontakt, med kontaktskjema og FAQ i bunnen av hele siden.
+  - Pris står ikke på forsiden. Den står under Tjenester (Boligfoto, Video, Tomt/næringsbygg).
+  - Bestillingsskjema har fem felt (adresse, dato, navn, e-post, telefon). Knappen blir til en bekreftelse med klokkeslett.
+  - Andreas vises bare på Om oss, med profilbilde, navn og sertifikater.
+  - Galleri: rutenett, klikk forstørrer, bestilling via egen knapp.
+- **MoSCoW:** ti Must, fire Should (Prosess, lysshow, strukturert prisdata, 72 t levering), fire Could (gyllen knapp som spretter, lydsignal, gatebilde, hero-video), ingen Won't.
+- **Farger og logo (coach-forslag):** off-white `#F7F5F0`, tekst `#1A1A1A` og `#5C5C5C`, dus blå `#A9BCD0`, gull `#E8A33D` bare på bestillingsknappen, mørk bunn `#1C1F26`. Logo: ordmerket DIMMEN med en gylden sirkel som synker bak en horisontlinje.
+- **Filer laget (ikke committet):** `brainstorm-intent.md` (norsk, til bmad-prd) og `farger-og-logo.html` (prøve med palett, logo og mockup). Begge ble skrevet av underagenter; jeg har ikke lest innholdet selv, bare bekreftet at filene finnes og åpnet HTML-fila i nettleseren. `document_output_language` i `_bmad`-konfigen er `english`, men intent-dokumentet er skrevet på norsk fordi prosjektet og brukeren bruker norsk.
+- Brief, research og PRD er ikke endret i denne økten.
+
+### Åpne punkter
+- Lese gjennom `brainstorm-intent.md` og sjekke `farger-og-logo.html` visuelt (også på mobil) før de vises til Andreas eller brukes videre.
+- Vise Andreas fargeforslaget og logoen og få ham til å godkjenne eller korrigere.
+- Spørre Andreas hva han mener med «Prosess», og bekrefte leveringstid (arbeidsantakelse 72 timer) og hva som skjer ved dårlig vær.
+- Få priser per tjeneste (Boligfoto, Video, Tomt/næringsbygg) og hva hver tjeneste dekker.
+- Definere kontaktskjemaets felt og innholdet i FAQ-en i bunnen.
+- Få fra Andreas: profilbilde, liste over sertifikater og erfaring, og om det finnes et bilde av ham ute med dronen.
+- Bruke `brainstorm-intent.md` som input til PRD-en (`bmad-prd`) eller briefen, og la den erstatte brief-punkter som er endret (pris ikke på forsiden, sidestruktur).
