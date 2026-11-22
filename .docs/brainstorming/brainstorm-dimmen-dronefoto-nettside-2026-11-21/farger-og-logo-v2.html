@@ -235,6 +235,46 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
 .insp h4{margin:0 0 8px;font-size:16px;font-weight:600}
 .insp ul{margin:0;padding-left:18px;font-size:14px}
 .insp li{margin:0 0 6px}
+
+/* Forside: fyll de hvite flatene */
+.top{background:linear-gradient(180deg,#C9D5E3 0%,#E2E8EE 52%,#F7F5F0 100%)}
+.hero{padding:22px 20px 0;display:block}
+.hero-copy .eyebrow{color:var(--ink)}
+.hero .trust{color:var(--ink)}
+.hero-photo{margin:22px -20px 0;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--blue)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo .tag{position:absolute;left:14px;top:14px;background:var(--bg);font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:4px}
+.strip img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.band{background:var(--blue);padding:34px 20px 30px;margin-top:4px;color:var(--ink)}
+.band h3{margin:0 0 16px;font-size:24px;font-weight:600;letter-spacing:-.005em}
+.cards{display:grid;gap:14px}
+.card{background:var(--bg);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card img,.card-ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card-ph{display:grid;place-items:center;background:repeating-linear-gradient(135deg,rgba(26,26,26,.05) 0 10px,transparent 10px 20px),linear-gradient(160deg,#DCE5EE,#C9D5E3)}
+.card > div:last-child{padding:14px 16px 16px}
+.card h4{margin:0 0 2px;font-size:18px;font-weight:600}
+.card p{margin:0;color:var(--grey);font-size:15px}
+.band .what-link{margin:18px 0 0}
+.band .what-link a{color:var(--ink);font-weight:600}
+.steps{padding:36px 20px 6px;display:grid;gap:20px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step .num{flex:0 0 38px;height:38px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:600}
+.step h4{margin:2px 0 2px;font-size:18px;font-weight:600}
+.step p{margin:0;color:var(--grey);font-size:15px}
+.fade{height:110px}
+@container site (min-width:640px){
+  .hero{padding:0 0 0 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:stretch}
+  .hero-copy{padding:26px 0 52px;align-self:center}
+  .hero-title{font-size:44px;max-width:14ch}
+  .hero-photo{margin:0;aspect-ratio:auto;min-height:440px;border-radius:0 0 0 28px}
+  .strip{gap:6px;margin-top:6px}
+  .strip img{aspect-ratio:16/9}
+  .band{padding:50px 40px 44px;margin-top:6px}
+  .cards{grid-template-columns:repeat(3,1fr);gap:20px}
+  .steps{grid-template-columns:repeat(3,1fr);padding:56px 40px 16px;gap:32px}
+  .fade{height:150px}
+}
 </style>
 </head>
 <body>
@@ -247,9 +287,19 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
       <path d="M19.35 28A14 14 0 1 1 44.65 28Z" style="fill:var(--sun)"/>
       <line x1="2" y1="28.8" x2="62" y2="28.8" style="stroke:var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
     </g>
+    <g id="droneshape">
+      <g style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round">
+        <circle cx="12" cy="12" r="9"/><circle cx="52" cy="12" r="9"/>
+        <circle cx="12" cy="52" r="9"/><circle cx="52" cy="52" r="9"/>
+        <path d="M19 19L26 26M45 19L38 26M19 45L26 38M45 45L38 38"/>
+        <rect x="24" y="24" width="16" height="16" rx="5"/>
+      </g>
+      <circle cx="32" cy="32" r="4.2" style="fill:var(--sun)"/>
+    </g>
+    <symbol id="drone" viewBox="0 0 64 64"><use href="#droneshape"/></symbol>
     <symbol id="sun" viewBox="0 6 64 26"><use href="#sunshape"/></symbol>
     <symbol id="lockup" viewBox="0 0 272 64">
-      <g transform="translate(0 18)"><use href="#sunshape"/></g>
+      <g transform="translate(2 5) scale(.87)"><use href="#droneshape"/></g>
       <text x="84" y="37" textLength="184" lengthAdjust="spacing" style="fill:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:30px">DIMMEN</text>
       <text x="84" y="57" textLength="104" lengthAdjust="spacing" style="fill:var(--sub);font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:15px">Dronefoto</text>
     </symbol>
@@ -260,7 +310,7 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
   <div class="wrap">
     <p class="kicker">Dimmen Dronefoto &middot; forslag, utkast 2, 22.11.2026</p>
     <h1>Farger, logo og forside</h1>
-    <p>Dronefoto for meglere, drevet av Andreas Dimmen. Forslaget følger Andreas' ønske om stilrent og enkelt: svart og grått tekst på lyse flater, med gull som eneste sterke farge. Gull brukes bare på bestillingsknappen og i logosymbolet (sola).</p>
+    <p>Dronefoto for meglere, drevet av Andreas Dimmen. Forslaget følger Andreas' ønske om stilrent og enkelt: svart og grått tekst på lyse flater, med gull som eneste sterke farge. Gull brukes bare på bestillingsknappen og i logosymbolet (kameralinsen på dronen).</p>
     <p>Utkast 2 bruker Andreas' egne dronebilder og låner idéer fra oslodroneogfoto.no (se «Inspirasjon»). Priser, svartid og leveringstid er plassholdere. Bildene viser ekte boliger: samtykke fra eierne må avklares før noe publiseres.</p>
     <nav class="doc-nav" aria-label="Innhold">
       <a href="#palett">Fargepalett</a>
@@ -300,7 +350,7 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
       </div>
       <div class="sw">
         <div class="sw-chip" style="background:#E8A33D"></div>
-        <div class="sw-body"><h4>Gyllen</h4><p class="sw-hex">#E8A33D</p><p>Fyll på bestillingsknappen, med tekst #1A1A1A. Også sola i logoen.</p><p class="c">Tekst #1A1A1A på denne: 8,1:1</p><p class="sw-rule"><b>Aldri som tekstfarge på lys bakgrunn</b> (kun 2,0:1 mot off-white).</p></div>
+        <div class="sw-body"><h4>Gyllen</h4><p class="sw-hex">#E8A33D</p><p>Fyll på bestillingsknappen, med tekst #1A1A1A. Også kameralinsen i logoen.</p><p class="c">Tekst #1A1A1A på denne: 8,1:1</p><p class="sw-rule"><b>Aldri som tekstfarge på lys bakgrunn</b> (kun 2,0:1 mot off-white).</p></div>
       </div>
       <div class="sw">
         <div class="sw-chip" style="background:#1C1F26"></div>
@@ -350,7 +400,7 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
 <section class="block" id="logo">
   <div class="wrap">
     <h2>Logo</h2>
-    <p class="lead">Ordmerket DIMMEN i store bokstaver med bred bokstavavstand, «Dronefoto» mindre og grått under. Symbolet er en gylden sirkel som synker bak en tynn horisontlinje: sola ved horisonten. Det henger sammen med navnet («Dimmen» ligner på «dimme») og med bestillingsknappen som siste lys.</p>
+    <p class="lead">Ordmerket DIMMEN i store bokstaver med bred bokstavavstand, «Dronefoto» mindre og grått under, og et dronesymbol til venstre. Symbolet er en drone sett ovenfra, tegnet med tynne linjer, med en gylden kameralinse i midten. Linsen er det lille lyset i logoen, i samme gull som bestillingsknappen. Tidligere forslag (gylden sol som synker bak en horisontlinje) står igjen som alternativ under «Symbolet alene».</p>
 
     <div class="logos">
       <figure class="lg" style="margin:0">
@@ -359,7 +409,7 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
       </figure>
       <figure class="lg" style="margin:0">
         <div class="lg-stage v-dark"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, farge på mørk bakgrunn"><use href="#lockup"/></svg></div>
-        <figcaption class="lg-cap"><b>Farge på mørk bakgrunn</b>For bunnseksjonen, mørke bilder og video. Ordmerket blir off-white, sola beholder gullet.</figcaption>
+        <figcaption class="lg-cap"><b>Farge på mørk bakgrunn</b>For bunnseksjonen, mørke bilder og video. Ordmerket og dronen blir off-white, linsen beholder gullet.</figcaption>
       </figure>
       <figure class="lg" style="margin:0">
         <div class="lg-stage v-pos"><svg viewBox="0 0 272 64" role="img" aria-label="Dimmen Dronefoto, sort på hvit, uten gull"><use href="#lockup"/></svg></div>
@@ -373,10 +423,11 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
 
     <h3 class="sub">Symbolet alene og små størrelser</h3>
     <div class="small-row">
-      <div class="icon-tile" title="Favicon / profilbilde"><svg viewBox="0 0 64 26" aria-label="Symbol, mørk"><use href="#sun"/></svg></div>
-      <div class="icon-tile l" title="Lys variant"><svg viewBox="0 0 64 26" aria-label="Symbol, lys"><use href="#sun"/></svg></div>
+      <div class="icon-tile" title="Favicon / profilbilde"><svg viewBox="0 0 64 64" aria-label="Dronesymbol, mørk"><use href="#drone"/></svg></div>
+      <div class="icon-tile l" title="Lys variant"><svg viewBox="0 0 64 64" aria-label="Dronesymbol, lys"><use href="#drone"/></svg></div>
+      <div class="icon-tile" title="Alternativ: sola"><svg viewBox="0 0 64 26" aria-label="Alternativt symbol, sola"><use href="#sun"/></svg></div>
       <div class="v-light" style="padding:14px 16px;border-radius:10px;border:1px solid var(--hair)"><svg viewBox="0 0 272 64" width="150" role="img" aria-label="Lite ordmerke"><use href="#lockup"/></svg></div>
-      <p class="note" style="margin:0;max-width:34ch">Symbolet fungerer som favicon og profilbilde. Lås minstebredden på ordmerket til ca. 150 px, så er «Dronefoto» fortsatt lesbart.</p>
+      <p class="note" style="margin:0;max-width:34ch">Dronesymbolet fungerer som favicon og profilbilde. Den tredje flisen viser det tidligere forslaget (sola), som alternativ. Lås minstebredden på ordmerket til ca. 150 px, så er «Dronefoto» fortsatt lesbart.</p>
     </div>
 
     <h3 class="sub">Kreditering under bilde</h3>
@@ -394,12 +445,13 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
 <section class="block" id="forside">
   <div class="wrap">
     <h2>Forside</h2>
-    <p class="lead">Rull inni rammene. Toppen er lys med logo og meny, deretter selskapsbeskrivelse og bildeeksempler. Mot bunnen går siden rolig over til natta, med kontaktskjema og FAQ. Den gylne bestillingsknappen følger med hele veien og havner nederst, som sola ved horisonten. Ingen pris på forsiden.</p>
+    <p class="lead">Rull inni rammene. Toppen er en dus blå «himmel» som blir lysere nedover, med stort bilde, deretter et bildebånd, tjenestene på en blå flate og tre steg, før siden går rolig over til natta med kontaktskjema og FAQ. Den gylne bestillingsknappen følger med hele veien og havner nederst, som sola ved horisonten. Ingen pris på forsiden.</p>
     <div class="frames">
       <div class="fwrap m">
         <p class="flabel">Mobil, 390 px. Trykk på menyknappen og på «Bestill foto».</p>
         <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Forside, mobilvisning">
 <div class="site">
+  <div class="top">
   <header class="site-top">
     <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside" onclick="return false">
       <svg class="lockup" viewBox="0 0 272 64" role="img" aria-hidden="true"><use href="#lockup"/></svg>
@@ -424,22 +476,36 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
   </nav>
 
   <section class="hero">
-    <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
-    <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
-    <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
-    <p class="trust">Uforpliktende &middot; Oslo og omegn &middot; [Svartid bekreftes av Andreas]</p>
-    <div class="shots">
-      <figure class="tile tile-lg has-img"><img src="bilder/bilde-03.jpg" alt="Hvit enebolig med flaggstang og utsikt, sett fra luften" loading="lazy"><span class="tag">Boligfoto</span></figure>
-      <figure class="tile has-img"><img src="bilder/bilde-24.jpg" alt="Bolig i grønn hage, sett fra luften" loading="lazy"><span class="tag">Boligfoto</span></figure>
-      <figure class="tile has-img"><img src="bilder/bilde-11.jpg" alt="Utsikt over fjord og skog fra luften" loading="lazy"><span class="tag">Tomt/utsikt</span></figure>
+    <div class="hero-copy">
+      <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
+      <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
+      <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
+      <p class="trust">Uforpliktende &middot; Oslo og omegn &middot; [Svartid bekreftes av Andreas]</p>
     </div>
+    <figure class="hero-photo"><img src="bilder/bilde-03.jpg" alt="Hvit enebolig med flaggstang og utsikt, sett fra luften"><span class="tag">Boligfoto</span></figure>
+  </section>
+  </div>
+
+  <section class="strip" aria-label="Flere eksempler">
+    <img src="bilder/bilde-04.jpg" alt="Bolig sett rett ovenfra" loading="lazy">
+    <img src="bilder/bilde-16.jpg" alt="Bolig mot horisonten" loading="lazy">
+    <img src="bilder/bilde-11.jpg" alt="Utsikt over fjord og skog" loading="lazy">
   </section>
 
-  <section class="what">
-    <div class="what-item"><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div>
-    <div class="what-item"><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div>
-    <div class="what-item"><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div>
+  <section class="band">
+    <h3>Hva vi tar bilder av</h3>
+    <div class="cards">
+      <article class="card"><img src="bilder/bilde-24.jpg" alt="Bolig i grønn hage, sett fra luften" loading="lazy"><div><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div></article>
+      <article class="card"><div class="card-ph" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#1A1A1A" stroke-width="1.6"/><path d="M14 11.5l9 5.5-9 5.5z" fill="#1A1A1A"/></svg></div><div><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div></article>
+      <article class="card"><img src="bilder/bilde-10.jpg" alt="Åpen tomt i boligområde" loading="lazy"><div><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div></article>
+    </div>
     <p class="what-link"><a href="#" onclick="return false">Se alle tjenester</a></p>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="num">1</span><div><h4>Du bestiller</h4><p>Velg tjeneste, skriv adresse og ønsket dato.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h4>Vi tar bildene</h4><p>Med egen drone, på avtalt tidspunkt.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h4>Du får bildene</h4><p>De sendes til deg på e-post.</p></div></div>
   </section>
 
   <div class="fade" aria-hidden="true"></div>
@@ -480,6 +546,7 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
         <p class="flabel">Skrivebord</p>
         <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Forside, skrivebordsvisning">
 <div class="site">
+  <div class="top">
   <header class="site-top">
     <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside" onclick="return false">
       <svg class="lockup" viewBox="0 0 272 64" role="img" aria-hidden="true"><use href="#lockup"/></svg>
@@ -504,22 +571,36 @@ dialog#lb::backdrop{background:rgba(28,31,38,.86)}
   </nav>
 
   <section class="hero">
-    <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
-    <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
-    <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
-    <p class="trust">Uforpliktende &middot; Oslo og omegn &middot; [Svartid bekreftes av Andreas]</p>
-    <div class="shots">
-      <figure class="tile tile-lg has-img"><img src="bilder/bilde-03.jpg" alt="Hvit enebolig med flaggstang og utsikt, sett fra luften" loading="lazy"><span class="tag">Boligfoto</span></figure>
-      <figure class="tile has-img"><img src="bilder/bilde-24.jpg" alt="Bolig i grønn hage, sett fra luften" loading="lazy"><span class="tag">Boligfoto</span></figure>
-      <figure class="tile has-img"><img src="bilder/bilde-11.jpg" alt="Utsikt over fjord og skog fra luften" loading="lazy"><span class="tag">Tomt/utsikt</span></figure>
+    <div class="hero-copy">
+      <p class="eyebrow">Dronefoto for eiendomsmeglere</p>
+      <h3 class="hero-title">Dronefoto til boligannonsen din</h3>
+      <p class="hero-text">Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg i Oslo og omegn. Du bestiller, vi tar bildene med egen drone og sender dem til deg på e-post.</p>
+      <p class="trust">Uforpliktende &middot; Oslo og omegn &middot; [Svartid bekreftes av Andreas]</p>
     </div>
+    <figure class="hero-photo"><img src="bilder/bilde-03.jpg" alt="Hvit enebolig med flaggstang og utsikt, sett fra luften"><span class="tag">Boligfoto</span></figure>
+  </section>
+  </div>
+
+  <section class="strip" aria-label="Flere eksempler">
+    <img src="bilder/bilde-04.jpg" alt="Bolig sett rett ovenfra" loading="lazy">
+    <img src="bilder/bilde-16.jpg" alt="Bolig mot horisonten" loading="lazy">
+    <img src="bilder/bilde-11.jpg" alt="Utsikt over fjord og skog" loading="lazy">
   </section>
 
-  <section class="what">
-    <div class="what-item"><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div>
-    <div class="what-item"><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div>
-    <div class="what-item"><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div>
+  <section class="band">
+    <h3>Hva vi tar bilder av</h3>
+    <div class="cards">
+      <article class="card"><img src="bilder/bilde-24.jpg" alt="Bolig i grønn hage, sett fra luften" loading="lazy"><div><h4>Boligfoto</h4><p>Oversiktsbilder av bolig og tomt fra luften.</p></div></article>
+      <article class="card"><div class="card-ph" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#1A1A1A" stroke-width="1.6"/><path d="M14 11.5l9 5.5-9 5.5z" fill="#1A1A1A"/></svg></div><div><h4>Video</h4><p>Kort film av eiendommen og nærområdet.</p></div></article>
+      <article class="card"><img src="bilder/bilde-10.jpg" alt="Åpen tomt i boligområde" loading="lazy"><div><h4>Tomt og næringsbygg</h4><p>Oversikt over tomter og større bygg.</p></div></article>
+    </div>
     <p class="what-link"><a href="#" onclick="return false">Se alle tjenester</a></p>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="num">1</span><div><h4>Du bestiller</h4><p>Velg tjeneste, skriv adresse og ønsket dato.</p></div></div>
+    <div class="step"><span class="num">2</span><div><h4>Vi tar bildene</h4><p>Med egen drone, på avtalt tidspunkt.</p></div></div>
+    <div class="step"><span class="num">3</span><div><h4>Du får bildene</h4><p>De sendes til deg på e-post.</p></div></div>
   </section>
 
   <div class="fade" aria-hidden="true"></div>
