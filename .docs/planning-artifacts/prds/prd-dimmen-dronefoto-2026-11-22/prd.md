@@ -281,7 +281,9 @@ Om oss viser profilbilde av Andreas, navn, kort presentasjon, og sertifikater og
 
 **Consequences (testable):**
 - Andreas vises ikke på forsiden.
-- Presentasjonen tar utgangspunkt i det Andreas har oppgitt: over fire års erfaring som droneoperatør, kurs og eksamen A1/A3, tidligere oppdrag for eiendomssalg og utstyret (DJI Mini 4 Pro, foto opptil 48 MP, video opptil 4K/60). Andreas bekrefter ordlyden (Q-15).
+- Presentasjonen bygger på Andreas' egen tekst (mottatt 2026-11-22): erfaring med foto og video fra drone til eiendomssalg, over fire års erfaring som droneoperatør, gjennomført kurs og eksamen for A1/A3, og hovedutstyret DJI Mini 4 Pro `[ASSUMPTION: Andreas skrev «DJI Mini Pro 4», men modellen heter Mini 4 Pro]`.
+- Utstyret kan beskrives slik Andreas sier det: bilder opptil 48 MP i RAW og JPG, med dobbel nativ ISO-fusjon for bedre dynamisk omfang. Video opptil 4K/60 fps HDR, sakte film i 4K/100 fps og FHD/200 fps, med opptil 150 Mbps. Tekniske tall brukes sparsomt og bare på Om oss og Video, ikke i løpende tekst (NFR-8).
+- Andreas skriver i førsteperson. Teksten på siden skrives om til en kort presentasjon, og Andreas godkjenner den før lansering (Q-15).
 - Ansvarsforsikring kan nevnes som tillitssignal, men siden sier ikke at forsikring er lovpålagt for slike droner.
 - Registreringsnummer og lignende dokumentasjon vises ikke før dokumentasjon foreligger.
 
@@ -458,7 +460,7 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - **Q-6 Dekning:** Reisetillegg, og hvordan adresser utenfor dekning eller i luftromsrestriksjon håndteres. (Standard: ingen reisetillegg, og luftromsforbehold som i FR-5.)
 - **Q-12 Vilkår:** Værregel, avbestilling, endring av dato og betaling/faktura. (Standard: nytt tidspunkt avtales sammen med kunden; ingen gebyrer nevnt.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
-- **Q-15 Om oss:** Forside- og Om oss-tekst, sertifikater og erfaring som skal listes, og profilbilde (eller bilde ute med dronen). (Standard: opplysningene i FR-20.)
+- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). Mangler: profilbilde (eller bilde ute med dronen), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
 - **Q-16 Godkjenning:** Andreas må godkjenne farger og logo (dronesymbol eller sol), og layout bør sjekkes visuelt mot konkurrentene. (Standard: forslaget i addendum.)
 - **Q-17 Svartid:** Hvilken svartid kan Andreas love på siden og i bekreftelses-e-posten? (Standard: ingen svartid lovet.)
 
