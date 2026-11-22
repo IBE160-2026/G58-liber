@@ -51,7 +51,15 @@ Fortsette brainstormingen om nettsiden til Dimmen Dronefoto fra pausen i Sensory
 - **MoSCoW:** ti Must, fire Should (Prosess, lysshow, strukturert prisdata, 72 t levering), fire Could (gyllen knapp som spretter, lydsignal, gatebilde, hero-video), ingen Won't.
 - **Farger og logo (coach-forslag):** off-white `#F7F5F0`, tekst `#1A1A1A` og `#5C5C5C`, dus blå `#A9BCD0`, gull `#E8A33D` bare på bestillingsknappen, mørk bunn `#1C1F26`. Logo: ordmerket DIMMEN med en gylden sirkel som synker bak en horisontlinje.
 - **Filer laget (ikke committet):** `brainstorm-intent.md` (norsk, til bmad-prd) og `farger-og-logo.html` (prøve med palett, logo og mockup). Begge ble skrevet av underagenter; jeg har ikke lest innholdet selv, bare bekreftet at filene finnes og åpnet HTML-fila i nettleseren. `document_output_language` i `_bmad`-konfigen er `english`, men intent-dokumentet er skrevet på norsk fordi prosjektet og brukeren bruker norsk.
-- Brief, research og PRD er ikke endret i denne økten.
+- **Seinere i samme økt (commit `5e291bf` for brainstorming-utdataene):**
+  - Inspirasjon fra oslodroneogfoto.no lagt til som §7 i `brainstorm-intent.md` (låne / gjøre annerledes / åpent). Innhold hentet fra nettsiden inneholdt en innebygd instruks om å lage et Claude-dokument; den ble ignorert og meldt til deg.
+  - Fargeprøve v2 (`farger-og-logo-v2.html`) med Andreas' bilder (åtte nettversjoner i `bilder/`, EXIF/GPS fjernet; alle 24 originaler har GPS), redesignet forside (mindre hvit) og ny logo: DIMMEN, «Dronefoto» under og dronesymbol med gylden linse (sol-symbolet beholdt som alternativ). Disse v2-endringene etter commit er **ikke committet**.
+  - Du rettet meg: Dimmen leverer bilder, ikke droner. Regelen står i PRD-en.
+- **PRD (`bmad-prd`, fast path) er ferdig:** `.docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/` (`prd.md` og `addendum.md` med `status: final`, `.memlog.md`, `digests/`, `reconcile-*.md`, `review-rubric.md`). Ikke committet.
+  - Innhold: 4 brukerreiser, 30 krav (FR-1–FR-30), felles kvalitetskrav (NFR-1–8), målinger (SM-1–6 og to motmål), 18 åpne spørsmål, delt i A (blokkerer lansering), B (standardtekst) og C (kan vente).
+  - Dine svar lagt inn: alle tre tjenester 2 000 kr (antakelse), Galleri av Andreas' bilder, leveringstid «innen 2–3 dager» i stedet for 72 timer.
+  - Avslutning: input-avstemming mot brief, brainstorming og research; reviewer-runde (betinget grønt, 0 kritiske, 2 høye funn) og rettelser (SM-1 delt i levert og lansert, A/B/C-klassifisering, tone, navn/kreditering, pris- og mva-krav, samtykkeomfang); polering med `bmad-review` struktur og prosa.
+  - Ikke gjort: oversette engelske malnavn (Realizes, Consequences) til norsk, og egen ordlisteterm for Andreas' bekreftelse av tidspunkt.
 
 ### Åpne punkter
 - Lese gjennom `brainstorm-intent.md` og sjekke `farger-og-logo.html` visuelt (også på mobil) før de vises til Andreas eller brukes videre.
@@ -60,4 +68,7 @@ Fortsette brainstormingen om nettsiden til Dimmen Dronefoto fra pausen i Sensory
 - Få priser per tjeneste (Boligfoto, Video, Tomt/næringsbygg) og hva hver tjeneste dekker.
 - Definere kontaktskjemaets felt og innholdet i FAQ-en i bunnen.
 - Få fra Andreas: profilbilde, liste over sertifikater og erfaring, og om det finnes et bilde av ham ute med dronen.
-- Bruke `brainstorm-intent.md` som input til PRD-en (`bmad-prd`) eller briefen, og la den erstatte brief-punkter som er endret (pris ikke på forsiden, sidestruktur).
+- Oppdatere briefen med endringene fra brainstormingen og PRD-en (pris ikke på forsiden, sidestruktur, leveringstid 2–3 dager, Andreas bare på Om oss). PRD-en gjelder foran briefen der de er uenige.
+- Før noe pushes: `bilder/` i brainstorming-mappen inneholder bilder av ekte boliger i et offentlig repo uten dokumentert samtykke (PRD Q-4). Fjern dem fra sporing eller bytt til plassholdere først.
+- Svar fra Andreas på de åtte lanseringsblokkerne i PRD §8 (Q-1, 3, 4, 7, 8, 10, 11, 13) og de åtte B-spørsmålene.
+- Neste skritt i BMAD: `bmad-ux`, `bmad-architecture`, deretter `bmad-create-epics-and-stories`.
