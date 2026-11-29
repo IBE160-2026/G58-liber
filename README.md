@@ -33,8 +33,7 @@ Arbeidsøktene er logget i [`.logs/mikolaj/`](.logs/mikolaj/), og åpne punkter 
 | `.docs/` | Planleggingsdokumenter for Dimmen Dronefoto |
 | `.logs/` | Sesjonslogger |
 | `_bmad/` og `.claude/` | BMAD-rammeverket og verktøyene KI-assistenten bruker |
-| `arkiv/` | Et tidligere prosjekt. Ikke en del av Dimmen Dronefoto |
 
 ## Bytte av prosjekt
 
-Arbeidet startet med en bookingnettside for AURA SKIN Klinikk. 21. november 2026 ble prosjektet byttet til Dimmen Dronefoto. Se [loggen fra byttet](.logs/mikolaj/990-2026-11-21-13-44-34-bytt-til-dimmen-dronefoto.md).
+Arbeidet startet med en bookingnettside for AURA SKIN Klinikk. 21. november 2026 ble prosjektet byttet til Dimmen Dronefoto. Materialet fra det tidligere prosjektet ble fjernet fra `main` 29. november. Det finnes fortsatt i git-historikken, under taggen `arkiv-aura`. Se [loggen fra byttet](.logs/mikolaj/990-2026-11-21-13-44-34-bytt-til-dimmen-dronefoto.md).
