@@ -64,7 +64,7 @@ Mikrotekst. Merkestemmen (rolig, varm, enkel) ligger i `DESIGN.md.Brand & Style`
 | «Enkelte adresser nær flyplasser eller i restriksjonsområder krever tillatelse og kan ta lengre tid.» | «Vi flyr overalt» |
 | «Bildene styles ikke digitalt for å skjule forhold ved boligen.» | «68 % raskere salg» eller annen tall uten kilde |
 | Navngi firmaet «Dimmen Dronefoto» første gang, «Dimmen» etterpå (FR-28) | «Dimmen» alene i logo, tittel og Forside |
-| Ingenting om anmeldelser (de finnes ikke) | «Uforpliktende» (FR-3, Q-12), Google-stjerner, kundelogoer |
+| Ingenting om anmeldelser (de finnes ikke) | «Uforpliktende» (FR-3), Google-stjerner, kundelogoer |
 
 **Pronomen.** [ASSUMPTION: «vi» unngås, fordi det får ett-manns-firmaet til å høres større ut (NFR-8). Tekst på Forside, Tjenester og i skjemaer skrives med «Dimmen» eller uten subjekt («Du bestiller. Dimmen tar bildene.»). På Om oss bruker presentasjonen første person, som Andreas selv skriver (FR-20). Prototypen sier «vi» i flere tekster; de skrives om.]
 
@@ -80,7 +80,7 @@ Mikrotekst. Merkestemmen (rolig, varm, enkel) ligger i `DESIGN.md.Brand & Style`
 | Sending feilet | «Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.» (med lenker, fra Innholdsfilen, FR-21) |
 | Kontaktskjema sendt | «Melding sendt kl. 14:32.» |
 | Kontaktskjema feilet | «Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.» |
-| Tillitslinje (Forside) | «Oslo, Asker, Drammen og Lillestrøm · Svar innen 24 timer · Bilder innen 1–3 dager» (startpunktet for leveringsfristen venter på Q-2) |
+| Tillitslinje (Forside) | «Oslo, Asker, Drammen og Lillestrøm · Svar innen 24 timer · Bilder 1–3 dager etter opptak» |
 | Ærlig om å være ny (Om oss eller Forside) | «Dimmen Dronefoto er nytt. Se bildene, og les om Andreas.» (forslag, Andreas godkjenner) |
 | Kreditering | «Foto: Dimmen Dronefoto» |
 | Ingen JavaScript | «Bestilling krever JavaScript. Ring eller send e-post til Andreas.» (med lenker) |
@@ -107,7 +107,7 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | **Galleri-rutenett og -bilde** (`gallery-grid`, `gallery-tile`) | Galleri, delvis Forside | Trykk på bildet åpner lightbox, aldri bestilling (FR-17). Under bildet: beskrivelse, tjenestenavn som lenke til Tjenester (FR-16), kreditering. Ingen pris. Bildene lastes sent (`loading="lazy"`), unntatt hovedbildet på Forside (NFR-1). Ingen filter i v1 [ASSUMPTION: åtte bilder trenger ikke filter; tjenestenavnet fungerer som kategori]. |
 | **Lightbox** (`lightbox`) | Galleri | Åpnes fra bildet. Lukkes med Esc, med «Lukk»-knappen og med trykk på mørk bakgrunn (FR-15). Fokus flyttes til «Lukk» ved åpning og tilbake til bildet som åpnet den. Viser bilde og kreditering. [ASSUMPTION: ingen forrige/neste-piler i v1; kunden lukker og velger et nytt bilde.] |
 | **Kreditering** (`credit`) | Galleri-bilder og lightbox | Ren tekst «Foto: Dimmen Dronefoto» (FR-28). [ASSUMPTION: bare på Galleri og i lightbox, ikke på Forside og Tjenester, der bildene er illustrasjon.] |
-| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle tre tjenester, så lenge Innholdsfilen ikke skiller dem.] Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Prisvisningen venter på Q-1. |
+| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle tre tjenester, så lenge Innholdsfilen ikke skiller dem.] Inkludert: alle bildene, redigert. Leveringstid: 1–3 dager etter at bildene er tatt. Reisetillegg nevnes ikke. Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Prisvisningen venter på Q-1. |
 | **Profilkort** | Om oss | Bilde (hvis det finnes), navn, kort presentasjon og liste over sertifikater og erfaring (FR-20). |
 
 ## State Patterns
@@ -199,7 +199,7 @@ Feilvei: hun leter etter anmeldelser og finner ingen. Siden har ingen tom omtale
 
 1. Andreas får bestillings-e-posten med tjeneste, adresse, ønsket dato, navn, e-post og telefon (FR-11).
 2. Han sjekker luftrom og tidspunkt (utenfor siden).
-3. Han bekrefter overfor megleren, fotograferer, velger og redigerer bildene.
+3. Han bekrefter overfor megleren, fotograferer og redigerer bildene.
 4. Han sender bildene som lenke på e-post (utenfor siden).
 5. **Klimaks:** e-posten har alt han trenger, så han slipper å ringe tilbake. Det forutsetter at hvert skjemafelt er påkrevd og validert (FR-9), at adressefeltet ber om gate, nummer og sted, og at tjenestenavnet alltid står med.
 

@@ -12,7 +12,7 @@ updated: 2026-11-29
 
 Dette dokumentet beskriver kravene til nettsiden til Dimmen Dronefoto, slik at UX, arkitektur og utvikling (ML) kan bygge den, og slik at Andreas Dimmen kan godkjenne hva som lanseres. Der brainstormingen og briefen er uenige, gjelder brainstormingen og bekreftelsene fra ML 22. november 2026. Kildene er briefen med tillegg (`briefs/brief-dimmen-dronefoto-2026-11-21/`), konkurranseanalysen og tre research-rapporter i `research/` (regelverk, teknisk løsning, kundestemme), og brainstormingen (`brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/brainstorm-intent.md`). Ordlisten (§3) styrer ordbruken. Teknisk dybde, palett, logo og avveininger ligger i `addendum.md`.
 
-**Må avklares før lansering:** pris og mva (Q-1), samtykke til bilder (Q-4), hosting (Q-7), domene (Q-8), skjematjeneste og personvern (Q-10), foretak (Q-11) og tillatelser (Q-13). Se §8.
+**Må avklares før lansering:** pris og mva (Q-1), samtykke til bilder (Q-4), hosting (Q-7), skjematjeneste og personvern (Q-10), foretak (Q-11) og tillatelser (Q-13). Se §8.
 
 ## 1. Visjon
 
@@ -66,7 +66,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **UJ-4. Andreas tar imot en bestilling.**
   - **Persona + context:** Andreas har ingen egen bestillingsløsning og følger med på e-posten.
   - **Entry state:** e-postklient.
-  - **Path:** mottar bestillingen (tjeneste, adresse, ønsket dato, navn, e-post, telefon), sjekker luftrom og tidspunkt, bekrefter overfor megleren, fotograferer, velger og redigerer bildene, og sender lenke på e-post.
+  - **Path:** mottar bestillingen (tjeneste, adresse, ønsket dato, navn, e-post, telefon), sjekker luftrom og tidspunkt, bekrefter overfor megleren, fotograferer og redigerer bildene, og sender lenke på e-post.
   - **Climax:** bestillingen har alt han trenger, så han slipper å ringe tilbake.
   - **Resolution:** oppdraget er levert. Selve flyvingen, utvalget og Leveransen skjer utenfor nettsiden.
 
@@ -117,7 +117,7 @@ Under hovedbildet står en kort linje med løfter Andreas faktisk kan holde, for
 **Consequences (testable):**
 - Linjen kan si at Andreas svarer innen 24 timer (bekreftet 2026-11-29).
 - Linjen inneholder ingen Google-stjerner eller kundeomtaler.
-- Linjen sier ikke «uforpliktende» så lenge avbestilling og vilkår ikke er avklart (Q-12).
+- Linjen sier ikke «uforpliktende».
 
 ### 4.2 Tjenester og pris
 
@@ -138,8 +138,9 @@ Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto som rader
 Siden sier for hver tjeneste hva som er inkludert (prisen er «alt inkludert», med en liste over hva som inngår), når kunden får bildene, hvordan bildene kan brukes, og hvilke områder som dekkes (Oslo, Asker, Drammen, Lillestrøm). Ansvarsforsikring kan nevnes som tillitssignal. Realizes UJ-2.
 
 **Consequences (testable):**
-- Leveringstid står som «innen 1–3 dager». Andreas har svart at fristen regnes fra oppdraget er bekreftet. Startpunktet publiseres ikke før det er avklart, for fristen kan ikke holdes hvis bildene tas flere dager etter bekreftelsen `[ASSUMPTION: avklare om han mener fra bildene er tatt, og om det er arbeidsdager, Q-2]`.
-- Det er ikke noe reisetillegg innen dekningsområdet `[ASSUMPTION: bekreftes, Q-6]`.
+- Leveringstid står som «1–3 dager etter at bildene er tatt» (bekreftet 2026-11-29). Siden sier «dager», ikke «arbeidsdager» `[ASSUMPTION: Andreas har ikke sagt om han mener arbeidsdager]`.
+- Siden nevner ikke reisetillegg (Andreas 2026-11-29).
+- Siden sier at kunden får alle bildene, redigert (bekreftet 2026-11-29). Hva en Video inneholder, er ikke avklart (Q-1).
 - Siden sier at adresser nær flyplasser eller i restriksjonsområder kan kreve tillatelse og ta lengre tid.
 - Bruksrett står som «Du kan bruke bildene så lenge du vil, til det du ønsker.» Innholdet er bekreftet av Andreas (2026-11-29), og han godkjenner ordlyden før lansering (Q-3).
 - Siden sier ikke at forsikring er lovpålagt.
@@ -442,20 +443,17 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 
 ### Må avklares før lansering (A)
 
-- **Q-1 Pris og mva** *(beløpene er låst 2026-11-29: foto 2 000 kr, film 3 000 kr):* Er prisene inkl. eller eks. mva., og er Andreas mva-registrert? Hva er inkludert (antall bilder, videolengde, redigering)? Skal siden vise pris med og uten mva.? (Ingen standardtekst: prisen vises ikke før mva er avklart.)
-- **Q-4 Samtykke** *(delvis besvart 2026-11-29: en megler har ifølge Andreas sagt ja til at bildene brukes):* Andreas har gitt ML tilgang til bildene og tillatelse til å bruke dem på siden (opphavsrett er avklart). Gjenstår: har eierne av de to boligene som kan kjennes igjen samtykket, eller kan megleren svare for dem? Hvilke bilder gjelder ja-et, og finnes det skriftlig? Ellers må bildene anonymiseres eller byttes. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
+- **Q-1 Pris og mva** *(beløpene er låst 2026-11-29: foto 2 000 kr, film 3 000 kr. Kunden får alle bildene, redigert):* Er prisene inkl. eller eks. mva., og er Andreas mva-registrert? (Ikke besvart.) Hva inneholder en Video (lengde, redigering)? Skal siden vise pris med og uten mva.? (Ingen standardtekst: prisen vises ikke før mva er avklart.)
+- **Q-4 Samtykke** *(delvis besvart 2026-11-29: en megler har ifølge Andreas sagt ja til at bildene brukes):* Andreas har gitt ML tilgang til bildene og tillatelse til å bruke dem på siden (opphavsrett er avklart). Gjenstår: har eierne av de to boligene som kan kjennes igjen samtykket, eller kan megleren svare for dem? Hvilke bilder gjelder ja-et, og finnes det skriftlig? *Nytt svar 2026-11-29:* Andreas regner det som mest sannsynlig at megleren ordner dette, og sier megleren har sagt ja til bruk av bildene. Eiernes samtykke er ikke bekreftet. Bildene ligger allerede i det offentlige repoet. Ellers må bildene anonymiseres eller byttes. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
 - **Q-7 Hosting (ML og Andreas):** Hvilken produksjonsvert? Vercel Hobby er ikke tillatt for kommersiell bruk.
-- **Q-8 Domene (ML og Andreas):** Hvem eier og betaler `dimmendronefoto.no`?
 - **Q-10 Skjematjeneste (ML):** Hvilken tjeneste, og lagres data i EU/EØS? Hva må personvernerklæringen inneholde?
-- **Q-11 Foretak:** Har Andreas foretak og organisasjonsnummer, eller kommer de? Hvordan har han fakturert tidligere oppdrag? Hva skal stå på siden?
-- **Q-13 Tillatelser (Andreas)** *(delvis besvart 2026-11-29; detaljene holdes ute av det offentlige repoet):* Krever Luftfartstilsynet noe mer for å ta betalt? Hvilken dokumentasjon gjenstår å vise til ML? Andreas avklarer skriftlig med Luftfartstilsynet.
+- **Q-11 Foretak** *(delvis besvart 2026-11-29: foretak og organisasjonsnummer kommer):* Når er det på plass, og hva er organisasjonsnummeret? Hvordan har han fakturert tidligere oppdrag? Hva skal stå på siden?
+- **Q-13 Tillatelser (Andreas)** *(delvis besvart 2026-11-29; detaljene holdes ute av det offentlige repoet):* Andreas' vurdering er at det ikke trengs noe mer for å ta betalt. Dette er ikke bekreftet skriftlig av Luftfartstilsynet. ML avgjør om vurderingen er nok, eller om Andreas skal avklare skriftlig. Før ansvarsforsikring nevnes på siden, bekreftes det at den dekker betalte oppdrag.
 
 ### Kan bygges med standardtekst, bekreftes før lansering (B)
 
-- **Q-2 Leveringstid** *(delvis besvart 2026-11-29: 1–3 dager, fra oppdraget er bekreftet):* Mener Andreas fra bildene er tatt? Bildene kan bli tatt flere dager etter bekreftelsen, og vær kan flytte datoen. Er det arbeidsdager? (Standard: «innen 1–3 dager», uten startpunkt.)
-- **Q-3 Bruksrett** *(innholdet besvart 2026-11-29: så lenge megleren vil, til alt de ønsker):* Andreas godkjenner ordlyden i FR-5. (Standard: ordlyden i FR-5.)
-- **Q-6 Dekning:** Reisetillegg, og hvordan adresser utenfor dekning eller i luftromsrestriksjon håndteres. (Standard: ingen reisetillegg, og luftromsforbehold som i FR-5.)
-- **Q-12 Vilkår** *(delvis besvart 2026-11-29: ved dårlig vær flyttes oppdraget til første egnede dag; betaling nevnes ikke på siden):* Hva skjer når kunden avbestiller eller vil flytte datoen? (Standard: ingen avbestillingsregel eller gebyrer nevnt.)
+- **Q-3 Bruksrett** *(innholdet besvart 2026-11-29: så lenge megleren vil, til alt de ønsker. Om ordlyden i FR-5 svarte Andreas «mest sannsynlig ja»):* Andreas godkjenner ordlyden endelig. (Standard: ordlyden i FR-5.)
+- **Q-6 Dekning** *(reisetillegg besvart 2026-11-29: nevnes ikke):* Hvordan håndteres adresser utenfor dekning eller i luftromsrestriksjon? (Standard: luftromsforbehold som i FR-5.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
 - **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). To bilder av ham ute med utstyret er mottatt 2026-11-29, og ML har valgt dronebildet som profilbilde (Andreas overlot valget til ML). Andreas har også tilbudt et bilde der ansiktet vises tydelig. Mangler: forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
 - **Q-16 Godkjenning:** Andreas må godkjenne farger og logo (dronesymbol eller sol), og layout bør sjekkes visuelt mot konkurrentene. (Standard: forslaget i addendum.)
@@ -468,12 +466,16 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 
 ### Avklart
 
+- **Q-2 Leveringstid** (2026-11-29): 1–3 dager etter at bildene er tatt (FR-5).
 - **Q-5 Prosess** (2026-11-29): Andreas svarte at siden kanskje kan fjernes. ML godkjente å fjerne den (§4.5).
+- **Q-8 Domene** (2026-11-29): Andreas ordner domenet `[ASSUMPTION: Andreas blir eier og betaler]`. Det må være registrert før lansering.
+- **Q-12 Vilkår** (2026-11-29): ved dårlig vær flyttes oppdraget til første egnede dag. Kunden kan bestille ny dato. Betaling nevnes ikke på siden, og siden nevner ingen gebyrer.
 - **Q-17 Svartid** (2026-11-29): Andreas svarer på bestillinger og spørsmål innen 24 timer (FR-3, FR-12).
 
 ## 9. Assumptions Index
 
-- FR-5 — startpunktet for leveringsfristen og om det er arbeidsdager er uavklart, og det er ingen reisetillegg innen dekningsområdet (Q-2, Q-6).
+- FR-5 — siden sier «dager»; det er ikke avklart om Andreas mener arbeidsdager.
+- Q-8 — Andreas blir eier av domenet og betaler det.
 - FR-12 — Andreas bekrefter tidspunktet manuelt, og den automatiske e-posten lover ikke mer.
 - FR-22 — kontaktskjemaets felt er navn, e-post og melding (Q-14).
 - NFR-1 — LCP ≤ 2,5 s og CLS ≤ 0,1 på mobil (fra research, ikke fra briefen).

@@ -73,7 +73,7 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 - Lightbox: native `<dialog>` med `showModal()`, uten bibliotek.
 - Lysshow: CSS scroll-driven animations (støtte ifølge én kilde, ubekreftet: Chrome og Edge 115, Firefox 159, Safari 26) med `@supports` og IntersectionObserver som reserve. Animer bare `transform` og `opacity`. Ved `prefers-reduced-motion` erstattes bevegelse med toning. GSAP bare ved behov.
 
-**Domene.** `dimmendronefoto.no`. `.no` kan holdes av privatperson 18+ med norsk fødselsnummer og adresse, eller av organisasjon med organisasjonsnummer. Anbefaling (slutning): Andreas som innehaver og ML som teknisk kontakt. Hvem som skal være innehaver, er åpent. Registrar kan for eksempel være Domeneshop (ca. 99 kr per år).
+**Domene.** `dimmendronefoto.no`. `.no` kan holdes av privatperson 18+ med norsk fødselsnummer og adresse, eller av organisasjon med organisasjonsnummer. Anbefaling (slutning): Andreas som innehaver og ML som teknisk kontakt. Andreas ordner domenet (2026-11-29). Registrar kan for eksempel være Domeneshop (ca. 99 kr per år).
 
 **Lokal SEO.** `LocalBusiness`-markering krever navn og adresse og utsettes til foretak finnes. Skriv unike titler, beskrivelser og alternativtekster. Sitemap er ikke påkrevd.
 
@@ -110,8 +110,8 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 - **Egen Priser-side:** forkastet; pris står under Tjenester.
 - **«Be om tilbud» for Video og Tomt/næringsbygg:** forkastet 2026-11-22; alle tjenester bestilles direkte i bestillingsskjemaet. Priser per tjeneste står i FR-4 (oppdatert 2026-11-29).
-- **Automatisk levering av bilder:** forkastet for v1. Andreas velger og redigerer bildene selv og sender lenke; nettsiden sender bare bestilling til Andreas og en automatisk bekreftelse til kunden.
-- **Leveringsløfte 72 timer:** erstattet av «innen 2–3 dager», og 2026-11-29 endret av Andreas til «1–3 dager» (startpunktet er uavklart, Q-2).
+- **Automatisk levering av bilder:** forkastet for v1. Andreas redigerer bildene selv og sender lenke; nettsiden sender bare bestilling til Andreas og en automatisk bekreftelse til kunden.
+- **Leveringsløfte 72 timer:** erstattet av «innen 2–3 dager», og 2026-11-29 endret av Andreas til «1–3 dager» etter at bildene er tatt.
 - **Egen Prosess-side:** forkastet 2026-11-29 (Q-5).
 - **Pris på forsiden:** forkastet; forsiden viser selskapet og bildeeksempler.
 - **Andreas på forsiden:** forkastet; han vises bare på Om oss.
