@@ -1,0 +1,39 @@
+# Arkitektur: hovedvalg
+
+## 2026-11-29 kl. 18:48 — Mikolaj
+
+### Oppgave
+Jeg ville lage arkitekturen for nettsiden med `bmad-architecture`, veiledet. Sensor og lærer skal lese den, arbeid i både backend og frontend kreves, og jeg vil lære så mye som mulig.
+
+### Plan
+- Ta de store valgene ett om gangen, med alternativer og anbefaling, før dokumentet skrives. UX-arbeidet før dette står i [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md).
+- Notere valg, begrunnelser og forkastede alternativer i `.docs/planning-artifacts/architecture/architecture-dimmen-dronefoto-2026-11-29/.memlog.md`.
+
+### Resultat
+- Arbeidsmappen er opprettet. `ARCHITECTURE-SPINE.md` er foreløpig en uendret mal.
+- **Valgt:** ett fullstack-prosjekt, Next.js, og database sammen med e-post uten adminside.
+- Versjoner kontrollert i npm-registeret: `next` 16.4.6 og `astro` 7.4.13. Node 24.19.0 er installert lokalt.
+- Sensorveiledningen for del 1 er lest (PDF-en er ikke lagt i repoet). Prosess og KI-styring teller 30 %, funksjonalitet 20 %, testing 15 %, og design, kode og README 10 % hver, ryddig repo 5 %. Appen må kunne installeres og kjøres etter README på en ren maskin.
+- Repoet er sammenlignet med veiledningen: ingen app, apptester eller kjøreoppskrift ennå. Jeg fant ingen grener utover `main` og ingen pull requests. Ingen sporede filnavn tyder på hemmeligheter, men innhold og historikk er ikke skannet.
+- Lagt til regel i `CLAUDE.md` om å lagre prompter og styring (ikke committet).
+
+### Prompter og styring
+Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
+
+| Kl. | Prompten min | Styring og resultat |
+|---|---|---|
+| 18:30 | «1. Veiledet / 2. Sensor og lærer skal lese det / 3. Jobb i backend og frontend kreves, rammeverket vi jobber med er BMAD» | Kravet om backend strider mot «statisk» i PRD og «uten rammeverk» i UX. Claude tolker BMAD som arbeidsmetoden, ikke kodeteknologi. |
+| 18:33 | «1 har ikke programert noe særlig men syns option b er good / 2 Jeg må forklare hvorfor og hvordan jeg har brukt disse metodene» | **Godtok** anbefalingen om ett fullstack-prosjekt. Det skal lages et eget begrunnelsesdokument. |
+| 18:36 | «ls oss bruke next.js, jeg har lite erfaring med programmering og vil lære så mye som mulig, til sammen vil jeg ha et rammeverk som lager prosjektet trygt og mot mål ogf som oppnår alle nødvendige kriterier» | **Avviste** anbefalingen om Astro (enklere og mer gjenbruk av skissene) og valgte Next.js. Claude presiserte at et rammeverk alene ikke gjør prosjektet trygt eller oppfyller kravene. |
+| 18:40 | «[lokal sti til sensorveiledningen for del 1]» | Jeg ga Claude vurderingskriteriene før flere valg ble tatt. Det førte til kravet om at appen må kunne kjøres uten våre kontoer og nøkler, og til forslag om en gren og PR per oppgave (ikke avgjort). |
+| 18:45 | «2, jeg har levert proposal om Dimmen Dronefoto, ja lagre prompter» | **Godtok** database og e-post uten adminside (ingen egen begrunnelse oppgitt ennå), og at prompter lagres. |
+
+### Åpne punkter
+- Fullføre arkitekturen: database, hosting (Q-7), e-posttjeneste (Q-10), spamvern, innholdsfilen, testing, og om kontaktmeldinger også skal lagres. Bestemme hvor lenge opplysninger lagres og hvem som har tilgang.
+- Finne den leverte proposalen og bekrefte om den er godkjent. Briefen i repoet har `status: draft` og sier HTML, CSS og JavaScript og fem sider med Prosess. Avvik må beskrives og begrunnes.
+- Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk»).
+- Lage begrunnelsesdokumentet for sensor, med mine egne forklaringer.
+- README må få kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt.
+- Avgjøre om vi bruker en gren og PR per oppgave under byggingen.
+- Rydde før levering: vurdere `arkiv/`, oppdatere GitHub-oppgavene, og skanne innhold og historikk for hemmeligheter.
+- Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen.
