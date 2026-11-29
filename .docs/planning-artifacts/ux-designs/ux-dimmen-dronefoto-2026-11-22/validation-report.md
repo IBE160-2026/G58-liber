@@ -61,3 +61,7 @@ Se `review-rubric.md` og `review-accessibility.md`. Blant dem: EXPERIENCE sier �
 - `review-rubric.md`
 - `review-accessibility.md` (inkluderer tabell over 33 tekstpar og 26 ikke-tekstpar)
 - Skisser: `.working/key-tjenester.html`, `key-om-oss.html`, `key-prosess.html`, `key-kontakt.html`
+
+## Oppfølging 2026-11-29
+
+F-01, F-02 og F-03 er rettet i `DESIGN.md` og `EXPERIENCE.md`, sammen med de mekaniske merknadene. Rapporten over er ikke kjørt på nytt, så rettingene er ikke uavhengig kontrollert. Middels og lave funn er ikke systematisk behandlet.

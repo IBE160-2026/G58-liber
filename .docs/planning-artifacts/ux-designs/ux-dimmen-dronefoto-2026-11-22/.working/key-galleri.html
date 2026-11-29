@@ -250,24 +250,8 @@ img,svg{max-width:100%}
   .order{left:auto;right:28px;bottom:22px;min-width:240px}
 }
 
-/* ---- Galleri (ny): sammenligning, rutenett, lightbox ---- */
+/* ---- Galleri: rutenett og lightbox ---- */
 .frame{position:relative}
-.cmp{margin:0}
-.cmp-stage{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--blue);--p:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.cmp-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.cmp-b{clip-path:inset(0 0 0 var(--p))}
-.cmp-tag{position:absolute;bottom:14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.3;padding:5px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(28,31,38,.22);pointer-events:none}
-.cmp-tag.l{left:14px}
-.cmp-tag.r{right:14px}
-.cmp-stage input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:transparent}
-.cmp-stage input::-webkit-slider-thumb{-webkit-appearance:none;width:72px;height:2000px}
-.cmp-stage input::-moz-range-thumb{width:72px;height:2000px;border:0;background:transparent}
-.cmp-line{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(28,31,38,.35);pointer-events:none}
-.cmp-knob{position:absolute;top:50%;left:var(--p);width:88px;height:48px;margin:-24px 0 0 -44px;border-radius:999px;background:var(--surface);box-shadow:0 4px 14px rgba(28,31,38,.35);display:flex;align-items:center;justify-content:space-between;padding:0 11px;pointer-events:none}
-.cmp-knob .ch{width:14px;height:14px;flex:0 0 14px}
-.cmp-knob .dr{width:30px;height:30px;flex:0 0 30px}
-.cmp-stage input:focus-visible ~ .cmp-knob{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 8px #fff}
-.cmp-cap{margin:12px 0 0;font-size:15px;color:var(--grey)}
 .gal{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .tile{background:var(--background);border-radius:12px;overflow:hidden}
 .tile-img{position:relative;display:block;width:100%;padding:0;border:0;background:var(--sky);aspect-ratio:4/3;cursor:zoom-in;overflow:hidden}
@@ -287,15 +271,11 @@ img,svg{max-width:100%}
 .lb-close{position:absolute;top:14px;right:14px;min-height:48px;padding:0 22px;border:1.5px solid var(--on-night);border-radius:999px;background:transparent;color:var(--on-night);font:600 16px/1.1 var(--font);cursor:pointer}
 .lb-close:focus-visible{outline:3px solid var(--on-night);outline-offset:3px}
 @container site (min-width:640px){
-  .cmp-stage{aspect-ratio:3/2;border-radius:28px}
-  .cmp-tag{bottom:20px;font-size:15px}
-  .cmp-tag.l{left:20px}
-  .cmp-tag.r{right:20px}
-  .cmp-cap{font-size:16px}
   .gal{grid-template-columns:repeat(3,1fr);gap:24px}
   .lb{padding:72px 40px 32px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
 </head>
 <body>
@@ -331,12 +311,12 @@ img,svg{max-width:100%}
 
 <div class="doc">
   <header class="doc-head">
-    <p class="kicker">Dimmen Dronefoto &middot; key screen &middot; forslag til layout &middot; versjon 1, med sammenligning</p>
+    <p class="kicker">Dimmen Dronefoto &middot; key screen &middot; forslag til layout &middot; versjon 2, uten sammenligning</p>
     <h1>Galleri</h1>
-    <p>Sammenligningsglidebryter «Samme bolig, to vinkler» øverst, deretter seks bilder i rutenett med beskrivelse, tjenestenavn og kreditering. Trykk på et bilde for å åpne lightbox. Prøv glidebryteren med mus, finger og piltaster.</p>
+    <p>Seks bilder i rutenett med beskrivelse, tjenestenavn og kreditering. Trykk på et bilde for å åpne lightbox.</p>
     <p>Et lite hevet <span class="sk">*</span> i rammene betyr utkast: teksten er skrevet ut slik den kan stå, men er ikke avklart med Andreas. Forklaring under rammene. Layoutvalg er forslag.</p>
   </header>
-  <noscript><p>Skissen bruker JavaScript til glidebryter og lightbox. Uten JavaScript er bildene vanlige bilder i rutenettet.</p></noscript>
+  <noscript><p>Skissen bruker JavaScript til lightbox. Uten JavaScript er bildene vanlige bilder i rutenettet.</p></noscript>
   <div class="frames">
     <div class="fwrap m"><p class="flabel">Mobil, 390 px. Menyen er åpen, droneikonet står foran aktiv side.</p>
       <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Galleri, mobilvisning" data-v="m">
@@ -357,22 +337,8 @@ img,svg{max-width:100%}
   </section>
 </div>
 <main>
-  <section class="sec first" aria-labelledby="cmp-h-m">
-    <div class="sec-head"><p class="eyebrow">Samme bolig, to vinkler</p><h2 class="h2" id="cmp-h-m">Dra for å sammenligne</h2></div>
-    <figure class="cmp" data-cmp>
-      <div class="cmp-stage">
-        <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-03.jpg" alt="Hvit bolig med skifertak og flaggstang, sett skrått fra siden" style="object-position:50% 45%">
-        <img class="cmp-b" src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Den samme boligen sett rett ovenfra, med tak, hage og vei" style="object-position:50% 40%">
-        <span class="cmp-tag l">Skrått fra siden</span><span class="cmp-tag r">Rett ovenfra</span>
-        <input type="range" min="0" max="100" step="1" value="50" aria-label="Sammenlign bildene" aria-describedby="cmp-d-m">
-        <span class="cmp-line" aria-hidden="true"></span>
-        <span class="cmp-knob" aria-hidden="true"><svg class="ch" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M9 2L4 7l5 5" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="dr" viewBox="0 0 64 64" focusable="false"><use href="#droneicon"/></svg><svg class="ch" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2l5 5-5 5" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <figcaption class="cmp-cap" id="cmp-d-m">Flytt skillet med musen, fingeren eller piltastene. Foto: Dimmen Dronefoto<sup class="utk" aria-hidden="true">*</sup></figcaption>
-    </figure>
-  </section>
-  <section class="band" aria-labelledby="gal-h-m">
-    <div class="sec-head"><p class="eyebrow">Utvalg</p><h2 class="h2" id="gal-h-m">Flere bilder</h2></div>
+  <section class="sec first" aria-label="Bilder">
+    <h2 class="sr-only">Bilder</h2>
     <ul class="gal">
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" data-cap="Enebolig med svart tak og uteplass. Foto: Dimmen Dronefoto" style="--pos:50% 35%" aria-label="Se bildet større: Enebolig med svart tak og uteplass"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" alt="Enebolig med svart tak og uteplass, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Enebolig med svart tak og uteplass</p><p class="t-meta"><a href="#">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></div></li>
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" data-cap="Bolig i etablert villastrøk. Foto: Dimmen Dronefoto" style="--pos:50% 50%" aria-label="Se bildet større: Bolig i etablert villastrøk"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Bolig i etablert villastrøk, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Bolig i etablert villastrøk</p><p class="t-meta"><a href="#">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></div></li>
@@ -430,22 +396,8 @@ img,svg{max-width:100%}
   </section>
 </div>
 <main>
-  <section class="sec first" aria-labelledby="cmp-h-d">
-    <div class="sec-head"><p class="eyebrow">Samme bolig, to vinkler</p><h2 class="h2" id="cmp-h-d">Dra for å sammenligne</h2></div>
-    <figure class="cmp" data-cmp>
-      <div class="cmp-stage">
-        <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-03.jpg" alt="Hvit bolig med skifertak og flaggstang, sett skrått fra siden" style="object-position:50% 45%">
-        <img class="cmp-b" src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Den samme boligen sett rett ovenfra, med tak, hage og vei" style="object-position:50% 40%">
-        <span class="cmp-tag l">Skrått fra siden</span><span class="cmp-tag r">Rett ovenfra</span>
-        <input type="range" min="0" max="100" step="1" value="50" aria-label="Sammenlign bildene" aria-describedby="cmp-d-d">
-        <span class="cmp-line" aria-hidden="true"></span>
-        <span class="cmp-knob" aria-hidden="true"><svg class="ch" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M9 2L4 7l5 5" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="dr" viewBox="0 0 64 64" focusable="false"><use href="#droneicon"/></svg><svg class="ch" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M5 2l5 5-5 5" stroke="#1A1A1A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-      <figcaption class="cmp-cap" id="cmp-d-d">Flytt skillet med musen, fingeren eller piltastene. Foto: Dimmen Dronefoto<sup class="utk" aria-hidden="true">*</sup></figcaption>
-    </figure>
-  </section>
-  <section class="band" aria-labelledby="gal-h-d">
-    <div class="sec-head"><p class="eyebrow">Utvalg</p><h2 class="h2" id="gal-h-d">Flere bilder</h2></div>
+  <section class="sec first" aria-label="Bilder">
+    <h2 class="sr-only">Bilder</h2>
     <ul class="gal">
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" data-cap="Enebolig med svart tak og uteplass. Foto: Dimmen Dronefoto" style="--pos:50% 35%" aria-label="Se bildet større: Enebolig med svart tak og uteplass"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" alt="Enebolig med svart tak og uteplass, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Enebolig med svart tak og uteplass</p><p class="t-meta"><a href="#">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></div></li>
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" data-cap="Bolig i etablert villastrøk. Foto: Dimmen Dronefoto" style="--pos:50% 50%" aria-label="Se bildet større: Bolig i etablert villastrøk"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Bolig i etablert villastrøk, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Bolig i etablert villastrøk</p><p class="t-meta"><a href="#">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></div></li>
@@ -488,13 +440,10 @@ img,svg{max-width:100%}
   <aside class="notes" aria-label="Notat til skissen">
     <h2>Notat til skissen (utenfor designet)</h2>
     <p>Disse stedene er merket med <span class="sk">*</span> i rammene. Merket hører bare til skissen og forsvinner når teksten er avklart.</p>
-    <ol><li><b>Sammenligningen «Skrått fra siden / Rett ovenfra»</b> Bildene er bilde-03 og bilde-04 fra Andreas. Skissen antar at de viser samme bolig [ASSUMPTION: bekreft med Andreas]. En ekte «fra bakken / fra luften»-sammenligning krever et bilde tatt fra bakken, som vi ikke har.<sup class="utk" aria-hidden="true">*</sup></li>
-<li><b>Bruk</b> Native <code>input type="range"</code> over bildene, så tastatur, berøring og skjermleser virker uten ekstra kode. Venstre og høyre pil flytter 5 prosent, Home og End går til endene. Vertikal rulling på mobil fungerer (berøringen låses bare sideveis). Dronesymbolet er håndtaket, med dobbel ring (hvit og ink) ved fokus så det synes på bilde.</li>
-<li><b>Intro-animasjon</b> Håndtaket glir et lite stykke og tilbake første gang bildet kommer til syne, så det er tydelig at det kan flyttes. Slås av ved redusert bevegelse.</li>
-<li><b>Lightbox</b> Følger EXPERIENCE: trykk på bildet åpner, Esc, «Lukk» og trykk på mørk bakgrunn lukker, fokus går til «Lukk» og tilbake til bildet. Ingen piler (v1). Et trykk på bildet åpner aldri bestilling (FR-17).</li>
+    <ol><li><b>Lightbox</b> Følger EXPERIENCE: trykk på bildet åpner, Esc, «Lukk» og trykk på mørk bakgrunn lukker, fokus går til «Lukk» og tilbake til bildet. Ingen piler (v1). Et trykk på bildet åpner aldri bestilling (FR-17).</li>
 <li><b>Tjenestenavn under bildene</b> Lenker til Tjenester (FR-16). Landskapsbildene (bilde-10 og bilde-11) har fått «Tomt og næringsbygg», men Andreas har ikke sagt hvilken tjeneste de hører til.<sup class="utk" aria-hidden="true">*</sup></li>
 <li><b>Beskrivelser</b> Forslag. Andreas godkjenner dem. Boligeiers samtykke til de ekte boligbildene er ikke avklart (Q-4).</li>
-<li><b>Før/etter er ikke i PRD-en.</b> Det er et tillegg til Galleri (FR-15 til FR-18). Avgjøres om det tas med i PRD, DESIGN og EXPERIENCE.</li></ol>
+</ol>
   </aside>
 </div>
 <script>
@@ -503,38 +452,6 @@ img,svg{max-width:100%}
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   Array.prototype.forEach.call(document.querySelectorAll(".frame"), function (fr) {
     var scroller = fr.querySelector(".frame-scroll");
-
-    /* Sammenligning */
-    var stage = fr.querySelector(".cmp-stage"), range = stage.querySelector("input");
-    function set(v) {
-      stage.style.setProperty("--p", v + "%");
-      range.setAttribute("aria-valuetext", "Skillet står på " + Math.round(v) + " prosent");
-    }
-    range.addEventListener("input", function () { set(range.value); });
-    range.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        var d = e.key === "ArrowLeft" ? -5 : 5;
-        range.value = Math.max(0, Math.min(100, Number(range.value) + d));
-        set(range.value);
-      }
-    });
-    set(range.value);
-    if ("IntersectionObserver" in window && !reduce) {
-      var done = false;
-      new IntersectionObserver(function (es) {
-        if (done || !es[0].isIntersecting) { return; }
-        done = true;
-        var t0 = null;
-        (function step(t) {
-          if (t0 === null) { t0 = t; }
-          var k = Math.min((t - t0) / 1400, 1);
-          var v = 50 - 22 * Math.sin(k * Math.PI);   // 50 -> 28 -> 50
-          if (document.activeElement !== range) { set(v); range.value = v; }
-          if (k < 1) { requestAnimationFrame(step); } else { set(50); range.value = 50; }
-        })(performance.now());
-      }, { root: scroller, threshold: 0.7 }).observe(stage);
-    }
 
     /* Lightbox */
     var lb = fr.querySelector("[data-lb]"), img = lb.querySelector("img"), cap = lb.querySelector("figcaption"), close = lb.querySelector("[data-close]");

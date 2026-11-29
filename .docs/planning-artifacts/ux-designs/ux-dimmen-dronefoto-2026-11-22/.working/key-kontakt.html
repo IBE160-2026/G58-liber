@@ -7,15 +7,15 @@
 <title>Skisse: Kontakt (Dimmen Dronefoto)</title>
 <style>
 /* ============================================================
-   KEY SCREEN: Kontakt  (versjon 3: kontaktside med skjema, FAQ, tillit, kopier-knapper, flyvær og kart)
+   KEY SCREEN: Kontakt  (versjon 4: kontaktside med skjema, FAQ, tillit, kopier-knapper og kart)
    Styrende spine-seksjoner: Information Architecture (Kontakt), Component Patterns (Kontaktkort, Navigasjon, Kontaktskjema, FAQ-element), DESIGN Components (info-card, tag, footer); FR-21, FR-13
    Tokens under er eksakte verdier fra DESIGN.md. Bytt én farge ved å endre variabelen her.
    Begge rammene (mobil og skrivebord) bygges fra den samme malen (<template id="site-tpl">), så de alltid er like.
    Endringer i versjon 3 (se notatet under rammene):
-   1 gul «Send melding» som hovedknapp, «Bestill foto» skjules når skjemaet er synlig
+   1 «Send melding» uten gull; «Bestill foto» er den eneste gule knappen (FR-13)
    2 skjema og FAQ i hoveddelen, ved siden av kontaktkortene på skrivebord
-   3 tillitsblokk  4 tel:/mailto: og «Kopier»  5 bedre skjema med chips, validering, sender-tilstand og drone som flyr av gårde
-   6 «Flyvær i dag» (testdata, klar for MET Locationforecast)  7 propeller som roterer ved hover  8 kart over dekningsområdet
+   3 tillitsblokk  4 tel:/mailto: og «Kopier»  5 skjema med validering, sender-tilstand og drone som flyr av gårde
+   7 propeller som roterer ved hover  8 kart over dekningsområdet
    ============================================================ */
 :root{
   --background:#F7F5F0;
@@ -107,11 +107,6 @@ img,svg{max-width:100%}
 .hero{position:relative;margin:26px 20px 0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--blue)}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
 
-/* Flyvær i dag (oppgave 6): skjult til det finnes data */
-.weather{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;border-radius:18px;background:var(--surface);color:var(--ink);font-size:14px;line-height:1.3;box-shadow:0 4px 14px rgba(28,31,38,.18)}
-.weather[hidden]{display:none}
-.w-label{color:var(--grey)}
-.w-val{font-weight:600}
 
 /* Seksjoner, overskrifter og tynne skillelinjer */
 .sec{padding:48px 20px 0}
@@ -150,7 +145,7 @@ img,svg{max-width:100%}
 .cform{display:grid;gap:18px}
 .cform[hidden]{display:none}
 .field{display:grid;gap:6px}
-.field label,.chipset legend{font-size:15px;font-weight:600;padding:0}
+.field label{font-size:15px;font-weight:600;padding:0}
 .opt{font-weight:400;color:var(--grey)}
 .cform input[type="text"],.cform input[type="email"],.cform textarea{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--grey);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
 .cform textarea{min-height:120px;resize:vertical}
@@ -159,17 +154,7 @@ img,svg{max-width:100%}
 .err{margin:0;font-size:14px;line-height:1.4;font-weight:600;display:flex;gap:8px;align-items:flex-start}
 .err[hidden]{display:none}
 .err::before{content:"!";flex:0 0 18px;height:18px;margin-top:1px;border-radius:50%;background:var(--ink);color:var(--background);font-size:12px;line-height:1;display:grid;place-items:center}
-.chipset{border:0;margin:0;padding:0;min-width:0}
-.chipset legend{margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;display:inline-flex}
-.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-size:16px;line-height:1.1}
-.chip input:not(:checked):hover + span{background:var(--row-hover)}
-.chip input:checked + span{background:var(--ink);color:var(--background)}
-.chip input:checked + span::before{content:"\2713";margin-right:8px;font-weight:600}
-.chip input:focus-visible + span{outline:3px solid var(--ink);outline-offset:3px}
-.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1.1 var(--font);cursor:pointer;width:100%;box-shadow:0 6px 18px rgba(28,31,38,.22)}
+.send{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:600 17px/1.1 var(--font);cursor:pointer;width:100%}
 .send[aria-disabled="true"]{cursor:progress}
 .dots{display:none;gap:4px}
 .send[aria-disabled="true"] .dots{display:inline-flex}
@@ -221,10 +206,9 @@ img,svg{max-width:100%}
 .legal{margin:34px 0 0;font-size:13px;color:var(--subtle-on-night)}
 .legal a{color:var(--subtle-on-night)}
 
-/* Sticky «Bestill foto»: skjules når skjemaet er synlig, så «Send melding» er eneste gule knapp (oppgave 1) */
+/* Sticky «Bestill foto»: den eneste gule knappen */
 .sticky-order{position:sticky;bottom:0;height:0;z-index:5}
-.order{position:absolute;bottom:16px;left:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1.1 var(--font);box-shadow:0 8px 22px rgba(28,31,38,.30);cursor:pointer;transition:opacity .2s,transform .2s,visibility .2s}
-.order.is-hidden{opacity:0;visibility:hidden;transform:translateY(10px)}
+.order{position:absolute;bottom:16px;left:16px;right:16px;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border:0;border-radius:999px;background:var(--gold);color:var(--ink);font:600 17px/1.1 var(--font);box-shadow:0 8px 22px rgba(28,31,38,.30);cursor:pointer;transition:opacity .2s,transform .2s}
 
 @container site (min-width:640px){
   .site-top{padding:22px 40px}
@@ -237,7 +221,6 @@ img,svg{max-width:100%}
   .page-title{font-size:44px;margin:0}
   .page-lead{font-size:18px;padding-bottom:6px}
   .hero{margin:40px 40px 0;border-radius:28px;aspect-ratio:16/9}
-  .weather{left:24px;bottom:24px;font-size:15px}
   .sec{padding:80px 40px 0}
   .band{margin-top:80px;padding:64px 40px 68px}
   .cgrid{grid-template-columns:repeat(3,1fr);gap:20px}
@@ -283,13 +266,13 @@ img,svg{max-width:100%}
   <header class="doc-head">
     <p class="kicker">Dimmen Dronefoto &middot; key screen &middot; forslag til layout &middot; versjon 3</p>
     <h1>Kontakt</h1>
-    <p>Stort bilde med «Flyvær i dag», tillitsblokk, kontaktkort med kopier-knapp, skjema og FAQ i hoveddelen, og dekningsområdet som kart på dus blå flate.</p>
+    <p>Stort bilde, tillitsblokk, kontaktkort med kopier-knapp, skjema og FAQ i hoveddelen, og dekningsområdet som kart på dus blå flate.</p>
     <p>Et lite hevet <span class="sk">*</span> i rammene betyr utkast: teksten er skrevet ut slik den kan stå, men er ikke avklart med Andreas eller strider mot PRD-en. Forklaring under rammene. Layoutvalg er forslag.</p>
-    <p>Prøv tilstandene: skjemaet kan sendes (simulert) både tomt og utfylt, og «Flyvær i dag» kan forhåndsvises ved å legge <span class="sk">?vaer=vind</span>, <span class="sk">?vaer=regn</span> eller <span class="sk">?vaer=ingen</span> bak adressen til denne filen.</p>
+    <p>Prøv tilstandene: skjemaet kan sendes (simulert) både tomt og utfylt.</p>
   </header>
   <noscript><p>Skissen bygges med JavaScript. Slå på JavaScript for å se rammene.</p></noscript>
   <div class="frames">
-    <div class="fwrap m"><p class="flabel">Mobil, 390 px. Menyen er åpen, droneikonet står foran aktiv side. Rull i rammen: «Bestill foto» følger med, men skjules når skjemaet er synlig.</p>
+    <div class="fwrap m"><p class="flabel">Mobil, 390 px. Menyen er åpen, droneikonet står foran aktiv side. Rull i rammen: «Bestill foto» følger med.</p>
       <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Kontakt, mobilvisning" data-frame="m"></div></div></div>
     <div class="fwrap d"><p class="flabel">Skrivebord, 1100 px</p>
       <div class="frame"><div class="frame-scroll" tabindex="0" role="region" aria-label="Kontakt, skrivebordsvisning" data-frame="d"></div></div></div>
@@ -299,10 +282,8 @@ img,svg{max-width:100%}
     <p>Disse stedene er merket med <span class="sk">*</span> i rammene. Merket hører bare til skissen og forsvinner når teksten er avklart.</p>
     <ol>
       <li><b>[e-post] og [telefon]</b> Står som tekst i skissen, og lenkene er <code>mailto:[e-post]</code> og <code>tel:[telefon]</code>. Andreas' faktiske e-post og telefon hentes fra Innholdsfilen (FR-21) og legges ikke inn i skissene.</li>
-      <li><b>«Gå til bestilling»</b> Vanlig kort med lenke, ikke en gylden knapp (FR-13). Den gylne flaten er «Send melding» når skjemaet er synlig, ellers den sticky bestillingsknappen. Aldri begge samtidig.</li>
-      <li><b>Gul «Send melding»</b> Bestilt i denne runden, men strider mot FR-13 (gull bare på bestillingsknappen). Avgjøres før DESIGN.md og EXPERIENCE.md oppdateres.</li>
-      <li><b>Chips og adresse i kontaktskjemaet</b> Bestilt i denne runden. Gjør kontaktskjemaet likt bestillingsskjemaet (FR-6 til FR-8). Avgjøres om skjemaene skal holdes adskilt.</li>
-      <li><b>«Flyvær i dag»</b> Ikke i PRD-en. Bruker testdata og enkle grenseverdier (vind fra 10 m/s, regn fra 0,2 mm per time) som Andreas må bekrefte. Skjules når det ikke finnes data.</li>
+      <li><b>«Gå til bestilling»</b> Vanlig kort med lenke, ikke en gylden knapp (FR-13). Den eneste gylne flaten er den sticky bestillingsknappen.</li>
+      <li><b>«Send melding»</b> Ikke gul (ML 2026-11-29, FR-13). «Bestill foto» er den eneste gule knappen.</li>
       <li><b>Kartet</b> er forenklet og viser bare byenes plassering i forhold til hverandre. Det sier ikke noe om hvor langt Andreas kjører.</li>
       <li><b>Bilde av Andreas</b> Plassholder med dronesymbolet. Byttes mot portrett når Andreas har levert det.</li>
     </ol>
@@ -333,8 +314,6 @@ img,svg{max-width:100%}
   </section>
   <figure class="hero" style="--pos:50% 40%;margin-bottom:0">
     <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-24.jpg" alt="Kremfarget tomannsbolig med svart tak i grønn hage, sett fra luften">
-    <!-- Oppgave 6: fylles av JS (hentVarsel). Skjult til det finnes data. -->
-    <p class="weather" data-weather hidden><span class="w-label">Flyvær i dag</span><span class="w-val"><span data-w-emoji aria-hidden="true"></span> <span data-w-text></span></span></p>
   </figure>
 </div>
 
@@ -388,27 +367,6 @@ img,svg{max-width:100%}
             <label for="e-__">E-post</label>
             <input id="e-__" name="epost" type="email" autocomplete="email" required aria-required="true" aria-describedby="ee-__" placeholder="navn@eksempel.no">
             <p class="err" id="ee-__" hidden></p>
-          </div>
-          <fieldset class="chipset">
-            <legend>Hva gjelder det? <span class="opt">(valgfritt)</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="type-__" value="bolig"><span>Bolig</span></label>
-              <label class="chip"><input type="radio" name="type-__" value="hytte"><span>Hytte</span></label>
-              <label class="chip"><input type="radio" name="type-__" value="naering"><span>Næring</span></label>
-              <label class="chip"><input type="radio" name="type-__" value="annet"><span>Annet</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="chipset">
-            <legend>Hva trenger du? <span class="opt">(valgfritt)</span></legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="behov-__" value="foto"><span>Foto</span></label>
-              <label class="chip"><input type="radio" name="behov-__" value="video"><span>Video</span></label>
-              <label class="chip"><input type="radio" name="behov-__" value="begge"><span>Begge deler</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="a-__">Adresse til eiendommen <span class="opt">(valgfritt)</span></label>
-            <input id="a-__" name="adresse" type="text" autocomplete="street-address" placeholder="Gate og nummer, sted">
           </div>
           <div class="field">
             <label for="m-__">Melding</label>
@@ -484,52 +442,6 @@ img,svg{max-width:100%}
     '<ellipse class="bl" cx="12" cy="52" rx="7.5" ry="1.5"/><ellipse class="bl" cx="52" cy="52" rx="7.5" ry="1.5"/></g>' +
     '<circle class="dsun" cx="32" cy="32" r="4.2"/>';
 
-  /* ---------- Flyvær i dag (oppgave 6) ----------
-     Testdata har samme form som MET Locationforecast 2.0 «compact», så vurder() virker uendret på ekte svar.
-     TODO: sett BRUK_TESTDATA = false når MET kobles på. Sjekk vilkårene hos MET (identifisering av klienten og mellomlagring)
-     før kallet gjøres fra nettleseren; det kan være bedre å gå via en liten server-funksjon.
-     TODO (Andreas): bekreft grenseverdiene under. */
-  var BRUK_TESTDATA = true;
-  var STED = { navn: "Oslo", lat: 59.9139, lon: 10.7522 };
-  var GRENSE_VIND = 10;   // m/s, fra og med: «For mye vind»
-  var GRENSE_REGN = 0.2;  // mm i neste time, fra og med: «Regn»
-
-  function metSvar(vind, regn, symbol) {
-    return { properties: { timeseries: [{
-      time: "2026-11-22T12:00:00Z",
-      data: {
-        instant: { details: { wind_speed: vind, air_temperature: 4 } },
-        next_1_hours: { summary: { symbol_code: symbol }, details: { precipitation_amount: regn } }
-      }
-    }] } };
-  }
-  var TESTDATA = { bra: metSvar(2.5, 0, "clearsky_day"), vind: metSvar(11, 0, "cloudy"), regn: metSvar(4, 1.2, "rain"), ingen: null };
-
-  function metUrl(s) {
-    return "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + s.lat.toFixed(4) + "&lon=" + s.lon.toFixed(4);
-  }
-  function hentVarsel(sted) {
-    if (BRUK_TESTDATA) {
-      var valg = new URLSearchParams(location.search).get("vaer");
-      return Promise.resolve(valg && valg in TESTDATA ? TESTDATA[valg] : TESTDATA.bra);
-    }
-    return fetch(metUrl(sted), { headers: { Accept: "application/json" } }).then(function (r) {
-      if (!r.ok) { throw new Error("MET svarte " + r.status); }
-      return r.json();
-    });
-  }
-  function vurder(json) {
-    var t = json && json.properties && json.properties.timeseries && json.properties.timeseries[0];
-    var d = t && t.data && t.data.instant && t.data.instant.details;
-    if (!d || typeof d.wind_speed !== "number") { return null; }
-    var n = t.data.next_1_hours;
-    var regn = n && n.details && typeof n.details.precipitation_amount === "number" ? n.details.precipitation_amount : 0;
-    if (d.wind_speed >= GRENSE_VIND) { return { emoji: "💨", tekst: "For mye vind" }; }
-    if (regn >= GRENSE_REGN) { return { emoji: "🌧️", tekst: "Regn" }; }
-    return { emoji: "☀️", tekst: "Gode forhold" };
-  }
-  var vaerPromise = hentVarsel(STED).then(vurder).catch(function () { return null; });
-
   /* ---------- Hjelpere ---------- */
   function copyText(t) {
     function fallback() {
@@ -571,15 +483,6 @@ img,svg{max-width:100%}
     }
     burger.addEventListener("click", function () { setMenu(burger.getAttribute("aria-expanded") !== "true"); });
     if (variant === "m") { setMenu(true); }
-
-    /* Flyvær */
-    vaerPromise.then(function (v) {
-      var el = $("[data-weather]");
-      if (!v) { el.hidden = true; return; }
-      el.querySelector("[data-w-emoji]").textContent = v.emoji;
-      el.querySelector("[data-w-text]").textContent = v.tekst;
-      el.hidden = false;
-    });
 
     /* Kopier-knapper (oppgave 4) */
     $$(".copy").forEach(function (btn) {
@@ -653,13 +556,6 @@ img,svg{max-width:100%}
       f.navn.el.focus();
     });
 
-    /* Oppgave 1: skjul «Bestill foto» når skjemaet er synlig */
-    var order = $("[data-order]");
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        order.classList.toggle("is-hidden", entries[0].isIntersecting);
-      }, { root: frame, threshold: 0.1 }).observe(card);
-    }
   }
 
   var tpl = document.getElementById("site-tpl").innerHTML;

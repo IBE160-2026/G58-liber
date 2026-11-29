@@ -1,6 +1,6 @@
 ---
 title: "EXPERIENCE: Dimmen Dronefoto"
-status: draft
+status: final
 created: 2026-11-22
 updated: 2026-11-29
 name: Dimmen Dronefoto
@@ -15,7 +15,7 @@ design: DESIGN.md
 
 # Dimmen Dronefoto – Experience Spine
 
-> Utkast. Fanger det som er bestemt i PRD, addendum, brainstorming og prototypen, og merker hull med [ASSUMPTION]. PRD-en gjelder foran alt annet; denne filen gjentar ikke PRD-tekst, men viser hvilket krav (FR/NFR) hver flate leverer. Paret med `DESIGN.md` (utseende). Prototypen `farger-og-logo-v2.html` er komposisjonsreferanse for Forside, Tjenester-rad, Bestilling og Galleri. Denne filen og `DESIGN.md` vinner ved uenighet med prototypen.
+> Ferdigstilt 2026-11-29. Fanger det som er bestemt i PRD, addendum, brainstorming og prototypen, og merker hull med [ASSUMPTION]. PRD-en gjelder foran alt annet; denne filen gjentar ikke PRD-tekst, men viser hvilket krav (FR/NFR) hver flate leverer. Paret med `DESIGN.md` (utseende). Prototypen `farger-og-logo-v2.html` er komposisjonsreferanse for Forside, Tjenester-rad, Bestilling og Galleri. Denne filen og `DESIGN.md` vinner ved uenighet med prototypen og skissene.
 
 ## Foundation
 
@@ -42,6 +42,18 @@ Fem sider (PRD §6.1), en bestillingsvisning som ikke ligger i menyen, og en bun
 | **Bekreftelses-e-post til kunden** (utenfor siden) | Sendt bestilling | Oppsummering og hva som skjer videre | FR-12 | UJ-1 |
 
 [ASSUMPTION: stiene er forslag (/tjenester, /galleri, /om-oss, /kontakt, /bestill, /personvern). Tjenesten forhåndsvelges med ?service=boligfoto, video, tomt-naeringsbygg eller annet-dronefoto, slik oslodroneogfoto.no gjør (addendum §5).]
+
+**Skisser.** Forslag til layout, ikke spesifikasjon. Ved uenighet vinner `DESIGN.md` og denne filen.
+
+| Skisse | Viser | Avvik fra spesifikasjonen |
+|---|---|---|
+| [Tjenester](.working/key-tjenester.html) | Fire tjenester, faktaliste, bunnseksjon | Viser tjenestene som kort i to kolonner, ikke tjenesterader (åpent punkt) |
+| [Tjenester med veileder](.working/key-tjenester-veileder.html) | Veilederen (Could) | Samme som over |
+| [Galleri](.working/key-galleri.html) | Rutenett og lightbox | Lightbox er en `div` i skissen; siden bruker `<dialog>` |
+| [Om oss](.working/key-om-oss.html) | Presentasjon av Andreas | Teksten er utkast (Q-15) |
+| [Kontakt](.working/key-kontakt.html) | Kontaktkort og skjema | Kart, kopier-knapper, tillitsblokk, skjema i hoveddelen og «Takk!» med droneanimasjon er ikke besluttet og bygges ikke ut fra skissen. «Send melding» står på lys flate og har derfor ink-kant |
+
+Forside og bestillingsvisning har bare prototypen. Personvern og 404 bygges ut fra tabellene her. Skissene oppfyller ikke alle krav til fokus og statusmeldinger.
 
 **Navigasjon.** Menyen har Forside, Tjenester, Galleri, Om oss og Kontakt (brainstorming §3; Prosess tatt ut 2026-11-29, PRD Q-5). Prototypen har bare logoen som lenke til Forside; begge fungerer, og menyen har Forside i tillegg. Bestillingsvisningen og Personvern står aldri i menyen. Bestillingsknappen og bunnseksjonen finnes på alle sider. Ingen drop-down, ingen undermenyer, ingen søk.
 
@@ -95,19 +107,20 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | Komponent | Brukes på | Oppførsel |
 |---|---|---|
 | **Bestillingsknapp** (`button-order`) | Alle sider unntatt bestillingsvisningen (FR-13, FR-17) | Lenke til `/bestill`, utseende som knapp. Etikett «Bestill foto». Sticky nederst, følger med under scrolling og blir liggende nederst i bunnseksjonen. Fra Tjenester-raden, Forside eller Galleri er standard tjeneste Boligfoto [ASSUMPTION]. Aldri to gylne knapper synlig samtidig (FR-13). |
-| **Send-knapp** (`button-send`) | Bestillingsvisningen | Sender skjemaet. Under sending «Sender …», deaktivert mot dobbeltsending. Ved suksess byttes den ut med **bekreftelsen** på samme sted (FR-10). Ved feil beholdes alt innhold, knappen blir aktiv igjen og en melding vises over den. |
+| **Send-knapp** (`button-send`) | Bestillingsvisningen | Sender skjemaet. Under sending «Sender …», med `aria-disabled="true"` (ikke `disabled`, som kan ta fokus fra knappen). Nye trykk og Enter ignoreres i koden, mot dobbeltsending. Ved suksess byttes den ut med **bekreftelsen** på samme sted (FR-10). Ved feil beholdes alt innhold, knappen blir aktiv igjen og en melding vises over den. |
 | **Bekreftelse** (`confirmation`) | Bestillingsvisningen | «Bestilling sendt kl. HH:MM» med hake. Vises bare etter at sendingen har lyktet. Klokkeslettet er sendetidspunkt i 24-timersformat med kolon, satt av nettleseren (ikke `toLocaleTimeString`, som kan gi punktum). Blir stående til kunden forlater siden; den går ikke tilbake til «Bestill foto» etter noen sekunder, slik prototypen demonstrerer. Feltene låses. [ASSUMPTION: en tekstlenke «Ny bestilling» låser opp og tømmer skjemaet.] |
 | **Tjenesterad** (`service-row`) | Tjenester | Hele raden er en lenke til `/bestill?service=…` (FR-6). Pris og mva-merking hentes fra Innholdsfilen (FR-4, FR-29). Ingen pris ved rader uten avklart mva (Q-1). Tjeneste uten Galleri-bilde viser rad uten miniatyr. |
-| **Valgt tjeneste** | Bestillingsvisningen | «Valgt tjeneste: Video» som tekst, med knappen «Bytt tjeneste». Den åpner fire alternativer (radioknapper) på stedet, så kunden kan bytte uten å gå tilbake (FR-6, FR-8). Valget oppdaterer teksten og `?service=` uten ny innlasting. Prototypen sender kunden tilbake til Tjenester; PRD overstyrer. |
+| **Valgt tjeneste** | Bestillingsvisningen | «Valgt tjeneste: Video» som tekst, med knappen «Bytt tjeneste». Den åpner fire alternativer (radioknapper) på stedet, så kunden kan bytte uten å gå tilbake (FR-6, FR-8). Valget oppdaterer teksten og `?service=` uten ny innlasting, og den nye teksten leses opp i en polite-region (se Statusmeldinger). Prototypen sender kunden tilbake til Tjenester; PRD overstyrer. |
 | **Skjemafelt** (`field`) | Bestillingsskjema, kontaktskjema | Synlig etikett over feltet (FR-8, NFR-3). Bestilling: adresse (`autocomplete="off"`, siden det er eiendommens adresse), ønsket dato (datovelger med `min` = i dag), navn, e-post (`type=email`), telefon (`type=tel`). [ASSUMPTION: navn, e-post og telefon får `autocomplete` slik at telefonen kan fylle ut (UJ-1, i bilen). Prototypen slår autofyll av.] Validering ved sending (FR-9): første ugyldige felt får fokus, og feilmelding står ved hvert ugyldig felt. Ved retting fjernes meldingen på feltet når verdien er gyldig. Skjult honeypot-felt (FR-14) er utenfor tabulatorrekkefølgen og skjult for skjermleser. |
-| **Kontaktskjema** (`footer` + `field-on-night`) | Bunnseksjon, alle sider | Navn, e-post og melding (FR-22, Q-14). Sendingsmønster som bestillingsskjemaet (sender, sendt, feilet), men «Melding sendt kl. HH:MM» står i teksten under knappen, ikke i en gylden flate (FR-13). Lenke til personvernerklæring ved skjemaet (FR-24). |
+| **Kontaktskjema** (i bunnseksjonen `footer`; felt `field-on-night`; knapp «Send melding» `button-contact-send`) | Bunnseksjon, alle sider | Navn, e-post og melding (FR-22, Q-14), uten valgknapper og adressefelt, så det ikke forveksles med bestillingen. Sendingsmønster som bestillingsskjemaet (sender, sendt, feilet), men «Melding sendt kl. HH:MM» står som tekst under knappen, ikke i en gylden flate, og fokus flyttes ikke. Lenke til personvernerklæring ved skjemaet (FR-24). |
 | **FAQ-element** (`faq-item`) | Bunnseksjon | `<details>`: Enter/mellomrom åpner og lukker. Flere kan stå åpne. Minst fire spørsmål (FR-23). Svaret om dårlig vær: «Da flytter vi oppdraget til første egnede dag.» (omskrives etter pronomenvalget under). Betalingsmåte omtales ikke. Fungerer uten JavaScript. |
 | **Navigasjon** | Alle sider | Skrivebord: åpen liste. Mobil: menyknapp (`aria-expanded`) som åpner et panel som skyver innholdet ned. Esc eller nytt trykk lukker panelet og setter fokus tilbake på knappen. Gjeldende side har `aria-current="page"` og understrek. |
 | **Tillitslinje** (`trust-line`) | Forside under hovedbildet | Ren tekst, ingen lenker. Innholdet er bare løfter Andreas kan holde (FR-3). |
 | **Galleri-rutenett og -bilde** (`gallery-grid`, `gallery-tile`) | Galleri, delvis Forside | Trykk på bildet åpner lightbox, aldri bestilling (FR-17). Under bildet: beskrivelse, tjenestenavn som lenke til Tjenester (FR-16), kreditering. Ingen pris. Bildene lastes sent (`loading="lazy"`), unntatt hovedbildet på Forside (NFR-1). Ingen filter i v1 [ASSUMPTION: åtte bilder trenger ikke filter; tjenestenavnet fungerer som kategori]. |
 | **Lightbox** (`lightbox`) | Galleri | Åpnes fra bildet. Lukkes med Esc, med «Lukk»-knappen og med trykk på mørk bakgrunn (FR-15). Fokus flyttes til «Lukk» ved åpning og tilbake til bildet som åpnet den. Viser bilde og kreditering. [ASSUMPTION: ingen forrige/neste-piler i v1; kunden lukker og velger et nytt bilde.] |
 | **Kreditering** (`credit`) | Galleri-bilder og lightbox | Ren tekst «Foto: Dimmen Dronefoto» (FR-28). [ASSUMPTION: bare på Galleri og i lightbox, ikke på Forside og Tjenester, der bildene er illustrasjon.] |
-| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle tre tjenester, så lenge Innholdsfilen ikke skiller dem.] Inkludert: alle bildene, redigert. Leveringstid: 1–3 dager etter at bildene er tatt. Reisetillegg nevnes ikke. Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Prisvisningen venter på Q-1. |
+| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle fire tjenestene, så lenge Innholdsfilen ikke skiller dem.] Inkludert: alle bildene, redigert. Leveringstid: 1–3 dager etter at bildene er tatt. Reisetillegg nevnes ikke. Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Prisvisningen venter på Q-1. |
+| **Veileder «Finn riktig tjeneste»** *(Could)* | Tjenester | Bygges bare hvis det blir tid. To spørsmål (motiv og foto/video/begge). Video gir Video; foto gir Boligfoto, Tomt/næringsbygg eller Annet dronefoto etter motiv; begge gir begge. Lukkbar. Resultatet leses opp i en polite-region. Uten JavaScript vises den ikke, og tjenestelisten virker som før. |
 | **Profilkort** | Om oss | Bilde (hvis det finnes), navn, kort presentasjon og liste over sertifikater og erfaring (FR-20). |
 
 ## State Patterns
@@ -115,10 +128,11 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | Tilstand | Flate | Behandling |
 |---|---|---|
 | Skjema tomt | Bestilling, kontakt | Etiketter og plassholder-eksempler synlige. Send-knappen er aktiv (ikke deaktivert), så kunden ser feilmeldingene i stedet for en stum knapp. |
-| Valideringsfeil | Bestilling, kontakt | Ingen sending. Feilmelding ved hvert ugyldig felt (FR-9), 2 px ink-kant, fokus på første felt. Ikke bare farge (NFR-3). Det som er skrevet står igjen. |
-| Sender | Bestilling, kontakt | Send-knappen viser «Sender …» og er deaktivert. Feltene kan ikke endres. |
-| Sendt | Bestilling | Send-knappen blir «Bestilling sendt kl. HH:MM» på samme sted (FR-10). Teksten under: «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» [ASSUMPTION: teksten kan også si «Du får svar innen 24 timer.»] Fokus og `role="status"` på bekreftelsen. |
-| Sending feilet | Bestilling, kontakt | Feilmelding (`role="alert"`) over send-knappen, innhold beholdt, ingen «sendt» (FR-10, UJ-1 kant). Knappen er aktiv for nytt forsøk. Telefon og e-post til Andreas som reserve. |
+| Valideringsfeil | Bestilling, kontakt | Ingen sending. Feilmelding ved hvert ugyldig felt (FR-9), 2 px kant (ink; `{colors.on-night}` i bunnseksjonen, `DESIGN.md.Components`), fokus på første felt. Ikke bare farge (NFR-3). Det som er skrevet står igjen. |
+| Sender | Bestilling, kontakt | Send-knappen viser «Sender …» og har `aria-disabled="true"`. Teksten skrives også i skjemaets statusregion. Feltene er skrivebeskyttet (`readonly`, ikke `disabled`). |
+| Sendt | Bestilling | Send-knappen blir «Bestilling sendt kl. HH:MM» på samme sted (FR-10). Teksten under: «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» [ASSUMPTION: teksten kan også si «Du får svar innen 24 timer.»] Samme tekst skrives i statusregionen, og fokus flyttes til bekreftelsen. |
+| Sendt | Kontakt | «Melding sendt kl. HH:MM» skrives i statusregionen under knappen. Fokus flyttes ikke. |
+| Sending feilet | Bestilling, kontakt | Feilmeldingen skrives i feilregionen (`role="alert"`) over send-knappen, som finnes tom fra før. Innholdet beholdes, ingen «sendt» (FR-10, UJ-1 kant). Knappen er aktiv for nytt forsøk. Telefon og e-post til Andreas som reserve. I bunnseksjonen står meldingen i `{colors.on-night}`. |
 | Galleri med få bilder | Galleri, Forside | Rutenettet bruker `auto-fill`, så ett eller to bilder blir ikke strukket. Ingen tomme plassholdere og ingen «flere bilder kommer». Forside viser minst tre (FR-2); under tre bilder er Forside ikke klar for lansering. |
 | Tjeneste uten bilde | Forside, Tjenester | Kort viser en blå flate med spill-av-sirkel (Video); tjenesterad utelater miniatyr. |
 | Bilde laster | Alle | Beholderen har fast størrelse og `{colors.blue}` som bakgrunn, så ingenting hopper (CLS, NFR-1). Hovedbildet på Forside lastes først og ikke utsatt. |
@@ -129,13 +143,14 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | Ingen anmeldelser | Alle | Siden har ingen tom «Omtaler»-seksjon og sier ingenting om dem (UJ-3 kant). Tillit bygges med Galleri og Om oss. |
 | Profilbilde mangler | Om oss | Seksjonen vises uten bilde, ikke med plassholder, til Andreas leverer et (Q-15). |
 | Side finnes ikke | 404 | [ASSUMPTION: enkel side som sier at siden ikke finnes, med lenker til Forside og bestilling.] |
-| Fokus | Alle | Synlig ring (`DESIGN.md.Components`). Gull-knappene har dobbel ring. |
+| Fokus | Alle | Synlig ring på alt som kan få fokus, valgt etter underlag (`DESIGN.md.Components`, Fokusmarkering). |
 | Hover | Menylenker, tjenesterad, bestillingsknapp | Understrek, `{colors.row-hover}`, 2 px løft. Ingen hover-avhengig funksjon. |
 
 ## Interaction Primitives
 
 - **Bestillingsknappen som følger med.** Sticky nederst i vinduet. Mobil: full bredde minus 16 px kant. Skrivebord: forankret til høyre. Når kunden nærmer seg bunnen, slutter den å følge med og blir liggende nederst i bunnseksjonen, gylden mot `{colors.night}` (FR-13). Den bevegelsen er ingenting mer enn sticky-posisjonens naturlige hvile; en ekstra «synkende» bevegelse hører til lysshowet (Should). [ASSUMPTION]. Siste innhold har `{spacing.footer-clearance}` under seg, og `scroll-padding-bottom` på siden er minst 88 px, så fokuserte elementer ikke havner under knappen (FR-13: skjuler ikke innhold på 360 px).
 - **Én gylden knapp om gangen (FR-13).** På bestillingsvisningen er send-knappen den eneste gylne knappen, og bestillingsknappen vises ikke. Bunnseksjonens «Send melding» er gjennomsiktig.
+- **Ikke i versjon 1:** «Flyvær i dag», bildesammenligning i Galleri, og valgknapper og adressefelt i kontaktskjemaet (ML 2026-11-29). Lysshowet er fortsatt Should og veilederen Could.
 - **Forhåndsvalg.** Tjenesterad og bestillingsknapp åpner `/bestill?service=…`. Uten parameter er Boligfoto valgt [ASSUMPTION].
 - **Tastatur.** Tab-rekkefølge: hopp-lenker («Hopp til innhold», «Hopp til bestilling»), header og meny, innhold, bestillingsknappen, bunnseksjonen. Bestillingsknappen står i DOM-en rett etter innholdet og før bunnseksjonen, så den nås uten å passere skjemaene i bunnen [ASSUMPTION]. Enter og mellomrom aktiverer knapper. Esc lukker lightbox og mobilmeny. Piltaster bytter mellom tjenestealternativene (native radioknapper). Hele bestillingsløpet og Galleri kan brukes uten mus (NFR-3).
 - **Lightbox.** Native `<dialog>` med `showModal()`: Esc, fokusfelle og bakgrunn følger med. Trykk på bakgrunnen lukker.
@@ -151,8 +166,8 @@ Oppførsel. Visuell kontrast ligger i `DESIGN.md.Colors`. Nivå: WCAG 2.1 AA (NF
 
 - Tekst og bakgrunn følger kontrasttabellen i `DESIGN.md`. Bunnseksjonen er dekket (FR-22). Ikke-tekst (feltkant, fokusring) minst 3:1.
 - `lang="nb"` på alle sider. Én `h1` per side, overskrifter i rekkefølge. Landemerker: header, nav, main, footer.
-- Synlig fokusmarkering overalt (`{colors.ink}` på lys flate, `{colors.on-night}` på natta, dobbel ring på gull).
-- Alle skjemafelt har synlig etikett og er koblet til feltet (`for`/`id`). Feilmeldinger er koblet med `aria-describedby`, felt får `aria-invalid`. Bekreftelsen har `role="status"`, sendefeil har `role="alert"`. Fokus flyttes til bekreftelsen, så skjermleserbrukere ikke blir stående på en forsvunnet knapp.
+- Synlig fokusmarkering overalt, også på lenker, FAQ-`summary`, galleribilder, radioknapper, menyknapp, hopp-lenker og Lukk i lightbox. Ringen velges etter underlag: ink på lys flate, on-night på natta, dobbel ring på gull, foto, overlay og gradient (`DESIGN.md.Components`, Fokusmarkering).
+- Alle skjemafelt har synlig etikett og er koblet til feltet (`for`/`id`). Feilmeldinger er koblet med `aria-describedby`, felt får `aria-invalid`.
 - Alle informasjonsbilder har alternativ tekst som beskriver bildet. Dekorative miniatyrer har tom `alt`. Beskrivelser nevner ikke adresse, personer eller bilskilt (FR-16).
 - Trykkflater er minst 48 × 48 px (lightbox-Lukk minst 44 px). Skjemafelt er 16 px eller større.
 - Feil og tilstander vises aldri bare med farge. Gull er aldri bærer av informasjon alene.
@@ -161,6 +176,18 @@ Oppførsel. Visuell kontrast ligger i `DESIGN.md.Colors`. Nivå: WCAG 2.1 AA (NF
 - `prefers-reduced-motion` respekteres som beskrevet over.
 - Lightbox og meny: Esc lukker, fokus tilbake til utløseren.
 - Hopp-lenker først i tabulatorrekkefølgen.
+
+### Statusmeldinger
+
+Gjelder alt som endrer seg uten at siden lastes på nytt (WCAG 4.1.3).
+
+- **Regionene finnes fra sidelasting, og de er tomme.** Hvert skjema har en statusregion (`<div role="status" aria-live="polite" aria-atomic="true">`) og en feilregion (`<div role="alert">`). Bare teksten byttes. En region som settes inn sammen med innholdet, blir ofte ikke lest opp. Tomme regioner skjules ikke med `display: none`.
+- **Bestilling:** «Sender …» og «Bestilling sendt kl. HH:MM. Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» skrives i statusregionen. Fokus flyttes til bekreftelsesboksen, som har `tabindex="-1"`. Boksen har ikke selv `role="status"`.
+- **Kontaktskjema:** «Sender …» og «Melding sendt kl. HH:MM» skrives i statusregionen. Fokus flyttes ikke, fordi brukeren allerede står ved skjemaet. Har fokus vært på et element som forsvinner, flyttes det til statusteksten (`tabindex="-1"`).
+- **Sending feilet:** teksten skrives i feilregionen. Fokus blir på send-knappen.
+- **Send-knappen** bruker `aria-disabled="true"` under sending, ikke `disabled`.
+- **«Valgt tjeneste»** (og resultatet i veilederen) leses opp i en polite-region.
+- **Test:** NVDA, VoiceOver og TalkBack når siden er bygget. Sjekk særlig at bekreftelsen ikke leses to ganger; skjer det, beholdes fokusflyttet, og bestillingsteksten i statusregionen kortes ned.
 
 ## Key Flows
 
@@ -260,11 +287,14 @@ Nettlesere: gjeldende Chrome, Safari, Firefox, Edge og Opera (NFR-2). Bevegelse 
 
 ## Åpne punkter
 
-2. **Lysshowets «kan slås av».** Er `prefers-reduced-motion` nok, eller skal siden ha en synlig bryter? (FR-26)
-3. **Pronomen.** «Vi» (prototypen) eller «Dimmen»/«jeg» (forslaget). Andreas bestemmer sammen med tekstene (FR-2, FR-20).
-4. **Pris og mva-visning.** Radens utseende er klart, men ordlyd og om pris vises med og uten mva venter på Q-1. Ingen pris publiseres før svaret.
-5. **Feilfarge.** Siden har ingen; feil vises med tykk kant og tekst. Godkjennes sammen med paletten (Q-16).
-6. **Logo: dronesymbol eller sol.** Andreas velger (Q-16).
-7. **Tidsjekk mot spam og autofyll.** En tidsjekk i JavaScript (addendum §2) må tåle at telefonen fyller hele skjemaet på noen sekunder, ellers avvises ekte bestillinger (UJ-1). Arkitekturen må velge terskel.
-8. **Innhold uten JavaScript.** Om Innholdsfilen leses med JavaScript eller bygges til HTML ved deploy (addendum §2) avgjør om siden er lesbar uten JavaScript, slik state-tabellen krever.
-9. **Lightbox-innhold.** Kreditering i lightbox og eventuelle forrige/neste-piler er ikke avgjort.
+Ingen av disse stopper arbeidet med arkitekturen. De fleste må avklares før lansering eller før den aktuelle delen bygges.
+
+1. **Lysshowets «kan slås av».** Er `prefers-reduced-motion` nok, eller skal siden ha en synlig bryter? (FR-26)
+2. **Pronomen.** «Vi» (prototypen) eller «Dimmen»/«jeg» (forslaget). Andreas bestemmer sammen med tekstene (FR-2, FR-20).
+3. **Pris og mva-visning.** Beløpene er låst, men mva-merkingen venter på Q-1. Ingen pris publiseres før svaret.
+4. **Farger, logo og feilfarge.** Andreas godkjenner paletten og velger dronesymbol eller sol (Q-16). Siden har ingen feilfarge.
+5. **Tjenester: rader eller kort.** Spesifikasjonen sier tjenesterader, skissene viser kort. ML velger før siden bygges; rader gjelder til noe annet er sagt.
+6. **Tidsjekk mot spam og autofyll.** En tidsjekk i JavaScript (addendum §2) må tåle at telefonen fyller hele skjemaet på noen sekunder, ellers avvises ekte bestillinger (UJ-1). Arkitekturen velger terskel.
+7. **Innhold uten JavaScript.** Om Innholdsfilen leses med JavaScript eller bygges til HTML ved deploy (addendum §2) avgjør om siden er lesbar uten JavaScript, slik tilstandstabellen krever.
+8. **Forrige/neste i lightbox.** Antatt utelatt i versjon 1.
+9. **Resterende reviewfunn.** De tre høye tilgjengelighetsfunnene (F-01 til F-03) er rettet i spesifikasjonen. Middels og lave funn i [review-accessibility.md](review-accessibility.md) og [review-rubric.md](review-rubric.md) er ikke systematisk behandlet. Arkitektur og oppgaver tar dem med som akseptansekriterier, særlig F-07 til F-15 (lenker, hopp-lenker, skjema, alternativ tekst, lav skjermhøyde, trykkflater, sidetitler, lightbox).

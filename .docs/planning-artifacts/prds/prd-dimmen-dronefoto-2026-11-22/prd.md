@@ -79,7 +79,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **Bestilling** — en kundes forespørsel om en tjeneste på en adresse og dato, sendt via **bestillingsvisningen**.
 - **Bestillingsvisning** — visningen med bestillingsskjemaet. Den er ikke i menyen og åpnes fra bestillingsknappen eller fra en Tjeneste. Den er en egen side (`/bestill`), ikke en dialog (UX, avgjort 2026-11-22).
 - **Bestillingsskjema** — feltene i bestillingsvisningen: adresse, ønsket dato, navn, e-post og telefon, pluss den forhåndsvalgte tjenesten.
-- **Bestillingsknapp** — den gylne inngangsknappen som følger kunden gjennom siden og åpner bestillingsvisningen. **Send-knapp** — knappen i bestillingsskjemaet som sender bestillingen. Begge er gylne, men bare én gylden knapp er synlig om gangen (FR-13).
+- **Bestillingsknapp** — den gylne inngangsknappen som følger kunden gjennom siden og åpner bestillingsvisningen. **Send-knapp** — knappen i bestillingsskjemaet som sender bestillingen. Begge er gylne, men bare én gylden knapp er synlig om gangen (FR-13). «Send melding» i kontaktskjemaet er ikke gylden.
 - **Bekreftelse** — meldingen «Bestilling sendt kl. HH:MM» som send-knappen blir til etter vellykket sending, og e-posten kunden får.
 - **Kontaktskjema** — skjema i bunnseksjonen for spørsmål (ikke bestilling). **Bunnseksjon** — den mørke delen nederst på alle sider, med kontaktskjema og FAQ.
 - **Galleri** — siden med Galleri-bilder i rutenett. **Galleri-bilde** — et bilde tatt av Andreas, publisert med beskrivelse og tjenestenavn.
@@ -210,7 +210,7 @@ Kunden får en e-post som oppsummerer bestillingen og sier hva som skjer videre 
 Bestillingsknappen er synlig på alle sider og følger kunden under scrolling. Mot bunnen av siden synker den inn i bunnseksjonen og lyser gylden mot den mørke flaten. Realizes UJ-1.
 
 **Consequences (testable):**
-- Det er aldri mer enn én gylden knapp synlig om gangen. Bestillingsknappen skjules mens send-knappen i bestillingsvisningen er synlig.
+- Det er aldri mer enn én gylden knapp synlig om gangen. Bestillingsknappen skjules mens send-knappen i bestillingsvisningen er synlig. «Send melding» i kontaktskjemaet er gjennomsiktig (ML 2026-11-29).
 - Nederst på siden er bestillingsknappen synlig og gylden mot bunnseksjonen.
 - Knappen skjuler ikke innhold på 360 px bredde og kan nås med tastatur.
 
@@ -415,9 +415,10 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 ### 6.2 Out of Scope for MVP
 
-- **Could, bare hvis det er tid:** gylden knapp som spretter mykt, lydsignal ved bestilling (av som standard, ingen automatisk avspilling), gatebilde til naboene i samme bestilling, stor video øverst på forsiden uten lyd (kan stride mot ytelsesmålet).
+- **Could, bare hvis det er tid:** gylden knapp som spretter mykt, lydsignal ved bestilling (av som standard, ingen automatisk avspilling), gatebilde til naboene i samme bestilling, stor video øverst på forsiden uten lyd (kan stride mot ytelsesmålet), veilederen «Finn riktig tjeneste» på Tjenester (ML 2026-11-29).
 - Alt i §5 (Non-Goals).
 - Video i galleriet (kommer når Andreas har en videokanal).
+- «Flyvær i dag», bildesammenligning i Galleri, og valgknapper og adressefelt i kontaktskjemaet (ML 2026-11-29). Kontaktskjemaet holdes adskilt fra bestillingen (FR-22).
 - LocalBusiness-markering og organisasjonsnummer på siden før foretak finnes.
 
 ## 7. Success Metrics
