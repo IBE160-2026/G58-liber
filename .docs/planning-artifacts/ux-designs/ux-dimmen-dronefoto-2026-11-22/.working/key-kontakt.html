@@ -301,12 +301,11 @@ img,svg{max-width:100%}
       <li><b>[e-post] og [telefon]</b> Står som tekst i skissen, og lenkene er <code>mailto:[e-post]</code> og <code>tel:[telefon]</code>. Andreas' faktiske e-post og telefon hentes fra Innholdsfilen (FR-21) og legges ikke inn i skissene.</li>
       <li><b>«Gå til bestilling»</b> Vanlig kort med lenke, ikke en gylden knapp (FR-13). Den gylne flaten er «Send melding» når skjemaet er synlig, ellers den sticky bestillingsknappen. Aldri begge samtidig.</li>
       <li><b>Gul «Send melding»</b> Bestilt i denne runden, men strider mot FR-13 (gull bare på bestillingsknappen). Avgjøres før DESIGN.md og EXPERIENCE.md oppdateres.</li>
-      <li><b>«Svarer vanligvis innen 24 timer» og «Andreas svarer innen 24 timer»</b> Strider mot Q-17 (ikke love svartid). Må bekreftes av Andreas før den står på ekte side.</li>
       <li><b>Chips og adresse i kontaktskjemaet</b> Bestilt i denne runden. Gjør kontaktskjemaet likt bestillingsskjemaet (FR-6 til FR-8). Avgjøres om skjemaene skal holdes adskilt.</li>
       <li><b>«Flyvær i dag»</b> Ikke i PRD-en. Bruker testdata og enkle grenseverdier (vind fra 10 m/s, regn fra 0,2 mm per time) som Andreas må bekrefte. Skjules når det ikke finnes data.</li>
       <li><b>Kartet</b> er forenklet og viser bare byenes plassering i forhold til hverandre. Det sier ikke noe om hvor langt Andreas kjører.</li>
       <li><b>Bilde av Andreas</b> Plassholder med dronesymbolet. Byttes mot portrett når Andreas har levert det.</li>
-      <li><b>«Innen 2–3 dager etter bekreftet tidspunkt» (FAQ)</b> Samme forbehold som leveringstid (Q-2).</li>
+      <li><b>«Innen 1–3 dager» (FAQ i bunnseksjonen)</b> Startpunktet er uavklart og står derfor ikke i teksten (Q-2).</li>
     </ol>
   </aside>
 </div>
@@ -322,10 +321,10 @@ img,svg{max-width:100%}
         <text x="84" y="57" textLength="104" lengthAdjust="spacing" style="fill:var(--sub);font-weight:400;font-size:15px">Dronefoto</text>
       </svg>
     </a>
-    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#">Om oss</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Kontakt</a></nav>
+    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Galleri</a><a href="#">Om oss</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Kontakt</a></nav>
     <button class="burger" type="button" aria-expanded="false" aria-controls="mp-__" aria-label="Meny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path class="bi" d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
   </header>
-  <nav class="menu-panel" id="mp-__" aria-label="Mobilmeny" hidden><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#">Om oss</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Kontakt</a></nav>
+  <nav class="menu-panel" id="mp-__" aria-label="Mobilmeny" hidden><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Galleri</a><a href="#">Om oss</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Kontakt</a></nav>
   <section class="page-head">
     <div>
       <p class="eyebrow">Oslo, Asker, Drammen og Lillestrøm</p>
@@ -349,7 +348,7 @@ img,svg{max-width:100%}
           <div class="avatar" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g data-drone></g></svg></div>
           <div>
             <p class="t-name">Andreas Dimmen</p>
-            <p class="t-sub">Svarer vanligvis innen 24 timer<sup class="utk" aria-hidden="true">*</sup></p>
+            <p class="t-sub">Svarer innen 24 timer</p>
           </div>
         </div>
         <div class="cgrid">
@@ -425,7 +424,7 @@ img,svg{max-width:100%}
             <svg class="fly" viewBox="0 0 64 64" focusable="false"><g data-drone></g></svg>
           </div>
           <h3>Takk!</h3>
-          <p>Andreas svarer innen 24 timer<sup class="utk" aria-hidden="true">*</sup>.</p>
+          <p>Andreas svarer innen 24 timer.</p>
           <button class="again" type="button" data-again>Send en ny melding</button>
         </div>
       </section>
@@ -435,8 +434,8 @@ img,svg{max-width:100%}
         <div class="list">
           <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
           <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
-          <details><summary>Hva hvis det er dårlig vær?</summary><p>Nytt tidspunkt avtales sammen med deg.</p></details>
-          <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 2–3 dager etter bekreftet tidspunkt.<sup class="utk" aria-hidden="true">*</sup></p></details>
+          <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
+          <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 1–3 dager.<sup class="utk" aria-hidden="true">*</sup></p></details>
         </div>
       </section>
     </div>

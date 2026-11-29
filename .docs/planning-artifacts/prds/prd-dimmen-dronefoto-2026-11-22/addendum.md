@@ -2,7 +2,7 @@
 title: "Addendum: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 ---
 
 # Addendum til PRD: Dimmen Dronefoto
@@ -103,15 +103,16 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 - Evidensen om hva meglere og boligselgere vil ha er tynn: ingen norske meglere uttaler seg direkte, og kildene er leverandørmarkedsføring og utenlandske bransjeråd. Behandle alt som hypoteser. «68 % raskere salg» har ingen kilde og skal ikke brukes.
 - Mulige valgkriterier (svakt belagt): portefølje med nylige annonseoppdrag, leveringstid, pålitelighet, kommunikasjon, skriftlig lisens, sertifikat og ansvarsforsikring.
 - Friksjonspunkter i norske vilkår (én leverandør): ingen værgaranti, avbestillingsvilkår, «bomtur»-gebyr og betalt utvidet bruksrett. Pris, hva som er inkludert, bruksrett, vær og avbestilling bør derfor være eksplisitte.
-- Konkurrenter viser oftest pris åpent. Frittstående dronepriser starter på ca. 3 000 kr og går til 5 000 kr eller mer. 1 900–2 000 kr er bare tilleggspriser til en fotopakke. Andreas' 2 000 kr ligger dermed under alle frittstående priser og på nivå med tilleggspriser, og kan virke amatørmessig hvis siden ikke forklarer tydelig hva prisen dekker.
+- Konkurrenter viser oftest pris åpent. Frittstående dronepriser starter på ca. 3 000 kr og går til 5 000 kr eller mer. 1 900–2 000 kr er bare tilleggspriser til en fotopakke. Andreas' 2 000 kr for foto (video: 3 000 kr, oppgitt 2026-11-29) ligger dermed under alle frittstående priser og på nivå med tilleggspriser, og kan virke amatørmessig hvis siden ikke forklarer tydelig hva prisen dekker.
 - Ingen konkurrent oppgir alt: pris, hva som er inkludert, leveringstid og bruksrett. Det er en posisjon siden kan ta.
 
 ## 5. Avveininger og forkastede alternativer
 
 - **Egen Priser-side:** forkastet; pris står under Tjenester.
-- **«Be om tilbud» for Video og Tomt/næringsbygg:** forkastet 2026-11-22; Boligfoto, Video og Tomt/næringsbygg bestilles alle direkte i bestillingsskjemaet til 2 000 kr (inntil Andreas sier noe annet).
+- **«Be om tilbud» for Video og Tomt/næringsbygg:** forkastet 2026-11-22; alle tjenester bestilles direkte i bestillingsskjemaet. Priser per tjeneste står i FR-4 (oppdatert 2026-11-29).
 - **Automatisk levering av bilder:** forkastet for v1. Andreas velger og redigerer bildene selv og sender lenke; nettsiden sender bare bestilling til Andreas og en automatisk bekreftelse til kunden.
-- **Leveringsløfte 72 timer:** erstattet av Andreas' bekreftede «innen 2–3 dager».
+- **Leveringsløfte 72 timer:** erstattet av «innen 2–3 dager», og 2026-11-29 endret av Andreas til «1–3 dager» (startpunktet er uavklart, Q-2).
+- **Egen Prosess-side:** forkastet 2026-11-29 (Q-5).
 - **Pris på forsiden:** forkastet; forsiden viser selskapet og bildeeksempler.
 - **Andreas på forsiden:** forkastet; han vises bare på Om oss.
 - **Kontaktskjema på Kontakt-siden:** flyttet til bunnseksjonen på alle sider; Kontakt viser e-post og telefon.
@@ -119,4 +120,4 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 **Inspirasjon fra oslodroneogfoto.no** (Andreas' favoritt, men «litt for proff»; lest som tekst, ikke vurdert visuelt). Andre sider Andreas liker: follodronefoto.no, kvadratfoto.no/dronefoto, aviaprod.no/tjenester/dronefilm og fossdronefoto.no.
 - *Lånt:* tillitslinje under hovedbildet; pris med og uten mva.; bestilling med tjenesten forhåndsvalgt (`?service=` i URL); portefølje delt etter tjeneste med kategori under bildet; rolig, redaksjonell tekststil.
-- *Gjort annerledes:* tillit bygges på Om oss med Andreas i stedet for kundelogoer; egen Tjenester-side; fem definerte felt i stedet for ett fritekstfelt; tre tjenester i stedet for seks.
+- *Gjort annerledes:* tillit bygges på Om oss med Andreas i stedet for kundelogoer; egen Tjenester-side; fem definerte felt i stedet for ett fritekstfelt; fire tjenester i stedet for seks.

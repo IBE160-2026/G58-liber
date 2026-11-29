@@ -133,6 +133,7 @@ img,svg{max-width:100%}
 .profile{display:grid;gap:28px}
 .portrait{position:relative;border-radius:14px;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(165deg,var(--sky) 0%,var(--sky-soft) 55%,var(--blue) 100%);display:grid;place-items:center}
 .portrait svg{width:42%;height:auto;display:block}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
 .portrait .utk{position:absolute;right:16px;top:12px;font-size:18px}
 .profile .eyebrow{margin-bottom:8px}
 .profile p{margin:0 0 14px;font-size:17px}
@@ -297,7 +298,7 @@ img,svg{max-width:100%}
 <div class="top">
   <header class="site-top">
     <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside"><svg class="lockup" viewBox="0 0 272 64" aria-hidden="true"><use href="#lockup"/></svg></a>
-    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
+    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
     <button class="burger" type="button" aria-expanded="false" aria-label="Meny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
   </header>
   <section class="page-head">
@@ -311,9 +312,7 @@ img,svg{max-width:100%}
 </div>
   <section class="sec first">
     <div class="profile">
-      <div class="portrait" role="img" aria-label="Profilbilde av Andreas">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneshape"/></svg><sup class="utk" aria-hidden="true">*</sup>
-      </div>
+      <div class="portrait"><img src="bilder/andreas-drone.jpg" alt="Andreas strekker hånden mot dronen i et åpent landskap"></div>
       <div>
         <p class="eyebrow">Innehaver</p>
         <h2 class="h2 big" style="margin:0 0 18px">Andreas Dimmen</h2>
@@ -373,8 +372,8 @@ img,svg{max-width:100%}
         <h4>Ofte stilte spørsmål</h4>
         <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
         <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
-        <details><summary>Hva hvis det er dårlig vær?</summary><p>Nytt tidspunkt avtales sammen med deg.</p></details>
-        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 2–3 dager etter bekreftet tidspunkt.<sup class="utk" aria-hidden="true">*</sup></p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 1–3 dager.<sup class="utk" aria-hidden="true">*</sup></p></details>
       </section>
     </div>
     <p class="legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
@@ -388,7 +387,7 @@ img,svg{max-width:100%}
 <div class="top">
   <header class="site-top">
     <a class="brand" href="#" aria-label="Dimmen Dronefoto, forside"><svg class="lockup" viewBox="0 0 272 64" aria-hidden="true"><use href="#lockup"/></svg></a>
-    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Prosess</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
+    <nav class="menu" aria-label="Hovedmeny"><a href="#">Forside</a><a href="#">Tjenester</a><a href="#">Galleri</a><a href="#" aria-current="page"><svg class="ndr" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneicon"/></svg>Om oss</a><a href="#">Kontakt</a></nav>
     <button class="burger" type="button" aria-expanded="false" aria-label="Meny"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></button>
   </header>
   <section class="page-head">
@@ -402,9 +401,7 @@ img,svg{max-width:100%}
 </div>
   <section class="sec first">
     <div class="profile">
-      <div class="portrait" role="img" aria-label="Profilbilde av Andreas">
-        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#droneshape"/></svg><sup class="utk" aria-hidden="true">*</sup>
-      </div>
+      <div class="portrait"><img src="bilder/andreas-drone.jpg" alt="Andreas strekker hånden mot dronen i et åpent landskap"></div>
       <div>
         <p class="eyebrow">Innehaver</p>
         <h2 class="h2 big" style="margin:0 0 18px">Andreas Dimmen</h2>
@@ -464,8 +461,8 @@ img,svg{max-width:100%}
         <h4>Ofte stilte spørsmål</h4>
         <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
         <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
-        <details><summary>Hva hvis det er dårlig vær?</summary><p>Nytt tidspunkt avtales sammen med deg.</p></details>
-        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 2–3 dager etter bekreftet tidspunkt.<sup class="utk" aria-hidden="true">*</sup></p></details>
+        <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
+        <details><summary>Hvor raskt får jeg bildene?</summary><p>Innen 1–3 dager.<sup class="utk" aria-hidden="true">*</sup></p></details>
       </section>
     </div>
     <p class="legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
@@ -477,7 +474,7 @@ img,svg{max-width:100%}
   <aside class="notes" aria-label="Notat til skissen">
     <h2>Notat til skissen (utenfor designet)</h2>
     <p>Disse stedene er merket med <span class="sk">*</span> i rammene. Merket hører bare til skissen og forsvinner når teksten er avklart.</p>
-    <ol><li><b>Profilbildefeltet</b> Andreas' profilbilde (eller bilde ute med dronen) er ikke levert (Q-15). Feltet viser dronesymbolet til bildet finnes. Ifølge State Patterns vises seksjonen uten bilde, ikke med plassholder, hvis bildet ikke kommer.</li><li><b>Presentasjonen i førsteperson</b> Skrevet om fra Andreas' egne opplysninger (FR-20). Andreas godkjenner teksten før lansering (Q-15).</li><li><b>«A1/A3»</b> Andreas bekrefter om flere sertifikater skal listes (Q-15). Ingen andre sertifikater er nevnt, og registreringsnummer vises ikke.</li><li><b>«DJI Mini 4 Pro»</b> Andreas skrev «DJI Mini Pro 4». Modellnavnet bekreftes (Q-15).</li><li><b>«Innen 2–3 dager etter bekreftet tidspunkt» (FAQ i bunnseksjonen)</b> Samme forbehold som leveringstid over (Q-2).</li></ol>
+    <ol><li><b>Profilbildet</b> Dronebildet er satt inn som forslag (Q-15). Ansiktet er delvis skjult av hatt og solbriller. Andreas har tilbudt et bilde der ansiktet vises tydeligere. Bildefilen ligger bare lokalt og er ikke committet.</li><li><b>Presentasjonen i førsteperson</b> Skrevet om fra Andreas' egne opplysninger (FR-20). Andreas godkjenner teksten før lansering (Q-15).</li><li><b>«A1/A3»</b> Andreas bekrefter om flere sertifikater skal listes (Q-15). Ingen andre sertifikater er nevnt, og registreringsnummer vises ikke.</li><li><b>«DJI Mini 4 Pro»</b> Andreas skrev «DJI Mini Pro 4». Modellnavnet bekreftes (Q-15).</li><li><b>«Innen 1–3 dager» (FAQ i bunnseksjonen)</b> Startpunktet er uavklart og står derfor ikke i teksten (Q-2).</li></ol>
   </aside>
 </div>
 </body>

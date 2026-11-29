@@ -2,7 +2,7 @@
 title: "EXPERIENCE: Dimmen Dronefoto"
 status: draft
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 name: Dimmen Dronefoto
 sources:
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md
@@ -25,13 +25,12 @@ Posture: en liten, ærlig aktør med én person bak, ikke en stor leverandør (N
 
 ## Information Architecture
 
-Seks sider (PRD §6.1), en bestillingsvisning som ikke ligger i menyen, og en bunnseksjon på alle sider. Hver rad sier hvilke krav flaten leverer og hvilken reise som lander der.
+Fem sider (PRD §6.1), en bestillingsvisning som ikke ligger i menyen, og en bunnseksjon på alle sider. Hver rad sier hvilke krav flaten leverer og hvilken reise som lander der.
 
 | Flate | Nås fra | Formål | Leverer | Reise |
 |---|---|---|---|---|
 | **Forside** `/` | Logo, meny, lenke utenfra | Forklare på noen sekunder hva Dimmen gjør og få kunden til bestillingsknappen | FR-1, FR-2, FR-3, FR-28 | UJ-1, UJ-2, UJ-3 (start) |
-| **Tjenester** `/tjenester` | Meny, «Se alle tjenester» på Forside, tjenestenavn under Galleri-bilde | Tre tjenester med pris, inkludert, levering, bruksrett, dekning, trygghet | FR-4, FR-5, FR-6, FR-7 (usynlig) | UJ-2 |
-| **Prosess** `/prosess` *(Should)* | Meny, lenke under bekreftelsen | Tre steg etter bestillingen | FR-19 | UJ-1 (etter klimaks) |
+| **Tjenester** `/tjenester` | Meny, «Se alle tjenester» på Forside, tjenestenavn under Galleri-bilde | Fire tjenester med pris, inkludert, levering, bruksrett, dekning, trygghet | FR-4, FR-5, FR-6, FR-7 (usynlig) | UJ-2 |
 | **Galleri** `/galleri` | Meny, Forside | Bevis på kvalitet i rutenett med forstørrelse | FR-15, FR-16, FR-17, FR-18 | UJ-3 |
 | **Om oss** `/om-oss` | Meny | Andreas som ekte person, sertifikater og erfaring | FR-20 | UJ-3 |
 | **Kontakt** `/kontakt` | Meny | E-post, telefon og lenke til bestilling | FR-21 | UJ-2 (gren) |
@@ -42,9 +41,9 @@ Seks sider (PRD §6.1), en bestillingsvisning som ikke ligger i menyen, og en bu
 | **Bestillings-e-post til Andreas** (utenfor siden) | Sendt bestilling | Alt Andreas trenger for å bekrefte | FR-11, FR-14 | UJ-4 |
 | **Bekreftelses-e-post til kunden** (utenfor siden) | Sendt bestilling | Oppsummering og hva som skjer videre | FR-12 | UJ-1 |
 
-[ASSUMPTION: stiene er forslag (/tjenester, /prosess, /galleri, /om-oss, /kontakt, /bestill, /personvern). Tjenesten forhåndsvelges med ?service=boligfoto, video eller tomt-naeringsbygg, slik oslodroneogfoto.no gjør (addendum §5).]
+[ASSUMPTION: stiene er forslag (/tjenester, /galleri, /om-oss, /kontakt, /bestill, /personvern). Tjenesten forhåndsvelges med ?service=boligfoto, video, tomt-naeringsbygg eller annet-dronefoto, slik oslodroneogfoto.no gjør (addendum §5).]
 
-**Navigasjon.** Menyen har Forside, Tjenester, Prosess *(utelates hvis siden ikke bygges)*, Galleri, Om oss og Kontakt (brainstorming §3). Prototypen har bare logoen som lenke til Forside; begge fungerer, og menyen har Forside i tillegg. Bestillingsvisningen og Personvern står aldri i menyen. Bestillingsknappen og bunnseksjonen finnes på alle sider. Ingen drop-down, ingen undermenyer, ingen søk.
+**Navigasjon.** Menyen har Forside, Tjenester, Galleri, Om oss og Kontakt (brainstorming §3; Prosess tatt ut 2026-11-29, PRD Q-5). Prototypen har bare logoen som lenke til Forside; begge fungerer, og menyen har Forside i tillegg. Bestillingsvisningen og Personvern står aldri i menyen. Bestillingsknappen og bunnseksjonen finnes på alle sider. Ingen drop-down, ingen undermenyer, ingen søk.
 
 **Bestillingsvisning: egen side eller dialog.** PRD lot dette stå åpent (ordliste, §3). Avgjort av ML 2026-11-22: egen side på `/bestill`, ikke dialog. Begrunnelse: (1) den virker uten dialog-teknikk, har en delbar lenke og en bakoverknapp som gjør det folk forventer; (2) på mobil med tastatur og datovelger i bilen (UJ-1) er en hel side enklere enn en dialog med fokusfelle og skjermtastatur; (3) forhåndsvalg via URL er gratis (`?service=`, FR-6); (4) «skjul bestillingsknappen når send-knappen er synlig» (FR-13) blir enkelt, fordi bestillingsknappen ikke vises på siden i det hele tatt. Prisen er at kunden forlater siden hun var på; hun kommer tilbake med bakoverknappen.
 
@@ -60,7 +59,7 @@ Mikrotekst. Merkestemmen (rolig, varm, enkel) ligger i `DESIGN.md.Brand & Style`
 | «Bestill foto» (bestillingsknapp) | «BESTILL NÅ!», «Få tilbud» |
 | «Send bestilling» (send-knapp) · «Sender …» | «Bestill foto» på send-knappen (forveksles med bestillingsknappen) |
 | «Bestilling sendt kl. 14:32» | «Takk for din bestilling! Bildene er på vei» (FR-10: ikke lov levert eller avtalt) |
-| «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» | «Du hører fra oss i løpet av noen timer» (svartid er ikke lovet, Q-17) |
+| «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» | «Du hører fra oss i løpet av noen timer» (løftet er svar innen 24 timer, ikke noe kortere) |
 | «Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.» | «Hele Østlandet» |
 | «Enkelte adresser nær flyplasser eller i restriksjonsområder krever tillatelse og kan ta lengre tid.» | «Vi flyr overalt» |
 | «Bildene styles ikke digitalt for å skjule forhold ved boligen.» | «68 % raskere salg» eller annen tall uten kilde |
@@ -81,7 +80,7 @@ Mikrotekst. Merkestemmen (rolig, varm, enkel) ligger i `DESIGN.md.Brand & Style`
 | Sending feilet | «Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.» (med lenker, fra Innholdsfilen, FR-21) |
 | Kontaktskjema sendt | «Melding sendt kl. 14:32.» |
 | Kontaktskjema feilet | «Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.» |
-| Tillitslinje (Forside) | «Oslo, Asker, Drammen og Lillestrøm · Bilder innen 2–3 dager etter bekreftet tidspunkt» (leveringstid venter på Q-2; svartid tas ikke med før Q-17) |
+| Tillitslinje (Forside) | «Oslo, Asker, Drammen og Lillestrøm · Svar innen 24 timer · Bilder innen 1–3 dager» (startpunktet for leveringsfristen venter på Q-2) |
 | Ærlig om å være ny (Om oss eller Forside) | «Dimmen Dronefoto er nytt. Se bildene, og les om Andreas.» (forslag, Andreas godkjenner) |
 | Kreditering | «Foto: Dimmen Dronefoto» |
 | Ingen JavaScript | «Bestilling krever JavaScript. Ring eller send e-post til Andreas.» (med lenker) |
@@ -99,17 +98,16 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | **Send-knapp** (`button-send`) | Bestillingsvisningen | Sender skjemaet. Under sending «Sender …», deaktivert mot dobbeltsending. Ved suksess byttes den ut med **bekreftelsen** på samme sted (FR-10). Ved feil beholdes alt innhold, knappen blir aktiv igjen og en melding vises over den. |
 | **Bekreftelse** (`confirmation`) | Bestillingsvisningen | «Bestilling sendt kl. HH:MM» med hake. Vises bare etter at sendingen har lyktet. Klokkeslettet er sendetidspunkt i 24-timersformat med kolon, satt av nettleseren (ikke `toLocaleTimeString`, som kan gi punktum). Blir stående til kunden forlater siden; den går ikke tilbake til «Bestill foto» etter noen sekunder, slik prototypen demonstrerer. Feltene låses. [ASSUMPTION: en tekstlenke «Ny bestilling» låser opp og tømmer skjemaet.] |
 | **Tjenesterad** (`service-row`) | Tjenester | Hele raden er en lenke til `/bestill?service=…` (FR-6). Pris og mva-merking hentes fra Innholdsfilen (FR-4, FR-29). Ingen pris ved rader uten avklart mva (Q-1). Tjeneste uten Galleri-bilde viser rad uten miniatyr. |
-| **Valgt tjeneste** | Bestillingsvisningen | «Valgt tjeneste: Video» som tekst, med knappen «Bytt tjeneste». Den åpner tre alternativer (radioknapper) på stedet, så kunden kan bytte uten å gå tilbake (FR-6, FR-8). Valget oppdaterer teksten og `?service=` uten ny innlasting. Prototypen sender kunden tilbake til Tjenester; PRD overstyrer. |
+| **Valgt tjeneste** | Bestillingsvisningen | «Valgt tjeneste: Video» som tekst, med knappen «Bytt tjeneste». Den åpner fire alternativer (radioknapper) på stedet, så kunden kan bytte uten å gå tilbake (FR-6, FR-8). Valget oppdaterer teksten og `?service=` uten ny innlasting. Prototypen sender kunden tilbake til Tjenester; PRD overstyrer. |
 | **Skjemafelt** (`field`) | Bestillingsskjema, kontaktskjema | Synlig etikett over feltet (FR-8, NFR-3). Bestilling: adresse (`autocomplete="off"`, siden det er eiendommens adresse), ønsket dato (datovelger med `min` = i dag), navn, e-post (`type=email`), telefon (`type=tel`). [ASSUMPTION: navn, e-post og telefon får `autocomplete` slik at telefonen kan fylle ut (UJ-1, i bilen). Prototypen slår autofyll av.] Validering ved sending (FR-9): første ugyldige felt får fokus, og feilmelding står ved hvert ugyldig felt. Ved retting fjernes meldingen på feltet når verdien er gyldig. Skjult honeypot-felt (FR-14) er utenfor tabulatorrekkefølgen og skjult for skjermleser. |
 | **Kontaktskjema** (`footer` + `field-on-night`) | Bunnseksjon, alle sider | Navn, e-post og melding (FR-22, Q-14). Sendingsmønster som bestillingsskjemaet (sender, sendt, feilet), men «Melding sendt kl. HH:MM» står i teksten under knappen, ikke i en gylden flate (FR-13). Lenke til personvernerklæring ved skjemaet (FR-24). |
-| **FAQ-element** (`faq-item`) | Bunnseksjon | `<details>`: Enter/mellomrom åpner og lukker. Flere kan stå åpne. Minst fire spørsmål (FR-23). Fungerer uten JavaScript. |
+| **FAQ-element** (`faq-item`) | Bunnseksjon | `<details>`: Enter/mellomrom åpner og lukker. Flere kan stå åpne. Minst fire spørsmål (FR-23). Svaret om dårlig vær: «Da flytter vi oppdraget til første egnede dag.» (omskrives etter pronomenvalget under). Betalingsmåte omtales ikke. Fungerer uten JavaScript. |
 | **Navigasjon** | Alle sider | Skrivebord: åpen liste. Mobil: menyknapp (`aria-expanded`) som åpner et panel som skyver innholdet ned. Esc eller nytt trykk lukker panelet og setter fokus tilbake på knappen. Gjeldende side har `aria-current="page"` og understrek. |
 | **Tillitslinje** (`trust-line`) | Forside under hovedbildet | Ren tekst, ingen lenker. Innholdet er bare løfter Andreas kan holde (FR-3). |
 | **Galleri-rutenett og -bilde** (`gallery-grid`, `gallery-tile`) | Galleri, delvis Forside | Trykk på bildet åpner lightbox, aldri bestilling (FR-17). Under bildet: beskrivelse, tjenestenavn som lenke til Tjenester (FR-16), kreditering. Ingen pris. Bildene lastes sent (`loading="lazy"`), unntatt hovedbildet på Forside (NFR-1). Ingen filter i v1 [ASSUMPTION: åtte bilder trenger ikke filter; tjenestenavnet fungerer som kategori]. |
 | **Lightbox** (`lightbox`) | Galleri | Åpnes fra bildet. Lukkes med Esc, med «Lukk»-knappen og med trykk på mørk bakgrunn (FR-15). Fokus flyttes til «Lukk» ved åpning og tilbake til bildet som åpnet den. Viser bilde og kreditering. [ASSUMPTION: ingen forrige/neste-piler i v1; kunden lukker og velger et nytt bilde.] |
 | **Kreditering** (`credit`) | Galleri-bilder og lightbox | Ren tekst «Foto: Dimmen Dronefoto» (FR-28). [ASSUMPTION: bare på Galleri og i lightbox, ikke på Forside og Tjenester, der bildene er illustrasjon.] |
-| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle tre tjenester, så lenge Innholdsfilen ikke skiller dem.] Teksten på bruksrett og pris venter på Q-1 og Q-3. |
-| **Steg** (`step`) | Prosess, Forside | Tre steg i fast rekkefølge (FR-19). [ASSUMPTION: Forside viser samme tre steg i kortform som prototypen, bare hvis Prosess bygges; ellers utelates de fra Forside.] |
+| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle tre tjenester, så lenge Innholdsfilen ikke skiller dem.] Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Prisvisningen venter på Q-1. |
 | **Profilkort** | Om oss | Bilde (hvis det finnes), navn, kort presentasjon og liste over sertifikater og erfaring (FR-20). |
 
 ## State Patterns
@@ -119,7 +117,7 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | Skjema tomt | Bestilling, kontakt | Etiketter og plassholder-eksempler synlige. Send-knappen er aktiv (ikke deaktivert), så kunden ser feilmeldingene i stedet for en stum knapp. |
 | Valideringsfeil | Bestilling, kontakt | Ingen sending. Feilmelding ved hvert ugyldig felt (FR-9), 2 px ink-kant, fokus på første felt. Ikke bare farge (NFR-3). Det som er skrevet står igjen. |
 | Sender | Bestilling, kontakt | Send-knappen viser «Sender …» og er deaktivert. Feltene kan ikke endres. |
-| Sendt | Bestilling | Send-knappen blir «Bestilling sendt kl. HH:MM» på samme sted (FR-10). Teksten under: «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» Lenke til Prosess hvis siden finnes [ASSUMPTION]. Fokus og `role="status"` på bekreftelsen. |
+| Sendt | Bestilling | Send-knappen blir «Bestilling sendt kl. HH:MM» på samme sted (FR-10). Teksten under: «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.» [ASSUMPTION: teksten kan også si «Du får svar innen 24 timer.»] Fokus og `role="status"` på bekreftelsen. |
 | Sending feilet | Bestilling, kontakt | Feilmelding (`role="alert"`) over send-knappen, innhold beholdt, ingen «sendt» (FR-10, UJ-1 kant). Knappen er aktiv for nytt forsøk. Telefon og e-post til Andreas som reserve. |
 | Galleri med få bilder | Galleri, Forside | Rutenettet bruker `auto-fill`, så ett eller to bilder blir ikke strukket. Ingen tomme plassholdere og ingen «flere bilder kommer». Forside viser minst tre (FR-2); under tre bilder er Forside ikke klar for lansering. |
 | Tjeneste uten bilde | Forside, Tjenester | Kort viser en blå flate med spill-av-sirkel (Video); tjenesterad utelater miniatyr. |
@@ -181,7 +179,7 @@ Feilvei: mister dekning ved sending. Meldingen «Bestillingen ble ikke sendt …
 
 1. Ola kommer fra Google til Forside og leser forklaringen. Siden viser ingen pris her (FR-2).
 2. Han åpner Tjenester i menyen.
-3. **Klimaks:** tre tjenester med pris og mva-merking og, rett under, hva som er inkludert, leveringstid, bruksrett, dekningsområde og trygghet. Han trenger ikke spørre (FR-4, FR-5).
+3. **Klimaks:** fire tjenester med pris og mva-merking og, rett under, hva som er inkludert, leveringstid, bruksrett, dekningsområde og trygghet. Han trenger ikke spørre (FR-4, FR-5).
 4. Han trykker raden Boligfoto, og bestillingsvisningen åpnes med tjenesten valgt. Eller: han scroller til bunnseksjonen, leser FAQ og sender et spørsmål. Skjemaet svarer «Melding sendt kl. HH:MM» (FR-22, FR-23). Eller: han går til Kontakt og ringer (FR-21).
 
 Feilvei (utenfor dekning): adressen hans er i en kommune som ikke står i listen. Dekningsområdet står i tillitslinjen, i faktalisten og under adressefeltet. Han ser det før han bestiller og forlater siden uten å sende en bestilling som ikke kan tas (SM-C1).
@@ -213,7 +211,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 
 **Lånt fra oslodroneogfoto.no, tilpasset**
 
-- **Tillitslinje under hovedbildet.** Hos dem: svartid og «Uforpliktende». Hos Dimmen: bare det Andreas kan love (dekning og leveringstid), ingen stjerner, ingen «uforpliktende».
+- **Tillitslinje under hovedbildet.** Hos dem: svartid og «Uforpliktende». Hos Dimmen: bare det Andreas kan love (dekning, svartid og leveringstid), ingen stjerner, ingen «uforpliktende».
 - **Pris med og uten mva.** Hos dem totalpris først og eks. mva. under. Hos Dimmen samme tanke, men den avhenger av Q-1; privatpersoner ser pris inkl. mva (FR-4).
 - **Bestilling med tjenesten forhåndsvalgt.** Hos dem `?service=`. Samme mekanisme hos Dimmen, og kunden kan bytte tjeneste på stedet.
 - **Portefølje delt etter tjeneste, med kategori under bildet.** Hos Dimmen er tjenestenavnet en lenke til Tjenester.
@@ -224,7 +222,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 - Tillit bygges på Andreas på Om oss, med sertifikater og erfaring, ikke på kundelogoer og omtaler (de finnes ikke).
 - Egen Tjenester-side i stedet for priser som ankerseksjon på en lang forside.
 - Fem definerte felt i stedet for ett fritekstfelt.
-- Tre tjenester i stedet for seks.
+- Fire tjenester i stedet for seks.
 - Eget uttrykk i stedet for deres «Hele historien. Fra bakken og opp.»: solnedgangen, navnet og den gylne knappen.
 
 **Ikke for proft.** Andreas er amatør, og favorittsiden hans er «litt for proff» (NFR-8). Dimmen holder seg enklere og varmere:
@@ -233,7 +231,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 |---|---|
 | Mørkeblå palett med blågrønn aksent, Georgia og Inter | Off-white og dus blå, én systemfont, ett gull |
 | Korn, drivende hero, marquee, scroll-reveal, uskarphet | Én rolig overgang, utenom det ingen effekter |
-| Seks tjenester, ankerseksjoner, mange etiketter | Tre tjenester, få seksjoner, få knapper |
+| Seks tjenester, ankerseksjoner, mange etiketter | Fire tjenester, få seksjoner, få knapper |
 | Kundelogoer, selvrapportert «Google 5,0» uten antall | Ingen omtaler, Andreas som navngitt person |
 | Fritekstskjema | Fem felt, én tydelig knapp |
 
@@ -255,7 +253,7 @@ Mobil først, enkelt oppsett. Prototypen er tegnet på 390 px. Bredder og oppset
 |---|---|
 | 360 px (minste, NFR-2) | Én kolonne. Menyknapp. Sticky bestillingsknapp i full bredde. Galleri i én kolonne. Ingen innhold skjult under knappen. |
 | under 420 px | Tjenesterad uten miniatyr. |
-| fra 640 px | Åpen meny, to kolonner i hero og bunnseksjon, tre kolonner for kort og steg, bestillingsknappen forankres til høyre (minst 240 px). Galleri flere kolonner (`auto-fill`, 250 px). |
+| fra 640 px | Åpen meny, to kolonner i hero og bunnseksjon, to kolonner for tjenestekort [ASSUMPTION: fire kort i 2 × 2; fire i bredden på skrivebord vurderes visuelt], bestillingsknappen forankres til høyre (minst 240 px). Galleri flere kolonner (`auto-fill`, 250 px). |
 | skrivebord (høyst 1200 px innhold) | Samme oppsett, mer luft. Bestillingsskjemaet er høyst 520 px bredt. |
 
 Nettlesere: gjeldende Chrome, Safari, Firefox, Edge og Opera (NFR-2). Bevegelse og scroll-drevet effekt har reserve (`@supports`, addendum §2). Ingen plattformspesifikke mønstre (ikke app, ikke PWA).
@@ -267,7 +265,6 @@ Nettlesere: gjeldende Chrome, Safari, Firefox, Edge og Opera (NFR-2). Bevegelse 
 4. **Pris og mva-visning.** Radens utseende er klart, men ordlyd og om pris vises med og uten mva venter på Q-1. Ingen pris publiseres før svaret.
 5. **Feilfarge.** Siden har ingen; feil vises med tykk kant og tekst. Godkjennes sammen med paletten (Q-16).
 6. **Logo: dronesymbol eller sol.** Andreas velger (Q-16).
-7. **Svartid.** Bekreftelsen og tillitslinjen lover ingen svartid før Q-17.
-8. **Tidsjekk mot spam og autofyll.** En tidsjekk i JavaScript (addendum §2) må tåle at telefonen fyller hele skjemaet på noen sekunder, ellers avvises ekte bestillinger (UJ-1). Arkitekturen må velge terskel.
-9. **Innhold uten JavaScript.** Om Innholdsfilen leses med JavaScript eller bygges til HTML ved deploy (addendum §2) avgjør om siden er lesbar uten JavaScript, slik state-tabellen krever.
-10. **Lightbox-innhold.** Kreditering i lightbox og eventuelle forrige/neste-piler er ikke avgjort.
+7. **Tidsjekk mot spam og autofyll.** En tidsjekk i JavaScript (addendum §2) må tåle at telefonen fyller hele skjemaet på noen sekunder, ellers avvises ekte bestillinger (UJ-1). Arkitekturen må velge terskel.
+8. **Innhold uten JavaScript.** Om Innholdsfilen leses med JavaScript eller bygges til HTML ved deploy (addendum §2) avgjør om siden er lesbar uten JavaScript, slik state-tabellen krever.
+9. **Lightbox-innhold.** Kreditering i lightbox og eventuelle forrige/neste-piler er ikke avgjort.

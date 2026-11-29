@@ -2,7 +2,7 @@
 title: "DESIGN: Dimmen Dronefoto"
 status: draft
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-29
 name: Dimmen Dronefoto
 description: Rolig, lys og varm nettside for et lite dronefotofirma. Svart og grått på lyse flater, én gylden knapp, og en myk overgang fra lys topp til mørk bunn.
 sources:
@@ -221,9 +221,6 @@ components:
   info-card:
     backgroundColor: '{colors.background}'
     rounded: '{rounded.lg}'
-  step:
-    textColor: '{colors.ink}'
-    size: 38px
 ---
 
 ## Brand & Style
@@ -278,7 +275,7 @@ Feil markeres uten egen feilfarge: [ASSUMPTION: det finnes ingen rød i paletten
 | Hovedoverskrift | `{typography.display}` 32 px, `{typography.display-desktop}` 44 px fra 640 px | Forside-tittel, én per side |
 | Seksjonsoverskrift | `{typography.heading}` 24 px | «Hva vi tar bilder av», sidetitler |
 | Overskrift liten | `{typography.heading-small}` 20 px | «Kontakt» og «Ofte stilte spørsmål» i bunnseksjonen |
-| Tittel | `{typography.title}` 18 px | tjenestenavn, kort- og stegtitler, pris i tjenesterad |
+| Tittel | `{typography.title}` 18 px | tjenestenavn, korttitler, pris i tjenesterad |
 | Brødtekst | `{typography.body}` 16 px | all løpende tekst, felt, meny |
 | Brødtekst liten | `{typography.body-small}` 15 px | beskrivelser under titler, FAQ-svar |
 | Etikett | `{typography.label}` 14 px | feltetiketter, hjelpetekst, trekkspillrad, tillitslinje |
@@ -298,7 +295,7 @@ Avstandsskalaen (4, 8, 12, 16, 20, 24, 32, 48) er en avrunding av verdiene i pro
 - Sticky bestillingsknapp: `{spacing.sticky-inset}` (16 px) fra bunn og kant på mobil, 28 px fra høyre og 22 px fra bunn på skrivebord, minst 240 px bred.
 - Siste innhold har `{spacing.footer-clearance}` (112 px) luft under seg i bunnseksjonen, så den ligger over den hvilende bestillingsknappen. Skrivebord har 120 px.
 - Bildeformater er fast, så siden ikke hopper (CLS ≤ 0,1, NFR-1): Forside-hovedbilde 4:3 på mobil, bildebånd 1:1 (16:9 på skrivebord), kort 16:9, Galleri-bilde 16:10, miniatyr i tjenesterad 56 × 56 px.
-- Overgang til bredere oppsett ved 640 px: Forside-hero går fra stablet til to kolonner (tekst og bilde 1 : 1,3), bildebånd 3 kolonner, tjenestekort og steg går fra 1 til 3 kolonner, bunnseksjonen fra 1 til 2 kolonner, menyen fra menyknapp til åpen liste. [ASSUMPTION: prototypen styrer dette med container-bredde 640 px; på ekte side brukes viewport-bredde 640 px.] Miniatyrer i tjenesterad skjules under 420 px.
+- Overgang til bredere oppsett ved 640 px: Forside-hero går fra stablet til to kolonner (tekst og bilde 1 : 1,3), bildebånd 3 kolonner, tjenestekort går fra 1 til 2 kolonner [ASSUMPTION: fire tjenester i 2 × 2; fire i bredden på skrivebord vurderes visuelt], bunnseksjonen fra 1 til 2 kolonner, menyen fra menyknapp til åpen liste. [ASSUMPTION: prototypen styrer dette med container-bredde 640 px; på ekte side brukes viewport-bredde 640 px.] Miniatyrer i tjenesterad skjules under 420 px.
 - Galleri-rutenett: `repeat(auto-fill, minmax(250px, 1fr))` med 18 px mellomrom. Det er `auto-fill`, ikke `auto-fit`, så ett eller to bilder ikke blir strukket til full bredde.
 
 ## Elevation & Depth
@@ -374,7 +371,6 @@ Bredde 168 px på mobil og 200 px på skrivebord i headeren, aldri smalere enn 1
 
 **Tjenestekort (`info-card`).** På dus blå flate: `{colors.background}` kort, `{rounded.lg}`, bilde 16:9 øverst, tittel (`{typography.title}`) og beskrivelse (`{typography.body-small}`, grå) under. Har tjenesten ikke bilde, vises en `{colors.sky}`–`{colors.blue}`-flate med en spill-av-sirkel (slik prototypen gjør for Video).
 
-**Steg (`step`).** Sirkel 38 px med 1,5 px ink-kant og tallet i 600, tittel (`{typography.title}`) og tekst (`{typography.body-small}`, grå) til høyre.
 
 **Faktaliste og profilkort (Tjenester og Om oss).** [ASSUMPTION: prototypen viser ikke disse flatene. De bruker samme språk som tjenesterad: hvit flate, 1 px `{colors.line}`-kant, `{rounded.xl}`, etikett i 14 px grå og tekst i 16 px ink; profilbildet har `{rounded.lg}`.]
 
