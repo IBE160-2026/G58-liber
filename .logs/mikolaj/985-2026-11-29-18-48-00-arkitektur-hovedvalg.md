@@ -19,8 +19,10 @@ Jeg ville lage arkitekturen for nettsiden med `bmad-architecture`, veiledet. Sen
 - `README.md` er skrevet om, så Dimmen Dronefoto vises først, med lenker til planleggingsdokumentene og en kort forklaring av prosjektbyttet. Lenkene er kontrollert lokalt. Committet som `a27324f`, og promptregelen i `CLAUDE.md` som `9312d2b`.
 - Valgte A: `arkiv/` (33 filer) er fjernet fra `main` (`8a6a4d9`). Taggen `arkiv-aura` peker på `9312d2b`, der filene fortsatt ligger. README er oppdatert.
 - Pushet `main` og taggen til GitHub (`4021afa..8a6a4d9`). Kontrollert etterpå: lokal og ekstern gren var like, og ingen filer i `arkiv/` på `main`. Før push ble nye linjer søkt etter kontaktopplysninger, lokale stier, nøkler og enkelte private opplysninger, uten treff. Søket dekker ikke hele historikken.
-- AURA-punktene i `issues.md` er **ikke** merket ennå. En samlekommando med slik merking, notater, commit og push av loggen ble stoppet av tillatelseskontrollen i Claude Code, og ingenting i den ble kjørt.
+- AURA-punktene i `issues.md` ble først ikke merket. En samlekommando med slik merking, notater, commit og push av loggen ble stoppet av tillatelseskontrollen i Claude Code, og ingenting i den ble kjørt. Jeg ba deretter uttrykkelig om merking og push, og 41 AURA-punkter er merket som ikke aktuelle.
 - Undersøkt database på nett (søkeutdrag, sidene er ikke åpnet) og versjoner i npm. **Anbefalt, ikke vedtatt:** PostgreSQL hos Neon (Frankfurt), PGlite lokalt og i tester, Drizzle mellom koden og databasen. Frarådet: SQLite (lagres ikke varig i Vercel Functions) og Supabase gratis (prosjekter settes på pause ved lav aktivitet over sju dager).
+- **Vedtatt:** PostgreSQL hos Supabase, med PGlite lokalt og i tester og Drizzle mellom koden og databasen. Claude hadde anbefalt Neon. Jeg valgte Supabase; egen begrunnelse er ikke oppgitt ennå.
+- Funn om Supabase (søkeutdrag): gratisprosjekter pauses ved for lite databaseaktivitet over sju dager, og bare betalt plan hindrer det sikkert. Nye tabeller åpnes ikke lenger automatisk i Data API. Drizzle mot transaksjonspooleren (port 6543) krever `prepare: false`. Databehandleravtale tilbys; vilkår på gratisplanen er ikke bekreftet.
 
 ### Prompter og styring
 Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
@@ -34,13 +36,15 @@ Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
 | 18:45 | «2, jeg har levert proposal om Dimmen Dronefoto, ja lagre prompter» | **Godtok** database og e-post uten adminside (ingen egen begrunnelse oppgitt ennå), og at prompter lagres. |
 | etter 18:48 | «1. Hvis proposal er det samme som product brief så er den lagret som en product brief på github / 2. Jeg har ikke fått tilbakemelding på dimmen dronefoto fordi jeg skulle i utgangspunkt jobbe med AURA Skin begg er på github, læreren skal ikke gå gjennom det nå tror jeg / Vet ikke hva jeg skal svare på spøresmålet om database, men en viktig ting er å skjulle gamle prosjektet altså aura skin klinikk slik at dimmen foto skal være synlig og lett tilgjengelig» | **Ny prioritet fra meg:** Dimmen skal være synlig og det gamle prosjektet skjules. README er skrevet om. Fjerning av `arkiv/` ble lagt fram som to valg. Claude påpekte at sensorveiledningen nevner både proposal og eventuell product brief, så det bør avklares med faglærer. |
 | senere | «A, commit og push, etterpå forklar meg mer om database og hva som er lurest å gjøre» | **Valgte** å fjerne `arkiv/` fra `main`, i tråd med anbefalingen, og ba om forklaring før databasevalget. |
+| senere | «merk AURA-punktene og push, jeg godtar anbefalingen om database men tror vi skal gå for supabase» | **Godkjente uttrykkelig** merking og push etter stoppen. **Godtok** databaseoppsettet, men **valgte Supabase** i stedet for Neon. Claude forklarte ulempen med pause. |
 
 ### Åpne punkter
-- Fullføre arkitekturen: database, hosting (Q-7), e-posttjeneste (Q-10), spamvern, innholdsfilen, testing, og om kontaktmeldinger også skal lagres. Bestemme hvor lenge opplysninger lagres og hvem som har tilgang.
+- Fullføre arkitekturen: hosting (Q-7), e-posttjeneste (Q-10), spamvern, innholdsfilen, testing, og om kontaktmeldinger også skal lagres. Bestemme hvor lenge opplysninger lagres og hvem som har tilgang.
 - Finne den leverte proposalen og bekrefte om den er godkjent. Briefen i repoet har `status: draft` og sier HTML, CSS og JavaScript og fem sider med Prosess. Avvik må beskrives og begrunnes.
 - Si fra til faglærer om prosjektbyttet, og spørre om product briefen for Dimmen gjelder som proposal og må godkjennes.
-- Merke AURA-punktene i `issues.md` som ikke aktuelle.
-- Før Neon tas i bruk: kontrollere vilkår for kommersiell bruk og databehandleravtale.
+- Bestemme før lansering hvordan Supabase-pausen håndteres (gratisprosjekter pauses ved lav aktivitet over sju dager): betalt plan, manuell oppfølging eller annet som er kontrollert.
+- Før ekte kundedata lagres i Supabase: kontrollere vilkår for kommersiell bruk og om databehandleravtalen gjelder gratisplanen, og velge EU-region.
+- Skrive min egen begrunnelse for valget av Supabase.
 - Avklare hva kunden skal se når bestillingen er lagret, men e-posten feiler (FR-10 krever vellykket sending), og hvem som følger med på slike feil.
 - Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk»).
 - Lage begrunnelsesdokumentet for sensor, med mine egne forklaringer.
