@@ -457,7 +457,7 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - **Q-6 Dekning:** Reisetillegg, og hvordan adresser utenfor dekning eller i luftromsrestriksjon håndteres. (Standard: ingen reisetillegg, og luftromsforbehold som i FR-5.)
 - **Q-12 Vilkår** *(delvis besvart 2026-11-29: ved dårlig vær flyttes oppdraget til første egnede dag; betaling nevnes ikke på siden):* Hva skjer når kunden avbestiller eller vil flytte datoen? (Standard: ingen avbestillingsregel eller gebyrer nevnt.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
-- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). To bilder av ham ute med utstyret er mottatt 2026-11-29. Mangler: valg av bilde (og eventuelt et bilde der ansiktet vises tydelig, som Andreas har tilbudt), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
+- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). To bilder av ham ute med utstyret er mottatt 2026-11-29, og ML har valgt dronebildet som profilbilde (Andreas overlot valget til ML). Andreas har også tilbudt et bilde der ansiktet vises tydelig. Mangler: forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
 - **Q-16 Godkjenning:** Andreas må godkjenne farger og logo (dronesymbol eller sol), og layout bør sjekkes visuelt mot konkurrentene. (Standard: forslaget i addendum.)
 
 ### Kan vente til etter lansering (C)
