@@ -107,10 +107,12 @@
 - [x] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Teste at de to send-knappene ikke kan vises samtidig på `/bestill` (løst 2026-11-29: ikke lenger aktuelt, bare bestillingens send-knapp er gul)
 - [ ] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Ta med middels og lave reviewfunn som akseptansekriterier i arkitektur og oppgaver
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Fullføre arkitekturen: database, hosting (Q-7), e-posttjeneste (Q-10), spamvern, innholdsfil, testing, lagring av kontaktmeldinger, lagringstid og tilgang
-- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Finne den leverte proposalen, bekrefte om den er godkjent, og beskrive og begrunne avvik (teknologi, database, Prosess-siden)
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Finne den leverte proposalen, bekrefte om den er godkjent, og beskrive og begrunne avvik (teknologi, database, Prosess-siden) (delvis 2026-11-29: product briefen for Dimmen ligger på GitHub; ingen tilbakemelding mottatt, og det er ikke bekreftet at den gjelder som proposal)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk») etter arkitekturvalgene
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lage begrunnelsesdokumentet for sensor, med MLs egne forklaringer
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Avgjøre om vi bruker en gren og PR per oppgave under byggingen
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Si fra til faglærer om prosjektbyttet, og spørre om product briefen for Dimmen gjelder som proposal og må godkjennes
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Velge om `arkiv/` skal fjernes fra `main`, og pushe når README er godkjent

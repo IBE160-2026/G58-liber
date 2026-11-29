@@ -16,6 +16,7 @@ Jeg ville lage arkitekturen for nettsiden med `bmad-architecture`, veiledet. Sen
 - Sensorveiledningen for del 1 er lest (PDF-en er ikke lagt i repoet). Prosess og KI-styring teller 30 %, funksjonalitet 20 %, testing 15 %, og design, kode og README 10 % hver, ryddig repo 5 %. Appen må kunne installeres og kjøres etter README på en ren maskin.
 - Repoet er sammenlignet med veiledningen: ingen app, apptester eller kjøreoppskrift ennå. Jeg fant ingen grener utover `main` og ingen pull requests. Ingen sporede filnavn tyder på hemmeligheter, men innhold og historikk er ikke skannet.
 - Lagt til regel i `CLAUDE.md` om å lagre prompter og styring (ikke committet).
+- `README.md` er skrevet om, så Dimmen Dronefoto vises først, med lenker til planleggingsdokumentene og en kort forklaring av prosjektbyttet. Lenkene er kontrollert lokalt. Ikke committet eller pushet. `arkiv/` er ikke endret.
 
 ### Prompter og styring
 Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
@@ -27,10 +28,13 @@ Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
 | 18:36 | «ls oss bruke next.js, jeg har lite erfaring med programmering og vil lære så mye som mulig, til sammen vil jeg ha et rammeverk som lager prosjektet trygt og mot mål ogf som oppnår alle nødvendige kriterier» | **Avviste** anbefalingen om Astro (enklere og mer gjenbruk av skissene) og valgte Next.js. Claude presiserte at et rammeverk alene ikke gjør prosjektet trygt eller oppfyller kravene. |
 | 18:40 | «[lokal sti til sensorveiledningen for del 1]» | Jeg ga Claude vurderingskriteriene før flere valg ble tatt. Det førte til kravet om at appen må kunne kjøres uten våre kontoer og nøkler, og til forslag om en gren og PR per oppgave (ikke avgjort). |
 | 18:45 | «2, jeg har levert proposal om Dimmen Dronefoto, ja lagre prompter» | **Godtok** database og e-post uten adminside (ingen egen begrunnelse oppgitt ennå), og at prompter lagres. |
+| etter 18:48 | «1. Hvis proposal er det samme som product brief så er den lagret som en product brief på github / 2. Jeg har ikke fått tilbakemelding på dimmen dronefoto fordi jeg skulle i utgangspunkt jobbe med AURA Skin begg er på github, læreren skal ikke gå gjennom det nå tror jeg / Vet ikke hva jeg skal svare på spøresmålet om database, men en viktig ting er å skjulle gamle prosjektet altså aura skin klinikk slik at dimmen foto skal være synlig og lett tilgjengelig» | **Ny prioritet fra meg:** Dimmen skal være synlig og det gamle prosjektet skjules. README er skrevet om. Fjerning av `arkiv/` venter på mitt valg. Claude påpekte at sensorveiledningen nevner både proposal og eventuell product brief, så det bør avklares med faglærer. |
 
 ### Åpne punkter
 - Fullføre arkitekturen: database, hosting (Q-7), e-posttjeneste (Q-10), spamvern, innholdsfilen, testing, og om kontaktmeldinger også skal lagres. Bestemme hvor lenge opplysninger lagres og hvem som har tilgang.
 - Finne den leverte proposalen og bekrefte om den er godkjent. Briefen i repoet har `status: draft` og sier HTML, CSS og JavaScript og fem sider med Prosess. Avvik må beskrives og begrunnes.
+- Si fra til faglærer om prosjektbyttet, og spørre om product briefen for Dimmen gjelder som proposal og må godkjennes.
+- Velge om `arkiv/` skal fjernes fra `main`, og pushe når README er godkjent.
 - Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk»).
 - Lage begrunnelsesdokumentet for sensor, med mine egne forklaringer.
 - README må få kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt.
