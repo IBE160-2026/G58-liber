@@ -115,4 +115,7 @@
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Si fra til faglærer om prosjektbyttet, og spørre om product briefen for Dimmen gjelder som proposal og må godkjennes
-- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Velge om `arkiv/` skal fjernes fra `main`, og pushe når README er godkjent
+- [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Velge om `arkiv/` skal fjernes fra `main`, og pushe når README er godkjent (løst 2026-11-29: `arkiv/` fjernet og pushet)
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Merke AURA-punktene i `issues.md` som ikke aktuelle (prosjektet er byttet; materialet finnes under taggen `arkiv-aura`)
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Før Neon tas i bruk: kontrollere vilkår for kommersiell bruk og databehandleravtale
+- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Avklare hva kunden skal se når bestillingen er lagret, men e-posten feiler (FR-10), og hvem som følger med på slike feil
