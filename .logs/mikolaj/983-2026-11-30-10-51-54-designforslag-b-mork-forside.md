@@ -28,6 +28,10 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **Interaktiv drone:** propellene spinner ved hover eller fokus på logoen og kort ved innlasting, droneikon foran valgt fane, og dronen flyr av gårde når bestillingen eller meldingen sendes. Slås av ved «reduser bevegelse».
 - **Testet** i headless Edge: åtte sider på 1440 og 390 px (ingen brutte bilder, vannrett rulling eller skriptfeil), klikk fra flis til tjenesteside, forhåndsvalg, feilmeldinger, dato tilbake i tid, bekreftelse, drone og mobilmeny (31 av 31 kontroller). Etterpå ble droneikonet gjort tydeligere og lagt i mobilmenyen; det er ikke testet på nytt. Opera, ekte telefon, tastaturbruk utover Esc og «reduser bevegelse» er ikke testet.
 - Galleri har ikke fått egen side i forslag B.
+- **Endret etter ny tilbakemelding:** propellene spinner bare når logoen trykkes, ikke ved hover eller innlasting. Går logoen til forsiden, vises spinnet først (0,9 s). Droneikonet ved valgt fane er beholdt.
+- **På prøve:** overgang til Kontakt, der skjermen toner over og en drone flyr til siden. Den legger inn omtrent 0,9 s ventetid før sidebytte og en kort innflyging etterpå. Effekten er ikke knyttet til faktisk lastetid. Slås av ved «reduser bevegelse».
+- **Ny fil:** `forslag-b-kontakt.html` med kort for telefon, e-post og bestilling over bunnseksjonen. Kontakt i menyen går dit. Opplysningene leses fra den lokale fila.
+- **Testet** i headless Edge: 51 av 51 kontroller, blant annet logo, overgang på 1440 og 390 px, «Tilbake» og «reduser bevegelse». E-postadressen brøt over to linjer; etter retting står den på én linje ved 1440, 1000, 900, 390 og 360 px. Opera og ekte telefon er ikke testet.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -38,9 +42,11 @@ Ordrett fra samtalen. Prompten var på polsk.
 | «napisze po polsu ale odpowiedz po norwesku tak bedzie latwiej, https://oslodroneogfoto.no mozemy zrobic nowy designforslag ale zatrzymac stary tez, chce sie inspirwac ta strona internetowa ale zatzymac nasze tjenester. Zmienmy kolor na ciemniejszy matowa czern/szaro troche ciemniejsze nasz obecny wydaje sie byc cliche» | **Bestemte** retningen: nytt forslag ved siden av det gamle, referansesiden som inspirasjon, våre tjenester og mørkere matte farger. Se neste rad. |
 | «Ja!!!!, kan ha slikk på alle tjenestene og bytt bestil foto med ta kontakt og skriv adreas sitt telefonnr, lurer også på om du kan bytte farge til grått/lyse svart» | **Godtok** retningen i forslag B. **Endret:** knappen, fargen og tjenestene. |
 | «Okey da tror jeg vi heller beholder bestill foto/tjeneste, jeg vil fortsatt at dronen skal være interaktiv på siden Jeg lurer på om vi skal ha alt på forsiden og itilleg faner altså du trkker på tjenesten så åpnes det en side Om oss må være i samme stillen» | **Omgjorde** knappen til bestilling. **Krevde** interaktiv drone og Om oss i samme stil. Spurte om oppbygningen. |
+| «[sitat av Claudes spørsmål om dronen] tenker at den kan bare spinne når du trykker på logo ellers skal drone være med på den valgte tjenesten altså helt øverst som vi har det nå En kul ting vi kan teste er en switch option altså fade når du trykker på kontakt så er det en drone som fader og flyr deg til en ny side emens den laster hvis du skjønner» | **Endret** når dronen spinner. **Beholdt** droneikonet øverst. **Ba om** å prøve en overgang til Kontakt. |
 
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
 - Lage Galleri i forslag B.
+- Vurdere overgangen til Kontakt etter prøven. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
 - Bekrefte forslag B som endelig retning.
 - Velges forslag B: oppdatere `DESIGN.md`, `EXPERIENCE.md` og PRD (blant annet FR-25 om gull og beskrivelsen av lys topp til mørk bunn, FR-26), tilpasse logoen og tegne de andre sidene.

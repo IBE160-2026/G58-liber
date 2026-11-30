@@ -133,3 +133,4 @@
 - [x] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Avklare om bestillingsskjemaet skal utgå, eller om bare knappen skal hete «Ta kontakt»; påvirker PRD (FR-8 til FR-13), UX og arkitektur (database) (løst 2026-11-30: bestillingen og «Bestill foto» beholdes)
 - [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Se på tjenestesidene i forslag B og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres
 - [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Lage Galleri i forslag B
+- [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Vurdere droneovergangen til Kontakt etter prøven; beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2)
