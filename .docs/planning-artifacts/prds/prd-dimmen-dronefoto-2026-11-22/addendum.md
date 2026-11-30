@@ -2,7 +2,7 @@
 title: "Addendum: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Addendum til PRD: Dimmen Dronefoto
@@ -14,6 +14,26 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 **Sjekk på nytt:** priser og tilbud innen 2027-02-21, design innen 2027-05-21, regelverk (Luftfartstilsynet, Avinor, Datatilsynet) før lansering.
 
 ## 1. Visuell identitet (forslag, ikke godkjent av Andreas)
+
+### Mørk retning, designforslag B (foreløpig valgt av ML 2026-11-30)
+
+Verdiene er hentet fra skissen `forslag-b.css`. Inspirasjonen er oslodroneogfoto.no, med egne tjenester og tekster. Mose er forvalgt; endelig tema velges senere.
+
+| Rolle | Grå | Mose | Fjord |
+|---|---|---|---|
+| Bakgrunn | `#242528` | `#2A3128` | `#22303A` |
+| Vekslende seksjon | `#2C2D31` | `#31392F` | `#293844` |
+| Flate | `#37383D` | `#3B4437` | `#334552` |
+| Dempet tekst | `#BDBCB8` | `#C3C8BB` | `#BFCAD1` |
+| Aksent på tekst | `#BDBCB8` | `#B4C490` | `#9CC0D2` |
+| Fyll på hovedknapp | `#F0EEEA` | `#8F9E74` | `#7FA3B5` |
+| Tekst på hovedknapp | `#1D1E21` | `#141414` | `#141414` |
+| Kant på skjemafelt | `#98989F` | `#9DA795` | `#94A7B4` |
+| Bunnseksjon | `#1D1E21` | `#222820` | `#1B2730` |
+
+Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skissen 2026-11-30 og besto. Symbolet er en drone sett ovenfra.
+
+### Lys retning (satt til side 2026-11-30, skissene er beholdt)
 
 **Palett**
 
@@ -39,13 +59,19 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 - Prototypen bruker systemfonten. Endelig logo bør tegnes om til kurver (outlines).
 - Krediteringen under bilder er teksten «Foto: Dimmen Dronefoto», grå, 12 px.
 
-**Tema.** Lysshowet er en rolig overgang fra lys topp (gyllen time, dus blå himmel) til mørk bunn. Metaforen fra brainstormingen: bestillingsknappen er «sola». Alt vender seg mot den, den følger med og «synker» mot bunnen. Navnet «Dimmen» spiller på «dimme». Lyden er rolig og luftig, men av som standard og spilles aldri automatisk. Gjennomføringen står i §2 under «Lysshow».
+**Tema i den lyse retningen.** Lysshowet er en rolig overgang fra lys topp (gyllen time, dus blå himmel) til mørk bunn. Metaforen fra brainstormingen: bestillingsknappen er «sola». Alt vender seg mot den, den følger med og «synker» mot bunnen. Navnet «Dimmen» spiller på «dimme». Lyden er rolig og luftig, men av som standard og spilles aldri automatisk.
 
 **Prototype.** `farger-og-logo-v2.html` viser palett, logo, forside (mobil og skrivebord), Tjenester, Bestilling og Galleri. Prototypen er et visuelt utkast, ikke en spesifikasjon for implementeringen.
 
-## 2. Teknisk retning (anbefalinger fra research, ikke vedtatt arkitektur)
+## 2. Teknisk retning
 
-**Plattform.** Ren statisk HTML, CSS og JavaScript uten rammeverk, vertsuavhengig.
+**Vedtatt av ML 2026-11-29:** ett fullstack-prosjekt med Next.js 16. Bestillinger lagres i en database og sendes på e-post, uten adminside. Dette erstatter anbefalingen om en ren statisk side. Begrunnelsen står i arkitekturnotatene (`architecture/architecture-dimmen-dronefoto-2026-11-29/.memlog.md`).
+
+**Foreløpig, ikke bekreftet:** PostgreSQL hos Supabase i produksjon, PGlite lokalt og i tester, og Drizzle. Det er heller ikke avgjort om siden må publiseres i prosjektperioden (Q-7).
+
+**Anbefalinger fra research** står under. De er ikke vedtatt arkitektur, og noen forutsetter en statisk side.
+
+**Plattform** (forkastet 2026-11-29). Ren statisk HTML, CSS og JavaScript uten rammeverk, vertsuavhengig.
 
 **Hosting.** Vercel Hobby er etter vilkårene (oppdatert 2026-10-19) kun for personlig eller ikke-kommersiell bruk. En side som markedsfører en betalt tjeneste regnes trolig som kommersiell.
 - Vercel Pro koster 20 USD per bruker per måned.
@@ -53,7 +79,7 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 - GitHub Pages forbyr «online business» på gratisnivå.
 - For selve skoleinnleveringen trengs ikke betalt hosting.
 
-**Skjema.** To alternativer: Formspree (gratis: 50 innsendinger per måned, beskrevet som «for testing and development»), eller en liten funksjon med Resend (3 000 e-poster per måned, 100 per dag) og eventuelt Turnstile som captcha (cookiebruk er ikke undersøkt, se Q-10 i PRD-en).
+**Skjema.** To alternativer fra researchen. Skjematjenesten uten egen server (Formspree) er ikke lenger aktuell som eneste løsning, fordi bestillingene skal lagres. E-posttjeneste er ikke valgt: Formspree (gratis: 50 innsendinger per måned, beskrevet som «for testing and development»), eller en liten funksjon med Resend (3 000 e-poster per måned, 100 per dag) og eventuelt Turnstile som captcha (cookiebruk er ikke undersøkt, se Q-10 i PRD-en).
 - EU/EØS-lagring og databehandleravtale er ikke belagt for noen av tjenestene.
 - Gjør avsender- og mottakeradresse konfigurerbare og enkle å bytte.
 - Spamvern: honeypot-felt og tidsjekk i JavaScript, ikke reCAPTCHA (setter cookies; Turnstile er uavklart, se over).
@@ -71,7 +97,10 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 **Lightbox og lysshow.**
 - Lightbox: native `<dialog>` med `showModal()`, uten bibliotek.
-- Lysshow: CSS scroll-driven animations (støtte ifølge én kilde, ubekreftet: Chrome og Edge 115, Firefox 159, Safari 26) med `@supports` og IntersectionObserver som reserve. Animer bare `transform` og `opacity`. Ved `prefers-reduced-motion` erstattes bevegelse med toning. GSAP bare ved behov.
+- Lysshow (utgått med FR-26): CSS scroll-driven animations (støtte ifølge én kilde, ubekreftet: Chrome og Edge 115, Firefox 159, Safari 26) med `@supports` og IntersectionObserver som reserve.
+- Bevegelse i skissen for forslag B (FR-32 til FR-35): husfilmen er ren CSS på fire stillbilder, 20 sekunder per runde, og animerer bare `transform` og `opacity`. Den stopper når den ikke synes. Scrolleeffektene bruker `requestAnimationFrame` og IntersectionObserver.
+- Droneovergangen i skissen må bygges på nytt i rammeverket. Skissen bruker `sessionStorage` og et skript først i `<body>` for å unngå glimt. Den nye løsningen bør klare seg uten lagring på enheten, ellers må lagringen vurderes mot ekomloven § 3-15.
+- Det finnes også kode for videoløkke med ekte opptak i skissen. Den er avslått og har ingen pauseknapp.
 
 **Domene.** `dimmendronefoto.no`. `.no` kan holdes av privatperson 18+ med norsk fødselsnummer og adresse, eller av organisasjon med organisasjonsnummer. Anbefaling (slutning): Andreas som innehaver og ML som teknisk kontakt. Andreas ordner domenet (2026-11-29). Registrar kan for eksempel være Domeneshop (ca. 99 kr per år).
 
@@ -108,6 +137,10 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 ## 5. Avveininger og forkastede alternativer
 
+- **Lys retning med gull og lysshow:** satt til side 2026-11-30. ML opplevde den som klisjéaktig og ville ha en mørkere, matt retning. Skissene er beholdt.
+- **Videoklipp av kysten øverst på forsiden:** prøvd og forkastet 2026-11-30, fordi motivet må være et hus. Erstattet av husfilmen.
+- **Telefonknapp i stedet for «Bestill foto»:** vurdert 2026-11-30; ML beholdt bestillingsknappen.
+- **Astro i stedet for Next.js:** Claude anbefalte Astro. ML valgte Next.js 2026-11-29 for å lære mest mulig.
 - **Egen Priser-side:** forkastet; pris står under Tjenester.
 - **«Be om tilbud» for Video og Tomt/næringsbygg:** forkastet 2026-11-22; alle tjenester bestilles direkte i bestillingsskjemaet. Priser per tjeneste står i FR-4 (oppdatert 2026-11-29).
 - **Automatisk levering av bilder:** forkastet for v1. Andreas redigerer bildene selv og sender lenke; nettsiden sender bare bestilling til Andreas og en automatisk bekreftelse til kunden.

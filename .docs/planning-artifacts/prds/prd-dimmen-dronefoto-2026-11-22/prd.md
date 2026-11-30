@@ -2,7 +2,7 @@
 title: "PRD: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # PRD: Dimmen Dronefoto – nettside
@@ -12,7 +12,9 @@ updated: 2026-11-29
 
 Dette dokumentet beskriver kravene til nettsiden til Dimmen Dronefoto, slik at UX, arkitektur og utvikling (ML) kan bygge den, og slik at Andreas Dimmen kan godkjenne hva som lanseres. Der brainstormingen og briefen er uenige, gjelder brainstormingen og bekreftelsene fra ML 22. november 2026. Kildene er briefen med tillegg (`briefs/brief-dimmen-dronefoto-2026-11-21/`), konkurranseanalysen og tre research-rapporter i `research/` (regelverk, teknisk løsning, kundestemme), og brainstormingen (`brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/brainstorm-intent.md`). Ordlisten (§3) styrer ordbruken. Teknisk dybde, palett, logo og avveininger ligger i `addendum.md`.
 
-**Må avklares før lansering:** pris og mva (Q-1), samtykke til bilder (Q-4), hosting (Q-7), skjematjeneste og personvern (Q-10), foretak (Q-11) og tillatelser (Q-13). Se §8.
+**Designretning 2026-11-30:** ML har foreløpig byttet til en mørk retning (designforslag B, skissene `forslag-b-*.html`). Den lyse retningen er beholdt som skisser. `DESIGN.md` og `EXPERIENCE.md` beskriver fortsatt den lyse retningen. Der de eller eldre kilder er uenige med denne PRD-en, gjelder PRD-en. Andreas har ikke godkjent den nye retningen (Q-16).
+
+**Må avklares før lansering:** pris og mva (Q-1), samtykke til bilder (Q-4), publisering (Q-7), e-post, lagring og personvern (Q-10), foretak (Q-11) og tillatelser (Q-13). Se §8.
 
 ## 1. Visjon
 
@@ -20,7 +22,7 @@ Dimmen Dronefoto er et nytt, lite firma drevet av Andreas Dimmen som tar dronefo
 
 Det som betyr noe for kunden er at oppfølgingen forsvinner. En megler har mange oppdrag samtidig og vil bruke tiden på å selge boliger, ikke på å følge opp dronefoto. Siden skal derfor ha ett enkelt løp: velg tjeneste, skriv inn adresse og ønsket dato, send, og få en bekreftelse. Resten tar Andreas seg av. Det eneste leddet kunden merker som manuelt, er Andreas' bekreftelse av tidspunktet; han svarer på bestillinger og spørsmål innen 24 timer.
 
-Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjellen, for de fleste konkurrenter viser pris åpent. Alt står på ett sted (pris, hva som er inkludert, leveringstid, bruksrett, dekningsområde, ansvarsforsikring), og Andreas står som en ekte, navngitt person bak. Siden er stilren og rolig: lite tekst, få knapper, en myk overgang fra lys topp til mørk bunn, og den gylne bestillingsknappen som eneste sterke farge. Tonen er ærlig om at firmaet er nytt (NFR-8).
+Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjellen, for de fleste konkurrenter viser pris åpent. Det kunden trenger å vite (pris, hva som er inkludert, leveringstid, bruksrett, dekningsområde) er samlet under Tjenester, og Andreas står som en ekte, navngitt person bak. Siden er mørk, matt og rolig, slik at bildene lyser fram: lite tekst, få knapper, én aksentfarge og rolig bevegelse som gir følelsen av å se boligen fra en drone. Tonen er ærlig om at firmaet er nytt (NFR-8).
 
 ## 2. Målgruppe
 
@@ -42,7 +44,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **UJ-1. Kari bestiller dronefoto mellom to visninger.**
   - **Persona + context:** Kari, eiendomsmegler i Oslo, har mange oppdrag og lite tid. Hun har hørt om Dimmen fra en kollega.
   - **Entry state:** mobil, i bilen mellom to visninger, kommer fra en lenke.
-  - **Path:** åpner forsiden og forstår på noen sekunder hva Dimmen gjør, trykker den gylne bestillingsknappen, ser Boligfoto forhåndsvalgt og skriver adresse, ønsket dato, navn, e-post og telefon, og sender.
+  - **Path:** åpner forsiden og forstår på noen sekunder hva Dimmen gjør, trykker bestillingsknappen, ser Boligfoto forhåndsvalgt og skriver adresse, ønsket dato, navn, e-post og telefon, og sender.
   - **Climax:** send-knappen blir til «Bestilling sendt kl. 14:32» på samme sted, uten ny side.
   - **Resolution:** hun får en bekreftelse på e-post. Andreas bekrefter tidspunktet og sender senere bildene som lenke på e-post.
   - **Edge case:** sendingen feiler (dårlig dekning). Bestillingsskjemaet viser en tydelig feilmelding, beholder det hun har skrevet og viser ikke «sendt».
@@ -50,7 +52,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **UJ-2. Ola vurderer prisen før han tar kontakt.**
   - **Persona + context:** Ola selger egen leilighet uten å kjenne bransjen. Han vil vite hva han får for pengene.
   - **Entry state:** laptop, kommer fra Google.
-  - **Path:** forsiden, Tjenester (pris, hva som er inkludert, leveringstid, bruksrett, dekningsområde), nederst på siden finner han FAQ og stiller et spørsmål i kontaktskjemaet.
+  - **Path:** forsiden, Tjenester og siden for den aktuelle tjenesten (pris, hva som er inkludert, leveringstid, bruksrett, dekningsområde), nederst på siden finner han FAQ og stiller et spørsmål i kontaktskjemaet.
   - **Climax:** han ser prisen og hva som er inkludert uten å måtte spørre.
   - **Resolution:** han bestiller selv eller får svar på e-post.
   - **Edge case:** adressen hans ligger utenfor dekningsområdet. Siden sier tydelig hvilke områder som dekkes, så han ikke bestiller forgjeves.
@@ -77,15 +79,16 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 - **Megler** — eiendomsmegler som bestiller. **Boligselger** — privatperson som selger egen bolig. **Kunde** — samlebegrep for begge.
 - **Tjeneste** — en av fire: **Boligfoto**, **Video** (all film: bolig, næring og annet), **Tomt/næringsbygg** (foto), **Annet dronefoto** (generelle fotooppdrag).
 - **Bestilling** — en kundes forespørsel om en tjeneste på en adresse og dato, sendt via **bestillingsvisningen**.
-- **Bestillingsvisning** — visningen med bestillingsskjemaet. Den er ikke i menyen og åpnes fra bestillingsknappen eller fra en Tjeneste. Den er en egen side (`/bestill`), ikke en dialog (UX, avgjort 2026-11-22).
-- **Bestillingsskjema** — feltene i bestillingsvisningen: adresse, ønsket dato, navn, e-post og telefon, pluss den forhåndsvalgte tjenesten.
-- **Bestillingsknapp** — den gylne inngangsknappen som følger kunden gjennom siden og åpner bestillingsvisningen. **Send-knapp** — knappen i bestillingsskjemaet som sender bestillingen. Begge er gylne, men bare én gylden knapp er synlig om gangen (FR-13). «Send melding» i kontaktskjemaet er ikke gylden.
+- **Bestillingsvisning** — visningen med bestillingsskjemaet. Den er ikke i menyen og åpnes fra bestillingsknappen, fra en tjenesteside eller fra Kontakt. Den er en egen side (`/bestill`), ikke en dialog (UX, avgjort 2026-11-22).
+- **Bestillingsskjema** — feltene i bestillingsvisningen: adresse, ønsket dato, navn, e-post og telefon, pluss valg av tjeneste, der én er forhåndsvalgt.
+- **Bestillingsknapp** — den fylte inngangsknappen «Bestill tjeneste» som følger kunden gjennom siden og åpner bestillingsvisningen. **Send-knapp** — knappen i bestillingsskjemaet som sender bestillingen. Begge har aksentfarget fyll, men bare én fylt hovedknapp er synlig om gangen (FR-13). «Send melding» i kontaktskjemaet og bestillingslenken inne på en tjenesteside har ikke fyll.
+- **Tjenesteside** — siden for én tjeneste (FR-31).
 - **Bekreftelse** — meldingen «Bestilling sendt kl. HH:MM» som send-knappen blir til etter vellykket sending, og e-posten kunden får.
-- **Kontaktskjema** — skjema i bunnseksjonen for spørsmål (ikke bestilling). **Bunnseksjon** — den mørke delen nederst på alle sider, med kontaktskjema og FAQ.
+- **Kontaktskjema** — skjema i bunnseksjonen for spørsmål (ikke bestilling). **Bunnseksjon** — den avsluttende delen nederst på alle sider, med kontaktskjema og FAQ.
 - **Galleri** — siden med Galleri-bilder i rutenett. **Galleri-bilde** — et bilde tatt av Andreas, publisert med beskrivelse og tjenestenavn.
 - **Innholdsfil** — den ene filen som inneholder tekst, priser og bildelister.
 - **Leveranse** — Andreas sender de ferdige bildene til megleren som lenke på e-post. Nettsiden leverer ikke bilder.
-- **Lysshow** — den rolige overgangen fra lys topp til mørk bunn mens man scroller.
+- **Husfilm** — rolig animasjon av stillbilder øverst på forsiden (FR-32). Den er ikke et videoopptak. **Droneovergang** — den korte animasjonen med en drone mellom to sider (FR-33).
 
 ## 4. Features
 
@@ -107,6 +110,7 @@ Forsiden viser en kort beskrivelse av selskapet og hva det gjør, og minst tre G
 
 **Consequences (testable):**
 - Forsiden viser minst tre Galleri-bilder med tjenestenavn.
+- Forsiden lenker til de fire tjenestesidene og til Galleriet, og kan forklare veien fra bestilling til ferdige bilder i få steg.
 - Forsiden viser ingen priser og ingen Andreas-presentasjon.
 - Teksten er godkjent av Andreas før lansering.
 
@@ -125,7 +129,7 @@ Under hovedbildet står en kort linje med løfter Andreas faktisk kan holde, for
 
 #### FR-4: Liste over tjenester med pris
 
-Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto som rader med navn, kort beskrivelse og pris til høyre, og et Galleri-bilde per tjeneste der det finnes. Realizes UJ-2.
+Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto med navn, kort beskrivelse, pris og lenke til tjenestesiden, og et Galleri-bilde per tjeneste der det finnes. Realizes UJ-2.
 
 **Consequences (testable):**
 - Alle fire tjenester står med pris per oppdrag. Foto koster 2 000 kr (Boligfoto, Tomt/næringsbygg og Annet dronefoto), og film koster 3 000 kr (Video). Prisene er låst av ML 2026-11-29.
@@ -145,13 +149,14 @@ Siden sier for hver tjeneste hva som er inkludert (prisen er «alt inkludert», 
 - Bruksrett står som «Du kan bruke bildene så lenge du vil, til det du ønsker.» Innholdet er bekreftet av Andreas (2026-11-29), og han godkjenner ordlyden før lansering (Q-3).
 - Siden sier ikke at forsikring er lovpålagt.
 
-#### FR-6: Trykk på tjeneste gir forhåndsvalgt bestilling
+#### FR-6: Fra tjeneste til forhåndsvalgt bestilling
 
-Et trykk på en tjeneste åpner bestillingsvisningen med den tjenesten forhåndsvalgt. Realizes UJ-1.
+Et trykk på en tjeneste åpner tjenestesiden (FR-31). Derfra åpner kunden bestillingsvisningen med den tjenesten forhåndsvalgt. Realizes UJ-1.
 
 **Consequences (testable):**
-- Etter trykk på Video viser bestillingsvisningen «Valgt tjeneste: Video».
-- Kunden kan bytte tjeneste fra bestillingsvisningen uten å gå tilbake.
+- Både bestillingslenken på siden for Video og bestillingsknappen der åpner bestillingsvisningen med Video valgt.
+- Fra sider som ikke gjelder én tjeneste, er Boligfoto forhåndsvalgt.
+- Kunden kan bytte tjeneste i bestillingsvisningen uten å gå tilbake.
 
 #### FR-7: Maskinlesbare priser og tjenester *(Should)*
 
@@ -161,16 +166,25 @@ Tjenestene og prisene er også tilgjengelige som strukturert data som søkemotor
 - Strukturert data validerer uten feil i et vanlig valideringsverktøy.
 - Felt som krever foretaksopplysninger Andreas ikke har ennå (for eksempel adresse og `LocalBusiness`), legges ikke inn før opplysningene finnes.
 
+#### FR-31: Egen side per tjeneste
+
+Hver av de fire tjenestene har sin egen side med samme oppbygning. Realizes UJ-1, UJ-2.
+
+**Consequences (testable):**
+- Siden viser navn, kort beskrivelse, pris, et Galleri-bilde der det finnes, og opplysningene i FR-5.
+- Siden har en bestillingslenke for tjenesten (FR-6), lenker til de tre andre tjenestene og en vei tilbake til Tjenester.
+- Alt innholdet hentes fra Innholdsfilen (FR-29).
+
 ### 4.3 Bestilling
 
-**Description:** Ett enkelt løp: kunden sender en bestilling med fem felt og får umiddelbar bekreftelse. Andreas får bestillingen på e-post, og kunden får en automatisk bekreftelse. Nettsiden leverer ikke bildene; Andreas sender dem selv. Realizes UJ-1, UJ-4.
+**Description:** Ett enkelt løp: kunden sender en bestilling med fem felt og får umiddelbar bekreftelse. Bestillingen lagres, Andreas får den på e-post, og kunden får en automatisk bekreftelse. Nettsiden leverer ikke bildene; Andreas sender dem selv. Realizes UJ-1, UJ-4.
 
 #### FR-8: Bestillingsskjema med fem felt
 
-Kunden fyller ut adresse, ønsket dato, navn, e-post og telefon. Tjenesten er forhåndsvalgt og vises som tekst med mulighet til å bytte. Realizes UJ-1.
+Kunden fyller ut adresse, ønsket dato, navn, e-post og telefon. De fire tjenestene vises som valg, med én forhåndsvalgt. Realizes UJ-1.
 
 **Consequences (testable):**
-- Skjemaet har fem synlige utfyllbare felt, pluss visning av valgt tjeneste. Skjulte felt som vern mot søppelpost (FR-14) kommer i tillegg.
+- Skjemaet har fem synlige utfyllbare felt, pluss valg av tjeneste, der det alltid er tydelig hvilken som er valgt. Skjulte felt som vern mot søppelpost (FR-14) kommer i tillegg.
 - Hvert felt har synlig etikett (ikke bare plassholdertekst).
 
 **Out of Scope:** betaling, kalender, fritekst om oppdraget.
@@ -181,6 +195,7 @@ Bestillingsskjemaet kontrollerer at alle felt er fylt ut, at e-post og telefon h
 
 **Consequences (testable):**
 - Et skjema med manglende eller ugyldig felt sendes ikke og viser en feilmelding ved det aktuelle feltet.
+- De samme reglene kontrolleres på serveren. En ugyldig bestilling blir verken lagret eller sendt, selv om kontrollen i nettleseren omgås.
 
 #### FR-10: Bekreftelse på siden
 
@@ -196,7 +211,7 @@ Etter vellykket sending blir send-knappen til en bekreftelse med klokkeslett («
 Hver bestilling sendes som e-post til Andreas med alle felt og valgt tjeneste. Realizes UJ-4.
 
 **Consequences (testable):**
-- En testbestilling dukker opp i Andreas' innboks (ikke i søppelpost) med alle fem felt og tjenestenavn.
+- En testbestilling dukker opp i Andreas' innboks (ikke i søppelpost) med alle fem felt og tjenestenavn. Under utvikling og i lokale tester kontrolleres e-posten i testmodus (NFR-9).
 
 #### FR-12: Automatisk bekreftelse til kunden
 
@@ -207,11 +222,11 @@ Kunden får en e-post som oppsummerer bestillingen og sier hva som skjer videre 
 
 #### FR-13: Bestillingsknapp som følger med
 
-Bestillingsknappen er synlig på alle sider og følger kunden under scrolling. Mot bunnen av siden synker den inn i bunnseksjonen og lyser gylden mot den mørke flaten. Realizes UJ-1.
+Bestillingsknappen er synlig på alle sider unntatt bestillingsvisningen, og følger kunden under scrolling. Realizes UJ-1.
 
 **Consequences (testable):**
-- Det er aldri mer enn én gylden knapp synlig om gangen. Bestillingsknappen skjules mens send-knappen i bestillingsvisningen er synlig. «Send melding» i kontaktskjemaet er gjennomsiktig (ML 2026-11-29).
-- Nederst på siden er bestillingsknappen synlig og gylden mot bunnseksjonen.
+- Det er aldri mer enn én fylt hovedknapp synlig om gangen. I bestillingsvisningen er det send-knappen, og bestillingsknappen vises ikke. «Send melding» i kontaktskjemaet har ikke fyll (ML 2026-11-29).
+- Nederst på siden er bestillingsknappen fortsatt synlig og dekker verken tekst eller skjemafelt.
 - Knappen skjuler ikke innhold på 360 px bredde og kan nås med tastatur.
 
 #### FR-14: Vern mot søppelpost uten cookies
@@ -222,6 +237,16 @@ Bestillingsskjemaet og kontaktskjemaet har vern mot automatisk søppelpost som i
 - En vanlig innsending (honeypot-feltet (et skjult felt bare roboter fyller ut) urørt, rimelig tid brukt) går gjennom og kommer til Andreas.
 - En innsending der honeypot-feltet er fylt ut avvises.
 - Skjemaene bruker ikke tredjeparts sporings- eller captcha-tjenester før cookiebruken er undersøkt (Q-10).
+
+#### FR-36: Lagring av bestillinger
+
+Hver gyldige bestilling lagres før e-postene sendes, slik at den ikke går tapt hvis e-posten feiler. Det finnes ingen adminside (ML 2026-11-29). Hva kunden ser hvis e-posten feiler, og om meldinger fra kontaktskjemaet også lagres, står i Q-20. Realizes UJ-1, UJ-4.
+
+**Consequences (testable):**
+- En gyldig bestilling finnes lagret med alle fem felt, valgt tjeneste, tidspunktet den ble mottatt og om e-posten til Andreas ble sendt.
+- En innsending som avvises av FR-9 eller FR-14, lagres ikke.
+- Hvis e-posten til Andreas feiler, står bestillingen fortsatt lagret og er merket som ikke sendt.
+- Lagrede opplysninger kan ikke hentes ut gjennom nettsiden.
 
 ### 4.4 Galleri
 
@@ -237,10 +262,10 @@ Galleriet viser Galleri-bilder i rutenett; et trykk forstørrer bildet. Realizes
 
 #### FR-16: Beskrivelse og tjenestenavn under bildet
 
-Under hvert Galleri-bilde står en kort beskrivelse og tjenestenavnet, og tjenestenavnet leder til Tjenester. Ingen pris under bildene. Realizes UJ-3.
+Under hvert Galleri-bilde står en kort beskrivelse og tjenestenavnet, og tjenestenavnet leder til tjenestesiden. Ingen pris under bildene. Realizes UJ-3.
 
 **Consequences (testable):**
-- Hvert Galleri-bilde har både en beskrivelse og et tjenestenavn, og tjenestenavnet lenker til Tjenester.
+- Hvert Galleri-bilde har både en beskrivelse og et tjenestenavn, og tjenestenavnet lenker til siden for tjenesten.
 - Beskrivelsene nevner ikke adresse, personer eller bilskilt.
 
 #### FR-17: Bestillingsknapp på Galleri
@@ -277,12 +302,13 @@ ID-en brukes ikke på nytt.
 Om oss viser profilbilde av Andreas, navn, kort presentasjon, og sertifikater og erfaring. Realizes UJ-3.
 
 **Consequences (testable):**
-- Andreas vises ikke på forsiden.
+- Andreas presenteres ikke på forsiden: ingen portrett eller omtale av ham. Navnet kan stå i løpende tekst og i bunnseksjonen.
 - Presentasjonen bygger på Andreas' egen tekst (mottatt 2026-11-22): erfaring med foto og video fra drone til eiendomssalg, over fire års erfaring som droneoperatør, gjennomført kurs og eksamen for A1/A3, og hovedutstyret DJI Mini 4 Pro `[ASSUMPTION: Andreas skrev «DJI Mini Pro 4», men modellen heter Mini 4 Pro]`.
 - Utstyret kan beskrives slik Andreas sier det: bilder opptil 48 MP i RAW og JPG, med dobbel nativ ISO-fusjon for bedre dynamisk omfang. Video opptil 4K/60 fps HDR, sakte film i 4K/100 fps og FHD/200 fps, med opptil 150 Mbps. Tekniske tall brukes sparsomt og bare på Om oss og Video, ikke i løpende tekst (NFR-8).
 - Andreas skriver i førsteperson. Teksten på siden skrives om til en kort presentasjon, og Andreas godkjenner den før lansering (Q-15).
 - Ansvarsforsikring kan nevnes som tillitssignal, men siden sier ikke at forsikring er lovpålagt for slike droner.
 - Registreringsnummer og lignende dokumentasjon vises ikke før dokumentasjon foreligger.
+- Beviset for A1/A3 kan omtales med utsteder og gyldighet (Luftfartstilsynet, gyldig til 6. februar 2030) når Andreas har godkjent teksten (Q-15). Sertifikatnummer, personopplysninger og QR-kode publiseres aldri, og selve beviset legges ikke i repoet.
 
 ### 4.7 Kontakt og bunnseksjon
 
@@ -295,10 +321,11 @@ Kontakt viser Andreas' e-post og telefon (oppgitt av Andreas) og en lenke til be
 **Consequences (testable):**
 - E-post og telefon er lenker og hentes fra Innholdsfilen.
 - Kontakt har en lenke til bestillingsvisningen.
+- Kontakt sier hvilke områder som dekkes, og at Andreas svarer innen 24 timer.
 
 #### FR-22: Kontaktskjema i bunnseksjonen
 
-Alle sider har en mørk bunnseksjon med kontaktskjema for spørsmål. Realizes UJ-2.
+Alle sider har en bunnseksjon med kontaktskjema for spørsmål og telefonnummeret til Andreas som lenke. Realizes UJ-2.
 
 **Consequences (testable):**
 - Kontaktskjemaet har navn, e-post og melding `[ASSUMPTION: feltene er et forslag fra prototypen, Andreas bekrefter, Q-14]`.
@@ -322,28 +349,75 @@ Siden har en kort personvernerklæring, lenket fra bunnseksjonen og fra begge sk
 - Erklæringen sier hvilke opplysninger skjemaene samler inn, hvorfor, hvem som mottar dem og hvor lenge de lagres. Innholdet avklares i Q-10.
 - Lenken til erklæringen finnes på alle sider og ved begge skjemaene.
 
-### 4.8 Visuell stil og lysshow
+### 4.8 Visuell stil og bevegelse
 
-**Description:** Siden er stilren, med svart og grått på lyse flater og én sterk farge. Følelsen er en myk bris i lavt, gyllent lys. Palett, logo og detaljer står i addendum. Realizes UJ-1.
+**Description:** Siden er mørk, matt og rolig, slik at bildene lyser fram, med lys tekst og én aksentfarge. Bevegelsen skal gi følelsen av å se boligen fra en drone (ML 2026-11-30). Palett, logo og detaljer står i addendum. Realizes UJ-1, UJ-3.
 
-#### FR-25: Palett, og gull bare på knapper og logo
+#### FR-25: Mørk palett med én aksentfarge
 
-Siden bruker paletten som er foreslått i addendum, og Andreas godkjenner den (Q-16). Gull brukes som fyll på bestillingsknappen og send-knappen og i logosymbolet, aldri som tekstfarge på lys bakgrunn.
-
-**Consequences (testable):**
-- Alle tekst- og bakgrunnspar oppfyller kontrastkravet i NFR-3.
-
-#### FR-26: Lysshow *(Should)*
-
-Mens kunden scroller, går siden rolig fra lys topp til mørk bunn. Effekten er subtil, og kunden kan slå den av. Realizes UJ-1.
+Siden har mørke flater, lys tekst og én aksentfarge. Fargetemaet er ikke endelig valgt: mosegrønn er forvalgt, og grå og fjordblå prøves (addendum). Aksentfargen brukes som fyll på bestillingsknappen og send-knappen og sparsomt ellers. Andreas godkjenner fargene (Q-16).
 
 **Consequences (testable):**
-- Med `prefers-reduced-motion` er det ingen bevegelse utover fargeovergangen.
-- Lysshowet forverrer ikke ytelsesmålene i NFR-1.
+- Alle tekst- og bakgrunnspar oppfyller kontrastkravet i NFR-3, og kantene på skjemafelt har minst 3:1.
+- Den lanserte siden har ett fargetema og ingen fargevelger. Velgeren i skissene er bare til utprøving.
+
+#### FR-26: Utgått
+
+Lysshowet (overgangen fra lys topp til mørk bunn) forutsetter den lyse retningen og er erstattet av FR-32 til FR-35 og FR-37 (ML 2026-11-30). Lysshowet var Andreas' ønske, og Andreas må få vite at det er tatt ut (Q-16). ID-en brukes ikke på nytt.
+
+#### FR-32: Husfilm på forsiden *(Should)*
+
+Øverst på forsiden viser rolige kamerabevegelser og overtoninger i stillbilder av en bolig, som om en drone filmer den. Alle bildene skal vise samme bolig `[ASSUMPTION: bildene i skissen ser ut til å vise samme hus; ikke bekreftet av Andreas]`. Realizes UJ-1, UJ-3.
+
+**Consequences (testable):**
+- Bevegelsen kan settes på pause og startes igjen med en synlig knapp som kan brukes med tastatur.
+- Med `prefers-reduced-motion` vises et stillbilde.
+- Tekst og knapper oppå bildene oppfyller NFR-3 gjennom hele forløpet.
+- Siden omtaler ikke husfilmen som videoopptak.
+- Bildene oppfyller FR-18.
+
+#### FR-33: Droneovergang mellom sidene *(Should)*
+
+Når kunden går til en annen side på nettstedet, toner skjermen over, og en drone «flyr» kunden dit. Realizes UJ-1.
+
+**Consequences (testable):**
+- Den nye siden vises ikke i et glimt før overgangen dekker den.
+- Overgangen forsvinner av seg selv, også hvis siden eller bildene lastes tregt.
+- Med `prefers-reduced-motion` byttes siden uten animasjon og uten ekstra ventetid.
+- Lenker som åpnes i ny fane, og lenker ut av nettstedet, virker som vanlig.
+- Sidebyttet starter ca. 0,4 sekunder etter trykket (ML 2026-11-30, Q-22).
+
+#### FR-34: Drone i logo og meny *(Should)*
+
+Dronen i logoen snurrer propellene mens kunden holder musen eller fingeren på logoen, og en liten drone viser hvilken menyside kunden er på. Realizes UJ-1.
+
+**Consequences (testable):**
+- Et kort trykk på logoen går til forsiden. Et langt trykk bare snurrer propellene.
+- Den valgte menysiden er også markert på en måte som virker uten dronen og uten bevegelse, og leses opp av skjermlesere.
+
+#### FR-35: Myke scrolleeffekter *(Should)*
+
+Når kunden scroller, beveger toppbildet på forsiden seg litt saktere enn siden, og innholdet lenger ned toner rolig inn. Realizes UJ-1.
+
+**Consequences (testable):**
+- Med `prefers-reduced-motion` er det ingen slik bevegelse, og alt innhold er synlig.
+- Alt innhold er synlig selv om effektene ikke kjører.
+- FR-32 til FR-35 og FR-37 forverrer ikke ytelsesmålene i NFR-1.
+
+#### FR-37: Landingslys på bestillingsknappen *(Should)*
+
+I det kunden trykker på bestillingsknappen, tennes små, diskrete lys rundt den, som på en landingsplass for dronen (ML 2026-11-30). Realizes UJ-1.
+
+**Consequences (testable):**
+- Lysene tennes ved trykket, blinker ikke og er tent før siden byttes.
+- Lysene forlenger ikke ventetiden i FR-33 og endrer ikke hva knappen gjør.
+- Lysene dekker verken tekst eller skjemafelt og leses ikke opp av skjermlesere.
+- Med `prefers-reduced-motion` er det ingen animasjon.
+- Når kunden går tilbake til siden, er lysene slukket.
 
 #### FR-27: Logo
 
-Dimmen Dronefoto har en logo (ordmerke og symbol) i fire utgaver: farge på lys bakgrunn, farge på mørk bakgrunn, svart på hvit og hvit på svart (begge uten gull). Hvilket symbol som velges, godkjennes av Andreas (Q-16).
+Dimmen Dronefoto har en logo (ordmerke og symbol) i fire utgaver: farge på lys bakgrunn, farge på mørk bakgrunn, svart på hvit og hvit på svart (de to siste uten aksentfarge). Hvilket symbol som velges, godkjennes av Andreas (Q-16).
 
 **Consequences (testable):**
 - Alle fire utgavene finnes som vektorfiler (SVG).
@@ -380,12 +454,13 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 - **NFR-1 Ytelse:** På mobil er LCP ≤ 2,5 s og CLS ≤ 0,1 på Forside og Galleri `[ASSUMPTION: målene er fra research, ikke fra briefen]`. Bildene er skalert for nett, og hovedbildet lastes først (ikke utsatt). Realiserer SM-4.
 - **NFR-2 Mobil og nettlesere:** Alle sider fungerer fra 360 px bredde og i gjeldende versjoner av Chrome, Safari, Firefox, Edge og Opera. Mobil er primær `[ASSUMPTION: meglere ser siden mest på mobil]`.
-- **NFR-3 Tilgjengelighet:** Kontrasten oppfyller minst WCAG 2.1 AA for all tekst (også i bunnseksjonen) `[ASSUMPTION: AA er nivået]`, synlig fokusmarkering, tastaturbruk i hele bestillingsløpet og galleriet, etiketter på alle skjemafelt, alternativ tekst på bilder, og respekt for `prefers-reduced-motion`.
+- **NFR-3 Tilgjengelighet:** Kontrasten oppfyller minst WCAG 2.1 AA for all tekst (også i bunnseksjonen) `[ASSUMPTION: AA er nivået]`, synlig fokusmarkering, tastaturbruk i hele bestillingsløpet og galleriet, etiketter på alle skjemafelt, alternativ tekst på bilder, og respekt for `prefers-reduced-motion`. Bevegelse som starter av seg selv og varer mer enn 5 sekunder, kan settes på pause.
 - **NFR-4 Personvern:** Ingen analyse- eller sporingscookies, og ingen innebygde kart eller videoer som setter cookies. Skjemadata brukes bare til å behandle bestillingen eller spørsmålet, og personvernerklæringen (FR-24) sier det.
-- **NFR-5 Hosting og drift:** Siden er statisk og kan flyttes mellom verter. Den ligger ikke hos en vert som forbyr kommersiell bruk. HTTPS.
+- **NFR-5 Hosting og drift:** Siden har en del som kjører på en server og tar imot, lagrer og sender bestillinger. Den er derfor ikke lenger en ren statisk side (endret 2026-11-30; avgjørelsen er fra 2026-11-29). Den skal ikke knyttes unødig til én vert, ikke publiseres hos en vert som forbyr kommersiell bruk, og bruke HTTPS når den publiseres. Om den publiseres i prosjektperioden, er ikke avgjort (Q-7).
 - **NFR-6 Språk:** Norsk bokmål.
 - **NFR-7 Søkbarhet:** Unike sidetitler og søkebeskrivelser, alternativ tekst, og strukturert data (FR-7). Ingen markering som krever foretaksopplysninger før de finnes.
 - **NFR-8 Tone og tekstmengde:** Tekstene er korte, rolige og ærlige: profesjonelle uten overdrevet salgsspråk, uten å late som om firmaet er større enn det er, og uten effektstatistikk. Få knapper og lite tekst. Advarselen fra Andreas' favorittside («litt for proff») gjelder: siden skal være enklere og varmere enn siden til en stor aktør.
+- **NFR-9 Kjørbar og testbar lokalt:** En sensor kan starte appen på en ren maskin ved å følge README, uten kontoene eller hemmelighetene våre. Meningsfull logikk (validering, spamvern, lagring og sending) har automatiske tester, og ingen hemmeligheter ligger i repoet eller historikken. E-post kan kjøres i en testmodus uten ekte utsending `[ASSUMPTION: testmodus godtas; kontrolleres mot kursmaterialet]`.
 
 ### 4.11 Begrensninger og rekkverk
 
@@ -410,14 +485,14 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 ### 6.1 In Scope
 
-- **Must:** fem sider (Forside, Tjenester, Galleri, Om oss, Kontakt) med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, og bestillingen til Andreas på e-post; bestillingsknapp som følger med; stilrent design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies.
-- **Should:** lysshow (FR-26), strukturert prisdata (FR-7), klar for sosiale medier (FR-30). Siden fungerer uten dem. Lysshowet er Should, ikke Must, fordi lastetid og lesbarhet på mobil går foran, men det er Andreas' uttalte ønske og prioriteres først blant Should.
+- **Must:** fem hovedsider (Forside, Tjenester, Galleri, Om oss, Kontakt), fire tjenestesider og bestillingsvisningen, med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, bestillingen til Andreas på e-post og lagring av bestillingen; bestillingsknapp som følger med; mørk, rolig design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies; appen kan kjøres og testes lokalt (NFR-9).
+- **Should:** husfilm (FR-32), droneovergang (FR-33), drone i logo og meny (FR-34), myke scrolleeffekter (FR-35), landingslys på bestillingsknappen (FR-37), strukturert prisdata (FR-7), klar for sosiale medier (FR-30). Siden fungerer uten dem. Bevegelsen er Should, ikke Must, fordi lastetid og lesbarhet på mobil går foran.
 
 ### 6.2 Out of Scope for MVP
 
-- **Could, bare hvis det er tid:** gylden knapp som spretter mykt, lydsignal ved bestilling (av som standard, ingen automatisk avspilling), gatebilde til naboene i samme bestilling, stor video øverst på forsiden uten lyd (kan stride mot ytelsesmålet), veilederen «Finn riktig tjeneste» på Tjenester (ML 2026-11-29).
+- **Could, bare hvis det er tid:** bestillingsknapp som spretter mykt, lydsignal ved bestilling (av som standard, ingen automatisk avspilling), gatebilde til naboene i samme bestilling, ekte dronevideo av et hus øverst på forsiden uten lyd, i stedet for husfilmen (kan stride mot ytelsesmålet og må ha pauseknapp), veilederen «Finn riktig tjeneste» på Tjenester (ML 2026-11-29).
 - Alt i §5 (Non-Goals).
-- Video i galleriet (kommer når Andreas har en videokanal).
+- Video i galleriet (skissen prøver ett klipp; ikke del av versjon 1 før Q-21 er avklart).
 - «Flyvær i dag», bildesammenligning i Galleri, og valgknapper og adressefelt i kontaktskjemaet (ML 2026-11-29). Kontaktskjemaet holdes adskilt fra bestillingen (FR-22).
 - LocalBusiness-markering og organisasjonsnummer på siden før foretak finnes.
 
@@ -436,7 +511,7 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 **Counter-metrics (do not optimize)**
 - **SM-C1**: Antall innsendte bestillinger bør ikke økes på bekostning av riktige bestillinger. Bestillinger utenfor dekningsområdet eller uten gyldig adresse regnes ikke som riktige. Counterbalances SM-2.
-- **SM-C2**: Visuelle effekter (lysshow, animasjon, bilder) skal ikke optimaliseres på bekostning av lastetid og lesbarhet. Counterbalances SM-4 og FR-26.
+- **SM-C2**: Visuelle effekter (husfilm, overganger, scrolleeffekter, landingslys, bilder) skal ikke optimaliseres på bekostning av lastetid og lesbarhet. Counterbalances SM-4, FR-32 til FR-35 og FR-37.
 
 ## 8. Open Questions
 
@@ -445,9 +520,9 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 ### Må avklares før lansering (A)
 
 - **Q-1 Pris og mva** *(beløpene er låst 2026-11-29: foto 2 000 kr, film 3 000 kr. Kunden får alle bildene, redigert):* Er prisene inkl. eller eks. mva., og er Andreas mva-registrert? (Ikke besvart.) Hva inneholder en Video (lengde, redigering)? Skal siden vise pris med og uten mva.? (Ingen standardtekst: prisen vises ikke før mva er avklart.)
-- **Q-4 Samtykke** *(delvis besvart 2026-11-29: en megler har ifølge Andreas sagt ja til at bildene brukes):* Andreas har gitt ML tilgang til bildene og tillatelse til å bruke dem på siden (opphavsrett er avklart). Gjenstår: har eierne av de to boligene som kan kjennes igjen samtykket, eller kan megleren svare for dem? Hvilke bilder gjelder ja-et, og finnes det skriftlig? *Nytt svar 2026-11-29:* Andreas regner det som mest sannsynlig at megleren ordner dette, og sier megleren har sagt ja til bruk av bildene. Eiernes samtykke er ikke bekreftet. Bildene ligger allerede i det offentlige repoet. Ellers må bildene anonymiseres eller byttes. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
-- **Q-7 Hosting (ML og Andreas):** Hvilken produksjonsvert? Vercel Hobby er ikke tillatt for kommersiell bruk.
-- **Q-10 Skjematjeneste (ML):** Hvilken tjeneste, og lagres data i EU/EØS? Hva må personvernerklæringen inneholde?
+- **Q-4 Samtykke** *(delvis besvart 2026-11-29: en megler har ifølge Andreas sagt ja til at bildene brukes):* Andreas har gitt ML tilgang til bildene og tillatelse til å bruke dem på siden (opphavsrett er avklart). Gjenstår: har eierne av de to boligene som kan kjennes igjen samtykket, eller kan megleren svare for dem? Hvilke bilder gjelder ja-et, og finnes det skriftlig? *Nytt svar 2026-11-29:* Andreas regner det som mest sannsynlig at megleren ordner dette, og sier megleren har sagt ja til bruk av bildene. Eiernes samtykke er ikke bekreftet. Bildene ligger allerede i det offentlige repoet. Ellers må bildene anonymiseres eller byttes. *Nytt 2026-11-30:* husfilmen (FR-32) viser én bolig stort på forsiden. Eierens samtykke må dekke det, og Andreas bekrefter at bildene viser samme hus. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder.
+- **Q-7 Publisering (ML og Andreas):** Må siden ligge på nett i prosjektperioden, eller holder det at den kjører lokalt? ML skal kontrollere dette i kursmaterialet. Hvilken vert brukes ved lansering? Vercel Hobby er ikke tillatt for kommersiell bruk.
+- **Q-10 E-post, lagring og personvern (ML):** Hvilken e-posttjeneste og hvor lagres opplysningene (EU/EØS)? Hvor lenge lagres de, og hvordan slettes eller hentes de ut uten adminside? Hva må personvernerklæringen inneholde?
 - **Q-11 Foretak** *(delvis besvart 2026-11-29: foretak og organisasjonsnummer kommer):* Når er det på plass, og hva er organisasjonsnummeret? Hvordan har han fakturert tidligere oppdrag? Hva skal stå på siden?
 - **Q-13 Tillatelser (Andreas)** *(delvis besvart 2026-11-29; detaljene holdes ute av det offentlige repoet):* Andreas' vurdering er at det ikke trengs noe mer for å ta betalt. Dette er ikke bekreftet skriftlig av Luftfartstilsynet. ML avgjør om vurderingen er nok, eller om Andreas skal avklare skriftlig. Før ansvarsforsikring nevnes på siden, bekreftes det at den dekker betalte oppdrag.
 
@@ -456,8 +531,10 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - **Q-3 Bruksrett** *(innholdet besvart 2026-11-29: så lenge megleren vil, til alt de ønsker. Om ordlyden i FR-5 svarte Andreas «mest sannsynlig ja»):* Andreas godkjenner ordlyden endelig. (Standard: ordlyden i FR-5.)
 - **Q-6 Dekning** *(reisetillegg besvart 2026-11-29: nevnes ikke):* Hvordan håndteres adresser utenfor dekning eller i luftromsrestriksjon? (Standard: luftromsforbehold som i FR-5.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
-- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). To bilder av ham ute med utstyret er mottatt 2026-11-29, og ML har valgt dronebildet som profilbilde (Andreas overlot valget til ML). Andreas har også tilbudt et bilde der ansiktet vises tydelig. Mangler: forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
-- **Q-16 Godkjenning:** Andreas må godkjenne farger og logo (dronesymbol eller sol), og layout bør sjekkes visuelt mot konkurrentene. (Standard: forslaget i addendum.)
+- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). To bilder av ham ute med utstyret er mottatt 2026-11-29, og ML har valgt dronebildet som profilbilde (Andreas overlot valget til ML). Andreas har også tilbudt et bilde der ansiktet vises tydelig. Mangler: godkjenning av teksten på Om oss, inkludert omtalen av A1/A3-beviset (FR-20), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
+- **Q-16 Godkjenning:** Andreas må godkjenne den mørke retningen, fargetemaet (mose, grå eller fjord), logoen og bevegelsene, og få vite at lysshowet er tatt ut (FR-26). Layout bør sjekkes visuelt mot konkurrentene. (Standard: forslag B med mosegrønt.)
+- **Q-20 Når e-posten feiler (ML):** Hva ser kunden hvis bestillingen er lagret, men e-posten til Andreas ikke kunne sendes? Skal meldinger fra kontaktskjemaet lagres på samme måte? (Standard: FR-10 gjelder strengt. Bekreftelsen vises bare når bestillingen er lagret og e-posten til Andreas er sendt. Ellers viser siden en feilmelding med en annen måte å ta kontakt på. Svikter bare e-posten til kunden, vises bekreftelsen. Meldinger lagres som bestillinger.)
+- **Q-21 Video i galleriet (ML og Andreas):** Skal Galleriet ha video i versjon 1? Har Andreas rett til å publisere klippene, og hvor skal filene ligge? (Standard: ingen video i versjon 1.)
 
 ### Kan vente til etter lansering (C)
 
@@ -472,6 +549,7 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - **Q-8 Domene** (2026-11-29): Andreas ordner domenet `[ASSUMPTION: Andreas blir eier og betaler]`. Det må være registrert før lansering.
 - **Q-12 Vilkår** (2026-11-29): ved dårlig vær flyttes oppdraget til første egnede dag. Kunden kan bestille ny dato. Betaling nevnes ikke på siden, og siden nevner ingen gebyrer.
 - **Q-17 Svartid** (2026-11-29): Andreas svarer på bestillinger og spørsmål innen 24 timer (FR-3, FR-12).
+- **Q-22 Ventetid ved sidebytte** (2026-11-30): ML satte ventetiden før sidebyttet til ca. 0,4 sekunder (FR-33). Opplevelsen skal kontrolleres på en ekte telefon.
 
 ## 9. Assumptions Index
 
@@ -479,6 +557,8 @@ Standardtekst vises i parentes og brukes under byggingen inntil svaret foreligge
 - Q-8 — Andreas blir eier av domenet og betaler det.
 - FR-12 — Andreas bekrefter tidspunktet manuelt, og den automatiske e-posten lover ikke mer.
 - FR-22 — kontaktskjemaets felt er navn, e-post og melding (Q-14).
+- FR-32 — bildene i husfilmen viser samme hus.
+- NFR-9 — e-post i testmodus godtas ved sensur.
 - NFR-1 — LCP ≤ 2,5 s og CLS ≤ 0,1 på mobil (fra research, ikke fra briefen).
 - NFR-2 — meglere ser siden mest på mobil.
 - NFR-3 — WCAG 2.1 AA som tilgjengelighetsnivå.
