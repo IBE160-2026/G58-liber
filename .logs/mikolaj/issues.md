@@ -149,3 +149,4 @@
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Oppdatere DESIGN.md og EXPERIENCE.md til designforslag B før epics og stories
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Skissene i forslag B mangler lenke til personvernerklæring ved bestillingsskjemaet (FR-24), og den faste knappen sier «Bestill foto» også på siden for Video
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Avgjøre om lysshowet eller deler av det skal tilbake etter at ML har sett eksempelet; i så fall må det tilpasses den mørke retningen og FR-26 erstattes
+- [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Vurdere landingslysene; beholdes de, må de inn i PRD som eget krav og i UX, og Andreas bør se dem som erstatning for lysshowet (FR-26)
