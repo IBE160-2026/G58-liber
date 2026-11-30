@@ -266,7 +266,7 @@ img,svg{max-width:100%}
   <header class="doc-head">
     <p class="kicker">Dimmen Dronefoto &middot; key screen &middot; forslag til layout &middot; versjon 3</p>
     <h1>Kontakt</h1>
-    <p>Stort bilde, tillitsblokk, kontaktkort med kopier-knapp, skjema og FAQ i hoveddelen, og dekningsområdet som kart på dus blå flate.</p>
+    <p>Tillitsblokk, kontaktkort med kopier-knapp, skjema og FAQ i hoveddelen, og dekningsområdet som kart på dus blå flate.</p>
     <p>Et lite hevet <span class="sk">*</span> i rammene betyr utkast: teksten er skrevet ut slik den kan stå, men er ikke avklart med Andreas eller strider mot PRD-en. Forklaring under rammene. Layoutvalg er forslag.</p>
     <p>Prøv tilstandene: skjemaet kan sendes (simulert) både tomt og utfylt.</p>
   </header>
@@ -281,7 +281,7 @@ img,svg{max-width:100%}
     <h2>Notat til skissen (utenfor designet)</h2>
     <p>Disse stedene er merket med <span class="sk">*</span> i rammene. Merket hører bare til skissen og forsvinner når teksten er avklart.</p>
     <ol>
-      <li><b>[e-post] og [telefon]</b> Står som tekst i skissen, og lenkene er <code>mailto:[e-post]</code> og <code>tel:[telefon]</code>. Andreas' faktiske e-post og telefon hentes fra Innholdsfilen (FR-21) og legges ikke inn i skissene.</li>
+      <li><b>[e-post] og [telefon]</b> Står som tekst i skissen, og lenkene er <code>mailto:[e-post]</code> og <code>tel:[telefon]</code>. Andreas' faktiske e-post og telefon hentes i appen fra Innholdsfilen (FR-21) og skrives ikke inn i denne fila. Til lokal visning leses de fra <code>kontakt.local.js</code>, som er holdt utenfor Git.</li>
       <li><b>«Gå til bestilling»</b> Vanlig kort med lenke, ikke en gylden knapp (FR-13). Den eneste gylne flaten er den sticky bestillingsknappen.</li>
       <li><b>«Send melding»</b> Ikke gul (ML 2026-11-29, FR-13). «Bestill foto» er den eneste gule knappen.</li>
       <li><b>Kartet</b> er forenklet og viser bare byenes plassering i forhold til hverandre. Det sier ikke noe om hvor langt Andreas kjører.</li>
@@ -312,9 +312,6 @@ img,svg{max-width:100%}
     </div>
     <p class="page-lead">Ring eller send e-post til Andreas. Du kan også bestille direkte.</p>
   </section>
-  <figure class="hero" style="--pos:50% 40%;margin-bottom:0">
-    <img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-24.jpg" alt="Kremfarget tomannsbolig med svart tak i grønn hage, sett fra luften">
-  </figure>
 </div>
 
 <main>
@@ -430,6 +427,7 @@ img,svg{max-width:100%}
 </div>
 </template>
 
+<script src="kontakt.local.js"></script>
 <script>
 (function () {
   "use strict";
@@ -559,6 +557,12 @@ img,svg{max-width:100%}
   }
 
   var tpl = document.getElementById("site-tpl").innerHTML;
+  var K = window.KONTAKT;   // settes av kontakt.local.js; uten den vises plassholderne
+  if (K) {
+    tpl = tpl.split("tel:[telefon]").join("tel:" + K.telefon.replace(/\s/g, ""))
+      .split("[telefon]").join(K.telefon)
+      .split("[e-post]").join(K.epost);
+  }
   Array.prototype.forEach.call(document.querySelectorAll("[data-frame]"), function (frame) {
     var v = frame.getAttribute("data-frame");
     frame.innerHTML = tpl.split("__").join(v);
