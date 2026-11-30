@@ -44,6 +44,9 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **Glimt midt i overgangen rettet.** Opptak i headless Edge viste at den nye siden kunne vises i ett bilde før sløret kom på (Tjenester til forsiden, 1 av 8 ruter som ble målt, både med og uten prosessorbrems). Sløret lages nå av ny fil `forslag-b-ankomst.js`, lastet først i `<body>` på alle ti sidene, og dronen flyr videre når bildene øverst er klare (senest etter 0,6 s). Animasjon og tider er ellers som før.
 - **Etter retting:** et fullført opptak med fire ganger prosessorbrems viste ingen glimt på ti ruter; 62 klikktester og 41 bevegelsestester uten feil (kontrollen uten videofil ble ikke kjørt på nytt). Sidebytter fra forsiden hadde fortsatt et opphold på rundt 0,25 s mellom to bilder. ML avbrøt en lengre testrunde underveis. Opera er ikke testet.
 - Fargeforslaget ML limte inn, er ikke lagt inn; bestillingen i meldingen gjaldt overgangene.
+- **Husfilm i hero** i stedet for kystklippet, som ML mente ikke passet fordi motivet må være et hus. Fire stillbilder (03, 16, 04, 02) som ser ut til å vise samme hus, med sakte kamerabevegelser og overtoninger i en runde på 20 s. Bare CSS med `transform` og `opacity`. Pauseknapp, pause utenfor bildet og stillbilde ved «reduser bevegelse». Det er en animasjon av bilder, ikke et videoopptak. Koden for ekte video ligger klar bak klassen `video-on`, men har ingen pauseknapp.
+- **Fargetest:** mosegrønn `#8F9E74` og fjordblå `#7FA3B5` som aksent, hver med tonet bakgrunn (Claudes valg, fordi ML ikke likte den mørke fargen helt). Midlertidig velger på sidene; mose er forvalgt. Seks kontrastpar per tema besto kravene.
+- **Testet** i headless Edge: 33 kontroller av film og farger (blant annet ingen synlig bildekant eller hull gjennom to runder ved 1440, 390 og 1920 px) og de 62 klikktestene uten feil. Etter skjermbilder: fargevelgeren flyttet på mobil, liten overskrift i hero gjort lys og klipp 2 skjøvet mot høyre. Opptaket for glimt i overgangene og bevegelsestestene for videoloopen ble ikke kjørt på nytt. Opera, ekte telefon og hvor jevn filmen oppleves er ikke testet.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -111,6 +114,19 @@ Chłodny fiord #7FA3B5: bardziej „norweska”, ale chłodniejsza.
 Do tła sekcji, zamiast czystej czerni, możesz dać naprzemiennie #141414 i #1B1B1A. Sekcje będą się od siebie lekko oddzielać.
 ```
 
+**Om farger og husfilm (ordrett):**
+
+```text
+Mchowa zieleń #8F9E74: spokojniejsza, nawiązuje do natury na zdjęciach.
+Chłodny fiord #7FA3B5: bardziej „norweska”, ale chłodniejsza.
+
+sprobuj te nie czuje do konmca tej czerni
+
+da sie przerobic jedno ze zdjec w domow na video? fajne jest wideo na glownej ale nie idzie z zamyslem projektu to musi byc dom wiec fajnie by bylo z filmikiem jakiegos domu albo zrobic efekt ze kamera przesuwa sie do gory na zdjeciu pokombinowac tak aby to wygladalo jakbysmy robili film dronem domu
+```
+
+ML ba om å prøve to farger i stedet for sandfargen, og avviste kystmotivet i hero fordi det må være et hus. Resultatet er ikke vurdert ennå.
+
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
 - ML liker overgangen. Bekrefte at den skal gjelde alle sidebytter. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
@@ -121,3 +137,6 @@ Do tła sekcji, zamiast czystej czerni, możesz dać naprzemiennie #141414 i #1B
 - Automatisk videoloop mangler pauseknapp (WCAG 2.2.2); må løses før publisering hvis videoen beholdes.
 - Installere ffmpeg og prøve kodekommandoene for hero-videoen.
 - Avgjøre om aksentfargen #C9A97A (eller et av alternativene) og mørkere bakgrunn skal prøves.
+- Velge fargetema (grå, mose eller fjord) og fjerne fargevelgeren.
+- Vurdere husfilmen; få bekreftet av Andreas at bildene viser samme hus, og at eieren samtykker til bruk på forsiden (FR-18).
+- Skaffe originalfiler i full oppløsning til hero; bildene på 1600×900 blir litt uskarpe når de forstørres.
