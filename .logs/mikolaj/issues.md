@@ -123,3 +123,4 @@
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Før ekte kundedata lagres i Supabase: kontrollere vilkår for kommersiell bruk og om databehandleravtalen gjelder gratisplanen, og velge EU-region
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — MLs egen begrunnelse for valget av Supabase (til begrunnelsesdokumentet)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Bekrefte databasevalget og at lokal kjøring uten publisering holder, etter gjennomgang av undervisningsmateriellet; holder det, må PRD-en skille mellom leveransen i emnet og en senere lansering
+- [ ] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Se på Om oss og Kontakt uten toppbilde, og velge om endringen skal beholdes eller angres
