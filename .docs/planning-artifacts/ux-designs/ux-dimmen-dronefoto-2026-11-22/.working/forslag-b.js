@@ -69,7 +69,7 @@
     leaving = true;
     veil("leave");
     try { sessionStorage.setItem("droneflyvning", "1"); } catch (err) { /* uten lagring: ingen ankomstanimasjon */ }
-    setTimeout(function () { location.href = a.href; }, 900);
+    setTimeout(function () { location.href = a.href; }, 400);
   });
   /* Ankomst: sløret ligger der allerede. Dronen flyr videre når bildene øverst er klare (senest etter 0,6 s),
      så animasjonen ikke hakker mens siden fortsatt tegnes. */
@@ -86,7 +86,7 @@
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           v.classList.remove("wait");
-          setTimeout(function () { v.remove(); }, 950);
+          setTimeout(function () { v.remove(); }, 450);
         });
       });
     });
@@ -365,4 +365,43 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
     Array.prototype.forEach.call(targets, function (el) { el.classList.add("rv"); watcher.observe(el); });
   }
+
+  /* Landingslys (på prøve): i det du trykker på «Bestill tjeneste», tennes små lys rundt knappen,
+     som en landingsplass for dronen. De tennes én gang og blinker ikke. */
+  (function landing() {
+    var button = document.querySelector(".order");
+    if (!button) { return; }
+    var ring = document.createElement("span");
+    ring.className = "landing";
+    ring.setAttribute("aria-hidden", "true");
+    button.appendChild(ring);
+    function place() {                                 /* jevn avstand langs en pilleform utenfor knappen */
+      var gap = 9, w = button.offsetWidth + gap * 2, h = button.offsetHeight + gap * 2;
+      var r = h / 2, line = Math.max(0, w - h), arc = Math.PI * r, total = 2 * line + 2 * arc;
+      var count = Math.max(12, Math.round(total / 34));
+      ring.textContent = "";
+      for (var i = 0; i < count; i++) {
+        var d = total * i / count, x, y, a;            /* d = 0 er midt på oversiden, med klokka */
+        var s = (d + line / 2) % total;
+        if (s < line) { x = r + s; y = 0; }
+        else if (s < line + arc) { a = (s - line) / r - Math.PI / 2; x = w - r + r * Math.cos(a); y = r + r * Math.sin(a); }
+        else if (s < 2 * line + arc) { x = w - r - (s - line - arc); y = h; }
+        else { a = (s - 2 * line - arc) / r + Math.PI / 2; x = r + r * Math.cos(a); y = r + r * Math.sin(a); }
+        var dot = document.createElement("i");
+        dot.style.left = x + "px";
+        dot.style.top = y + "px";
+        dot.style.setProperty("--wait", Math.round(Math.min(d, total - d) / (total / 2) * 180) + "ms");   /* fra toppen og ned på begge sider, før siden byttes */
+        ring.appendChild(dot);
+      }
+    }
+    place();
+    window.addEventListener("resize", place);
+    var off = 0;
+    button.addEventListener("click", function () {
+      button.classList.add("landed");
+      clearTimeout(off);                               /* slukkes igjen hvis lenken åpnes i en ny fane */
+      off = setTimeout(function () { button.classList.remove("landed"); }, 1500);
+    });
+    window.addEventListener("pageshow", function () { button.classList.remove("landed"); });
+  })();
 })();
