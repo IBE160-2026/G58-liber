@@ -126,3 +126,5 @@
 - [x] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Se på Om oss og Kontakt uten toppbilde, og velge om endringen skal beholdes eller angres (løst 2026-11-30: beholdes uten toppbilder)
 - [ ] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Avgjøre om setningen om at firmaet er nytt skal brukes på Forside eller tas ut av `EXPERIENCE.md`
 - [ ] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Kundens e-post og telefon ligger i briefens addendum i det offentlige repoet: avklare med kunden, og fjerne dem fra fila hvis det ikke er samtykke (historikken beholder dem)
+- [ ] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Avklare om kunden har filmet begge videoene selv og har rett til å publisere dem, og om personen i den lange videoen har samtykket
+- [ ] 2026-11-30 [toppbilder-i-skissene](984-2026-11-30-10-28-00-toppbilder-i-skissene.md) — Avgjøre om video skal inn i Galleri i første versjon; krever endring i PRD §6.2

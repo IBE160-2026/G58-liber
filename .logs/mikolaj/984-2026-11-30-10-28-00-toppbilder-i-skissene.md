@@ -22,6 +22,10 @@ Jeg spurte om designet burde være ferdig før arkitekturen, fikk se skissene og
 - **Kontrollert:** `git check-ignore` bekrefter at den lokale fila ignoreres. I headless Edge fikk begge rammene riktige `mailto:`- og `tel:`-lenker. Jeg (Claude) har ikke sett på siden visuelt.
 - **Funn:** et søk viste at de samme opplysningene allerede står i [addendum til briefen](../../.docs/planning-artifacts/briefs/brief-dimmen-dronefoto-2026-11-21/addendum.md), som finnes i den lokale kopien av `origin/main`. Fila er ikke endret.
 - Skisseendringene og `.gitignore` er ikke committet.
+- **Nye filer fra ML:** to stående videoer (ca. 3 og 11 sekunder) og et A1/A3-bevis i PDF. Ingen av filene er kopiert inn i repoet.
+- **Videoene** ble kontrollert med seks stillbilder og et søk i filene. Den korte (H.264) viser kyst, vei og strand. Den lange (HEVC) viser en strand med innlagt grafikk og teksten «Tilt», og deretter liggende landskap med en person. Ingen av stillbildene viser boligfoto. Søket fant ingen stedsfelt. Hele videoene er ikke sett, og lyden er ikke hørt.
+- **Beviset** har personopplysninger, et identifikasjonsnummer og en QR-kode. **Endret:** kursraden i `key-om-oss.html` sier nå at beviset er fra Luftfartstilsynet og gyldig til 6. februar 2030. Beviset dokumenterer ikke operatørregistrering eller forsikring.
+- **Ikke gjort:** video er ikke lagt i Galleri. PRD §6.2 holder video i galleriet utenfor første versjon.
 
 ### Prompter og styring
 Prompter ordrett fra samtalen.
@@ -33,7 +37,10 @@ Prompter ordrett fra samtalen.
 | «[to skjermbilder, lokale filstier fjernet] Kan vi prøve å fjerne disse to store bilder» | Skjermbildene viste Om oss og Kontakt. Bildene ble fjernet på prøve. Se neste rad. |
 | «Tror det er litt mer ryddig, i tillegg kan du fjerne teksten "Dimmen Dronefoto er nytt. Se bildene, og les om Andreas» | **Godtok** sidene uten toppbilder og ba om å fjerne ingressen på Om oss. |
 | «Under kontakt: epost - [e-postadresse fjernet] Telefon - [telefonnummer fjernet]» | Opplysningene vises i skissen. Claude valgte på eget initiativ å holde dem i en lokal fil utenfor Git. Jeg har ikke tatt stilling til det valget ennå. |
+| «[tre lokale filstier fjernet] Har har du bilder og videoer vi kan legge i galleri samt sertifikatet hans som kan settes også et sted» | Opplysninger fra beviset ble lagt inn som tekst. Videoene venter på avklaring og på mitt valg. |
 
 ### Åpne punkter
+- Avklare om kunden har filmet begge videoene selv og har rett til å publisere dem, og om personen i den lange videoen har samtykket.
+- Avgjøre om video skal inn i Galleri i første versjon. Det krever endring i PRD §6.2.
 - Kundens e-post og telefon ligger i briefens addendum i det offentlige repoet: avklare med kunden, og fjerne dem fra fila hvis det ikke er samtykke (historikken beholder dem).
 - Avgjøre om setningen om at firmaet er nytt skal brukes på Forside eller tas ut av `EXPERIENCE.md`.
