@@ -36,6 +36,11 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **Overgangen:** Claude begynte på en ny variant (drone med navneskilt) etter ønsket om mer interaktiv overgang. ML stoppet og sa at overgangen laget for Kontakt var god. Endringen hadde dessuten stoppet halvveis på en feil; filene ble satt tilbake fra sikkerhetskopi. Animasjonen er uendret og gjelder nå alle sidebytter. At den skal gjelde alle, er Claudes tolkning av ønsket om dronen ved klikk.
 - **Galleri** har fått egen side (`forslag-b-galleri.html`) med åtte bilder, forstørring og video på prøve. Bildeutvalget står fortsatt på forsiden. Ingen lenker går lenger til den lyse galleriskissen. Bildetekstene er utkast.
 - **Testet** i headless Edge: 62 av 62 kontroller. En grå boks i stedet for tjenestelenken under hvert galleribilde ble ikke fanget av testene; den ble sett på skjermbilde, rettet og kontrollert på nytt. Opera, ekte telefon og hold-inne med finger er ikke testet.
+- **Jevnere bevegelse på forsiden** (limt inn bestilling). Bestillingen forutsatte en dronevideo i hero, men der var det et stillbilde. Claude satte inn det korte kystklippet på prøve; husbildet er reserve, og klassen `video-on` slår videoen av. Valget er Claudes.
+- Endret `forslag-b-forside.html`, `forslag-b.css` og `forslag-b.js`; ny poster i den ignorerte videomappa (hentet ut med nettleseren). To videoer med 1 s overtoning og fart 0,85, innfading 800 ms etter `canplay`, parallax (18 %, zoom 1,06), uttoning av hero-teksten, myk gradient mot tjenesteraden og innglidning (700 ms, 80 ms forskjøvet). Tekster og layout er ikke endret.
+- Klippet er stående (1080×1920), 2,67 s og 60 bilder/s. På skjerm i PC-format vises bare en del av høyden, forstørret, og dronen flytter seg så mye at overtoningen gir et kort dobbeltbilde.
+- **Testet** i headless Edge: bevegelsestestene på 1440 og 390 px, «reduser bevegelse» og side uten videofil uten feil, og de 62 tidligere kontrollene besto. Skjermbilder sett over. Hvor jevnt det oppleves på ekte skjerm, Opera og telefon er ikke testet.
+- ffmpeg-kommandoer for H.264, WebM og poster ble gitt i svaret. De er ikke kjørt; ffmpeg er ikke installert.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -50,8 +55,42 @@ Ordrett fra samtalen. Prompten var på polsk.
 | «smigla w dronie w logo dimmen foto maja sie krecic jak nacisniemy przytrzymamy myszke na nim Przejscie ma wygladac bardziej interaktywnie to znaczy ze jak klikasz na cos to mpodczas krotkiego ladoweania ma sie pojawic dron ktory przeniesie nas na nowa strone Galleri musi tak jak cala rezszra byc wlasna strona ale moze pozsdotac na stronie glownej» | **Endret** logoen til spinn mens den holdes. **Ba om** drone ved sidebytter og egen galleriside, med utvalg på forsiden. |
 | «stop, przejscie jakie zrobiles w kontakt mi sie podoba!!!!!!» | **Stoppet** den nye overgangen og **godtok** den fra Kontakt. |
 
+**Limt inn bestilling om bevegelse (ordrett):**
+
+```text
+Jeg vil at dronevideoen i hero-seksjonen og overgangene ved scrolling skal bli mye jevnere. Gjør det slik:
+
+1. Videoloop: skjul «hoppet» på slutten av loopen. Bruk to <video>-elementer med samme fil
+   og lag en crossfade (opacity, ca. 1 s) rett før slutten, i stedet for vanlig loop-attributt.
+   Sett playbackRate til ca. 0.85, så dronebevegelsen blir roligere.
+2. Oppstart: legg til en poster (første bilde som .jpg) og en myk fade-in av videoen
+   (opacity 0→1, 800 ms) først etter «canplay»-eventet, så det ikke blinker.
+3. Scroll: legg til en subtil parallax i hero – videoen beveger seg saktere enn siden
+   (translate3d, maks ca. 15–20 % av høyden) og zoomer litt inn (scale 1 → 1.06).
+   Hero-teksten toner ut og løfter seg litt ved scrolling. Alt via requestAnimationFrame
+   eller CSS scroll-driven animations, kun transform og opacity, will-change: transform.
+   Ikke bruk scroll-lyttere som endrer top/height (det gir hakking).
+4. Overgang hero → neste seksjon: myk gradient nederst i hero (transparent → bakgrunnsfargen
+   til neste seksjon), så det ikke blir en hard kant.
+5. Seksjonene under: fade-up når de kommer inn i bildet (IntersectionObserver, opacity 0→1,
+   translateY 24px→0, 700 ms, easing cubic-bezier(0.22, 1, 0.36, 1)), kortene med en liten
+   forsinkelse etter hverandre (stagger 80 ms).
+6. Respekter prefers-reduced-motion – slå da av parallax og animasjoner.
+7. Gi meg en ffmpeg-kommando for å kode om hero-videoen for web: H.264, 1920 px bredde,
+   uten lyd, keyframe hvert sekund (-g 30), -movflags +faststart, pluss en WebM-versjon.
+   Da starter og looper videoen jevnere.
+
+Ikke endre tekster eller layout, bare bevegelse og flyt. Vis hvilke filer du endrer.
+```
+
+ML har ikke vurdert resultatet ennå.
+
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
 - ML liker overgangen. Bekrefte at den skal gjelde alle sidebytter. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
 - Bekrefte forslag B som endelig retning.
 - Velges forslag B: oppdatere `DESIGN.md`, `EXPERIENCE.md` og PRD (blant annet FR-25 om gull og beskrivelsen av lys topp til mørk bunn, FR-26), tilpasse logoen og tegne de andre sidene.
+- Skaffe et liggende klipp til hero (16:9, helst 10–20 s) og avklare samtykke; eller beholde stillbildet.
+- Avklare om video i hero skal beholdes: den går imot UX (ingen automatisk avspilling) og PRD 6.2.
+- Automatisk videoloop mangler pauseknapp (WCAG 2.2.2); må løses før publisering hvis videoen beholdes.
+- Installere ffmpeg og prøve kodekommandoene for hero-videoen.
