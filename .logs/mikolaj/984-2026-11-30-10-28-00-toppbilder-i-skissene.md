@@ -16,7 +16,9 @@ Jeg spurte om designet burde være ferdig før arkitekturen, fikk se skissene og
 - **Endret:** toppbildet er fjernet fra `key-om-oss.html` (mobil og skrivebord) og `key-kontakt.html` (malen som begge rammene bygges fra). «Stort bilde» er tatt ut av beskrivelsen øverst i begge skissene. Bildefilene er ikke slettet.
 - **Kontrollert** med tekstsøk: ingen `<figure>`, `class="hero"` eller henvisning til de to bildefilene står igjen i de to skissene. Skissene ble sendt til åpning på nytt. Jeg (Claude) har ikke sett på resultatet visuelt.
 - Et søk etter «hero», «toppbilde» og «stort bilde» i `DESIGN.md` og `EXPERIENCE.md` ga ingen treff som gjelder toppbilde på Om oss eller Kontakt. Dokumentene er ikke endret.
-- Skisseendringene er ikke committet, siden dette er en prøve.
+- Jeg vurderte siden som ryddigere uten toppbildene, så endringen beholdes. Punktet i `issues.md` er lukket.
+- **Endret etterpå:** ingressen «Dimmen Dronefoto er nytt. Se bildene, og les om Andreas.» er fjernet fra `key-om-oss.html` (mobil og skrivebord). Setningen står fortsatt i `EXPERIENCE.md` som forslag til «Om oss eller Forside». NFR-8 krever en ærlig tone, men ikke denne setningen. PRD og UX er ikke endret.
+- Skisseendringene er ikke committet.
 
 ### Prompter og styring
 Prompter ordrett fra samtalen.
@@ -25,7 +27,8 @@ Prompter ordrett fra samtalen.
 |---|---|
 | «burde vi ha design delen ferdig f;r bmad architecure_» | Svaret var at designet er ferdig nok. |
 | «kan du åpne meg design forslaget» | Skissene ble åpnet i nettleseren. |
-| «[to skjermbilder, lokale filstier fjernet] Kan vi prøve å fjerne disse to store bilder» | Skjermbildene viste Om oss og Kontakt. Bildene ble fjernet på prøve. Jeg har ikke godtatt eller avvist resultatet ennå. |
+| «[to skjermbilder, lokale filstier fjernet] Kan vi prøve å fjerne disse to store bilder» | Skjermbildene viste Om oss og Kontakt. Bildene ble fjernet på prøve. Se neste rad. |
+| «Tror det er litt mer ryddig, i tillegg kan du fjerne teksten "Dimmen Dronefoto er nytt. Se bildene, og les om Andreas» | **Godtok** sidene uten toppbilder og ba om å fjerne ingressen på Om oss. |
 
 ### Åpne punkter
-- Se på Om oss og Kontakt uten toppbilde, og velge om endringen skal beholdes eller angres.
+- Avgjøre om setningen om at firmaet er nytt skal brukes på Forside eller tas ut av `EXPERIENCE.md`.
