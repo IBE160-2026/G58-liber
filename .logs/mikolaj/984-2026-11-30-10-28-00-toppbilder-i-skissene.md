@@ -26,6 +26,8 @@ Jeg spurte om designet burde være ferdig før arkitekturen, fikk se skissene og
 - **Videoene** ble kontrollert med seks stillbilder og et søk i filene. Den korte (H.264) viser kyst, vei og strand. Den lange (HEVC) viser en strand med innlagt grafikk og teksten «Tilt», og deretter liggende landskap med en person. Ingen av stillbildene viser boligfoto. Søket fant ingen stedsfelt. Hele videoene er ikke sett, og lyden er ikke hørt.
 - **Beviset** har personopplysninger, et identifikasjonsnummer og en QR-kode. **Endret:** kursraden i `key-om-oss.html` sier nå at beviset er fra Luftfartstilsynet og gyldig til 6. februar 2030. Beviset dokumenterer ikke operatørregistrering eller forsikring.
 - **Ikke gjort:** video er ikke lagt i Galleri. PRD §6.2 holder video i galleriet utenfor første versjon.
+- Prototypen og de fire sideskissene ble sendt til åpning på nytt.
+- **Opplyst av ML:** kunden har filmet selv og har fått tillatelse fra megler. Ikke bekreftet: om tillatelsen gjelder videoene eller boligbildene, om den er skriftlig, om boligeieren har samtykket (FR-18), og om personen i den lange videoen har samtykket.
 
 ### Prompter og styring
 Prompter ordrett fra samtalen.
@@ -38,9 +40,11 @@ Prompter ordrett fra samtalen.
 | «Tror det er litt mer ryddig, i tillegg kan du fjerne teksten "Dimmen Dronefoto er nytt. Se bildene, og les om Andreas» | **Godtok** sidene uten toppbilder og ba om å fjerne ingressen på Om oss. |
 | «Under kontakt: epost - [e-postadresse fjernet] Telefon - [telefonnummer fjernet]» | Opplysningene vises i skissen. Claude valgte på eget initiativ å holde dem i en lokal fil utenfor Git. Jeg har ikke tatt stilling til det valget ennå. |
 | «[tre lokale filstier fjernet] Har har du bilder og videoer vi kan legge i galleri samt sertifikatet hans som kan settes også et sted» | Opplysninger fra beviset ble lagt inn som tekst. Videoene venter på avklaring og på mitt valg. |
+| «Kan du åpne på nytt» | Skissene ble åpnet igjen. |
+| «han har filmet selv og fikk tilatelse fra megler» | Delvis svar på rettighetsspørsmålet. |
 
 ### Åpne punkter
-- Avklare om kunden har filmet begge videoene selv og har rett til å publisere dem, og om personen i den lange videoen har samtykket.
+- Avklare om personen i den lange videoen har samtykket, hva meglerens tillatelse gjelder, om den er skriftlig, og om boligeieren har samtykket.
 - Avgjøre om video skal inn i Galleri i første versjon. Det krever endring i PRD §6.2.
 - Kundens e-post og telefon ligger i briefens addendum i det offentlige repoet: avklare med kunden, og fjerne dem fra fila hvis det ikke er samtykke (historikken beholder dem).
 - Avgjøre om setningen om at firmaet er nytt skal brukes på Forside eller tas ut av `EXPERIENCE.md`.
