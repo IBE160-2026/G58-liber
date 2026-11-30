@@ -145,6 +145,7 @@
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Gå gjennom prioriteten Claude satte: tjenestesider (FR-31) og lagring (FR-36) er Must, bevegelsene (FR-32 til FR-35) er Should
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Si fra til Andreas at lysshowet, som var Andreas' ønske, er tatt ut, og få godkjent mørk retning, fargetema og bevegelser (Q-16)
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Avgjøre hva kunden ser hvis e-posten feiler, og om meldinger skal lagres (Q-20)
-- [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Måle ventetiden i droneovergangen på en ekte telefon og sette en grense (Q-22)
+- [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Måle ventetiden i droneovergangen på en ekte telefon og sette en grense (Q-22) (delvis 2026-11-30: ML satte 0,4 s og Q-22 er avklart; opplevelsen må fortsatt sjekkes på ekte telefon)
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Oppdatere DESIGN.md og EXPERIENCE.md til designforslag B før epics og stories
 - [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Skissene i forslag B mangler lenke til personvernerklæring ved bestillingsskjemaet (FR-24), og den faste knappen sier «Bestill foto» også på siden for Video
+- [ ] 2026-11-30 [prd-designforslag-b](982-2026-11-30-12-24-17-prd-designforslag-b.md) — Avgjøre om lysshowet eller deler av det skal tilbake etter at ML har sett eksempelet; i så fall må det tilpasses den mørke retningen og FR-26 erstattes
