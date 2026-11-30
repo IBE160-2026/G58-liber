@@ -18,6 +18,11 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **Testet** i headless Edge med bredde 1440 og 390 px (gjennom siden) og 360 px (toppen): ingen brutte bilder eller vannrett rulling. Firmanavn, forklaring og bestillingsknapp vises uten rulling på 390 og 360 px. Kontrasten for de faste fargeparene oppfyller kravene. Kontrasten for tekst oppå bilder er ikke regnet ut.
 - **Ikke testet:** mobilmenyen, tastaturbruk, andre nettlesere og ekte telefon. Bare forsiden er tegnet, og bestillingsskjemaet er ikke med.
 - `DESIGN.md`, `EXPERIENCE.md` og PRD er ikke endret.
+- **Etter tilbakemelding:** jeg likte retningen. Forslag B er gjort lysere gråsvart, og felles stil og skript er flyttet til `forslag-b.css` og `forslag-b.js`.
+- **«Bestill foto» er byttet med «Ta kontakt»** og telefonnummeret. Nummeret leses fra `kontakt.local.js`, som er holdt utenfor Git. Uten fila går knappen til kontaktdelen. Tekstene om å bestille på forsiden er skrevet om til å ta kontakt. FAQ og tjenestenavn er uendret.
+- **Ny fil:** `forslag-b-tjenester.html` med de fire tjenestene i samme stil og pris merket som utkast, siden mva ikke er avklart (Q-1). Ansvarsforsikring er utelatt (Q-13). Tjenestelenkene på forsiden går til riktig tjeneste. Claude tolket ønsket om «slikk på alle tjenestene» som lik stil og klikkbare tjenester; tolkningen er ikke bekreftet.
+- Video-flisen viser den lokale prøvevideoen.
+- **Testet** begge sidene i headless Edge på 1440 og 390 px: ingen brutte bilder eller vannrett rulling, og lenkede filer og tjenestemål finnes. Kontrasten for de nye faste fargeparene oppfyller kravene. Klikk, mobilmeny, telefonlenke på ekte telefon og Opera er ikke testet.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -25,8 +30,10 @@ Ordrett fra samtalen. Prompten var på polsk.
 | Prompten min | Styring og resultat |
 |---|---|
 | «jeg ser ikke forsiden» | Claude laget en midlertidig visning med bare den gamle forsiden. |
-| «napisze po polsu ale odpowiedz po norwesku tak bedzie latwiej, https://oslodroneogfoto.no mozemy zrobic nowy designforslag ale zatrzymac stary tez, chce sie inspirwac ta strona internetowa ale zatzymac nasze tjenester. Zmienmy kolor na ciemniejszy matowa czern/szaro troche ciemniejsze nasz obecny wydaje sie byc cliche» | **Bestemte** retningen: nytt forslag ved siden av det gamle, referansesiden som inspirasjon, våre tjenester og mørkere matte farger. Resultatet er ikke vurdert ennå. |
+| «napisze po polsu ale odpowiedz po norwesku tak bedzie latwiej, https://oslodroneogfoto.no mozemy zrobic nowy designforslag ale zatrzymac stary tez, chce sie inspirwac ta strona internetowa ale zatzymac nasze tjenester. Zmienmy kolor na ciemniejszy matowa czern/szaro troche ciemniejsze nasz obecny wydaje sie byc cliche» | **Bestemte** retningen: nytt forslag ved siden av det gamle, referansesiden som inspirasjon, våre tjenester og mørkere matte farger. Se neste rad. |
+| «Ja!!!!, kan ha slikk på alle tjenestene og bytt bestil foto med ta kontakt og skriv adreas sitt telefonnr, lurer også på om du kan bytte farge til grått/lyse svart» | **Godtok** retningen i forslag B. **Endret:** knappen, fargen og tjenestene. |
 
 ### Åpne punkter
-- Velge mellom den lyse retningen og forslag B.
+- Avklare om bestillingsskjemaet skal utgå, eller om bare knappen skal hete «Ta kontakt». Det påvirker PRD (FR-8 til FR-13), UX og arkitektur (database).
+- Bekrefte forslag B som endelig retning.
 - Velges forslag B: oppdatere `DESIGN.md`, `EXPERIENCE.md` og PRD (blant annet FR-25 om gull og beskrivelsen av lys topp til mørk bunn, FR-26), tilpasse logoen og tegne de andre sidene.
