@@ -41,6 +41,9 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - Klippet er stående (1080×1920), 2,67 s og 60 bilder/s. På skjerm i PC-format vises bare en del av høyden, forstørret, og dronen flytter seg så mye at overtoningen gir et kort dobbeltbilde.
 - **Testet** i headless Edge: bevegelsestestene på 1440 og 390 px, «reduser bevegelse» og side uten videofil uten feil, og de 62 tidligere kontrollene besto. Skjermbilder sett over. Hvor jevnt det oppleves på ekte skjerm, Opera og telefon er ikke testet.
 - ffmpeg-kommandoer for H.264, WebM og poster ble gitt i svaret. De er ikke kjørt; ffmpeg er ikke installert.
+- **Glimt midt i overgangen rettet.** Opptak i headless Edge viste at den nye siden kunne vises i ett bilde før sløret kom på (Tjenester til forsiden, 1 av 8 ruter som ble målt, både med og uten prosessorbrems). Sløret lages nå av ny fil `forslag-b-ankomst.js`, lastet først i `<body>` på alle ti sidene, og dronen flyr videre når bildene øverst er klare (senest etter 0,6 s). Animasjon og tider er ellers som før.
+- **Etter retting:** et fullført opptak med fire ganger prosessorbrems viste ingen glimt på ti ruter; 62 klikktester og 41 bevegelsestester uten feil (kontrollen uten videofil ble ikke kjørt på nytt). Sidebytter fra forsiden hadde fortsatt et opphold på rundt 0,25 s mellom to bilder. ML avbrøt en lengre testrunde underveis. Opera er ikke testet.
+- Fargeforslaget ML limte inn, er ikke lagt inn; bestillingen i meldingen gjaldt overgangene.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -85,6 +88,29 @@ Ikke endre tekster eller layout, bare bevegelse og flyt. Vis hvilke filer du end
 
 ML har ikke vurdert resultatet ennå.
 
+**Om overgangene (ordrett), med et innlimt fargeforslag:**
+
+```text
+mozesz zrobic przejscia tak jak w kontakt? wszystkie inne maja dziwne zatrzymanie w srodku przejscia gdzie chwilowo widac strone kontakt oss ma najplynniejsze przejscie
+```
+
+```text
+Kolor
+
+Polecam ciepły piaskowy / mosiężny: #C9A97A. Dobrze kontrastuje z zielenią i szarymi dachami na zdjęciach, wygląda „premium” i nie gryzie się z ciemnym tłem. Użyj go oszczędnie:
+
+tło przycisku „Bestill foto” (z ciemnym tekstem #141414),
+małe nagłówki nad sekcjami („SLIK ER DET”, „TJENESTER”),
+numery kroków (01, 02, 03), kreska pod aktywnym linkiem w menu, hover na kartach.
+
+Dwie inne opcje:
+
+Mchowa zieleń #8F9E74: spokojniejsza, nawiązuje do natury na zdjęciach.
+Chłodny fiord #7FA3B5: bardziej „norweska”, ale chłodniejsza.
+
+Do tła sekcji, zamiast czystej czerni, możesz dać naprzemiennie #141414 i #1B1B1A. Sekcje będą się od siebie lekko oddzielać.
+```
+
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
 - ML liker overgangen. Bekrefte at den skal gjelde alle sidebytter. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
@@ -94,3 +120,4 @@ ML har ikke vurdert resultatet ennå.
 - Avklare om video i hero skal beholdes: den går imot UX (ingen automatisk avspilling) og PRD 6.2.
 - Automatisk videoloop mangler pauseknapp (WCAG 2.2.2); må løses før publisering hvis videoen beholdes.
 - Installere ffmpeg og prøve kodekommandoene for hero-videoen.
+- Avgjøre om aksentfargen #C9A97A (eller et av alternativene) og mørkere bakgrunn skal prøves.

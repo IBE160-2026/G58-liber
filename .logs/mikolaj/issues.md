@@ -138,3 +138,4 @@
 - [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Avklare om video i hero skal beholdes: den går imot UX (ingen automatisk avspilling) og PRD 6.2
 - [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Automatisk videoloop mangler pauseknapp (WCAG 2.2.2); må løses før publisering hvis videoen beholdes
 - [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Installere ffmpeg og prøve kodekommandoene for hero-videoen
+- [ ] 2026-11-30 [designforslag-b-mork-forside](983-2026-11-30-10-51-54-designforslag-b-mork-forside.md) — Avgjøre om aksentfargen #C9A97A (eller et av alternativene) og mørkere bakgrunn skal prøves
