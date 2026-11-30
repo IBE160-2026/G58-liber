@@ -28,6 +28,9 @@ Jeg spurte om designet burde være ferdig før arkitekturen, fikk se skissene og
 - **Ikke gjort:** video er ikke lagt i Galleri. PRD §6.2 holder video i galleriet utenfor første versjon.
 - Prototypen og de fire sideskissene ble sendt til åpning på nytt.
 - **Opplyst av ML:** kunden har filmet selv og har fått tillatelse fra megler. Ikke bekreftet: om tillatelsen gjelder videoene eller boligbildene, om den er skriftlig, om boligeieren har samtykket (FR-18), og om personen i den lange videoen har samtykket.
+- **Video på prøve:** den korte videoen er lagt i en egen seksjon under bildene i `key-galleri.html`. Den starter ikke selv. Fila ligger i `video-lokal/`, som er lagt i `.gitignore`. Uten fila skal seksjonen skjules. PRD §6.2 er ikke endret.
+- **Testet** i headless Edge: en testkopi som bare viste videoseksjonen, avdekket at seksjonen ble skjult selv om fila fantes. Kontrollen av `networkState` ble fjernet, og ny test viste videoen i begge rammene. Testkopien er slettet. Avspilling, skjuling uten fil og andre nettlesere er ikke testet.
+- Forsiden ble åpnet i prototypen `farger-og-logo-v2.html`, som ikke er endret.
 
 ### Prompter og styring
 Prompter ordrett fra samtalen.
@@ -42,9 +45,10 @@ Prompter ordrett fra samtalen.
 | «[tre lokale filstier fjernet] Har har du bilder og videoer vi kan legge i galleri samt sertifikatet hans som kan settes også et sted» | Opplysninger fra beviset ble lagt inn som tekst. Videoene venter på avklaring og på mitt valg. |
 | «Kan du åpne på nytt» | Skissene ble åpnet igjen. |
 | «han har filmet selv og fikk tilatelse fra megler» | Delvis svar på rettighetsspørsmålet. |
+| «vi kanprøve med video enn så lenge, jeg vil også se forsiden» | **Valgte** å prøve video, selv om Claude anbefalte å vente. |
 
 ### Åpne punkter
 - Avklare om personen i den lange videoen har samtykket, hva meglerens tillatelse gjelder, om den er skriftlig, og om boligeieren har samtykket.
-- Avgjøre om video skal inn i Galleri i første versjon. Det krever endring i PRD §6.2.
+- Avgjøre etter prøven om video skal beholdes. Beholdes den, må PRD §6.2 og UX oppdateres, og lagring og filstørrelse avklares.
 - Kundens e-post og telefon ligger i briefens addendum i det offentlige repoet: avklare med kunden, og fjerne dem fra fila hvis det ikke er samtykke (historikken beholder dem).
 - Avgjøre om setningen om at firmaet er nytt skal brukes på Forside eller tas ut av `EXPERIENCE.md`.
