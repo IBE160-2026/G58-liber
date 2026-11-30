@@ -32,6 +32,10 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **På prøve:** overgang til Kontakt, der skjermen toner over og en drone flyr til siden. Den legger inn omtrent 0,9 s ventetid før sidebytte og en kort innflyging etterpå. Effekten er ikke knyttet til faktisk lastetid. Slås av ved «reduser bevegelse».
 - **Ny fil:** `forslag-b-kontakt.html` med kort for telefon, e-post og bestilling over bunnseksjonen. Kontakt i menyen går dit. Opplysningene leses fra den lokale fila.
 - **Testet** i headless Edge: 51 av 51 kontroller, blant annet logo, overgang på 1440 og 390 px, «Tilbake» og «reduser bevegelse». E-postadressen brøt over to linjer; etter retting står den på én linje ved 1440, 1000, 900, 390 og 360 px. Opera og ekte telefon er ikke testet.
+- **Logoen igjen:** propellene spinner så lenge museknappen holdes nede på logoen. Kort trykk går til forsiden; hold og slipp blir på siden. Det erstatter spinn ved kort trykk.
+- **Overgangen:** Claude begynte på en ny variant (drone med navneskilt) etter ønsket om mer interaktiv overgang. ML stoppet og sa at overgangen laget for Kontakt var god. Endringen hadde dessuten stoppet halvveis på en feil; filene ble satt tilbake fra sikkerhetskopi. Animasjonen er uendret og gjelder nå alle sidebytter. At den skal gjelde alle, er Claudes tolkning av ønsket om dronen ved klikk.
+- **Galleri** har fått egen side (`forslag-b-galleri.html`) med åtte bilder, forstørring og video på prøve. Bildeutvalget står fortsatt på forsiden. Ingen lenker går lenger til den lyse galleriskissen. Bildetekstene er utkast.
+- **Testet** i headless Edge: 62 av 62 kontroller. En grå boks i stedet for tjenestelenken under hvert galleribilde ble ikke fanget av testene; den ble sett på skjermbilde, rettet og kontrollert på nytt. Opera, ekte telefon og hold-inne med finger er ikke testet.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -42,11 +46,12 @@ Ordrett fra samtalen. Prompten var på polsk.
 | «napisze po polsu ale odpowiedz po norwesku tak bedzie latwiej, https://oslodroneogfoto.no mozemy zrobic nowy designforslag ale zatrzymac stary tez, chce sie inspirwac ta strona internetowa ale zatzymac nasze tjenester. Zmienmy kolor na ciemniejszy matowa czern/szaro troche ciemniejsze nasz obecny wydaje sie byc cliche» | **Bestemte** retningen: nytt forslag ved siden av det gamle, referansesiden som inspirasjon, våre tjenester og mørkere matte farger. Se neste rad. |
 | «Ja!!!!, kan ha slikk på alle tjenestene og bytt bestil foto med ta kontakt og skriv adreas sitt telefonnr, lurer også på om du kan bytte farge til grått/lyse svart» | **Godtok** retningen i forslag B. **Endret:** knappen, fargen og tjenestene. |
 | «Okey da tror jeg vi heller beholder bestill foto/tjeneste, jeg vil fortsatt at dronen skal være interaktiv på siden Jeg lurer på om vi skal ha alt på forsiden og itilleg faner altså du trkker på tjenesten så åpnes det en side Om oss må være i samme stillen» | **Omgjorde** knappen til bestilling. **Krevde** interaktiv drone og Om oss i samme stil. Spurte om oppbygningen. |
-| «[sitat av Claudes spørsmål om dronen] tenker at den kan bare spinne når du trykker på logo ellers skal drone være med på den valgte tjenesten altså helt øverst som vi har det nå En kul ting vi kan teste er en switch option altså fade når du trykker på kontakt så er det en drone som fader og flyr deg til en ny side emens den laster hvis du skjønner» | **Endret** når dronen spinner. **Beholdt** droneikonet øverst. **Ba om** å prøve en overgang til Kontakt. |
+| «[sitat av Claudes spørsmål om dronen] tenker at den kan bare spinne når du trykker på logo ellers skal drone være med på den valgte tjenesten altså helt øverst som vi har det nå En kul ting vi kan teste er en switch option altså fade når du trykker på kontakt så er det en drone som fader og flyr deg til en ny side emens den laster hvis du skjønner» | **Endret** når dronen spinner. ****Beholdt** droneikonet øverst. **Ba om** å prøve en overgang til Kontakt. |
+| «smigla w dronie w logo dimmen foto maja sie krecic jak nacisniemy przytrzymamy myszke na nim Przejscie ma wygladac bardziej interaktywnie to znaczy ze jak klikasz na cos to mpodczas krotkiego ladoweania ma sie pojawic dron ktory przeniesie nas na nowa strone Galleri musi tak jak cala rezszra byc wlasna strona ale moze pozsdotac na stronie glownej» | **Endret** logoen til spinn mens den holdes. **Ba om** drone ved sidebytter og egen galleriside, med utvalg på forsiden. |
+| «stop, przejscie jakie zrobiles w kontakt mi sie podoba!!!!!!» | **Stoppet** den nye overgangen og **godtok** den fra Kontakt. |
 
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
-- Lage Galleri i forslag B.
-- Vurdere overgangen til Kontakt etter prøven. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
+- ML liker overgangen. Bekrefte at den skal gjelde alle sidebytter. Beholdes den, må den inn i UX, og ventetiden vurderes mot ytelseskravet (SM-C2).
 - Bekrefte forslag B som endelig retning.
 - Velges forslag B: oppdatere `DESIGN.md`, `EXPERIENCE.md` og PRD (blant annet FR-25 om gull og beskrivelsen av lys topp til mørk bunn, FR-26), tilpasse logoen og tegne de andre sidene.
