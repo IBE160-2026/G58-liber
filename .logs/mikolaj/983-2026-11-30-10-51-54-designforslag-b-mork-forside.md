@@ -47,6 +47,7 @@ Jeg ville ha et nytt designforslag og beholde det gamle. Det skulle være inspir
 - **Husfilm i hero** i stedet for kystklippet, som ML mente ikke passet fordi motivet må være et hus. Fire stillbilder (03, 16, 04, 02) som ser ut til å vise samme hus, med sakte kamerabevegelser og overtoninger i en runde på 20 s. Bare CSS med `transform` og `opacity`. Pauseknapp, pause utenfor bildet og stillbilde ved «reduser bevegelse». Det er en animasjon av bilder, ikke et videoopptak. Koden for ekte video ligger klar bak klassen `video-on`, men har ingen pauseknapp.
 - **Fargetest:** mosegrønn `#8F9E74` og fjordblå `#7FA3B5` som aksent, hver med tonet bakgrunn (Claudes valg, fordi ML ikke likte den mørke fargen helt). Midlertidig velger på sidene; mose er forvalgt. Seks kontrastpar per tema besto kravene.
 - **Testet** i headless Edge: 33 kontroller av film og farger (blant annet ingen synlig bildekant eller hull gjennom to runder ved 1440, 390 og 1920 px) og de 62 klikktestene uten feil. Etter skjermbilder: fargevelgeren flyttet på mobil, liten overskrift i hero gjort lys og klipp 2 skjøvet mot høyre. Opptaket for glimt i overgangene og bevegelsestestene for videoloopen ble ikke kjørt på nytt. Opera, ekte telefon og hvor jevn filmen oppleves er ikke testet.
+- **Committet** på ny gren `design/forslag-b`, ikke pushet: `f0323db` (designforslag B), `b5f67c9` (endringer i de lyse skissene) og `a90e0bd` (påbegynt arkitektur, status og fargeark). Holdt utenfor: `andreas-fpv.jpg` og skjermbildene av konkurrentenes nettsider. Fargeoppsettet er beholdt uendret med velgeren og mose som forvalg.
 
 ### Prompter og styring
 Ordrett fra samtalen. Prompten var på polsk.
@@ -126,6 +127,10 @@ da sie przerobic jedno ze zdjec w domow na video? fajne jest wideo na glownej al
 ```
 
 ML ba om å prøve to farger i stedet for sandfargen, og avviste kystmotivet i hero fordi det må være et hus. Resultatet er ikke vurdert ennå.
+
+**Avslutning av designrunden (ordrett):** «la oss gå me de fargene enn så lenge commit og la oss gå til aritektur»
+
+ML godtok fargene foreløpig og ba om commit. Claude tolket «de fargene» som dagens oppsett med velger, og valgte selv gren og oppdeling i commits.
 
 ### Åpne punkter
 - Se på tjenestesidene og bekrefte oppbygningen; beholdes den, må FR-6, sidelisten i PRD og UX oppdateres.
