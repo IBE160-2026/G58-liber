@@ -2,7 +2,7 @@
 title: "Addendum: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Addendum til PRD: Dimmen Dronefoto
@@ -13,11 +13,13 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 **Sjekk på nytt:** priser og tilbud innen 2027-02-21, design innen 2027-05-21, regelverk (Luftfartstilsynet, Avinor, Datatilsynet) før lansering.
 
-## 1. Visuell identitet (forslag, ikke godkjent av Andreas)
+## 1. Visuell identitet
+
+**Status 2026-12-01:** Andreas har sagt ja til fargene og logoen på et skjermbilde av den mørke retningen, som ML sendte (PRD Q-16). Bevegelsene er ikke godkjent.
 
 ### Mørk retning, designforslag B (foreløpig valgt av ML 2026-11-30)
 
-Verdiene er hentet fra skissen `forslag-b.css`. Inspirasjonen er oslodroneogfoto.no, med egne tjenester og tekster. Mose er forvalgt; endelig tema velges senere.
+Verdiene er hentet fra skissen `forslag-b.css`. Inspirasjonen er oslodroneogfoto.no, med egne tjenester og tekster. Versjon 1 bygges med mose, som er forvalgt (PRD FR-25).
 
 | Rolle | Grå | Mose | Fjord |
 |---|---|---|---|
@@ -109,7 +111,7 @@ Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skis
 ## 3. Regelverk som styrer innholdet (ikke juridisk rådgivning, hentet 2026-11-21)
 
 **Forsikring og luftrom**
-- Ansvarsforsikring er ikke lovpålagt for droner under 250 g i åpen kategori. Briefen og et tidligere issue antok at forsikring er et krav. Siden skal nevne forsikring bare som frivillig tillitssignal.
+- Ansvarsforsikring er ikke lovpålagt for droner under 250 g i åpen kategori. Briefen og et tidligere issue antok at forsikring er et krav. Etter Andreas’ svar 2026-12-01 skriver siden ikke noe om forsikring (PRD FR-5).
 - Åpen kategori har maks 120 m og aldri over folkemengder. Innenfor 5 km fra flyplasser kreves tillatelse via Avinor (Avidrone/Ninox Drone). Oslo sentrum er restriksjonsområde R102 og krever tillatelse fra Luftfartstilsynet.
 - Forslag til tekst: «Enkelte adresser nær flyplasser eller i restriksjonsområder krever tillatelse og kan ta lengre tid.» Luftrom sjekkes per adresse i Avinors dronekart før hvert oppdrag.
 
@@ -119,7 +121,7 @@ Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skis
 - Ifølge et søkeutdrag om Forbrukertilsynet må AI-stylede eller digitalt redigerte boligbilder merkes og ikke skjule feil. Siden bør si at bildene ikke styles digitalt for å skjule forhold ved boligen.
 
 **Pris og foretaksinfo**
-- Priser mot forbrukere skal vises inkl. mva (prisopplysningsforskriften § 3, e-handelsloven § 9). Om det samme gjelder mot meglere (B2B) er ikke belagt.
+- Priser mot forbrukere skal vises inkl. mva (prisopplysningsforskriften § 3, e-handelsloven § 9). 2026-12-01: Andreas tar ikke mva. i denne fasen (PRD FR-4). Om det samme gjelder mot meglere (B2B) er ikke belagt.
 - Plikt til mva-registrering oppstår ved 50 000 kr avgiftspliktig omsetning (ca. 25 oppdrag à 2 000 kr).
 - E-handelsloven § 8 (kontaktinfo og organisasjonsnummer): om en ren markedsføringsside med skjema omfattes er ubekreftet. Registrering i Foretaksregisteret er frivillig for enkeltpersonforetak, men kildene motsier hverandre.
 
