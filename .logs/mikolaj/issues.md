@@ -172,3 +172,5 @@
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Egne tjenestesider (FR-31), Kontakt, Personvern og 404 er ikke tegnet i design-1; bygges ut fra EXPERIENCE.md
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — fylle inn plassholderne (telefon, personvernlenker, *-tekster på om-oss)
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — konvertere video-kyst.mov til .mp4 (H.264)
+- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for teksten i hovedbildet mot det lyseste husfilmbildet
+- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Ta middels og lave UX-reviewfunn (review-*.md) med som akseptansekriterier i arkitektur/stories
