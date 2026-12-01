@@ -164,7 +164,7 @@
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Teste meny, bildevisning, skjemaene (også `?feil=1`) og teksten i toppen på en ekte telefon
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Oppdatere DESIGN.md og EXPERIENCE.md med UX-passet (feilfarge, pris i bestillingen, bunnlenker, bildevisning)
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Sende de sju spørsmålene om tjenestesidene til Andreas, og skrive innhold på de fire sidene når svarene kommer (FR-31)
-- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Andreas må godkjenne grafitt i stedet for mose (FR-25)
+- [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Andreas må godkjenne grafitt i stedet for mose (FR-25) (løst 2026-12-01)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for grafittvariantene i design 2–5
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Teste de fem forslagene (meny, lysboks, skjema) på ekte telefon
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Velge designforslag og oppdatere PRD/DESIGN.md ved avvik
