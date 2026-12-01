@@ -168,3 +168,4 @@
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for grafittvariantene i design 2–5
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Teste de fem forslagene (meny, lysboks, skjema) på ekte telefon
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Velge designforslag og oppdatere PRD/DESIGN.md ved avvik
+- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Droneovergangen må bygges uten sessionStorage (eller vurderes mot ekomloven § 3-15)
