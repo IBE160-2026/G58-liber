@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design 1 – palettvarianter</title>
+<style>
+body{margin:0;background:#111;color:#eee;font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding:24px}
+h1{margin:0 0 4px;font-size:1.6rem}p{margin:0 0 24px;color:#bbb}
+.row{display:flex;gap:24px;overflow-x:auto;padding-bottom:16px}
+.col{flex:none}.col h2{font-size:1.05rem;margin:0 0 6px}.col a{color:#cfe0a8}
+.sw{display:flex;gap:4px;margin:6px 0 10px}.sw i{width:28px;height:28px;border-radius:6px;border:1px solid #444}
+iframe{width:375px;height:760px;border:1px solid #333;border-radius:14px;background:#000}
+</style></head><body>
+<h1>Design 1 – fem paletter</h1>
+<p>Samme side, ulike farger. Mobilbredde 375 px. «Åpne hele siden» viser fargen på alle fire sider.</p>
+<div class="row" id="row"></div>
+<script>
+const P=[["mose","Mose (FR-25)",["#2A3128","#3B4437","#B4C490","#8F9E74"]],
+["fjord","Fjordblå",["#22303A","#334552","#9CC0D2","#7FA3B5"]],
+["","Grafitt (valgt)",["#242528","#37383D","#DAD6CE","#F0EEEA"]],
+["kobber","Kobber",["#2A2522","#3F3732","#E3AD80","#D9925A"]],
+["natt","Natt og gull",["#1C1F26","#2E3340","#EDBE6A","#E8A33D"]]];
+row.innerHTML=P.map(([k,n,c])=>{const u="forside.html"+(k?"?palett="+k:"");return `<div class="col"><h2>${n}</h2><div class="sw">${c.map(x=>`<i style="background:${x}" title="${x}"></i>`).join("")}</div><a href="${u}" target="_blank">Åpne hele siden ↗</a><br><br><iframe src="${u}" title="${n}" loading="lazy"></iframe></div>`}).join("");
+</script>
+</body></html>
