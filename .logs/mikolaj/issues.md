@@ -158,3 +158,4 @@
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Før første bruk av Impeccable: avgjøre om det nedlastede programmet kan kjøres, gitt Snyk-funnet «Critical»
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Avgjøre om Impeccable-mappen og `skills-lock.json` skal i det offentlige repoet; i så fall sjekke lisenskrav og LF-linjeskift i shell-skriptet
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Etter en eventuell oppdatering av Impeccable: sjekke at filene ikke viser til `.agents/skills`
+- [ ] 2026-12-01 [lukk-prd](981-2026-12-01-09-22-03-lukk-prd.md) — Flette `design/forslag-b` inn i `main` før levering; `main` på GitHub er det sensor ser først og er ikke oppdatert
