@@ -163,3 +163,4 @@
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Godkjenne Claudes ordlyd: «filmen» på Video-siden, «Alt er med i prisen» og «Adresse for oppdraget»
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Teste meny, bildevisning, skjemaene (også `?feil=1`) og teksten i toppen på en ekte telefon
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Oppdatere DESIGN.md og EXPERIENCE.md med UX-passet (feilfarge, pris i bestillingen, bunnlenker, bildevisning)
+- [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Sende de sju spørsmålene om tjenestesidene til Andreas, og skrive innhold på de fire sidene når svarene kommer (FR-31)
