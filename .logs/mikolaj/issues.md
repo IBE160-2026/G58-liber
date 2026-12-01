@@ -159,3 +159,7 @@
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Avgjøre om Impeccable-mappen og `skills-lock.json` skal i det offentlige repoet; i så fall sjekke lisenskrav og LF-linjeskift i shell-skriptet
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Etter en eventuell oppdatering av Impeccable: sjekke at filene ikke viser til `.agents/skills`
 - [ ] 2026-12-01 [lukk-prd](981-2026-12-01-09-22-03-lukk-prd.md) — Flette `design/forslag-b` inn i `main` før levering; `main` på GitHub er det sensor ser først og er ikke oppdatert
+- [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Spørre Andreas om video skal være med i det hele tatt (videodelen i galleriet er fjernet så lenge)
+- [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Godkjenne Claudes ordlyd: «filmen» på Video-siden, «Alt er med i prisen» og «Adresse for oppdraget»
+- [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Teste meny, bildevisning, skjemaene (også `?feil=1`) og teksten i toppen på en ekte telefon
+- [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Oppdatere DESIGN.md og EXPERIENCE.md med UX-passet (feilfarge, pris i bestillingen, bunnlenker, bildevisning)
