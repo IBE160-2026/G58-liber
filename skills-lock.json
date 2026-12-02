@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "skills": {
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "ref": "main",
+      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
+      "computedHash": "ac180bac56d2635a29a8e64bd54b59255925cd6058958ee053e399e5ec128bd1",
+      "installMode": "copy"
+    }
+  }
+}
