@@ -19,7 +19,7 @@ Dybde som hører hjemme i arkitektur, UX og design, og ikke i selve PRD-en. Stat
 
 ### Mørk retning, designforslag B (foreløpig valgt av ML 2026-11-30)
 
-Verdiene er hentet fra skissen `forslag-b.css`. Inspirasjonen er oslodroneogfoto.no, med egne tjenester og tekster. Versjon 1 bygges med mose, som er forvalgt (PRD FR-25).
+Verdiene er hentet fra skissen `forslag-b.css`. Inspirasjonen er oslodroneogfoto.no, med egne tjenester og tekster. Versjon 1 bygges med **grå (grafitt)**. Andreas godkjente den ifølge ML 2026-12-01 (PRD FR-25). Skissen `design-1` bruker `#DAD6CE` som aksent på tekst i stedet for `#BDBCB8`, slik at aksenten skiller seg fra den dempede teksten.
 
 | Rolle | Grå | Mose | Fjord |
 |---|---|---|---|

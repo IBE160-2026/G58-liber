@@ -12,7 +12,7 @@ updated: 2026-12-01
 
 Dette dokumentet beskriver kravene til nettsiden til Dimmen Dronefoto, slik at UX, arkitektur og utvikling (ML) kan bygge den, og slik at Andreas Dimmen kan godkjenne hva som lanseres. Der brainstormingen og briefen er uenige, gjelder brainstormingen og bekreftelsene fra ML 22. november 2026. Kildene er briefen med tillegg (`briefs/brief-dimmen-dronefoto-2026-11-21/`), konkurranseanalysen og tre research-rapporter i `research/` (regelverk, teknisk løsning, kundestemme), og brainstormingen (`brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/brainstorm-intent.md`). Ordlisten (§3) styrer ordbruken. Teknisk dybde, palett, logo og avveininger ligger i `addendum.md`.
 
-**Designretning:** den mørke retningen (designforslag B, skissene `forslag-b-*.html`) gjelder. Andreas har sagt ja til fargene og logoen i den (Q-16). Den lyse retningen er beholdt som skisser. `DESIGN.md` og `EXPERIENCE.md` beskriver fortsatt den lyse retningen. Der de eller eldre kilder er uenige med denne PRD-en, gjelder PRD-en.
+**Designretning:** den mørke retningen gjelder, i utgaven designforslag 1 (skissene i `ux-designs/ux-dimmen-dronefoto-2026-11-22/.working/design-1/`, en finpusset Forslag B). Endringene fra Forslag B står i `ux-designs/ux-dimmen-dronefoto-2026-11-22/design-endringer/`. Andreas har sagt ja til fargene og logoen i den (Q-16). Den lyse retningen er beholdt som skisser. `DESIGN.md` og `EXPERIENCE.md` er oppdatert til designforslag 1 (2026-12-01). Der de eller eldre kilder er uenige med denne PRD-en, gjelder PRD-en.
 
 **Status 2026-12-01:** PRD-en er lukket. Ingen åpne spørsmål stopper UX, arkitektur eller utvikling. **Før lansering** gjenstår samtykke til bildene (Q-4), publisering (Q-7) og e-post, lagring og personvern (Q-10), i tillegg til godkjenningene i §8 B.
 
@@ -359,7 +359,7 @@ Siden har en kort personvernerklæring, lenket fra bunnseksjonen og fra begge sk
 
 #### FR-25: Mørk palett med én aksentfarge
 
-Siden har mørke flater, lys tekst og én aksentfarge. Andreas har sagt ja til fargene på skjermbildet av designforslag B (2026-12-01). Versjon 1 bygges med mosegrønt, som er forvalgt (addendum). Aksentfargen brukes som fyll på bestillingsknappen og send-knappen og sparsomt ellers.
+Siden har mørke flater, lys tekst og én aksentfarge. Andreas har sagt ja til fargene på skjermbildet av designforslag B (2026-12-01). Andreas har godkjent grafitt (ifølge ML 2026-12-01), og versjon 1 bygges med grafitt (addendum). Mosegrønt er ikke lenger forvalgt. Aksentfargen brukes som fyll på bestillingsknappen og send-knappen og sparsomt ellers.
 
 **Consequences (testable):**
 - Alle tekst- og bakgrunnspar oppfyller kontrastkravet i NFR-3, og kantene på skjemafelt har minst 3:1.
@@ -532,7 +532,7 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 - **Q-6 Dekning** *(reisetillegg besvart 2026-11-29: nevnes ikke):* Hvordan håndteres adresser utenfor dekning eller i luftromsrestriksjon? (Standard: luftromsforbehold som i FR-5.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
 - **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). Dronebildet er profilbilde. Andreas har ikke noe tydeligere dronebilde (2026-12-01). Mangler: godkjenning av teksten på Om oss, inkludert omtalen av A1/A3-beviset (FR-20), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
-- **Q-16 Godkjenning** *(fargene og logoen besvart 2026-12-01: ML sendte skjermbilde av den mørke retningen, og Andreas liker dem. Skjermbildet ligger ikke i repoet, og det er ikke notert hvilket fargetema det viste):* Ifølge ML har Andreas sagt ja til å gå bort fra lysshowet (FR-26, 2026-12-01). Det er ikke bekreftet at Andreas har sett og godkjent bevegelsene (FR-32 til FR-35 og FR-37). Layout bør sjekkes visuelt mot konkurrentene. (Standard: forslag B med mosegrønt.)
+- **Q-16 Godkjenning** *(fargene og logoen besvart 2026-12-01: ML sendte skjermbilde av den mørke retningen, og Andreas liker dem. Skjermbildet ligger ikke i repoet. Grafitt ble godkjent av Andreas ifølge ML 2026-12-01):* Ifølge ML har Andreas sagt ja til å gå bort fra lysshowet (FR-26, 2026-12-01). Det er ikke bekreftet at Andreas har sett og godkjent bevegelsene (FR-32 til FR-35 og FR-37). Layout bør sjekkes visuelt mot konkurrentene. (Gjelder: designforslag 1 med grafitt.)
 
 ### Kan vente til etter lansering (C)
 
