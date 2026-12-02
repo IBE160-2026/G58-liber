@@ -167,10 +167,12 @@
 - [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Andreas må godkjenne grafitt i stedet for mose (FR-25) (løst 2026-12-01)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for grafittvariantene i design 2–5
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Teste de fem forslagene (meny, lysboks, skjema) på ekte telefon
-- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Velge designforslag og oppdatere PRD/DESIGN.md ved avvik
+- [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Velge designforslag og oppdatere PRD/DESIGN.md ved avvik (løst 2026-12-01)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Droneovergangen må bygges uten sessionStorage (eller vurderes mot ekomloven § 3-15)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Egne tjenestesider (FR-31), Kontakt, Personvern og 404 er ikke tegnet i design-1; bygges ut fra EXPERIENCE.md
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — fylle inn plassholderne (telefon, personvernlenker, *-tekster på om-oss)
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — konvertere video-kyst.mov til .mp4 (H.264)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for teksten i hovedbildet mot det lyseste husfilmbildet
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Ta middels og lave UX-reviewfunn (review-*.md) med som akseptansekriterier i arkitektur/stories
+- [ ] 2026-12-02 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Før push: avgjør om andreas-fpv.jpg (samtykke Q-4) og skjermbildene av konkurrentene (opphavsrett) skal ligge i det offentlige repoet. De ligger i lokale commits 9ed4303 og 2f1cc05
+- [ ] 2026-12-02 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — FAQ «Hva koster det?» på forsiden i design-1 nevner prisene. Avgjør om det bryter FR-2
