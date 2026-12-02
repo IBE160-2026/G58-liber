@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designoversikt – Dimmen Dronefoto</title>
+<!-- Oversikt over fem designforslag, laget 2026-12-01. Alle bygger på Forslag B og grafittpaletten ML valgte. -->
+<style>
+:root{--bg:#242528;--s:#2C2D31;--t:#F0EEEA;--m:#BDBCB8;--l:rgba(240,238,234,.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+.w{width:min(100% - 40px,1180px);margin:auto;padding:56px 0}
+h1{font-size:clamp(2rem,5vw,3rem);margin:0 0 8px;letter-spacing:-.02em}h2{margin:56px 0 16px}
+.m{color:var(--m)}a{color:var(--t)}
+.tiles{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));margin-top:32px}
+.tile{background:var(--s);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}.tile:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.tile img{width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.tile div{padding:16px 18px 20px}.tile b{font-size:1.15rem;display:block}.tile span{color:var(--m);font-size:.95rem}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:820px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--l)}th{color:var(--m);font-weight:600;font-size:.9rem}
+td:first-child{font-weight:600;white-space:nowrap}.score{font-weight:700;white-space:nowrap}
+.rec{background:var(--s);border-left:4px solid var(--t);border-radius:8px;padding:20px 24px;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body><main class="w">
+<h1>Fem designforslag</h1>
+<p class="m">Alle fem bygger på Forslag B, med samme tekster, tjenester og priser som i PRD-en, og bruker grafittpaletten. Hvert forslag har forside, tjenester, galleri og bestilling. Trykk på en flis for å åpne forslaget.</p>
+
+<div class="tiles">
+<a class="tile" href="design-1/forside.html"><img src="design-oversikt-bilder/design-1.png" alt="Forsiden i design 1" loading="lazy"><div><b>1 · Mørk premium</b><span>Forslag B finpusset: tjenesteliste på forsiden, jevn rytme. Prøv andre farger i <em>paletter.html</em>.</span></div></a>
+<a class="tile" href="design-2/forside.html"><img src="design-oversikt-bilder/design-2.png" alt="Forsiden i design 2" loading="lazy"><div><b>2 · Lys og skandinavisk</b><span>Grafitt på lys sand, mye luft, bilde og tekst side om side.</span></div></a>
+<a class="tile" href="design-3/forside.html"><img src="design-oversikt-bilder/design-3.png" alt="Forsiden i design 3" loading="lazy"><div><b>3 · Bildefokusert</b><span>Fullskjermsbilder fra kant til kant, tjenestene som store bildeflater.</span></div></a>
+<a class="tile" href="design-4/forside.html"><img src="design-oversikt-bilder/design-4.png" alt="Forsiden i design 4" loading="lazy"><div><b>4 · Nordisk natur</b><span>Varm steingrafitt, lavgrønn knapp, myke former og serif.</span></div></a>
+<a class="tile" href="design-5/forside.html"><img src="design-oversikt-bilder/design-5.png" alt="Forsiden i design 5" loading="lazy"><div><b>5 · Moderne og modig</b><span>Store versaler, skarpe hjørner, gråhvit knapp som sterkeste element.</span></div></a>
+</div>
+
+<h2>Sammenligning</h2>
+<div class="tbl"><table>
+<thead><tr><th>Forslag</th><th>Stil</th><th>Styrker</th><th>Svakheter</th><th>Samsvar med PRD</th><th>Brukervennlighet</th></tr></thead>
+<tbody>
+<tr><td>1 Mørk premium</td><td>Mørk, matt, rolig</td><td>Nærmest det Andreas har sagt ja til. Tjenester på forsiden, priser ett klikk unna. Tydelig knapp.</td><td>Minst nytt. Kan virke litt anonym.</td><td>Høyt. Mørk og matt som i §1. Grafitt i stedet for mose må godkjennes (FR-25).</td><td class="score">5 / 5</td></tr>
+<tr><td>2 Lys og skandinavisk</td><td>Lys, luftig, redaksjonell</td><td>Svært lesbar. Ser profesjonell og trygg ut.</td><td>Bildene lyser mindre fram på lys bakgrunn. Lengre sider.</td><td>Lavt: PRD-en har valgt den mørke retningen.</td><td class="score">5 / 5</td></tr>
+<tr><td>3 Bildefokusert</td><td>Mørk, filmatisk, fullskjerm</td><td>Bildene får mest plass. Sterkt førsteinntrykk.</td><td>Mer scrolling før prisene. Tunge bilder på mobil.</td><td>Middels–høyt. Godt for «bildene lyser fram», men lite tekst går ut over klarheten.</td><td class="score">4 / 5</td></tr>
+<tr><td>4 Nordisk natur</td><td>Varm, organisk, serif</td><td>Personlig og lokalt preg. Skiller seg fra konkurrentene.</td><td>Organiske former kan virke pyntete. Serif er tyngre å lese på små skjermer.</td><td>Middels. Mørk palett, men formene er ikke beskrevet i PRD-en.</td><td class="score">4 / 5</td></tr>
+<tr><td>5 Moderne og modig</td><td>Store versaler, skarpe kanter</td><td>Sterk identitet. Knappen er svært tydelig.</td><td>Versaler leses tregere. Kan virke høylytt for et lite firma.</td><td>Middels. Bryter med «rolig» i §1.</td><td class="score">3 / 5</td></tr>
+</tbody></table></div>
+
+<h2>Anbefaling</h2>
+<div class="rec">
+<p><b>Forslag 1, Mørk premium.</b> Det er det eneste som både følger PRD-en (mørk, matt, rolig, én aksentfarge) og ligger nær det Andreas allerede har sagt ja til. Kunden ser tjenestene på forsiden, prisene ett klikk unna, og kommer til bestilling med ett klikk. Knappen «Bestill tjeneste» er alltid synlig. Andreas må godkjenne grafitt i stedet for mose.</p>
+<p class="m">Vil dere ha et sterkere førsteinntrykk, kan dere hente hovedbildet i fullskjerm fra Forslag 3. Prisene bør da fortsatt komme rett under hovedbildet.</p>
+</div>
+<p class="m" style="margin-top:32px">Vurderingen av brukervennlighet er en skjønnsvurdering etter oppgavens krav: maks 2 klikk, synlig knapp, mobilmeny, kontrast, skjema. Den er ikke testet med brukere.</p>
+</main></body></html>

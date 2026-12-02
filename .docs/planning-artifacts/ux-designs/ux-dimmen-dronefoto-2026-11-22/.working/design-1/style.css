@@ -379,3 +379,18 @@ details a { color: var(--accent); }
 
 /* ---------- Plassholdere, bare i utviklingsmodus (se lista øverst i forside.html) ---------- */
 .dev a[href="#"], .dev a[href="tel:"], .dev [data-plassholder] { outline: 2px dashed #FFD400; outline-offset: 3px; background: rgba(255, 212, 0, .12); }
+
+/* ---------- Retting etter tilgjengelighetsgjennomgang 2026-12-01 ---------- */
+/* Fokus synlig på både mørke og lyse flater: lys ring med mørk kant rundt */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; box-shadow: 0 0 0 6px #141517; }
+/* Tekst over hovedbildet: kraftigere toning bak hele tekstblokken */
+.hero-copy { position: relative; }
+.hero-copy::before { content: ""; position: absolute; inset: -24px -20px -8px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 60%, rgba(18, 19, 21, .78) 0%, rgba(18, 19, 21, .55) 55%, rgba(18, 19, 21, 0) 85%); }
+.hero .lead, .trust { color: var(--text); }
+/* 320 px: prisraden skal ikke gi vannrett scroll */
+.prices .pr { font-size: 1.4rem; color: var(--accent); }
+@media (max-width: 359px) { .prices a { grid-template-columns: 56px 1fr auto; } .prices img, .prices video { width: 56px; height: 56px; } }
+.filters button { min-height: 48px; }
+:focus-visible { box-shadow: 0 0 0 6px #141517; }
+::placeholder { color: var(--muted); opacity: 1; }

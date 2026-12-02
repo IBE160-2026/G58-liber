@@ -2,13 +2,18 @@
 (function () {
   "use strict";
   var burger = document.querySelector(".burger"), panel = document.getElementById("panel");
+  var burgerLines = burger.querySelector("path");
   function setMenu(open) {
     burger.setAttribute("aria-expanded", String(open));
     burger.setAttribute("aria-label", open ? "Lukk meny" : "Meny");
+    burgerLines.setAttribute("d", open ? "M5 5l12 12M17 5L5 17" : "M3 7h16M3 15h16");   /* to streker blir til en X */
     panel.hidden = !open;
   }
   burger.addEventListener("click", function () { setMenu(panel.hidden); });
   panel.addEventListener("click", function (e) { if (e.target.closest("a")) { setMenu(false); } });
+  document.addEventListener("click", function (e) {      /* trykk utenfor menyen lukker den */
+    if (!panel.hidden && !panel.contains(e.target) && !burger.contains(e.target)) { setMenu(false); }
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !panel.hidden) { setMenu(false); burger.focus(); }
   });
@@ -91,79 +96,193 @@
       });
     });
   })();
-  window.addEventListener("pageshow", function (e) {   /* «Tilbake» i nettleseren: fjern sløret */
+  /* Tilbake eller frem i nettleseren, og siden hentes fra nettleserens minne:
+     fjern det gamle sløret, og la dronen fly inn som ved et vanlig sidebytte. */
+  window.addEventListener("pageshow", function (e) {
     if (!e.persisted) { return; }
     leaving = false;
     Array.prototype.forEach.call(document.querySelectorAll(".trans"), function (v) { v.remove(); });
+    if (calm.matches) { return; }
+    var v = veil("arrive");
+    setTimeout(function () { v.remove(); }, 650);
   });
 
-  /* Galleri: trykk på bildet åpner det stort (aldri bestilling). Esc, «Lukk» eller trykk utenfor lukker. */
+  /* Galleri: trykk på bildet åpner det stort (aldri bestilling). Bla med knappene, piltastene eller ved å sveipe.
+     Esc, «Lukk» eller trykk utenfor lukker. */
   var lb = document.querySelector("dialog.lb");
   if (lb) {
-    Array.prototype.forEach.call(document.querySelectorAll(".shot > a"), function (a) {
+    var shots = Array.prototype.slice.call(document.querySelectorAll(".shot > a")), at = 0;
+    var lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".lb-cap"), lbCount = lb.querySelector(".lb-count");
+    var moving = false;
+    var fill = function () {
+      var a = shots[at];
+      lbImg.src = a.getAttribute("href");
+      lbImg.alt = a.querySelector("img").alt;
+      lbCap.textContent = a.getAttribute("data-cap");
+      lbCount.textContent = (at + 1) + " av " + shots.length;
+    };
+    /* Blar du (dir = "next" eller "prev"), flyr dronen over bildet, og bildet byttes mens den passerer midten */
+    var show = function (i, dir) {
+      if (moving) { return; }
+      at = (i + shots.length) % shots.length;
+      if (!dir || calm.matches) { fill(); return; }
+      moving = true;
+      var d = droneSvg("lb-fly " + dir);
+      lb.appendChild(d);                              /* inne i dialogen, ellers havner dronen bak den */
+      lbImg.classList.add("swap");
+      setTimeout(fill, 300);
+      setTimeout(function () { d.remove(); lbImg.classList.remove("swap"); moving = false; }, 760);
+    };
+    shots.forEach(function (a, i) {
       a.addEventListener("click", function (e) {
         if (!plainClick(e)) { return; }
         e.preventDefault();
-        lb.querySelector("img").src = a.getAttribute("href");
-        lb.querySelector("img").alt = a.querySelector("img").alt;
-        lb.querySelector("p").textContent = a.getAttribute("data-cap");
+        show(i);
         lb.showModal();
       });
     });
-    lb.querySelector("button").addEventListener("click", function () { lb.close(); });
+    lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+    lb.querySelector(".lb-prev").addEventListener("click", function () { show(at - 1, "prev"); });
+    lb.querySelector(".lb-next").addEventListener("click", function () { show(at + 1, "next"); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { show(at - 1, "prev"); } else if (e.key === "ArrowRight") { show(at + 1, "next"); }
+    });
     lb.addEventListener("click", function (e) { if (e.target === lb) { lb.close(); } });
+    var startX = null;                                /* sveip: minst 50 px sidelengs */
+    lbImg.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+    lbImg.addEventListener("pointerup", function (e) {
+      if (startX === null) { return; }
+      var dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 50) { if (dx < 0) { show(at + 1, "next"); } else { show(at - 1, "prev"); } }
+    });
+    lbImg.addEventListener("pointercancel", function () { startX = null; });
   }
 
-  /* Meldingsskjemaet nederst (skisse: ingenting sendes) */
+  /* Skjemaene. Skisse: ingenting sendes. Legg til ?feil=1 i adressen for å se hvordan en feilet sending ser ut. */
+  var failDemo = /[?&]feil=1\b/.test(location.search);
+  function fakeSend(done) { setTimeout(function () { done(!failDemo); }, 900); }
+  function emailRule(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no."; }
+  function nameRule(v) { return v.trim() ? "" : "Skriv inn navnet ditt."; }
+  /* Samme feilmeldinger i begge skjemaene: under feltet, og fokus til første feil. */
+  function validator(form, rules, prefix) {
+    function check(name) {
+      var el = form.elements[name], err = document.getElementById(prefix + name), msg = rules[name](el.value);
+      err.textContent = msg; err.hidden = !msg;
+      if (msg) { el.setAttribute("aria-invalid", "true"); } else { el.removeAttribute("aria-invalid"); }
+      return !msg;
+    }
+    Object.keys(rules).forEach(function (name) {
+      form.elements[name].addEventListener("input", function () { if (!document.getElementById(prefix + name).hidden) { check(name); } });
+    });
+    return function () {
+      var bad = Object.keys(rules).filter(function (name) { return !check(name); });
+      if (bad.length) { form.elements[bad[0]].focus(); return false; }
+      return true;
+    };
+  }
+  function busy(btn, on, text) {
+    btn.classList.toggle("is-busy", on);
+    if (on) { btn.setAttribute("aria-disabled", "true"); } else { btn.removeAttribute("aria-disabled"); }
+    btn.textContent = text;
+  }
+
+  /* Meldingsskjemaet nederst */
   var cform = document.querySelector("[data-contactform]");
   if (cform) {
+    var cvalid = validator(cform, {
+      navn: nameRule,
+      epost: emailRule,
+      melding: function (v) { return v.trim() ? "" : "Skriv meldingen din."; }
+    }, "err-k-");
+    var cbtn = cform.querySelector(".send"), cstatus = cform.querySelector(".status"), csending = false;
     cform.addEventListener("submit", function (e) {
       e.preventDefault();
-      flyDrone(cform.querySelector(".send"));
-      cform.querySelector(".status").textContent = "Skisse: ingenting blir sendt.";
-      cform.reset();
+      if (csending || !cvalid()) { return; }
+      csending = true;
+      cstatus.className = "status"; cstatus.textContent = "";
+      busy(cbtn, true, "Sender meldingen …");
+      fakeSend(function (ok) {
+        csending = false;
+        busy(cbtn, false, "Send melding");
+        if (!ok) {
+          cstatus.className = "status bad";
+          cstatus.textContent = "Meldingen ble ikke sendt. Det du har skrevet, står her fortsatt. Prøv igjen, eller ring Andreas.";
+          return;
+        }
+        flyDrone(cbtn);
+        cstatus.textContent = "Takk! Meldingen er sendt. Andreas svarer på e-post innen 24 timer. (Skisse: ingenting blir sendt.)";
+        cform.reset();
+      });
     });
   }
 
-  /* Bestillingssiden (skisse: ingenting sendes) */
+  /* Bestillingssiden */
   var order = document.querySelector("[data-orderform]");
   if (order) {
     var wanted = new URLSearchParams(location.search).get("service");
     Array.prototype.forEach.call(order.querySelectorAll('input[name="service"]'), function (i) { if (i.value === wanted) { i.checked = true; } });
     var now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     order.elements.dato.min = today;
-    var rules = {
-      adresse: function (v) { return v.trim() ? "" : "Skriv adressen bildene skal tas på."; },
+    var ovalid = validator(order, {
+      adresse: function (v) { return v.trim() ? "" : "Skriv adressen for oppdraget."; },
       dato: function (v) { return !v ? "Velg ønsket dato." : v < today ? "Datoen kan ikke være tilbake i tid." : ""; },
-      navn: function (v) { return v.trim() ? "" : "Skriv inn navnet ditt."; },
-      epost: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Skriv en gyldig e-postadresse, for eksempel navn@eksempel.no."; },
-      telefon: function (v) { return /^\+?[\d ]{8,}$/.test(v.trim()) ? "" : "Skriv et gyldig telefonnummer."; }
+      navn: nameRule,
+      epost: emailRule,
+      telefon: function (v) { return /^\+?\d{8,}$/.test(v.replace(/[\s()-]/g, "")) ? "" : "Skriv et gyldig telefonnummer med minst åtte sifre."; }
+    }, "err-");
+    /* Oppsummering over knappen: tjeneste og pris, oppdatert når kunden velger */
+    var sum = order.querySelector(".sum");
+    var summary = function () {
+      var c = order.querySelector('input[name="service"]:checked'), b = document.createElement("b");
+      b.textContent = c.parentNode.querySelector("span").textContent;
+      sum.textContent = "Du bestiller ";
+      sum.appendChild(b);
+      sum.appendChild(document.createTextNode(" · " + c.getAttribute("data-price").replace(/ /g, " ") + " per oppdrag"));
     };
-    var check = function (name) {
-      var el = order.elements[name], err = document.getElementById("err-" + name), msg = rules[name](el.value);
-      err.textContent = msg; err.hidden = !msg;
-      if (msg) { el.setAttribute("aria-invalid", "true"); } else { el.removeAttribute("aria-invalid"); }
-      return !msg;
-    };
-    Object.keys(rules).forEach(function (name) {
-      order.elements[name].addEventListener("input", function () { if (!document.getElementById("err-" + name).hidden) { check(name); } });
-    });
-    var sent = false;
+    order.addEventListener("change", function (e) { if (e.target.name === "service") { summary(); } });
+    summary();
+    var obtn = order.querySelector(".submit"), ostatus = order.querySelector(".status"), sent = false, sending = false;
     order.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (sent) { return; }
-      var bad = Object.keys(rules).filter(function (name) { return !check(name); });
-      if (bad.length) { order.elements[bad[0]].focus(); return; }
-      sent = true;
-      var btn = order.querySelector(".submit"), t = new Date();
-      var clock = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
-      flyDrone(btn);
-      btn.textContent = "✓ Bestilling sendt kl. " + clock;
-      btn.setAttribute("aria-disabled", "true");
-      Array.prototype.forEach.call(order.querySelectorAll("input"), function (i) { i.disabled = true; });
-      order.querySelector(".status").textContent = "Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet. (Skisse: ingenting blir sendt.)";
+      if (sent || sending || !ovalid()) { return; }
+      sending = true;
+      ostatus.className = "status"; ostatus.textContent = "";
+      busy(obtn, true, "Sender bestillingen …");
+      fakeSend(function (ok) {
+        sending = false;
+        if (!ok) {
+          busy(obtn, false, "Send bestilling");
+          ostatus.className = "status bad";
+          ostatus.textContent = "Bestillingen ble ikke sendt. Det du har skrevet, står her fortsatt. Prøv igjen, eller ring Andreas.";
+          return;
+        }
+        sent = true;
+        var t = new Date(), clock = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+        busy(obtn, false, "✓ Bestilling sendt kl. " + clock);
+        obtn.setAttribute("aria-disabled", "true");
+        flyDrone(obtn);
+        Array.prototype.forEach.call(order.querySelectorAll("input"), function (i) { i.disabled = true; });
+        ostatus.textContent = "Takk! Andreas svarer innen 24 timer og bekrefter tidspunktet. Du får en bekreftelse på e-post. (Skisse: ingenting blir sendt.)";
+        var again = document.createElement("a");
+        again.href = "forslag-b-bestill.html";
+        again.textContent = "Ny bestilling";
+        ostatus.appendChild(again);
+      });
     });
   }
+
+  /* Tjenester: «Bestill tjeneste» velger tjenesten som er midt på skjermen */
+  (function followService() {
+    var btn = document.querySelector(".order"), parts = document.querySelectorAll("[data-service]");
+    if (!btn || !parts.length || !("IntersectionObserver" in window)) { return; }
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { btn.href = "forslag-b-bestill.html?service=" + e.target.getAttribute("data-service"); }
+      });
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    Array.prototype.forEach.call(parts, function (p) { watch.observe(p); });
+  })();
 
   /* Telefonnummeret leses fra kontakt.local.js (holdt utenfor Git).
      Uten den fila vises en plassholder. */

@@ -45,7 +45,7 @@
         <p class="t">Hvit enebolig med flaggstang og utsikt</p><p class="m"><a href="forslag-b-tjeneste-boligfoto.html">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></li>
       <li class="shot"><a href="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-02.jpg" data-cap="Villastrøk med åser i bakgrunnen. Foto: Dimmen Dronefoto" aria-label="Se bildet større: Villastrøk med åser i bakgrunnen"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-02.jpg" alt="Villastrøk med åser i bakgrunnen, sett fra luften" loading="lazy" style="--pos:50% 35%"></a>
         <p class="t">Villastrøk med åser i bakgrunnen</p><p class="m"><a href="forslag-b-tjeneste-boligfoto.html">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></li>
-      <li class="shot"><a href="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" data-cap="Bolig og tomt sett rett ovenfra. Foto: Dimmen Dronefoto" aria-label="Se bildet større: Bolig og tomt sett rett ovenfra"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Bolig og tomt sett rett ovenfra, sett fra luften" loading="lazy" style="--pos:50% 50%"></a>
+      <li class="shot"><a href="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" data-cap="Bolig og tomt sett rett ovenfra. Foto: Dimmen Dronefoto" aria-label="Se bildet større: Bolig og tomt sett rett ovenfra"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-04.jpg" alt="Bolig og tomt, sett rett ovenfra fra luften" loading="lazy" style="--pos:50% 50%"></a>
         <p class="t">Bolig og tomt sett rett ovenfra</p><p class="m"><a href="forslag-b-tjeneste-tomt.html">Tomt og næringsbygg</a> &middot; Foto: Dimmen Dronefoto</p></li>
       <li class="shot"><a href="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" data-cap="Bolig i etablert villastrøk. Foto: Dimmen Dronefoto" aria-label="Se bildet større: Bolig i etablert villastrøk"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Bolig i etablert villastrøk, sett fra luften" loading="lazy" style="--pos:50% 50%"></a>
         <p class="t">Bolig i etablert villastrøk</p><p class="m"><a href="forslag-b-tjeneste-boligfoto.html">Boligfoto</a> &middot; Foto: Dimmen Dronefoto</p></li>
@@ -57,11 +57,7 @@
         <p class="t">Utsikt over skog og vann under skyet himmel</p><p class="m"><a href="forslag-b-tjeneste-annet.html">Annet dronefoto</a> &middot; Foto: Dimmen Dronefoto</p></li>
     </ul>
   </section>
-  <div class="alt film-wrap"><section class="sec wrap">
-    <div class="head"><div><p class="eyebrow">På prøve</p><h2>Video.</h2></div></div>
-    <figure><video src="video-lokal/video-kyst.mov#t=0.1" controls muted playsinline preload="metadata" aria-label="Video av kystvei og strand, sett fra luften"></video><figcaption>Kystvei og strand &middot; Video: Dimmen Dronefoto</figcaption></figure>
-  </section></div>
-  <dialog class="lb" aria-label="Forstørret bilde"><button type="button">Lukk</button><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><p></p></dialog>
+  <dialog class="lb" aria-label="Forstørret bilde"><button class="lb-close" type="button">Lukk</button><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""><p class="lb-cap"></p><div class="lb-nav"><button class="lb-prev" type="button" aria-label="Forrige bilde"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="lb-count" aria-live="polite"></span><button class="lb-next" type="button" aria-label="Neste bilde"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></dialog>
 </main>
 
 <footer id="kontakt">
@@ -69,11 +65,12 @@
     <section>
       <h2>Kontakt</h2>
       <p class="sub">Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.</p>
-      <form data-contactform>
-        <label>Navn<input type="text" autocomplete="off" required></label>
-        <label>E-post<input type="email" autocomplete="off" required></label>
-        <label>Melding<textarea rows="4" required></textarea></label>
-        <button class="send" type="submit">Send melding</button>
+      <form data-contactform novalidate>
+        <p class="req">Alle felt må fylles ut.</p>
+        <div><label>Navn<input name="navn" type="text" autocomplete="name" required aria-describedby="err-k-navn"></label><p class="err" id="err-k-navn" hidden></p></div>
+        <div><label>E-post<input name="epost" type="email" autocomplete="email" required aria-describedby="err-k-epost"></label><p class="err" id="err-k-epost" hidden></p></div>
+        <div><label>Melding<textarea name="melding" rows="4" required aria-describedby="err-k-melding"></textarea></label><p class="err" id="err-k-melding" hidden></p></div>
+        <div class="act"><button class="send" type="submit">Send melding</button><a class="priv" href="#">Slik behandler vi opplysningene</a></div>
         <p class="status" role="status"></p>
       </form>
       <p class="call">Eller ring Andreas:<a href="#kontakt" data-contact data-phone>[telefon]</a></p>
@@ -82,11 +79,13 @@
       <h2>Ofte stilte spørsmål</h2>
       <p class="sub">Korte svar på det mange lurer på.</p>
       <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
-      <details><summary>Hva koster det?</summary><p>Prisen står ved hver tjeneste under Tjenester.</p></details>
+      <details><summary>Hva koster det?</summary><p>Foto koster 2&nbsp;000&nbsp;kr og video 3&nbsp;000&nbsp;kr per oppdrag. Ingen mva. i tillegg. Mer om hver tjeneste under <a href="forslag-b-tjenester.html">Tjenester</a>.</p></details>
       <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
       <details><summary>Hvor raskt får jeg bildene?</summary><p>1–3 dager etter at bildene er tatt.</p></details>
+      <details><summary>Kan jeg avbestille eller flytte datoen?</summary><p>Ja. Gi Andreas beskjed på telefon eller e-post.</p></details>
     </section>
   </div>
+  <nav class="wrap foot-nav" aria-label="Alle sider"><a href="forslag-b-forside.html">Forside</a><a href="forslag-b-tjenester.html">Tjenester</a><a href="forslag-b-galleri.html">Galleri</a><a href="forslag-b-om-oss.html">Om oss</a><a href="forslag-b-kontakt.html">Kontakt</a><a href="forslag-b-bestill.html">Bestill tjeneste</a></nav>
   <p class="wrap legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
 </footer>
 

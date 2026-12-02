@@ -17,6 +17,7 @@ document.documentElement.classList.add("js");
   const panel = document.getElementById('panel');
   if (burger && panel) {
     const set = open => { burger.setAttribute('aria-expanded', open); panel.hidden = !open; burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Meny'); };
+    set(false); // uten JavaScript står menyen åpen
     burger.addEventListener('click', () => set(burger.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); burger.focus(); } });
   }
@@ -126,14 +127,16 @@ document.documentElement.classList.add("js");
     form.querySelectorAll('input[required]:not([type=radio]), textarea[required]').forEach(el => el.addEventListener('blur', () => { if (el.getAttribute('aria-invalid')) check(el); }));
     form.addEventListener('submit', e => {
       e.preventDefault();
+      if (form.querySelector('button[type=submit]').getAttribute('aria-disabled') === 'true') return;
       const fields = [...form.querySelectorAll('input[required]:not([type=radio]), textarea[required]')];
       const bad = fields.filter(el => !check(el));
       if (bad.length) { status.className = 'status bad'; status.textContent = `Sjekk ${bad.length === 1 ? 'feltet' : bad.length + ' felt'} som er markert.`; bad[0].focus(); return; }
       const btn = form.querySelector('button[type=submit]');
       if (new URLSearchParams(location.search).get('feil')) { status.className = 'status bad'; status.textContent = 'Vi fikk ikke sendt. Det du har skrevet er tatt vare på. Prøv igjen, eller ring Andreas.'; return; }
-      const t = new Date().toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
-      btn.textContent = (radios.length ? 'Bestilling sendt kl. ' : 'Melding sendt kl. ') + t; btn.disabled = true;
+      const n = new Date(), t = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
+      btn.textContent = (radios.length ? 'Bestilling sendt kl. ' : 'Melding sendt kl. ') + t; btn.setAttribute('aria-disabled', 'true'); form.querySelectorAll('input, textarea').forEach(el => el.readOnly = true);
       status.className = 'status ok'; status.textContent = radios.length ? 'Takk! Du får en bekreftelse på e-post, og Andreas svarer innen 24 timer.' : 'Takk! Andreas svarer på e-post.';
+      if (radios.length) { status.tabIndex = -1; status.focus(); }
     });
   });
 })();

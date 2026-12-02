@@ -34,6 +34,11 @@
 
   var flown = false;
   try { flown = sessionStorage.getItem("droneflyvning") === "1"; sessionStorage.removeItem("droneflyvning"); } catch (err) { flown = false; }
+  /* Tilbake- og frem-pilene i nettleseren: dronen flyr inn her også */
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    if (nav && nav.type === "back_forward") { flown = true; }
+  } catch (err) { /* eldre nettleser: ingen animasjon */ }
   if (flown && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     var v = veil("arrive wait");
     setTimeout(function () { v.remove(); }, 4000);   /* sikkerhet: sløret skal aldri bli hengende */
