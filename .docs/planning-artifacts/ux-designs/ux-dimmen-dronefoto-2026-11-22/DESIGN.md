@@ -2,423 +2,364 @@
 title: "DESIGN: Dimmen Dronefoto"
 status: final
 created: 2026-11-22
-updated: 2026-11-29
+updated: 2026-12-01
 name: Dimmen Dronefoto
-description: Rolig, lys og varm nettside for et lite dronefotofirma. Svart og grått på lyse flater, én gylden knapp, og en myk overgang fra lys topp til mørk bunn.
+description: Mørk, matt og rolig nettside for et lite dronefotofirma. Grafitt med lys tekst, én lys knapp og bilder som lyser fram. Designforslag 1 («Mørk premium»).
 sources:
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/addendum.md
-  - .docs/brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/brainstorm-intent.md
-  - .docs/brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/farger-og-logo-v2.html
+  - .docs/planning-artifacts/ux-designs/ux-dimmen-dronefoto-2026-11-22/.working/design-1/
+  - .docs/planning-artifacts/ux-designs/ux-dimmen-dronefoto-2026-11-22/design-endringer/README.md
 colors:
-  background: '#F7F5F0'
-  surface: '#FFFFFF'
-  ink: '#1A1A1A'
-  grey: '#5C5C5C'
-  line: '#DAD6CB'
-  blue: '#A9BCD0'
-  sky: '#C9D5E3'
-  sky-soft: '#E2E8EE'
-  dusk: '#5E6B7E'
-  row-hover: '#A9BCD047'
-  gold: '#E8A33D'
-  night: '#1C1F26'
-  night-field: '#252932'
-  on-night: '#F7F5F0'
-  muted-on-night: '#B9BEC8'
-  subtle-on-night: '#9AA0AB'
-  line-on-night: '#3A404B'
-  overlay: '#1C1F26DB'
-  mono-black: '#000000'
-  mono-white: '#FFFFFF'
+  background: '#242528'
+  alt: '#2C2D31'
+  surface: '#37383D'
+  surface-hover: '#45464C'
+  footer: '#1D1E21'
+  text: '#F0EEEA'
+  muted: '#BDBCB8'
+  accent: '#DAD6CE'
+  button: '#F0EEEA'
+  on-button: '#1D1E21'
+  field-border: '#98989F'
+  line: '#F0EEEA24'
+  error: '#F2B8A8'
+  placeholder: '#BDBCB8'
+  top-bar: '#1D1E21E6'
+  overlay: '#0E110DF5'
 typography:
   display:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 32px
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: clamp(2.4rem, 8vw, 4.6rem)
     fontWeight: '600'
     lineHeight: '1.1'
-    letterSpacing: -0.012em
-  display-desktop:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 44px
-    fontWeight: '600'
-    lineHeight: '1.1'
-    letterSpacing: -0.012em
+    letterSpacing: -0.02em
+  display-accent:
+    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+    fontStyle: italic
+    fontWeight: '400'
+    letterSpacing: -0.01em
   heading:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 24px
-    fontWeight: '600'
-    lineHeight: '1.25'
-    letterSpacing: -0.005em
-  heading-small:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 20px
-    fontWeight: '600'
-    lineHeight: '1.25'
-  title:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 18px
-    fontWeight: '600'
-    lineHeight: '1.25'
-  body:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: '1.55'
-  body-small:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 15px
-    fontWeight: '400'
-    lineHeight: '1.5'
-  label:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 14px
-    fontWeight: '400'
-    lineHeight: '1.5'
-  eyebrow:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 13px
-    fontWeight: '400'
-    lineHeight: '1.5'
-    letterSpacing: 0.12em
-  caption:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 12px
-    fontWeight: '400'
-    lineHeight: '1.5'
-  button:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 17px
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: clamp(1.9rem, 5vw, 3rem)
     fontWeight: '600'
     lineHeight: '1.1'
-  wordmark:
-    fontFamily: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif
-    fontSize: 30px
+    letterSpacing: -0.02em
+  title:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 1.3rem
     fontWeight: '600'
+    lineHeight: '1.2'
+  body:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 17px
+    fontWeight: '400'
+    lineHeight: '1.6'
+  lead:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: clamp(1.1rem, 2.4vw, 1.3rem)
+    fontWeight: '400'
+    lineHeight: '1.6'
+  label:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 1rem
+    fontWeight: '600'
+  small:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 0.9rem
+    fontWeight: '400'
+  eyebrow:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 0.8rem
+    fontWeight: '600'
+    letterSpacing: 0.14em
+  fact:
+    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+    fontSize: 2.2rem
+    fontWeight: '400'
+    lineHeight: '1.1'
+  button:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 1rem
+    fontWeight: '600'
+    lineHeight: '1'
 rounded:
-  sm: 8px
-  md: 10px
-  lg: 12px
-  xl: 14px
-  hero-corner: 28px
+  sm: 10px
+  md: 12px
+  lg: 14px
   full: 9999px
 spacing:
-  '1': 4px
-  '2': 8px
-  '3': 12px
-  '4': 16px
-  '5': 20px
-  '6': 24px
-  '7': 32px
-  '8': 48px
-  margin-mobile: 20px
-  margin-desktop: 40px
-  content-max: 1200px
+  '1': 8px
+  '2': 16px
+  '3': 24px
+  '4': 32px
+  '5': 48px
+  '6': 72px
+  '7': 112px
+  margin: 20px
+  content-max: 1180px
   tap-min: 48px
-  button-height: 54px
-  sticky-inset: 16px
-  footer-clearance: 112px
+  button-height: 52px
+  top-bar-height: 68px
+  dock-clearance: 76px
 components:
-  logo-lockup:
-    width: 168px
-    minWidth: 150px
-    textColor: '{colors.ink}'
-    backgroundColor: 'transparent'
-  logo-lockup-desktop:
-    width: 200px
-  button-order:
-    backgroundColor: '{colors.gold}'
-    textColor: '{colors.ink}'
+  top-bar:
+    backgroundColor: '{colors.top-bar}'
+    height: '{spacing.top-bar-height}'
+  button-primary:
+    backgroundColor: '{colors.button}'
+    textColor: '{colors.on-button}'
     typography: '{typography.button}'
     rounded: '{rounded.full}'
     minHeight: '{spacing.button-height}'
-    padding: 0 24px
-  button-send:
-    backgroundColor: '{colors.gold}'
-    textColor: '{colors.ink}'
-    typography: '{typography.button}'
+    padding: 0 26px
+  button-ghost:
+    backgroundColor: 'transparent'
+    textColor: '{colors.text}'
+    borderColor: '{colors.text}'
     rounded: '{rounded.full}'
     minHeight: '{spacing.button-height}'
-    padding: 0 24px
-  button-contact-send:
-    backgroundColor: 'transparent'
-    textColor: '{colors.on-night}'
-    typography: '{typography.button}'
-    rounded: '{rounded.full}'
-    minHeight: '{spacing.tap-min}'
-    padding: 0 22px
-  confirmation:
-    backgroundColor: '{colors.gold}'
-    textColor: '{colors.ink}'
-    typography: '{typography.button}'
-    rounded: '{rounded.full}'
-    minHeight: '{spacing.button-height}'
-  navigation-link:
-    textColor: '{colors.ink}'
-    typography: '{typography.body}'
-  navigation-toggle:
-    backgroundColor: 'transparent'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.md}'
-    size: '{spacing.tap-min}'
-  trust-line:
-    textColor: '{colors.ink}'
-    typography: '{typography.label}'
+  order-dock:
+    backgroundColor: '{colors.footer}'
+    padding: 12px 20px
   service-row:
     backgroundColor: '{colors.surface}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.xl}'
-    padding: 14px 16px
-    minHeight: 84px
-  service-row-hover:
-    backgroundColor: '{colors.row-hover}'
-  gallery-grid:
-    gap: 18px
-    columnMin: 250px
+    rounded: '{rounded.lg}'
+    minHeight: 88px
+  fact:
+    typography: '{typography.fact}'
+    textColor: '{colors.accent}'
+  step-card:
+    backgroundColor: '{colors.surface}'
+    rounded: '{rounded.lg}'
+    padding: '{spacing.4}'
+  service-section:
+    rounded: '{rounded.lg}'
+  price-box:
+    backgroundColor: '{colors.surface}'
+    rounded: '{rounded.lg}'
+    padding: '{spacing.3}'
+  filter-chip:
+    borderColor: '{colors.field-border}'
+    rounded: '{rounded.full}'
+    minHeight: '{spacing.tap-min}'
+  filter-chip-active:
+    backgroundColor: '{colors.text}'
+    textColor: '{colors.background}'
   gallery-tile:
-    backgroundColor: '{colors.blue}'
-    rounded: '{rounded.md}'
-  credit:
-    textColor: '{colors.grey}'
-    typography: '{typography.caption}'
+    backgroundColor: '{colors.surface}'
+    rounded: '{rounded.lg}'
   lightbox:
     backgroundColor: '{colors.overlay}'
-    rounded: '{rounded.sm}'
-  lightbox-close:
-    backgroundColor: '{colors.background}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.full}'
-    size: 44px
   field:
-    backgroundColor: '{colors.background}'
-    textColor: '{colors.ink}'
+    backgroundColor: '{colors.alt}'
+    textColor: '{colors.text}'
+    borderColor: '{colors.field-border}'
     rounded: '{rounded.sm}'
-    minHeight: '{spacing.tap-min}'
-    padding: 12px
-  field-on-night:
-    backgroundColor: '{colors.night-field}'
-    textColor: '{colors.on-night}'
-    rounded: '{rounded.sm}'
-    minHeight: '{spacing.tap-min}'
-    padding: 12px
-  field-on-night-error:
-    borderColor: '{colors.on-night}'
-    borderWidth: 2px
-    textColor: '{colors.on-night}'
-  focus-ring:
-    outlineColor: '{colors.ink}'
-    outlineWidth: 3px
-    outlineOffset: 2px
-  focus-ring-on-night:
-    outlineColor: '{colors.on-night}'
-    outlineWidth: 3px
-    outlineOffset: 2px
-  focus-ring-double:
-    outlineColor: '{colors.ink}'
-    outlineWidth: 3px
-    outlineOffset: 3px
-    innerRingColor: '{colors.background}'
-    innerRingWidth: 3px
-  order-form:
+    minHeight: 52px
+  choice-card:
+    borderColor: '{colors.field-border}'
+    rounded: '{rounded.md}'
+    minHeight: 64px
+  choice-card-checked:
     backgroundColor: '{colors.surface}'
-    rounded: '{rounded.xl}'
-    padding: 20px
-  footer:
-    backgroundColor: '{colors.night}'
-    textColor: '{colors.on-night}'
-    padding: '6px {spacing.margin-mobile} {spacing.footer-clearance}'
-  faq-item:
-    textColor: '{colors.on-night}'
-    typography: '{typography.body}'
-  tag:
-    backgroundColor: '{colors.background}'
-    textColor: '{colors.ink}'
-    typography: '{typography.caption}'
-    rounded: '{rounded.full}'
-    padding: 3px 9px
-  info-card:
-    backgroundColor: '{colors.background}'
+    borderColor: '{colors.accent}'
+  order-summary:
+    backgroundColor: '{colors.surface}'
     rounded: '{rounded.lg}'
+    padding: '{spacing.4}'
+  footer:
+    backgroundColor: '{colors.footer}'
+    textColor: '{colors.text}'
+  focus-ring:
+    outlineColor: '{colors.accent}'
+    outlineWidth: 3px
+    outlineOffset: 2px
+    haloColor: '#141517'
+    haloWidth: 6px
+  trust-line:
+    textColor: '{colors.text}'
+    typography: '{typography.small}'
+  confirmation:
+    backgroundColor: '{colors.button}'
+    textColor: '{colors.on-button}'
+    rounded: '{rounded.full}'
+  faq-item:
+    borderColor: '{colors.line}'
+    minHeight: 60px
+  credit:
+    textColor: '{colors.muted}'
+    typography: '{typography.small}'
+  landing-lights:
+    color: '{colors.accent}'
+  page-transition:
+    backgroundColor: '{colors.background}'
+    textColor: '{colors.text}'
+    droneSize: 120px
 ---
 
 ## Brand & Style
 
-Dimmen Dronefoto er et lite firma med én person bak. Siden skal føles som det: rolig, varm og ærlig, og enklere enn siden til en stor aktør. Andreas' favorittside (oslodroneogfoto.no) er «litt for proff», og NFR-8 sier at siden ikke skal late som om firmaet er større enn det er. Derfor er uttrykket stilrent, men aldri slickt: få farger, én skrift, rolige flater og mye luft.
+Dimmen Dronefoto er et lite firma med én person bak. Siden er mørk, matt og rolig, slik at Andreas' egne dronebilder lyser fram (PRD §1, §4.8). Uttrykket er stilrent uten å late som om firmaet er større enn det er (NFR-8): få farger, lite tekst, få knapper og mye luft.
 
-Temaet er en myk bris i lavt, gyllent lys. Siden starter lys øverst (dus blå «himmel» som går over i off-white) og blir mørk nederst, som kvelden. Bestillingsknappen er «sola» som alt vender seg mot: den følger med og hviler gylden mot den mørke bunnen. Navnet «Dimmen» spiller på det samme. Gull er den eneste sterke fargen, og den er så sjelden at knappen er det første øyet finner.
+Grunnlaget er **designforslag 1, «Mørk premium»**, en finpusset utgave av Forslag B. Andreas godkjente grafittfargene 2026-12-01 (ifølge ML; PRD FR-25, Q-16). Referanseskissen er [`.working/design-1/`](.working/design-1/forside.html). Endringene fra Forslag B står i [`design-endringer/README.md`](design-endringer/README.md). Ved uenighet vinner denne filen over skissen.
 
-Bildene er Andreas' egne dronebilder, i naturlige farger og lavt lys, uten filtre eller dekkende lag. De er beviset på kvalitet, siden anmeldelser ikke finnes.
+Kjennetegn:
+- Overskrifter i to linjer: første linje i rett sans-serif, andre linje i kursiv serif i `{colors.accent}` (for eksempel «Boligen. / *Og alt rundt.*»).
+- Bildene vises i naturlige farger, uten filtre eller vannmerker. Mørk toning legges bare der tekst står oppå et bilde.
+- Bevegelsen gir følelsen av å se boligen fra en drone: rolig overtoning i hovedbildet og en drone som flyr kunden mellom sidene (FR-32, FR-33).
 
 ## Colors
 
-Seks hovedfarger, resten er støtte. Hex-verdier er fra prototypen og addendum §1 og er forslag som Andreas ennå ikke har godkjent (Q-16). Dus blå beholdes til Andreas har svart (ML 2026-11-29). Byttes den, må `{colors.sky}`, `{colors.sky-soft}` og `{colors.row-hover}` vurderes samtidig, og kontrasttabellen regnes ut på nytt.
+Grafitt, med én lys knappefarge. Verdiene samsvarer med «Grå» i addendumet. Eneste avvik er aksenten på tekst, `#DAD6CE` i stedet for `#BDBCB8`, slik at den skiller seg fra den dempede teksten.
 
-- **Off-white `{colors.background}`** er bakgrunnen på hele siden over bunnseksjonen.
-- **Ink `{colors.ink}`** er all hovedtekst, også teksten på gull og på dus blå flater.
-- **Grå `{colors.grey}`** er undertekster, beskrivelser, kreditering og «Dronefoto» i logoen på lys bakgrunn. Grå brukes aldri på dus blå eller på toppgradienten (se kontrasttabellen). Grå er også kantfarge på skjemafelt på lys bakgrunn.
-- **Dus blå `{colors.blue}`** er lyse flater: bildeplassholdere, tjenestebåndet på Forside, hover på rader og overgangen mot bunnen. **`{colors.sky}`** og **`{colors.sky-soft}`** er toppgradienten, og **`{colors.dusk}`** er et mellomtrinn i overgangen mot bunnen. De brukes aldri som tekstbakgrunn utenom toppgradienten.
-- **Gull `{colors.gold}`** er bare fyll på bestillingsknappen og send-knappen (og bekreftelsen som send-knappen blir til), og i logosymbolet (kameralinsen eller sola). Aldri tekstfarge, lenkefarge, overskriftsfarge, ramme eller dekor (FR-25).
-- **Natta `{colors.night}`** er den mørke bunnseksjonen. På natta brukes `{colors.on-night}` til tekst, `{colors.muted-on-night}` til undertekst, `{colors.subtle-on-night}` til plassholder, småtekst og kant på skjemafelt, og `{colors.line-on-night}` til skillelinjer.
-- **`{colors.line}`** er tynne streker og kanter på lys bakgrunn. **`{colors.surface}`** (hvit) brukes bare på kort og skjemaflater som skal løftes lett fra off-white.
-- **`{colors.overlay}`** er mørk bakgrunn bak lightbox. `{colors.mono-black}` og `{colors.mono-white}` er bare til de to enfargede logoutgavene.
+- **`{colors.background}`** er sidens bakgrunn. **`{colors.alt}`** brukes annenhver seksjon for å gi rytme, og som bakgrunn i skjemafelt.
+- **`{colors.surface}`** er kort og flater: tjenesterader, steg, prisboks og oppsummeringen. **`{colors.surface-hover}`** brukes ved hover.
+- **`{colors.footer}`** er bunnseksjonen og bakgrunnen bak den faste bestillingsknappen på mobil.
+- **`{colors.text}`** er all hovedtekst. **`{colors.muted}`** brukes til undertekst og beskrivelser. **`{colors.accent}`** brukes til kursiv overskriftslinje, eyebrow, store tall, haker og fokusring.
+- **`{colors.button}`** er fyll på hovedknappene («Bestill tjeneste», «Send bestilling»), med tekst i `{colors.on-button}`. Det er den eneste lyse flaten på siden, og øyet finner den derfor først (FR-25).
+- **`{colors.field-border}`** er kant på skjemafelt og filterknapper. **`{colors.line}`** brukes til tynne skillelinjer.
+- **`{colors.error}`** er feiltekst og feilkant. Feil vises alltid også med tekst.
+- **`{colors.placeholder}`** er plassholdertekst i felt (8,1:1). Nettleserens standard (ca. 3:1) brukes ikke.
 
-Kontrast (WCAG 2.1 AA, NFR-3). Forhold er regnet ut på nytt for denne spesifikasjonen og stemmer med prototypen.
+Kontrast (WCAG 2.1 AA, NFR-3). Forholdene er regnet ut med WCAG-formelen 2026-12-01. De bør kontrolleres med et verktøy i den ferdige siden.
 
 | Par | Forhold | Bruk |
 |---|---|---|
-| ink på background | 16,0:1 | all hovedtekst |
-| grey på background | 6,1:1 | undertekst, kreditering |
-| grey på surface | 6,7:1 | tekst og feltkant i skjemaflate |
-| ink på blue | 8,9:1 | tekst på dus blå flater |
-| ink på sky | 11,7:1 | tekst i toppgradienten |
-| grey på sky | 4,49:1 (under 4,5) | **brukes ikke**: tekst i toppgradienten er ink |
-| grey på blue | 3,4:1 | **brukes ikke** |
-| ink på gold | 8,1:1 | tekst på bestillingsknapp og send-knapp |
-| gold på background | 2,0:1 | **aldri som tekst** |
-| gold mot night | 7,6:1 | knappens flate mot bunnseksjonen |
-| on-night på night | 15,1:1 | tekst i bunnseksjonen |
-| muted-on-night på night | 8,8:1 | undertekst, FAQ-svar |
-| subtle-on-night på night | 6,3:1 | småtekst; på night-field 5,5:1 |
-| on-night på night-field | 13,4:1 | tekst i felt i bunnseksjonen |
-| ink på night | 1,06:1 | **brukes ikke**: verken tekst, feilkant eller enkel fokusring |
-
-Ikke-tekst (WCAG 1.4.11): prototypen bruker feltkant `#BDB8AC` på lys bakgrunn (1,8:1) og `{colors.line-on-night}` på natta mot feltflaten (1,4:1). Begge er under 3:1. Denne spesifikasjonen erstatter dem med `{colors.grey}` (6,1:1) på lys bakgrunn og `{colors.subtle-on-night}` (6,3:1 mot natta) i bunnseksjonen. Spesifikasjonen vinner over prototypen her.
-
-Feil markeres uten egen feilfarge: [ASSUMPTION: det finnes ingen rød i paletten, og NFR-3 krever at feil ikke bare vises med farge. Feil vises med tykkere ink-kant (2 px) og tekst. Hvis Andreas vil ha en feilfarge, må den godkjennes sammen med paletten (Q-16).] I bunnseksjonen brukes `{components.field-on-night-error}`: 2 px kant og meldingstekst i `{colors.on-night}` (15,1:1 mot natta). Ink brukes aldri til feil på mørk flate.
+| text på background | 13,2:1 | hovedtekst |
+| muted på background | 8,1:1 | undertekst |
+| accent på background | 10,6:1 | eyebrow, kursiv linje, tall |
+| text på surface | 10,1:1 | tekst i kort |
+| muted på surface | 6,2:1 | undertekst i kort |
+| on-button på button | 14,4:1 | tekst på hovedknapp |
+| field-border mot alt | 4,8:1 | kant på skjemafelt (minst 3:1) |
+| error på background | 8,9:1 | feilmelding |
+| text og accent på hovedbilde | minst 4,5:1 | krever toningen bak tekstblokken (se Elevation). Måles mot det lyseste bildet i husfilmen før lansering |
 
 ## Typography
 
-Én skrift: systemfonten, som i prototypen (`system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`). Ingen nettfonter, ingen serif, ingen blanding av familier (Foss Dronefoto er et eksempel på hva som blir rotete). Det gir rask lasting (NFR-1) og et enkelt uttrykk. Hierarkiet bæres av størrelse og vekt (400 og 600), ikke av flere skrifter.
+Systemets sans-serif til alt, og systemets serif i kursiv som aksent. Ingen nettfonter (NFR-1). [ASSUMPTION: endelig skrift kan velges ved bygging, men da må NFR-1 vurderes.]
 
 | Rolle | Token | Bruk |
 |---|---|---|
-| Hovedoverskrift | `{typography.display}` 32 px, `{typography.display-desktop}` 44 px fra 640 px | Forside-tittel, én per side |
-| Seksjonsoverskrift | `{typography.heading}` 24 px | «Hva vi tar bilder av», sidetitler |
-| Overskrift liten | `{typography.heading-small}` 20 px | «Kontakt» og «Ofte stilte spørsmål» i bunnseksjonen |
-| Tittel | `{typography.title}` 18 px | tjenestenavn, korttitler, pris i tjenesterad |
-| Brødtekst | `{typography.body}` 16 px | all løpende tekst, felt, meny |
-| Brødtekst liten | `{typography.body-small}` 15 px | beskrivelser under titler, FAQ-svar |
-| Etikett | `{typography.label}` 14 px | feltetiketter, hjelpetekst, trekkspillrad, tillitslinje |
-| Eyebrow | `{typography.eyebrow}` 13 px, store bokstaver | liten linje over hovedoverskriften |
-| Småtekst | `{typography.caption}` 12 px | kreditering, tagger, mva-linje under pris |
-| Knapp | `{typography.button}` 17 px | bestillingsknapp, send-knapp, bekreftelse |
+| Hovedoverskrift | `{typography.display}` | én per side |
+| Kursiv andre linje | `{typography.display-accent}` i `{colors.accent}` | andre linje i h1 og h2 |
+| Seksjonsoverskrift | `{typography.heading}` | h2 |
+| Tittel | `{typography.title}` | tjenestenavn, steg, tjenesterad |
+| Ingress | `{typography.lead}` i `{colors.muted}` | tekst under hovedoverskriften |
+| Brødtekst | `{typography.body}` | løpende tekst, felt (aldri under 16 px i felt) |
+| Etikett | `{typography.label}` | feltetiketter |
+| Liten tekst | `{typography.small}` | hjelpetekst, mva-linje, kreditering |
+| Eyebrow | `{typography.eyebrow}`, store bokstaver, `{colors.accent}` | liten linje over overskrifter |
+| Store tall | `{typography.fact}` | «24 timer», «1–3 dager», «Dine bilder» |
+| Knapp | `{typography.button}` | alle knapper |
 
-Regler: ingen tekst under 12 px. Brødtekst er aldri under 16 px i skjemafelt (hindrer innzooming på iOS). Store bokstaver brukes bare i eyebrow og tjenestenavn-lenken under Galleri-bilder. Logoens ordmerke (`{typography.wordmark}`, DIMMEN med bred bokstavavstand) er en del av logoen og tegnes om til kurver i den endelige logoen.
+Ingen tekst under 12 px. Overskrifter har `text-wrap: balance`.
 
 ## Layout & Spacing
 
-Mobil først, 360 px er minstebredde (NFR-2), og prototypen er tegnet på 390 px. Én kolonne på mobil. Sideinnhold har `{spacing.margin-mobile}` (20 px) på siden og `{spacing.margin-desktop}` (40 px) fra 640 px, i en container på høyst `{spacing.content-max}`.
+Mobil først (NFR-2). Skissen er testet på 375 px og 1440 px. Innholdet ligger i en container på høyst `{spacing.content-max}` med `{spacing.margin}` på hver side.
 
-Avstandsskalaen (4, 8, 12, 16, 20, 24, 32, 48) er en avrunding av verdiene i prototypen: [ASSUMPTION: prototypen bruker løse verdier som 10, 14, 18, 22, 26, 30 og 34 px. Bygger runder til nærmeste skalatrinn der det ikke endrer uttrykket.] Fast i prototypen og skalaen:
-
-- Trykkflater er minst `{spacing.tap-min}` (48 px) høye. Knapper med fyll er `{spacing.button-height}` (54 px).
-- Sticky bestillingsknapp: `{spacing.sticky-inset}` (16 px) fra bunn og kant på mobil, 28 px fra høyre og 22 px fra bunn på skrivebord, minst 240 px bred.
-- Siste innhold har `{spacing.footer-clearance}` (112 px) luft under seg i bunnseksjonen, så den ligger over den hvilende bestillingsknappen. Skrivebord har 120 px.
-- Bildeformater er fast, så siden ikke hopper (CLS ≤ 0,1, NFR-1): Forside-hovedbilde 4:3 på mobil, bildebånd 1:1 (16:9 på skrivebord), kort 16:9, Galleri-bilde 16:10, miniatyr i tjenesterad 56 × 56 px.
-- Overgang til bredere oppsett ved 640 px: Forside-hero går fra stablet til to kolonner (tekst og bilde 1 : 1,3), bildebånd 3 kolonner, tjenestekort går fra 1 til 2 kolonner [ASSUMPTION: fire tjenester i 2 × 2; fire i bredden på skrivebord vurderes visuelt], bunnseksjonen fra 1 til 2 kolonner, menyen fra menyknapp til åpen liste. [ASSUMPTION: prototypen styrer dette med container-bredde 640 px; på ekte side brukes viewport-bredde 640 px.] Miniatyrer i tjenesterad skjules under 420 px.
-- Galleri-rutenett: `repeat(auto-fill, minmax(250px, 1fr))` med 18 px mellomrom. Det er `auto-fill`, ikke `auto-fit`, så ett eller to bilder ikke blir strukket til full bredde.
+- **Avstandsskala:** 8, 16, 24, 32, 48, 72 og 112 px (`{spacing.1}`–`{spacing.7}`). Seksjoner har 72 px luft over og under på mobil og 112 px fra 900 px.
+- **Rytme:** seksjonene veksler mellom `{colors.background}` og `{colors.alt}`.
+- **Seksjonshode:** overskrift og en kort sidetekst. Fra 900 px står de i to kolonner (1,3 : 1), med sideteksten nederst.
+- **Brytepunkter:** 600 px (galleri 2 kolonner, felt i par), 900 px (meny åpen, to kolonner i prisliste og tjenester, oppsummering ved siden av skjemaet), 1000 px (galleri 3 kolonner).
+- **Fast bestillingsknapp på mobil:** under 900 px har siden `{spacing.dock-clearance}` luft nederst, så innhold ikke skjules bak knappen.
+- **Bildeformater er faste**, så siden ikke hopper (NFR-1): hovedbilde inntil 88 % av skjermhøyden, tjenesterad 72 × 72 px (56 × 56 px under 360 px) (112 × 84 px på PC), tjenestebilde 4:3, galleribilde 4:3, profilbilde 4:5, mosaikk 16:10 og 1:1.
 
 ## Elevation & Depth
 
-Siden er flat. Dybde kommer fra tonen (off-white mot hvit, lys mot natta) og fra tynne `{colors.line}`-kanter, ikke fra skygger. Unntak, og de eneste skyggene på siden:
+Siden er flat. Dybde kommer fra tonen: bakgrunn, annenhver seksjon og flate. Ingen skygger.
 
-- **Bestillingsknappen** (sticky): `0 8px 22px rgba(28,31,38,.30)`. Skyggen og den mørke teksten er det som skiller knappen fra off-white, siden gull mot off-white bare er 2,0:1.
-- **Send-knappen** i bestillingsskjemaet: samme skygge med .22 i dekning.
-- **Lightbox**: dekkende mørk bakgrunn `{colors.overlay}` bak bildet, ingen skygge.
-
-**Lysshowet** er den viktigste dybderegelen: overgangen går alltid fra lys topp til mørk bunn, aldri tilbake og aldri med mørke flater midt på siden.
-
-| Del | Overgang |
-|---|---|
-| Toppen (header og hero) | 180°: `{colors.sky}` 0 % → `{colors.sky-soft}` 52 % → `{colors.background}` 100 % |
-| Midten (innhold) | `{colors.background}`, med dus blå `{colors.blue}` som bånd |
-| Før bunnseksjonen (dekorbånd, aria-hidden, 110 px mobil og 150 px skrivebord) | `{colors.background}` 0 % → `{colors.blue}` 34 % → `{colors.dusk}` 70 % → `{colors.night}` 100 % |
-| Bunnseksjonen | `{colors.night}` |
-
-Uten lysshow (FR-26 er Should) er dette en statisk overgang, og siden fungerer fullt ut. Lysshowet kan bare nyansere dekorlag (toppgradient, dekorbånd, bunnseksjon). Lesbar tekst ligger aldri direkte på en flate som endrer farge mens man scroller. [ASSUMPTION: lysshowet implementeres som et dekorlag der bare opacity og transform animeres, i tråd med addendum §2. Detaljene avgjøres i arkitekturen.]
+- **Toppfeltet** er halvgjennomsiktig (`{colors.top-bar}`) med uskarp bakgrunn og ligger fast øverst.
+- **Hovedbildet** har tre toninger: fra venstre (55 % → 0 %), nedover mot `{colors.background}`, og en egen toning på ca. 0,75 rett bak tekstblokken. Den siste sikrer kontrasten også over lyse bildepartier på mobil.
+- **Lysboksen** dekker skjermen med `{colors.overlay}`.
+- **Droneovergangen** dekker skjermen med `{colors.background}` mens siden byttes.
 
 ## Shapes
 
-Myke hjørner, aldri skarpe og aldri fullt runde på flater. Bare knapper, tagger og bekreftelsen er pill-formede.
+Myke hjørner, med pilleform på knapper og filtre.
 
-- `{rounded.sm}` (8 px): skjemafelt, miniatyrer i tjenesterad, bildet i lightbox.
-- `{rounded.md}` (10 px): bilder i rutenett, tagger på bilder, menyknapp.
-- `{rounded.lg}` (12 px): kort (tjenestekort på Forside).
-- `{rounded.xl}` (14 px): grupperte flater: tjenesterader, bestillingsskjemaets flate, faktaliste.
-- `{rounded.hero-corner}` (28 px): bare nedre venstre hjørne av hero-bildet på skrivebord.
-- `{rounded.full}`: bestillingsknapp, send-knapp, kontakt-send-knapp, bekreftelse, tagger, Lukk-knapp i lightbox. Stegnummer er sirkler.
+- `{rounded.sm}` (10 px): skjemafelt.
+- `{rounded.md}` (12 px): tjenestevalg i bestillingen, menyknapp.
+- `{rounded.lg}` (14 px): kort, bilder, tjenesterad, prisboks, oppsummering.
+- `{rounded.full}`: knapper, filterknapper, pauseknapp, hurtiglenker.
 
-Bilder følger beholderens hjørner. Ikoner (pil, hake, plusstegn, menylinjer, spill-av) er enkle streker, 1,6–2,2 px, i ink eller en tekstfarge, uten fyll. Ingen ikonbibliotek.
+Ikoner er enkle streker uten fyll. Logoen er en drone sett ovenfra (fire propellringer, kropp og kamera), tegnet med linjer i `{colors.text}`.
 
 ## Components
 
 Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
-**Logo (`logo-lockup`).** Dronesymbol (drone sett ovenfra, tynne linjer, fire propellringer, gylden kameralinse i midten) til venstre. Ordmerket DIMMEN i store bokstaver med bred bokstavavstand, og «Dronefoto» mindre og grå under (FR-27, FR-28). Fire utgaver, alle som SVG:
+**Toppfelt (`top-bar`).** Logo til venstre: dronesymbol 34 px og DIMMEN med bred bokstavavstand over «Dronefoto» i små versaler. Til høyre: menyen (Forside, Tjenester, Galleri, Om oss, Kontakt) og «Bestill tjeneste» (`button-primary`). Gjeldende side har en strek på 2 px i `{colors.accent}` under lenken. På mobil erstattes meny og knapp av en menyknapp på 48 × 48 px.
 
-| Utgave | Bakgrunn | Farger |
-|---|---|---|
-| Farge på lys | `{colors.background}` | ordmerke `{colors.ink}`, «Dronefoto» `{colors.grey}`, linse `{colors.gold}` |
-| Farge på mørk | `{colors.night}` | ordmerke og drone `{colors.on-night}`, «Dronefoto» `{colors.muted-on-night}`, linse `{colors.gold}` |
-| Svart på hvit | hvit | alt `{colors.mono-black}`, uten gull |
-| Hvit på svart | svart | alt `{colors.mono-white}`, uten gull |
+**Mobilmeny.** Panel under toppfeltet. Hver lenke er en rad på 56 px med pil til høyre og skillelinje. Nederst står «Bestill tjeneste» i full bredde.
 
-Bredde 168 px på mobil og 200 px på skrivebord i headeren, aldri smalere enn 150 px (da er «Dronefoto» fortsatt lesbart). Dronesymbolet alene (64 × 64) er favicon og profilbilde. Alternativt symbol (Q-16): gylden halvsol som synker bak en tynn horisontlinje. Valget er ikke tatt, og begge deler er tegnet i prototypen. «Dronefoto» er alltid med i logoen. Prototypen bruker systemfonten i logoen, og endelig logo tegnes om til kurver.
+**Hovedknapp (`button-primary`) og strekknapp (`button-ghost`).** Høyde 52 px, pilleform. Hovedknappen har `{colors.button}`-fyll. Strekknappen er gjennomsiktig med lys kant på 1,5 px. Hover: litt lysere.
 
-**Bestillingsknapp (`button-order`).** Pill, `{colors.gold}` fyll, tekst `{colors.ink}` i `{typography.button}`, høyde 54 px, skygge som i Elevation. Etikett «Bestill foto» (prototypen). Mobil: full bredde minus 16 px på hver side. Skrivebord: forankret til høyre, minst 240 px bred. Hvilestilling: nederst i bunnseksjonen, gylden mot `{colors.night}` (7,6:1). Hover: løfter 2 px (bare uten `prefers-reduced-motion`). Fokus: `{components.focus-ring-double}` (se Fokusmarkering).
+**Fast bestillingsknapp (`order-dock`).** Bare under 900 px: «Bestill tjeneste» i full bredde nederst på skjermen, på en toning fra `{colors.footer}`. Vises ikke på bestillingssiden.
 
-**Send-knapp (`button-send`) og bekreftelse (`confirmation`).** Samme utseende som bestillingsknappen, men i bestillingsskjemaet og med skyggen på .22. Fokus: `{components.focus-ring-double}`. Etter vellykket sending erstattes den på samme sted av `confirmation`: samme gylne pill, med en hake (ink, 2,2 px strek) foran teksten «Bestilling sendt kl. HH:MM». Under sending beholder knappen sitt utseende, med teksten «Sender …» og uten hover.
+**Hovedbilde (forsiden).** Fire stillbilder av samme bolig tones over i hverandre (husfilm, FR-32). Over bildet ligger eyebrow, h1 med kursiv andre linje, ingress, to knapper («Bestill tjeneste» og strekknappen «Se tjenestene») og tillitslinjen med to punkter i `{colors.accent}`. Pauseknapp øverst til høyre: rund, 48 px.
 
-**Meldingsknapp «Send melding» (`button-contact-send`).** Den tredje knappen er ikke gylden: gjennomsiktig pill med 1,5 px `{colors.on-night}`-kant og `{colors.on-night}`-tekst i bunnseksjonen, minst 48 px høy. Dette holder regelen om én gylden knapp om gangen (FR-13), og bestillingsknappen blir liggende gylden nederst. Fokus: `{components.focus-ring-on-night}`.
+**Tjenesterad (`service-row`, Forside).** Bilde til venstre, tjenestenavn og beskrivelse i midten, pil til høyre. **Ingen pris** (PRD FR-2). Hele raden er en lenke til tjenestesiden. Ved hover får den `{colors.surface-hover}` og løftes 2 px. To kolonner fra 900 px.
 
-**Navigasjon (`navigation-link`, `navigation-toggle`).** Skrivebord: horisontal liste i `{typography.body}`, 26 px mellomrom, 2 px understrek i `{colors.ink}` ved hover og på gjeldende side. Mobil: menyknapp 48 × 48 px med 1 px `{colors.line}`-kant og `{rounded.md}`, tre streker; panelet under headeren har hver lenke som egen rad med `{colors.line}` som toppstrek, 13 px luft over og under og 17 px tekst. Logoen leder til Forside.
+**Store tall (`fact`).** Tre kolonner fra 700 px. Strek over hver, tall i kursiv serif og forklaring i `{colors.muted}`.
 
-**Tillitslinje (`trust-line`).** Én linje under hovedteksten på Forside, `{typography.label}` i `{colors.ink}` (ikke grå, fordi den ligger på toppgradienten). Innholdene skilles med midtpunkt. Ingen stjerner, ingen ikoner.
+**Mosaikk.** Fire bilder på forsiden og Om oss. Mobil: ett bredt bilde og to små. PC: ett stort bilde til venstre og tre til høyre.
 
-**Tjenesterad (`service-row`).** Hvit flate (`{colors.surface}`) med 1 px `{colors.line}`-kant og `{rounded.xl}`. Hver rad er minst 84 px høy, 14 px topp/bunn og 16 px sidepolstring, rader skilt av `{colors.line}`. Fra venstre: miniatyr 56 × 56 px (`{rounded.sm}`, skjult under 420 px, utelatt hvis tjenesten ikke har bilde), tittel (`{typography.title}`) med beskrivelse under i `{typography.label}` grå, pris til høyre i `{typography.title}` med mva-linje under i `{typography.caption}` grå, og en pil i grå. Hele raden er klikkbar. Hover: bakgrunn `{colors.row-hover}`. Prototypens pris er plassholderen «kr XXX» over en mva-linje; endelig ordlyd venter på Q-1.
+**Steg (`step-card`).** Tre kort med nummer i kursiv serif («01»), tittel og tekst.
 
-**Galleri-rutenett og -bilde (`gallery-grid`, `gallery-tile`).** Rutenett som i Layout. Bildet er en knapp med `{colors.blue}` som bakgrunn mens det laster, 16:10, `{rounded.md}`, `object-fit: cover`, `zoom-in`-peker. Under bildet, venstrejustert og uten flate: beskrivelse i `{typography.label}` ink, deretter tjenestenavnet som lenke i 13 px, 600, store bokstaver, 0,04em bokstavavstand, ink og understreket, deretter kreditering (`credit`). Ingen pris.
+**Avslutningsbånd.** Midtstilt h2, en linje tekst og «Bestill tjeneste».
 
-**Kreditering (`credit`).** Teksten «Foto: Dimmen Dronefoto», `{typography.caption}` (12 px) i `{colors.grey}`, ren tekst uten logo, så den leses likt høyt og på trykk (FR-28). I lightbox står den i `{colors.muted-on-night}`.
+**Sidetopp (undersider).** Eyebrow, h1 med kursiv andre linje og ingress, med skillelinje under.
 
-**Lightbox (`lightbox`, `lightbox-close`).** Native dialog. Bakgrunn `{colors.overlay}`. Bildet er på høyst 96 vw og 1400 px bredde og 86 vh høyde, `object-fit: contain`, `{rounded.sm}`. Lukk-knapp øverst til høyre på bildet: pill, `{colors.background}` fyll, ink tekst «Lukk» 15 px, 600, minst 44 × 44 px. Under bildet: kreditering.
+**Tjenesteseksjon (`service-section`).** Bilde (eller video for Video) og tekst. På PC står bilde og tekst i to kolonner, og bildet bytter side annenhver gang. Teksten har navn, ingress, liste med haker og prisboks (`price-box`). Prisboksen har prisen stort, «per oppdrag. Ingen mva. i tillegg.» under, og «Bestill …» til høyre.
 
-**Skjemafelt (`field`, `field-on-night`).** Etikett over feltet i `{typography.label}`, grå på hvit flate og `{colors.on-night}` på natta. Feltet: 48 px høyt, 12 px polstring, `{rounded.sm}`, 1 px kant `{colors.grey}` (på natta `{colors.subtle-on-night}`), tekst 16 px. Bestillingsskjema: felt på `{colors.background}` inne i hvit flate (`order-form`: `{rounded.xl}`, 20 px polstring, 14 px mellomrom, høyst 520 px bred). Bunnseksjon: felt på `{colors.night-field}`. Plassholder er `{colors.grey}` (på natta `{colors.subtle-on-night}`) og brukes bare til eksempler, aldri som etikett. Fokus: `{components.focus-ring}` (på natta `{components.focus-ring-on-night}`). Feil: kant 2 px ink og meldingstekst under feltet i `{typography.label}`, 600, ink. I bunnseksjonen (`field-on-night`) brukes `{components.field-on-night-error}`: kant og meldingstekst i `{colors.on-night}`. Det samme gjelder meldinger om sending (sender, sendt, feilet). Meldingen er alltid tekst, ikke bare farge.
+**Hurtiglenker (Tjenester).** En rad med piller som kan skrolles sidelengs. Hver har tjenestenavn og pris i `{colors.accent}`.
 
-**Bunnseksjon (`footer`).** `{colors.night}` flate, `{colors.on-night}` tekst. To kolonner på skrivebord: kontaktskjema (overskrift `{typography.heading-small}`, innledning 15 px `{colors.muted-on-night}`, tre felt, «Send melding» (`button-contact-send`)) og FAQ. Nederst en linje i 13 px `{colors.subtle-on-night}` med «© 2026 Dimmen Dronefoto» og lenke til personvernerklæring. FAQ-element (`faq-item`): trekkspill (`<details>`) med 1 px `{colors.line-on-night}` som topp- og bunnstrek, 15 px luft over og under, tekst 16 px, «+» (blir «−» når åpen) i 22 px `{colors.muted-on-night}` til høyre, svar i 15 px `{colors.muted-on-night}`. Logoen i mørk utgave kan stå i bunnseksjonen der logo vises.
+**Faktaliste (`spec`).** Etikett og tekst med skillelinjer. Fra 700 px står de i to kolonner (220 px : resten).
 
-**Tagg (`tag`).** Liten pill på bilder (tjenestenavn på Forside-bildet): `{colors.background}` fyll, ink 12 px 600, 3 px / 9 px polstring.
+**Filterknapper (`filter-chip`).** Pilleform, høyde 48 px, med kant. Den valgte er fylt med `{colors.text}` og har tekst i `{colors.background}`.
 
-**Tjenestekort (`info-card`).** På dus blå flate: `{colors.background}` kort, `{rounded.lg}`, bilde 16:9 øverst, tittel (`{typography.title}`) og beskrivelse (`{typography.body-small}`, grå) under. Har tjenesten ikke bilde, vises en `{colors.sky}`–`{colors.blue}`-flate med en spill-av-sirkel (slik prototypen gjør for Video).
+**Galleribilde (`gallery-tile`).** Bildet er en knapp med 4:3-format. Under står beskrivelse, tjenestenavn som lenke og «Foto: Dimmen Dronefoto». Ved hover zoomes bildet 4 %.
 
+**Lysboks (`lightbox`).** Dekker hele skjermen. Øverst står telleren («3 av 8») og «Lukk». Bildet står i midten. Nederst står forrige-pil, bildetekst og neste-pil. Alle knappene er pillebrytere på minst 48 px.
 
-**Faktaliste og profilkort (Tjenester og Om oss).** [ASSUMPTION: prototypen viser ikke disse flatene. De bruker samme språk som tjenesterad: hvit flate, 1 px `{colors.line}`-kant, `{rounded.xl}`, etikett i 14 px grå og tekst i 16 px ink; profilbildet har `{rounded.lg}`.]
+**Skjemafelt (`field`).** Etikett over feltet. Feltet er 52 px høyt med kant på 1,5 px. Ved feil får feltet kant og tekst i `{colors.error}`. Datovelgeren bruker `color-scheme: dark`.
 
-**Veileder «Finn riktig tjeneste» (Could).** Bygges bare hvis det blir tid. Svaralternativer som pill-knapper med 1,5 px ink-kant; valgt alternativ har ink-fyll, `{colors.background}`-tekst og hake. Knappen i svaret er en strekknapp, aldri gull.
+**Tjenestevalg (`choice-card`).** Fire kort med navn og pris. Kortene står i to kolonner fra 600 px. Det valgte har `{colors.surface}` og dobbel kant i `{colors.accent}`.
 
-**Fokusmarkering.** Gjelder alt som kan få fokus, med `:focus-visible`. Ringen lages med `outline`, så den også vises i Windows' høykontrastmodus. I den doble ringen er `outline` den ytre ink-ringen, og den indre ringen er en `box-shadow` i `{colors.background}` (legges sammen med knappens skygge). Ingen beholder får klippe ringen.
+**Oppsummering (`order-summary`).** «Du bestiller», tjenestenavn, pris i stor kursiv serif og fire punkter med haker. På PC står kortet til høyre for skjemaet og følger med når man blar. På mobil er det en linje over send-knappen («Du bestiller Video · 3 000 kr per oppdrag»).
 
-| Underlag | Token | Gjelder |
-|---|---|---|
-| Lys, ensfarget flate (også sky og blue) | `{components.focus-ring}` | lenker, menylenker, menyknapp, tjenesterad, felt, radioknapper, «Bytt tjeneste», «Ny bestilling», FAQ på lys flate |
-| Natta, ensfarget | `{components.focus-ring-on-night}` | lenker, felt, «Send melding», FAQ-`summary`, personvernlenke og lenker i bunnlinjen |
-| Alt annet: gull, foto, overlay, gradient | `{components.focus-ring-double}` | de gylne knappene (bestilling og send), galleribilder, Lukk i lightbox, lenker over bilder, hopp-lenker |
+**Bunnseksjon (`footer`).** `{colors.footer}`. To kolonner fra 900 px: kontaktskjema (med «Send melding» som strekknapp) og spørsmål og svar. Svarene åpnes med et «+» som roteres til «×». Nederst står en lenkerad til alle sider og © med lenke til personvernerklæringen.
 
-Ink-ring alene brukes aldri i lightbox eller i bunnseksjonen (1,06:1 mot natta). Ligger ringen på et galleribilde i et rutenett uten luft rundt, tegnes den innover (negativ `outline-offset`).
+**Fokusmarkering (`focus-ring`).** Totonet: `outline` på 3 px i `{colors.accent}` med 2 px avstand, og en mørk ring (`box-shadow` 6 px, `#141517`) rundt. Den lyse delen synes på mørke flater, og den mørke delen synes mot den lyse knappen og over lyse bilder.
+
+**Tillitslinje (`trust-line`).** To korte løfter under hovedknappene, med et punkt i `{colors.accent}` foran hvert.
+
+**Bekreftelse (`confirmation`).** Send-knappen beholder formen og får teksten «Bestilling sendt kl. HH:MM».
+
+**Spørsmål og svar (`faq-item`).** Rad på minst 60 px med skillelinje. Spørsmålet står til venstre, og «+» står til høyre og roteres til «×» når svaret er åpent.
+
+**Kreditering (`credit`).** «Foto: Dimmen Dronefoto» i `{typography.small}` og `{colors.muted}`, under galleribilder og i lysboksen.
+
+**Landingslys (`landing-lights`, FR-37).** Små lys i `{colors.accent}` rundt «Bestill tjeneste» når den trykkes. Ikke tegnet i skissen.
+
+**Drone i logo og meny (FR-34).** Propellringene i logoen snurrer ved langt trykk. En liten drone (14 px) står foran gjeldende menyside, i tillegg til streken. Ikke tegnet i skissen.
+
+**Droneovergang (`page-transition`).** Flaten er `{colors.background}`, og dronen (120 px, linjetegning med propeller som spinner) står i midten.
+
+**Om oss.** Profilbilde 4:5 og tekst i to kolonner fra 900 px. Under kommer tre store tall, faktaliste om erfaring og utstyr, mosaikk og avslutningsbånd.
 
 ## Do's and Don'ts
 
 | Do | Don't |
 |---|---|
-| Gull bare som fyll på bestillingsknapp, send-knapp og logosymbol | Gull som tekst, lenke, overskrift, ramme eller dekor |
-| Én gylden knapp synlig om gangen | To gylne flater på skjermen samtidig («Send melding» er gjennomsiktig) |
-| Ink på alle lyse og blå flater, også i toppgradienten | Grå tekst på dus blå eller på `{colors.sky}` |
-| Lys topp som blir mørk bunn, i én retning | Mørke flater midt på siden, eller overgangen baklengs |
-| Lesbar tekst på flate bakgrunner | Tekst på flater som endrer farge under scrolling |
-| Én skrift (systemfonten), to vekter | Nettfonter, serif-overskrifter, flere skriftfamilier |
-| Kreditering som grå tekst: «Foto: Dimmen Dronefoto» | Logo eller vannmerke over bildene |
-| Skjemafelt med synlig etikett og kant som er minst 3:1 | Kun plassholdertekst, eller kant lysere enn 3:1 |
-| Feil med tykk kant og tekst, i `{colors.on-night}` på natta | Feil som bare vises med farge |
-| Bilder i naturlige farger, tatt av Andreas | Filtre, dekkende lag, digital stylings som skjuler forhold ved boligen |
-| Rolig bevegelse som respekterer `prefers-reduced-motion` | Støy, korn, marquee, scroll-sprett, autoplay-video eller lyd |
-| Få knapper, lite tekst | Kundelogoer, Google-stjerner, tall uten kilde |
+| Én lys hovedknapp, «Bestill tjeneste» | Flere fylte knapper som konkurrerer |
+| Kursiv serif bare i andre linje av overskrifter og i store tall | Serif i brødtekst eller knapper |
+| Mørk toning bak tekst på bilder | Tekst rett på et urolig bilde |
+| Bilder i naturlige farger, tatt av Andreas | Filtre, vannmerker eller logo over bildene |
+| Feil med tekst og farge | Feil som bare vises med farge |
+| Rolig bevegelse som slås av med `prefers-reduced-motion` | Karusell, sprett, autoplay med lyd, scroll-kapring |
+| Grafitt som bakgrunn overalt | Lyse flater midt på siden |
+| Priser under Tjenester og på tjenestesidene, ett klikk fra forsiden | Priser eller presentasjon av Andreas på forsiden (FR-2) |
