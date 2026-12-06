@@ -173,10 +173,13 @@
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — fylle inn plassholderne (telefon, personvernlenker, *-tekster på om-oss)
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — konvertere video-kyst.mov til .mp4 (H.264)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for teksten i hovedbildet mot det lyseste husfilmbildet
-- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Ta middels og lave UX-reviewfunn (review-*.md) med som akseptansekriterier i arkitektur/stories
+- [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Ta middels og lave UX-reviewfunn (review-*.md) med som akseptansekriterier i arkitektur/stories (løst 2026-12-06)
 - [ ] 2026-12-02 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Før push: avgjør om andreas-fpv.jpg (samtykke Q-4) og skjermbildene av konkurrentene (opphavsrett) skal ligge i det offentlige repoet. De ligger i lokale commits 9ed4303 og 2f1cc05
 - [ ] 2026-12-02 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — FAQ «Hva koster det?» på forsiden i design-1 nevner prisene. Avgjør om det bryter FR-2
 - [ ] 2026-12-06 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Fundament-storyen: prøve PGlite i next dev og next build, og Better Auth mot PGlite; reserve er iron-session (AD-9, AD-17)
 - [ ] 2026-12-06 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Skrive egen begrunnelse for innholdsfila (AD-6) og adminens omfang, som ble godtatt uten egen begrunnelse
 - [ ] 2026-12-06 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Få kundens skriftlige godkjenning av at e-post og telefon ligger i det offentlige repoet
 - [ ] 2026-12-06 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Arkitekturen er ikke gjennomgått på nytt etter rettelsene (bare linteren er kjørt)
+- [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Godta eller endre Claudes forslag i storyene: kvittering for meldinger, Reply-To, «Skriv inn meldingen din.», tømt kontaktskjema, bilder på 2000 px, lysboks som går rundt, lenke uten fyll på Om oss, EMAIL_FAIL_ONCE
+- [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Teste på ekte Safari (iPhone eller Mac) hvis mulig; ellers dekker WebKit i Playwright NFR-2
+- [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Etter forutsetningen før Epic 1: kjøre bmad-sprint-planning og starte Story 1.1
