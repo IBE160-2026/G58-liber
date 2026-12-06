@@ -183,3 +183,5 @@
 - [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Godta eller endre Claudes forslag i storyene: kvittering for meldinger, Reply-To, «Skriv inn meldingen din.», tømt kontaktskjema, bilder på 2000 px, lysboks som går rundt, lenke uten fyll på Om oss, EMAIL_FAIL_ONCE
 - [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Teste på ekte Safari (iPhone eller Mac) hvis mulig; ellers dekker WebKit i Playwright NFR-2
 - [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Etter forutsetningen før Epic 1: kjøre bmad-sprint-planning og starte Story 1.1
+- [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Sende meldingen til kunden og vente på svar om bildene av kunden, boligbildene og kontaktopplysningene i repoet. Et nei til noe som allerede er pushet, krever force push
+- [ ] 2026-12-06 [epics-og-stories](976-2026-12-06-20-16-36-epics-og-stories.md) — Gjøre ferdig forutsetningen: PR eller fletting rett i main (anbefalt PR), test av GitHub Actions med en liten arbeidsflyt, og holde andreas-fpv.jpg og skjermbildene utenfor push-en
