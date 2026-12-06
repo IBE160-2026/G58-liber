@@ -55,3 +55,59 @@ Ordrett fra samtalen 29. november (lokal tid), med skrivefeil.
 - Avgjøre om vi bruker en gren og PR per oppgave under byggingen.
 - Rydde før levering: oppdatere GitHub-oppgavene, og skanne innhold og historikk for hemmeligheter.
 - Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen.
+
+## 2026-12-06 kl. 16:18 — Mikolaj
+
+### Oppgave
+ML ba om en oppsummering av prosjektet («recap») og valgte deretter å fullføre arkitekturen, punkt 1 på lista over åpne punkter.
+
+### Plan
+- Fortsette `bmad-architecture` i veiledet modus fra memloggen. Valg 1–4 i forberedelsesarket ble tatt 2026-12-01.
+- Ta de resterende valgene ett om gangen, med alternativer og anbefaling. MLs begrunnelse noteres ordrett i `.memlog.md`.
+- Skrive arkitekturdokumentet ut fra memloggen, kjøre linteren og fire uavhengige gjennomganger, rette funnene og oppdatere PRD, addendum og EXPERIENCE.
+
+### Resultat
+- **Valgt (alle med egen begrunnelse unntatt der det står annet):**
+  - Kontaktopplysninger: plassholdere i repoet, ekte verdier i `.env` (B). Den samme e-postadressen vises på siden og mottar bestillingene. I prosjektet brukes testverdier.
+  - Innholdsfil: `content.json` kontrollert med Zod (A). ML godtok anbefalingen uten egen begrunnelse.
+  - Mappestruktur: lagdelt, med frontend og backend i hver sin mappe (A).
+  - Testing: Vitest og Playwright (A).
+  - Linter: ESLint og Prettier (A).
+  - Arbeidsmåte: issue, gren og PR per story, med GitHub Actions (A).
+  - E-postfeil: e-poststatus per bestilling og `npm run unsent` (A).
+  - **Adminside tas med nå** (endrer valget fra 2026-11-29). Claude anbefalte å vente til 10. desember. Omfang: liste, detaljer og «Send e-post på nytt» (B, Claudes anbefaling uten egen begrunnelse). Innlogging: Better Auth (A).
+- `ARCHITECTURE-SPINE.md` er skrevet med AD-1 til AD-18 og satt til `final`. Linteren ga 0 funn, både før og etter rettelsene.
+- Fire gjennomganger (avstemming mot PRD og UX, rubrikk, versjoner på nettet, angriper) ligger i `architecture/…/reviews/`. De fant to kritiske og rundt femten høye funn. Blant annet ville `server-only` overalt ha stoppet tester og skript, AD-2 og AD-9 motsa hverandre, og `disableSignUp` stopper den vanlige måten å lage admin på. Funnene er rettet, og det ble lagt til AD-14 til AD-18: forhåndsbygde sider, faste adresser, droneovergang, fundament-story og bilder.
+- ML godtok fire valg Claude tok under rettingen: Cache Components og Tailwind av, TypeScript 5.9.3, skjemaer som virker uten JavaScript, og en vanlig feilmelding når spamvernet stopper en innsending.
+- Versjoner er kontrollert i npm-registeret 2026-12-06, blant annet next 16.5.0. TypeScript 7 passer ikke med eslint-config-next 16.5.0.
+- **Feil fra Claude:** Claude sa først at bildene i repoet har GPS-data. Kontrollen viste at ingen av de 10 JPEG-filene som noen gang er lagt inn, har GPS. Det gjelder bare originalene utenfor repoet. Rettet i arkitekturen og i memloggen.
+- PRD: ny FR-38 Adminside, og oppdatert §0, §2.2, FR-14, FR-21, FR-24, FR-36, NFR-4, NFR-5, §5, §6.1, Q-7 og Q-10. Addendum §2 og EXPERIENCE er også oppdatert: innlogging bare for admin, låste stier, 404 og admin i IA, skjemaer uten JavaScript, droneovergang uten lagring, og åpne punkter 6 og 7 lukket.
+- Committet som `df6d26b`. Ikke pushet.
+- Lukket i issues.md: fullføre arkitekturen, NFR-5/Foundation, gren og PR per oppgave, bekrefte databasevalget og droneovergangen uten sessionStorage.
+
+### Prompter og styring
+Ordrett, med skrivefeil. Kundens navn er byttet ut med [kunden].
+
+| Prompten | Styring og resultat |
+|---|---|
+| «recap» | Claude oppsummerte prosjektet fra loggene og issues.md. |
+| «1» | Valgte å fullføre arkitekturen. |
+| «[kunden] hadde ikke noe imot for at alt ligger på github, men jeg tenker for prosjekt sitt del kan vi bruke en annen nummer og email bare for å tese om meldingene kommer frem, ved senere lansering må vi nok gå for ekte data, men det vil da si at alternativet b er det nærmeste» | **Valgte B** med egne testverdier. Ifølge ML har kunden godtatt at kontaktopplysningene ligger på GitHub, men det er ikke skriftlig. |
+| «kjør claude anbefaling» | **Godtok** content.json med Zod. Spørsmålet om ekte e-postsending ble ikke besvart, så fil-testmodus står. |
+| «A, det skiller frontend og backend tydelig» | **Valgte** lagdelt struktur. |
+| «A, sensor ser både logikken og hele løpet» | **Valgte** Vitest og Playwright. |
+| «A, mest brukt og fanger nybegynnerfeil» | **Valgte** ESLint og Prettier. |
+| «A, sensor ser hele sporet fra oppgave til fletting» | **Valgte** gren og PR per story. |
+| «A, da ser vi feilene uten adminside, men det å justere å ha med en adminside er egentlig ikke dumt kanskje det er noe vi burde lege til» | **Valgte** e-poststatus og **tok opp adminsiden igjen**. |
+| «2, siden det går inn i eksamensvesvarelsen» | **Avviste** Claudes anbefaling om å vente til 10. desember, og tok adminsiden med nå. |
+| «kjør claude anbefaling» | **Godtok** omfang B (lese og sende på nytt). |
+| «A, sikkerheten er laget av folk som kan det» | **Valgte** Better Auth. |
+| «ok» | **Godtok** rettelsene fra gjennomgangene, de fire valgene Claude tok og oppdateringen av PRD og UX. |
+
+Fjernet: kundens navn i én prompt og lokale stier.
+
+### Åpne punkter
+- Fundament-storyen må prøve PGlite i `next dev` og `next build`, og Better Auth mot PGlite. Virker det ikke, er reserven `iron-session` (AD-9, AD-17).
+- ML har ikke gitt egen begrunnelse for innholdsfila (AD-6) og adminens omfang. Den trengs i begrunnelsesdokumentet.
+- Få kundens godkjenning skriftlig, for eksempel på melding, av at e-post og telefon ligger i det offentlige repoet.
+- Arkitekturen ble ikke gjennomgått på nytt etter rettelsene. Bare linteren ble kjørt.
