@@ -67,9 +67,9 @@ Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skis
 
 ## 2. Teknisk retning
 
-**Vedtatt av ML 2026-11-29:** ett fullstack-prosjekt med Next.js 16. Bestillinger lagres i en database og sendes på e-post, uten adminside. Dette erstatter anbefalingen om en ren statisk side. Begrunnelsen står i arkitekturnotatene (`architecture/architecture-dimmen-dronefoto-2026-11-29/.memlog.md`).
+**Vedtatt av ML 2026-11-29:** ett fullstack-prosjekt med Next.js 16. Bestillinger lagres i en database og sendes på e-post. ML la til en adminside 2026-12-06 (FR-38). Dette erstatter anbefalingen om en ren statisk side. Begrunnelsen står i arkitekturnotatene (`architecture/architecture-dimmen-dronefoto-2026-11-29/.memlog.md`).
 
-**Foreløpig, ikke bekreftet:** PostgreSQL hos Supabase i produksjon, PGlite lokalt og i tester, og Drizzle. Det er heller ikke avgjort om siden må publiseres i prosjektperioden (Q-7).
+**Vedtatt i arkitekturen 2026-12-06:** PGlite og Drizzle lokalt og i tester, PostgreSQL hos Supabase ved lansering, e-post i testmodus lokalt, Better Auth for adminsiden, og lokal levering i IBE160 (Q-7 for innleveringen). Reglene står i `architecture/architecture-dimmen-dronefoto-2026-11-29/ARCHITECTURE-SPINE.md` og gjelder foran anbefalingene under.
 
 **Anbefalinger fra research** står under. De er ikke vedtatt arkitektur, og noen forutsetter en statisk side.
 
@@ -84,14 +84,14 @@ Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skis
 **Skjema.** To alternativer fra researchen. Skjematjenesten uten egen server (Formspree) er ikke lenger aktuell som eneste løsning, fordi bestillingene skal lagres. E-posttjeneste er ikke valgt: Formspree (gratis: 50 innsendinger per måned, beskrevet som «for testing and development»), eller en liten funksjon med Resend (3 000 e-poster per måned, 100 per dag) og eventuelt Turnstile som captcha (cookiebruk er ikke undersøkt, se Q-10 i PRD-en).
 - EU/EØS-lagring og databehandleravtale er ikke belagt for noen av tjenestene.
 - Gjør avsender- og mottakeradresse konfigurerbare og enkle å bytte.
-- Spamvern: honeypot-felt og tidsjekk i JavaScript, ikke reCAPTCHA (setter cookies; Turnstile er uavklart, se over).
+- Spamvern: honeypot-felt og minstetid kontrollert på serveren, ingen captcha (vedtatt i arkitekturen, AD-8). Turnstile og reCAPTCHA brukes ikke.
 - Test hele flyten, også søppelpost, ved lansering. Flere konkurrenter hadde defekte skjemaer.
 
 **Innholdsfil og kontaktopplysninger.** `content.json` med tekst, priser og bildelister. ML redigerer i v1.
 - Andreas kan redigere via GitHubs nettleserredigering hvis han får GitHub-konto med skrivetilgang.
 - Decap CMS krever OAuth-tjener og fungerer ikke på Vercel uten ekstra oppsett. Pages CMS er ikke bekreftet på ren HTML (test: ca. 1 time).
-- Åpent: hente JSON med JavaScript (påvirker første innlasting og søkemotorindeksering) eller bygge HTML ved deploy.
-- E-post og telefon til Andreas er oppgitt i tillegget til briefen og tas inn i innholdsfilen ved bygging. De står ikke i PRD-en fordi repoet er offentlig.
+- Avgjort 2026-12-06: Next.js bygger sidene fra innholdsfila (arkitektur AD-6 og AD-14).
+- E-post og telefon til Andreas leses fra miljøverdier, ikke fra innholdsfila. Repoet har bare testverdier (arkitektur AD-7).
 
 **Bilder.**
 - Skaler ned 48 MP-originaler før opplasting, forhåndsgenerer størrelser og WebP (for eksempel med sharp), og bruk `srcset`/`sizes`. Alle `<img>` har `width` og `height`. Hovedbildet ligger i HTML med `fetchpriority="high"` og uten `loading="lazy"`. Konkrete størrelser og kvalitetsverdier er ikke belagt.
@@ -101,7 +101,7 @@ Hovedteksten er `#F0EEEA` i alle tre. Seks kontrastpar per tema ble målt i skis
 - Lightbox: native `<dialog>` med `showModal()`, uten bibliotek.
 - Lysshow (utgått med FR-26): CSS scroll-driven animations (støtte ifølge én kilde, ubekreftet: Chrome og Edge 115, Firefox 159, Safari 26) med `@supports` og IntersectionObserver som reserve.
 - Bevegelse i skissen for forslag B (FR-32 til FR-35): husfilmen er ren CSS på fire stillbilder, 20 sekunder per runde, og animerer bare `transform` og `opacity`. Den stopper når den ikke synes. Scrolleeffektene bruker `requestAnimationFrame` og IntersectionObserver.
-- Droneovergangen i skissen må bygges på nytt i rammeverket. Skissen bruker `sessionStorage` og et skript først i `<body>` for å unngå glimt. Den nye løsningen bør klare seg uten lagring på enheten, ellers må lagringen vurderes mot ekomloven § 3-15.
+- Droneovergangen i skissen må bygges på nytt i rammeverket. Skissen bruker `sessionStorage` og et skript først i `<body>` for å unngå glimt. Den nye løsningen bruker ingen lagring på enheten og gjelder bare navigasjon inne på siden (arkitektur AD-10 og AD-16).
 - Det finnes også kode for videoløkke med ekte opptak i skissen. Den er avslått og har ingen pauseknapp.
 
 **Domene.** `dimmendronefoto.no`. `.no` kan holdes av privatperson 18+ med norsk fødselsnummer og adresse, eller av organisasjon med organisasjonsnummer. Anbefaling (slutning): Andreas som innehaver og ML som teknisk kontakt. Andreas ordner domenet (2026-11-29). Registrar kan for eksempel være Domeneshop (ca. 99 kr per år).

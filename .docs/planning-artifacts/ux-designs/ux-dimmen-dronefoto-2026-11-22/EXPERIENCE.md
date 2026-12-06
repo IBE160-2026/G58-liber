@@ -19,7 +19,7 @@ design: DESIGN.md
 
 ## Foundation
 
-Nettside, norsk bokmål (NFR-6), mobil er primær fra 360 px (NFR-2). Bygges i Next.js (ML 2026-11-29) uten UI-bibliotek, så det er ingen komponentbibliotek å arve fra. Skissen er ren HTML, CSS og JavaScript. `DESIGN.md` eier utseendet; tokens refereres her som `{colors.accent}`, `{typography.button}`, `{spacing.tap-min}`. Siden setter ingen cookies (NFR-4), har ingen innlogging og ingen betaling. Nettsiden leverer ikke bilder: den tar imot en bestilling, og Andreas sender bildene selv på e-post.
+Nettside, norsk bokmål (NFR-6), mobil er primær fra 360 px (NFR-2). Bygges i Next.js (ML 2026-11-29) uten UI-bibliotek, så det er ingen komponentbibliotek å arve fra. Skissen er ren HTML, CSS og JavaScript. `DESIGN.md` eier utseendet; tokens refereres her som `{colors.accent}`, `{typography.button}`, `{spacing.tap-min}`. De offentlige sidene setter ingen cookies (NFR-4) og har ingen innlogging eller betaling. Bare Andreas logger inn, på adminsiden (FR-38), som bruker en nødvendig øktcookie (arkitektur AD-9, AD-10). Nettsiden leverer ikke bilder: den tar imot en bestilling, og Andreas sender bildene selv på e-post.
 
 Posture: en liten, ærlig aktør med én person bak, ikke en stor leverandør (NFR-8). Hovedløpet er ett: velg tjeneste, skriv fem felt, send, få bekreftelse.
 
@@ -38,11 +38,13 @@ Fem sider i menyen (PRD §6.1), fire tjenestesider (FR-31), en bestillingsvisnin
 | **Bestillingsvisning** `/bestill` | Bestillingsknapp, tjenesterad, lenke på Kontakt | Bestillingsskjema med fem felt, bekreftelse på siden | FR-6, FR-8, FR-9, FR-10, FR-14 | UJ-1, UJ-2, UJ-3 (slutt) |
 | **Bunnseksjon** (alle sider) | Scroll til bunnen | Kontaktskjema, FAQ, personvernlenke, sosiale lenker | FR-22, FR-23, FR-24, FR-30 *(Should)* | UJ-2 |
 | **Personvern** `/personvern` | Bunnseksjon, begge skjemaene | Kort personvernerklæring | FR-24 | sidesteg i UJ-1 og UJ-2 |
+| **Ikke funnet** (404) | Feil adresse | Kort melding og lenker til Forside og Tjenester | – | – |
+| **Admin** `/admin`, innlogging `/admin/logg-inn` | Bare direkte adresse, ingen lenke fra de offentlige sidene | Andreas ser bestillinger og meldinger med e-poststatus og kan sende e-posten på nytt. Enkel layout med de samme tokens, uten bunnseksjon, bestillingsknapp eller droneovergang | FR-38 | UJ-4 |
 | **Lightbox** (over Galleri) | Trykk på Galleri-bilde | Forstørret bilde | FR-15 | UJ-3 |
 | **Bestillings-e-post til Andreas** (utenfor siden) | Sendt bestilling | Alt Andreas trenger for å bekrefte | FR-11, FR-14 | UJ-4 |
 | **Bekreftelses-e-post til kunden** (utenfor siden) | Sendt bestilling | Oppsummering og hva som skjer videre | FR-12 | UJ-1 |
 
-[ASSUMPTION: stiene er forslag (/tjenester, /galleri, /om-oss, /kontakt, /bestill, /personvern). Tjenesten forhåndsvelges med ?service=boligfoto, video, tomt-naeringsbygg eller annet-dronefoto, slik oslodroneogfoto.no gjør (addendum §5).]
+Stiene er låst i arkitekturen (AD-15, 2026-12-06). Tjenesten forhåndsvelges med `?service=boligfoto`, `video`, `tomt-naeringsbygg` eller `annet-dronefoto`. Mangler verdien eller er den ukjent, er Boligfoto valgt.
 
 **Skisser (designforslag 1).** Forslag til layout, ikke spesifikasjon. Ved uenighet vinner `DESIGN.md` og denne filen.
 
@@ -90,7 +92,7 @@ Mikrotekst. Merkestemmen (rolig, varm, enkel) ligger i `DESIGN.md.Brand & Style`
 | Feltfeil: navn | «Skriv inn navnet ditt.» |
 | Feltfeil: e-post | «E-postadressen ser ikke riktig ut. Eksempel: navn@eksempel.no» |
 | Feltfeil: telefon | «Telefonnummeret ser ikke riktig ut.» |
-| Sending feilet | «Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.» (med lenker, fra Innholdsfilen, FR-21) |
+| Sending feilet | «Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.» (med lenker, fra miljøverdiene, FR-21, arkitektur AD-7) |
 | Kontaktskjema sendt | «Melding sendt kl. 14:32.» |
 | Kontaktskjema feilet | «Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.» |
 | Tillitslinje (Forside) | «Oslo, Asker, Drammen og Lillestrøm · Svar innen 24 timer · Bilder 1–3 dager etter opptak» |
@@ -144,7 +146,7 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | Tjeneste uten bilde | Forside, Tjenester | Video viser videoklippet uten lyd; finnes ikke noe klipp, vises en `{colors.surface}`-flate med spill-av-sirkel. Tjenesterad utelater bildet. |
 | Bilde laster | Alle | Beholderen har fast størrelse og `{colors.surface}` som bakgrunn, så ingenting hopper (CLS, NFR-1). Hovedbildet på Forside lastes først og ikke utsatt. |
 | Bilde feiler | Alle | `{colors.surface}`-flaten beholdes og alternativ tekst står. Ingen ødelagt-bilde-ikon. |
-| Manglende JavaScript | Alle | Innhold, meny, FAQ og tjenesteliste virker uten JavaScript. Menypanelet er åpent. Galleri-bilder er vanlige lenker til bildefilen. Bestillings- og kontaktskjemaet vises ikke; i stedet står «Bestilling krever JavaScript» med telefon og e-post (lenker). [ASSUMPTION: klokkeslett, spamvern (FR-14) og sending uten ny side krever JavaScript, så skjemaene har ingen reserve uten det.] |
+| Manglende JavaScript | Alle | Innhold, meny, FAQ og tjenesteliste virker uten JavaScript. Menypanelet er åpent. Galleri-bilder er vanlige lenker til bildefilen. Bestillings- og kontaktskjemaet kan sendes uten JavaScript, og svaret vises etter at siden lastes på nytt. Da gjelder bare honeypot-feltet mot spam, ikke tidssjekken (arkitektur AD-8, AD-14). |
 | Utenfor dekning | Bestilling, Tjenester, Forside | Ingen automatisk sjekk (adressen er fritekst). Dekningsområdet står i tillitslinjen, i faktalisten og som hjelpetekst under adressefeltet (UJ-2 kant, SM-C1). Bestilling blokkeres ikke. |
 | Luftromsrestriksjon | Tjenester, bekreftelses-e-post | Forbeholdet står i faktalisten (FR-5). Siden lover ikke at dronen kan fly overalt. |
 | Ingen anmeldelser | Alle | Siden har ingen tom «Omtaler»-seksjon og sier ingenting om dem (UJ-3 kant). Tillit bygges med Galleri og Om oss. |
@@ -163,13 +165,13 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 - **Lightbox.** Native `<dialog>` med `showModal()`: Esc, fokusfelle og bakgrunn følger med. Trykk på bakgrunnen lukker.
 - **Scroll.** Standard nettleserscroll. Ingen scroll-jacking. Myke scrolleeffekter (FR-35, Should): hovedbildet beveger seg litt saktere enn siden, og innholdet lenger ned toner inn (innglidning). Alt innhold er synlig uten effektene. `scroll-behavior: smooth` bare uten `prefers-reduced-motion`.
 - **Husfilm (Should, FR-32).** Fire stillbilder av samme bolig tones over i hverandre hvert 6. sekund, med en langsom zoom. Pauseknappen (`aria-pressed`, «Pause bildeserien» / «Spill av bildeserien») kan brukes med tastatur. Med `prefers-reduced-motion` vises bare det første bildet, uten pauseknapp.
-- **Droneovergang (Should, FR-33).** Ved trykk på en lenke til en annen side toner skjermen over til `{colors.background}`, og dronen flyr inn. Etter ca. 0,4 s byttes siden. På den nye siden flyr dronen ut når bildene øverst er klare, senest etter 0,6 s, og sløret fjernes alltid innen 4 s. Gjelder også tilbake og frem i nettleseren. Ikke ved anker på samme side, ny fane, nedlasting, lenker ut av nettstedet eller tastekombinasjoner (Ctrl/Cmd/Shift-klikk). Med `prefers-reduced-motion` byttes siden uten animasjon og uten ventetid. [NOTE FOR ARKITEKTUR: skissen bruker `sessionStorage`. Løsningen bør klare seg uten lagring på enheten (addendum, ekomloven § 3-15).]
+- **Droneovergang (Should, FR-33).** Ved trykk på en lenke til en annen side toner skjermen over til `{colors.background}`, og dronen flyr inn. Etter ca. 0,4 s byttes siden. På den nye siden flyr dronen ut når bildene øverst er klare, senest etter 0,6 s, og sløret fjernes alltid innen 4 s. Gjelder også tilbake og frem i nettleseren. Ikke ved anker på samme side, ny fane, nedlasting, lenker ut av nettstedet eller tastekombinasjoner (Ctrl/Cmd/Shift-klikk). Med `prefers-reduced-motion` byttes siden uten animasjon og uten ventetid. Overgangen vises aldri ved første innlasting, bruker ingen lagring på enheten og brukes ikke på adminsiden (arkitektur AD-10, AD-16).
 - **Drone i logo og meny (Should, FR-34).** Propellene i logoen snurrer mens kunden holder musepekeren eller fingeren på logoen. Et kort trykk går til Forside, mens et langt trykk (over ca. 0,5 s) bare snurrer. En liten drone står ved gjeldende menyside, i tillegg til streken og `aria-current="page"`, som virker uten bevegelse.
 - **Landingslys (Should, FR-37).** Ved trykk på «Bestill tjeneste» tennes små lys i `{colors.accent}` rundt knappen. De blinker ikke, er tent før siden byttes og forlenger ikke ventetiden i FR-33. Med `prefers-reduced-motion` tennes de uten overgang.
 - **Innglidning.** Seksjoner glir 18 px opp og tones inn første gang de kommer til syne. Bare når JavaScript kjører, slik at innholdet alltid er synlig ellers.
 - **`prefers-reduced-motion: reduce`.** Ingen husfilm, droneovergang, innglidning, hover-løft eller smooth scroll (FR-32, FR-33, NFR-3).
 - **Lyd og video.** Ingen lyd. Ingen video som starter selv. (Lydsignal, sprettende knapp og hero-video er Could, PRD §6.2; hvis de bygges, er lyd av som standard.)
-- **Forbudt:** karuseller, popup-vinduer, chat-widgets, informasjonskapsel-banner (siden setter ingen, NFR-4), nedtellinger, «bare i dag»-presspråk, scroll-hijacking, marquee, kornete bakgrunner, automatisk avspilling.
+- **Forbudt:** karuseller, popup-vinduer, chat-widgets, informasjonskapsel-banner (de offentlige sidene setter ingen, NFR-4), nedtellinger, «bare i dag»-presspråk, scroll-hijacking, marquee, kornete bakgrunner, automatisk avspilling.
 
 ## Accessibility Floor
 
@@ -306,7 +308,7 @@ Ingen av disse stopper arbeidet med arkitekturen. De fleste må avklares før la
 3. **Pris og mva-visning.** Avklart (Q-1): «Ingen mva. i tillegg». Prisen vises ikke på Forside (FR-2).
 4. **Farger og logo.** Avklart: grafitt og dronesymbolet er godkjent av Andreas (Q-16). Feilfargen er `{colors.error}`, og feil vises alltid også med tekst.
 5. **Tjenestesidene (FR-31) er ikke tegnet** i designforslag 1. De bygges med sidetoppen og tjenesteseksjonen fra Tjenester, utvidet med flere bilder.
-6. **Tidsjekk mot spam og autofyll.** En tidsjekk i JavaScript (addendum §2) må tåle at telefonen fyller hele skjemaet på noen sekunder, ellers avvises ekte bestillinger (UJ-1). Arkitekturen velger terskel.
-7. **Innhold uten JavaScript.** Om Innholdsfilen leses med JavaScript eller bygges til HTML ved deploy (addendum §2) avgjør om siden er lesbar uten JavaScript, slik tilstandstabellen krever.
+6. **Tidsjekk mot spam og autofyll.** Avklart i arkitekturen (AD-8): minstetiden er 3 sekunder og kontrolleres på serveren. En stoppet innsending får en vanlig feilmelding med telefon og e-post, ikke en falsk bekreftelse. Terskelen prøves med autofyll på ekte telefon.
+7. **Innhold uten JavaScript.** Avklart i arkitekturen (AD-14): de offentlige sidene bygges til HTML fra Innholdsfilen og kan leses uten JavaScript.
 8. **Drone i logo og meny (FR-34) og landingslys (FR-37)** er Should og ikke tegnet i designforslag 1. Se Interaction Primitives for oppførselen.
 9. **Resterende reviewfunn (validering 2026-12-01).** Se [validation-report.md](validation-report.md). Kritiske og høye funn er rettet eller står som åpne punkter her. Middels og lave funn i [review-accessibility.md](review-accessibility.md) og [review-rubric.md](review-rubric.md) er ikke systematisk behandlet. Arkitektur og oppgaver tar dem med som akseptansekriterier, og [review-prd.md](review-prd.md) tas med som akseptansekriterier i arkitektur og stories.

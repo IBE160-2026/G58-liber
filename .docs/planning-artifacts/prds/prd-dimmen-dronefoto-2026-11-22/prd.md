@@ -16,6 +16,8 @@ Dette dokumentet beskriver kravene til nettsiden til Dimmen Dronefoto, slik at U
 
 **Status 2026-12-01:** PRD-en er lukket. Ingen åpne spørsmål stopper UX, arkitektur eller utvikling. **Før lansering** gjenstår samtykke til bildene (Q-4), publisering (Q-7) og e-post, lagring og personvern (Q-10), i tillegg til godkjenningene i §8 B.
 
+**Oppdatert 2026-12-06 etter arkitekturen:** arkitekturen er ferdig (`architecture/architecture-dimmen-dronefoto-2026-11-29/ARCHITECTURE-SPINE.md`). ML la til en adminside (FR-38), som erstatter «ingen adminside». Leveransen i IBE160 kjører lokalt. Q-7 og Q-10 er avgjort for innleveringen og står åpne for lanseringen. Der PRD-en og arkitekturen er uenige om teknisk løsning, gjelder arkitekturen.
+
 ## 1. Visjon
 
 Dimmen Dronefoto er et nytt, lite firma drevet av Andreas Dimmen som tar dronefoto og dronevideo av bolig, tomt og næringsbygg i Oslo og omegn. Nettsiden er firmaets første og eneste kanal: logo, sosiale medier og anmeldelser finnes ikke ennå. Den skal la en eiendomsmegler eller boligselger forstå hva som tilbys, hva det koster og hvordan man bestiller, og gi nok tillit til at de bestiller hos en ukjent aktør.
@@ -37,7 +39,7 @@ Det som gjør siden annerledes er klarhet og tillit. Åpen pris er ikke forskjel
 
 - Kunder som vil ha 3D-visning, plantegning eller andre fototjenester enn dronefoto og dronevideo.
 - Kunder utenfor Oslo, Asker, Drammen og Lillestrøm.
-- Brukere som forventer innlogging, betaling på nett eller kalenderbooking.
+- Brukere som forventer innlogging som kunde, betaling på nett eller kalenderbooking. Bare Andreas logger inn, på adminsiden (FR-38).
 
 ### 2.3 Key User Journeys
 
@@ -238,18 +240,28 @@ Bestillingsskjemaet og kontaktskjemaet har vern mot automatisk søppelpost som i
 **Consequences (testable):**
 - En vanlig innsending (honeypot-feltet (et skjult felt bare roboter fyller ut) urørt, rimelig tid brukt) går gjennom og kommer til Andreas.
 - En innsending der honeypot-feltet er fylt ut avvises.
-- Skjemaene bruker ikke tredjeparts sporings- eller captcha-tjenester før cookiebruken er undersøkt (Q-10).
+- Skjemaene bruker ingen tredjepartstjeneste for spamvern eller captcha. Vernet er et skjult honeypot-felt og en minstetid på serveren (arkitektur AD-8).
 
 #### FR-36: Lagring av bestillinger og meldinger
 
-Hver gyldige bestilling og hver gyldige melding fra kontaktskjemaet lagres før e-postene sendes, slik at de ikke går tapt hvis e-posten feiler. Det finnes ingen adminside (ML 2026-11-29). Hva kunden ser ved feil, står i FR-10 og FR-22. Realizes UJ-1, UJ-4.
+Hver gyldige bestilling og hver gyldige melding fra kontaktskjemaet lagres før e-postene sendes, slik at de ikke går tapt hvis e-posten feiler. Andreas ser dem på adminsiden (FR-38, ML 2026-12-06). Hva kunden ser ved feil, står i FR-10 og FR-22. Realizes UJ-1, UJ-4.
 
 **Consequences (testable):**
 - En gyldig bestilling finnes lagret med alle fem felt, valgt tjeneste, tidspunktet den ble mottatt og om e-posten til Andreas ble sendt.
 - En innsending som avvises av FR-9 eller FR-14, lagres ikke.
 - En gyldig melding finnes lagret med navn, e-post, melding, tidspunktet den ble mottatt og om e-posten til Andreas ble sendt.
 - Hvis e-posten til Andreas feiler, står bestillingen eller meldingen fortsatt lagret og er merket som ikke sendt.
-- Lagrede opplysninger kan ikke hentes ut gjennom nettsiden.
+- Lagrede opplysninger kan bare hentes ut av innlogget admin (FR-38).
+
+#### FR-38: Adminside
+
+Andreas logger inn med e-post og passord og ser bestillinger og meldinger, med nyeste først og om e-posten til ham er sendt. Han kan åpne hver av dem og sende e-posten på nytt når den har feilet. Det finnes én adminrolle og ingen åpen registrering (ML 2026-12-06). Realizes UJ-4.
+
+**Consequences (testable):**
+- Uten innlogging gir `/admin` og hver adminhandling ingen tilgang, også når noen går rett til adressen eller kaller handlingen direkte.
+- Listen viser e-poststatus (venter, sendes, sendt, feilet) for hver bestilling og melding.
+- «Send e-post på nytt» sender én e-post til Andreas også ved dobbelttrykk, og oppdaterer statusen. Kunden får ingen ny bekreftelse.
+- Admin-brukeren opprettes med en kommando og ikke gjennom nettsiden.
 
 ### 4.4 Galleri
 
@@ -322,7 +334,7 @@ Om oss viser profilbilde av Andreas, navn, kort presentasjon, og sertifikater og
 Kontakt viser Andreas' e-post og telefon (oppgitt av Andreas) og en lenke til bestilling. Realizes UJ-2.
 
 **Consequences (testable):**
-- E-post og telefon er lenker og hentes fra Innholdsfilen.
+- E-post og telefon er lenker. De hentes fra miljøverdier, ikke fra Innholdsfilen, slik at repoet bare har testverdier (arkitektur AD-7, ML 2026-12-06).
 - Kontakt har en lenke til bestillingsvisningen.
 - Kontakt sier hvilke områder som dekkes, og at Andreas svarer innen 24 timer.
 
@@ -350,7 +362,8 @@ Bunnseksjonen har en FAQ med minst fire spørsmål (bildelevering, pris, dårlig
 Siden har en kort personvernerklæring, lenket fra bunnseksjonen og fra begge skjemaene. Realizes UJ-1, UJ-2.
 
 **Consequences (testable):**
-- Erklæringen sier hvilke opplysninger skjemaene samler inn, hvorfor, hvem som mottar dem og hvor lenge de lagres. Innholdet avklares i Q-10.
+- Erklæringen sier hvilke opplysninger skjemaene samler inn, hvorfor, hvem som mottar dem og hvor lenge de lagres. Lagringstiden avtales med Andreas før lansering (Q-10).
+- Erklæringen nevner at innlogget admin kan se opplysningene, og at adminsiden bruker en nødvendig cookie for innloggingen.
 - Lenken til erklæringen finnes på alle sider og ved begge skjemaene.
 
 ### 4.8 Visuell stil og bevegelse
@@ -459,8 +472,8 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 - **NFR-1 Ytelse:** På mobil er LCP ≤ 2,5 s og CLS ≤ 0,1 på Forside og Galleri `[ASSUMPTION: målene er fra research, ikke fra briefen]`. Bildene er skalert for nett, og hovedbildet lastes først (ikke utsatt). Realiserer SM-4.
 - **NFR-2 Mobil og nettlesere:** Alle sider fungerer fra 360 px bredde og i gjeldende versjoner av Chrome, Safari, Firefox, Edge og Opera. Mobil er primær `[ASSUMPTION: meglere ser siden mest på mobil]`.
 - **NFR-3 Tilgjengelighet:** Kontrasten oppfyller minst WCAG 2.1 AA for all tekst (også i bunnseksjonen) `[ASSUMPTION: AA er nivået]`, synlig fokusmarkering, tastaturbruk i hele bestillingsløpet og galleriet, etiketter på alle skjemafelt, alternativ tekst på bilder, og respekt for `prefers-reduced-motion`. Bevegelse som starter av seg selv og varer mer enn 5 sekunder, kan settes på pause.
-- **NFR-4 Personvern:** Ingen analyse- eller sporingscookies, og ingen innebygde kart eller videoer som setter cookies. Skjemadata brukes bare til å behandle bestillingen eller spørsmålet, og personvernerklæringen (FR-24) sier det.
-- **NFR-5 Hosting og drift:** Siden har en del som kjører på en server og tar imot, lagrer og sender bestillinger. Den er derfor ikke lenger en ren statisk side (endret 2026-11-30; avgjørelsen er fra 2026-11-29). Den skal ikke knyttes unødig til én vert, ikke publiseres hos en vert som forbyr kommersiell bruk, og bruke HTTPS når den publiseres. Om den publiseres i prosjektperioden, avgjøres i arkitekturen (Q-7).
+- **NFR-4 Personvern:** Ingen analyse- eller sporingscookies, og ingen innebygde kart eller videoer som setter cookies. De offentlige sidene setter ingen cookies og bruker ingen lagring i nettleseren. Eneste unntak er den nødvendige øktcookien for innlogget admin (FR-38). Skjemadata brukes bare til å behandle bestillingen eller spørsmålet, og personvernerklæringen (FR-24) sier det.
+- **NFR-5 Hosting og drift:** Siden har en del som kjører på en server og tar imot, lagrer og sender bestillinger. Den er derfor ikke lenger en ren statisk side (endret 2026-11-30; avgjørelsen er fra 2026-11-29). Den skal ikke knyttes unødig til én vert, ikke publiseres hos en vert som forbyr kommersiell bruk, og bruke HTTPS når den publiseres. Leveransen i IBE160 kjører lokalt (ML 2026-12-01). Vert, database i drift og e-posttjeneste velges før lansering (Q-7, Q-10).
 - **NFR-6 Språk:** Norsk bokmål.
 - **NFR-7 Søkbarhet:** Unike sidetitler og søkebeskrivelser, alternativ tekst, og strukturert data (FR-7). Ingen markering som krever foretaksopplysninger før de finnes.
 - **NFR-8 Tone og tekstmengde:** Tekstene er korte, rolige og ærlige: profesjonelle uten overdrevet salgsspråk, uten å late som om firmaet er større enn det er, og uten effektstatistikk. Få knapper og lite tekst. Advarselen fra Andreas' favorittside («litt for proff») gjelder: siden skal være enklere og varmere enn siden til en stor aktør.
@@ -477,7 +490,7 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 ## 5. Non-Goals (Explicit)
 
 - Betaling på nett, kalenderbooking og oppdragsstyring.
-- Innlogging og eget adminpanel.
+- Innlogging for kunder. Bare Andreas har innlogging, på adminsiden (FR-38).
 - Nettsiden leverer ikke bilder; Andreas sender dem selv.
 - Kundeanmeldelser, blogg og referanser (finnes ikke ennå, og siden later ikke som om de finnes).
 - Aktive sosiale medier.
@@ -489,7 +502,7 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 ### 6.1 In Scope
 
-- **Must:** fem hovedsider (Forside, Tjenester, Galleri, Om oss, Kontakt), fire tjenestesider og bestillingsvisningen, med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, bestillingen til Andreas på e-post og lagring av bestillingen; bestillingsknapp som følger med; mørk, rolig design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies; appen kan kjøres og testes lokalt (NFR-9).
+- **Must:** fem hovedsider (Forside, Tjenester, Galleri, Om oss, Kontakt), fire tjenestesider og bestillingsvisningen, med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, bestillingen til Andreas på e-post og lagring av bestillingen; adminside der Andreas ser bestillinger og meldinger og kan sende e-posten på nytt (FR-38); bestillingsknapp som følger med; mørk, rolig design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies; appen kan kjøres og testes lokalt (NFR-9).
 - **Should:** husfilm (FR-32), droneovergang (FR-33), drone i logo og meny (FR-34), myke scrolleeffekter (FR-35), landingslys på bestillingsknappen (FR-37), strukturert prisdata (FR-7), klar for sosiale medier (FR-30). Siden fungerer uten dem. Bevegelsen er Should, ikke Must, fordi lastetid og lesbarhet på mobil går foran.
 
 ### 6.2 Out of Scope for MVP
@@ -524,8 +537,8 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 ### Må avklares før lansering (A)
 
 - **Q-4 Samtykke fra boligeierne:** Eierne er ikke spurt (Andreas 2026-12-01). Andreas kjenner den ene og tror det går bra. Ifølge Andreas har en megler, som har brukt bildene i annonser, sagt ja til bruken og til at de publiseres. Det foreligger ikke skriftlig, og det er ikke samtykke fra eierne. Andreas har godtatt at dronebildene og profilbildet ligger i det offentlige repoet, men det dekker ikke eierne. Bildene ligger der allerede. Husfilmen (FR-32) viser én bolig stort på forsiden, så samtykket må dekke det, og Andreas bekrefter at bildene viser samme hus. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder. (Standard: før lansering har hvert publiserte bilde skriftlig samtykke, eller det anonymiseres eller byttes, FR-18.)
-- **Q-7 Publisering (ML og Andreas):** Må siden ligge på nett i prosjektperioden, eller holder det at den kjører lokalt? ML skal kontrollere dette i kursmaterialet. Hvilken vert brukes ved lansering? Vercel Hobby er ikke tillatt for kommersiell bruk. Tas i arkitekturen.
-- **Q-10 E-post, lagring og personvern (ML):** Hvilken e-posttjeneste og hvor lagres opplysningene (EU/EØS)? Hvor lenge lagres de, og hvordan slettes eller hentes de ut uten adminside? Hva må personvernerklæringen inneholde? Tas i arkitekturen.
+- **Q-7 Publisering (ML og Andreas):** *Delvis avklart 2026-12-01:* leveransen i IBE160 kjører lokalt. Gjenstår: hvilken vert brukes ved lansering? Den må kunne kjøre en Node-server og tillate kommersiell bruk (Vercel Hobby er ikke tillatt).
+- **Q-10 E-post, lagring og personvern (ML):** *Delvis avklart 2026-12-06 i arkitekturen:* e-post går i testmodus lokalt, og bestillinger lagres i PGlite lokalt og i PostgreSQL hos Supabase (EU) ved lansering. Admin henter dem ut på adminsiden (FR-38). Gjenstår før lansering: e-posttjeneste, lagringstid og sletting, og hva personvernerklæringen skal si om dem.
 
 ### Kan bygges med standardtekst, bekreftes før lansering (B)
 
@@ -553,6 +566,7 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 - **Q-17 Svartid** (2026-11-29): Andreas svarer på bestillinger og spørsmål innen 24 timer (FR-3, FR-12).
 - **Q-20 Når e-posten feiler** (ML 2026-12-01): bekreftelsen vises bare når bestillingen er lagret og e-posten til Andreas er sendt. Meldinger fra kontaktskjemaet lagres på samme måte (FR-10, FR-22, FR-36).
 - **Q-21 Video i galleriet** (ML 2026-12-01): ingen video i versjon 1.
+- **Hvem oppdager at e-posten feilet** (ML 2026-12-06): hver bestilling og melding har en e-poststatus. Adminsiden og kommandoen `npm run unsent` viser dem som ikke er sendt (FR-36, FR-38).
 - **Q-22 Ventetid ved sidebytte** (2026-11-30): ML satte ventetiden før sidebyttet til ca. 0,4 sekunder (FR-33). Opplevelsen skal kontrolleres på en ekte telefon.
 
 ## 9. Assumptions Index
