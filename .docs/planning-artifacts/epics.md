@@ -1,5 +1,5 @@
 ---
-stepsCompleted: ['step-01-validate-prerequisites']
+stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
 inputDocuments:
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/addendum.md
@@ -326,7 +326,7 @@ Alle 36 FR-er er dekket.
 | UX-DR30 | 4 |
 | UX-DR34 | 5 |
 | UX-DR9 (én fylt knapp på forsiden), UX-DR21, UX-DR22 | 6 |
-| UX-DR23 | 3 (sidetopp), 4 (store tall og mosaikk på Om oss) og 6 (store tall, mosaikk, steg og avslutningsbånd på forsiden, som egen story som kan kuttes) |
+| UX-DR23 | 2 (sidetopp, først brukt på Personvern), 4 (store tall og mosaikk på Om oss) og 6 (store tall, mosaikk, steg og avslutningsbånd på forsiden, som egen story som kan kuttes) |
 | UX-DR35 til UX-DR39 | 7 |
 | UX-DR40, UX-DR41 | Alle |
 
@@ -422,7 +422,11 @@ Kunden ser husfilmen på forsiden, flys mellom sidene av en drone, ser propellen
 
 ### Avhengigheter
 
-Epic 1 kommer først. Epic 2, 3, 4 og 5 kan deretter bygges i hvilken som helst rekkefølge. Epic 6 bygger på 3 og 4, og Epic 7 på 1 og 6. Ingen epic trenger en senere epic for å virke.
+Epic 1 kommer først, og Epic 2 rett etter, fordi Story 2.1 lager sidetoppen som Tjenester, tjenestesidene og Om oss bruker. Epic 4 bygger på Epic 3, fordi Galleriet bruker `npm run images` (Story 3.1) og lenker til tjenestesidene (Story 3.3). Epic 5 trenger bare Epic 1 og kan bygges når som helst etter den. Epic 6 bygger på 3 og 4, og innleveringssjekken (Story 6.4) også på 5. Epic 7 bygger på 1 og 6. Ingen epic trenger en senere epic for å virke.
+
+Menyen og bunnseksjonen fra Story 1.2 lenker til sider som lages i senere epics. Fram til de finnes, viser lenkene 404-siden. Det er ikke en avhengighet, fordi ingen story trenger disse sidene for å virke.
+
+**Bevisst avvik fra BMAD-malen:** Malen sier at tabeller skal lages først når en story trenger dem. Her lager Story 1.1 alle tabellene, fordi arkitekturen (AD-17) krever det: alle delte filer og den første migrasjonen skal finnes før andre stories starter, slik at grener som bygges parallelt, ikke lager hver sin migrasjon. Arkitekturen gjelder foran malen.
 
 ### Kuttrekkefølge hvis tiden ikke strekker til
 
@@ -443,3 +447,1346 @@ Epic 1 kommer først. Epic 2, 3, 4 og 5 kan deretter bygges i hvilken som helst 
 | 11. des. | Epic 6. **Beslutningspunkt om kvelden:** er ikke Epic 1–6 ferdige, kuttes Epic 7. |
 | 12.–13. des. | Epic 7, bare hvis vi er i rute |
 | 14.–15. des. | Buffer, test av README på en ren maskin og levering |
+
+## Epic 1: Kunden kan bestille, og Andreas får bestillingen
+
+Kari åpner siden, trykker «Bestill tjeneste», fyller ut fem felt og ser «Bestilling sendt kl. 14:32». Bestillingen er lagret, Andreas får den på e-post (i `mail-out/`), og Kari får en bekreftelse. Feiler e-posten, går ingenting tapt, og `npm run unsent` viser bestillingen.
+
+### Story 1.1: Fundament – prosjektet kan startes, testes og bygges videre på
+
+Som ML (utvikler) og sensor,
+vil jeg at prosjektet kan installeres, startes og testes på en ren maskin, og at alle delte filer finnes fra start,
+slik at alle senere stories bygger på samme grunnmur og sensor kan kjøre appen uten våre kontoer.
+
+Dekker: AR-1, AR-3 til AR-13, AR-16, AR-18, AR-24 til AR-26, NFR-5, NFR-9.
+
+**Akseptansekriterier:**
+
+**Gitt** at forutsetningen før Epic 1 er gjort (`main` er pushet med planleggingsdokumentene)
+**Når** prosjektet opprettes
+**Så** er det laget med `npx create-next-app@16.5.0 . --ts --eslint --app --src-dir --no-tailwind --no-cache-components --import-alias "@/*" --use-npm --no-agent-feedback`
+**Og** pakkene i Stack-tabellen er installert med versjonene der, med `drizzle-orm` 0.45.4 og `drizzle-kit` 0.31.11 låst eksakt
+**Og** `package.json` har `engines.node >= 24.15`, og repoet har `.nvmrc`
+
+**Gitt** PGlite i `serverExternalPackages`
+**Når** `next dev` og `next build` + `next start` kjøres
+**Så** kan en serverside lese fra databasen i begge modusene
+**Og** det finnes én PGlite-instans per prosess, lagret på `globalThis`, i `DATA_DIR` (standard `data/pglite`)
+**Og** utfallet er ført i arkitekturens `.memlog.md`
+**Og** virker ikke PGlite, stoppes storyen, og `bmad-correct-course` kjøres før noe annet bygges
+
+**Gitt** Better Auth satt opp i `src/server/auth/config.ts` med e-post og passord, admin-pluginen, Drizzle-adapteren, `disableSignUp: true` og `nextCookies()` sist, og rutefila `src/app/api/auth/[...all]/route.ts`
+**Når** `npm run create-admin` lager admin med `auth.api.createUser` og `role: 'admin'` fra miljøverdiene, og admin logger inn
+**Så** får admin en økt, og `requireAdmin()` godtar den
+**Og** `requireAdmin()` avviser en forespørsel uten økt og en bruker uten rollen `admin`
+**Og** utfallet er ført i `.memlog.md`
+**Og** virker ikke Better Auth mot PGlite etter en halv dags arbeid, brukes `iron-session`, og `requireAdmin()` beholder navn og oppførsel
+
+**Gitt** `src/server/db/schema.ts`
+**Når** den første migrasjonen lages med `drizzle-kit`
+**Så** finnes tabellene `booking` og `contact_message` med feltene i AR-8, og Better Auths `user`, `session` og `account` med `role`
+**Og** primærnøklene er UUID, `submission_id` har unik indeks, `email_status` er en `pgEnum` (`pending`, `sending`, `sent`, `failed`), tidspunkter er `timestamptz` og `desired_date` er `date`
+**Og** `casing: 'snake_case'` står både i klienten og i `drizzle.config.ts`
+
+**Gitt** de delte filene i AD-17
+**Når** storyen er ferdig
+**Så** finnes følgende:
+- `config.ts` (miljøverdier kontrollert med Zod og `getPublicContact()`)
+- `actions/result.ts` (`ActionResult`)
+- `actions/schemas.ts` (Zod for bestilling og melding med de faste feltnavnene)
+- `actions/spam.ts` og `<SpamFields />`
+- `services/notify.ts` (`notifyOwner` med betinget oppdatering)
+- `email/` (`EmailSender` og testmodus som skriver `.eml` til `mail-out/` og en kort linje uten personopplysninger i terminalen)
+- `messages.ts`
+- `auth/index.ts` (`requireAdmin`)
+- `content/schema.ts` og `content/index.ts`
+- en første `content.json` med de fire tjenestene, slugene og prisene 2 000 og 3 000 kr
+
+**Og** en ugyldig `content.json` stopper bygget med en tydelig feilmelding
+
+**Gitt** lagreglene i AD-2
+**Når** en fil i `src/components` importerer noe annet fra `src/server` enn Server Functions
+**Så** feiler ESLint (`no-restricted-imports`)
+**Og** filene i `src/server` har `import 'server-only'` med unntakene i AR-5, Vitest peker `server-only` til en tom modul, og skriptene kjøres med `tsx --conditions=react-server`
+**Og** bare filer som ender på `-actions.ts`, har `'use server'`
+
+**Gitt** en ren maskin med Node 24.15 eller nyere og ingen kontoer
+**Når** sensor kjører `npm install`, `cp .env.example .env`, `npm run setup` og `npm run dev` slik README beskriver
+**Så** starter appen på `localhost` uten Docker og uten eksterne tjenester
+**Og** `npm run setup` kjører migrasjonene, lager admin, installerer Playwright-nettleserne og lager en tilfeldig `BETTER_AUTH_SECRET` på minst 32 tegn hvis den mangler
+**Og** `.env.example` lister alle miljøverdiene med trygge testverdier, og `.env`, `data/`, `mail-out/` og originalbilder står i `.gitignore`
+**Og** README sier at advarslene om peer-avhengigheter fra ESLint er ventet
+
+**Gitt** `createTestDeps()` med PGlite i minnet og en falsk `EmailSender` som kan få beskjed om å feile
+**Når** Vitest kjører
+**Så** finnes det tester for:
+- `notifyOwner`: `pending` → `sent`, sending som feiler → `failed`, og to samtidige kall gir bare én e-post
+- spamsjekken: utfylt honeypot og for rask innsending avvises
+- Zod-skjemaene: gyldige og ugyldige verdier
+- innholdsskjemaet
+- `requireAdmin`: avviser uten økt
+
+**Gitt** en PR mot `main`
+**Når** den åpnes
+**Så** kjører GitHub Actions ESLint (med `eslint-config-prettier`), Prettier-sjekk, `tsc --noEmit`, Vitest, `next build` og Playwright, og alle er grønne
+**Og** Playwright kjører mot `next build` + `next start` med egen datamappe og `SPAM_MIN_MS=0`, med en røyktest som åpner forsiden
+
+### Story 1.2: Sidens ramme, logo og en enkel forside
+
+Som kunde på mobil eller PC,
+vil jeg se med en gang hva Dimmen Dronefoto gjør og alltid finne «Bestill tjeneste»,
+slik at jeg kan bestille fra hvilken side jeg er på.
+
+Dekker: FR-1 (grunnform), FR-13, FR-25, FR-27, UX-DR1 til UX-DR12, UX-DR31 (404), AR-19, AR-21, NFR-2, NFR-3, NFR-4.
+
+**Akseptansekriterier:**
+
+**Gitt** tokenene i frontmatteren til `DESIGN.md`
+**Når** sidene bygges
+**Så** finnes alle farger, typografiroller, `rounded` og `spacing` som CSS-variabler i én fil
+**Og** ingen komponent har fargeverdier direkte i koden
+**Og** sidene bruker bare systemfonter, uten nettfonter
+
+**Gitt** den felles layouten for de offentlige sidene
+**Når** en side åpnes
+**Så** har den `lang="nb"`, landemerkene header, nav, main og footer, og én `h1`
+**Og** de første elementene i tabulatorrekkefølgen er «Hopp til innhold» og «Hopp til bestilling»
+**Og** siden setter ingen cookies og bruker verken `localStorage` eller `sessionStorage`
+
+**Gitt** et vindu som er 900 px eller bredere
+**Når** siden vises
+**Så** viser toppfeltet logoen, menyen (Forside, Tjenester, Galleri, Om oss, Kontakt) og «Bestill tjeneste»
+**Og** toppfeltet er fast øverst og 68 px høyt
+**Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent`
+
+**Gitt** et vindu under 900 px
+**Når** kunden trykker «Meny» (48 × 48 px, `aria-expanded`)
+**Så** åpnes et panel som skyver innholdet ned, med rader på 56 px og «Bestill tjeneste» i full bredde nederst
+**Og** Esc eller nytt trykk lukker panelet og setter fokus tilbake på knappen
+**Og** uten JavaScript står panelet åpent
+
+**Gitt** en hvilken som helst offentlig side
+**Når** kunden scroller
+**Så** er «Bestill tjeneste» alltid synlig: i toppfeltet fra 900 px og fast nederst i full bredde under 900 px
+**Og** knappen lenker til `/bestill`, står i DOM-en mellom `</main>` og `<footer>`, og kan nås med tastatur
+**Og** siden har 76 px luft nederst og `scroll-padding` øverst og nederst, så knappen og toppfeltet aldri dekker tekst, skjemafelt eller elementet med fokus, heller ikke ved 360 px
+**Og** knappen vises ikke på `/bestill` eller under `/admin`
+
+**Gitt** bunnseksjonen
+**Når** en side vises
+**Så** har bunnseksjonen `footer`-fargen, en lenkerad til alle sidene, telefonnummeret som lenke fra `getPublicContact()`, og © med lenke til `/personvern`
+**Og** den har plass til kontaktskjemaet og FAQ, som Epic 2 fyller
+**Og** ingen lenke er en plassholder (`href="#"` eller `tel:` uten nummer)
+
+**Gitt** logoen
+**Når** den brukes i toppfeltet
+**Så** viser den dronesymbolet og «Dimmen Dronefoto», med «Dronefoto» på minst 12 px
+**Og** de fire utgavene finnes som SVG: farge på lys bakgrunn, farge på mørk bakgrunn, svart på hvit og hvit på svart
+**Og** logoen er lesbar ved 150 px bredde
+
+**Gitt** en mobilskjerm på 390 × 844 px
+**Når** kunden åpner `/`
+**Så** ser hun «Dimmen Dronefoto», setningen «Dimmen tar bildene med egen drone og sender dem til deg på e-post.» og «Bestill tjeneste» uten å scrolle (FR-1)
+**Og** teksten hentes fra `content.json`, og sidetittelen inneholder «Dimmen Dronefoto»
+
+**Gitt** en adresse som ikke finnes
+**Når** den åpnes
+**Så** vises 404-siden med en kort melding og lenker til Forside og bestilling, i samme ramme som de andre sidene
+
+**Gitt** alt som kan få fokus
+**Når** det får fokus med tastatur
+**Så** vises den totonede fokusringen: 3 px i `accent`, 2 px avstand og en mørk ring på 6 px
+**Og** alt som kan trykkes, er minst 48 × 48 px
+**Og** siden kan forstørres til 200 % og brytes om ved 320 px uten vannrett scroll
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sjekker de FR-1 på 390 × 844, tabulatorrekkefølgen (hopp-lenkene først) og mobilmenyen med tastatur
+**Og** axe finner ingen alvorlige brudd på forsiden og 404-siden
+
+### Story 1.3: Velge tjeneste og fylle ut bestillingen
+
+Som megler på mobil,
+vil jeg at bestillingen åpnes med riktig tjeneste valgt, og se hva jeg bestiller og hva det koster,
+slik at jeg raskt kan fylle ut det som trengs.
+
+Dekker: FR-6, FR-8, FR-13, UX-DR14, UX-DR16, UX-DR17, AR-20.
+
+**Akseptansekriterier:**
+
+**Gitt** adressen `/bestill?service=video`
+**Når** siden åpnes
+**Så** er Video valgt
+**Og** uten `service` eller med en ukjent verdi er Boligfoto valgt
+**Og** siden gjengis per forespørsel, og «Bestill tjeneste» vises ikke, så send-knappen er den eneste fylte knappen
+
+**Gitt** bestillingsvisningen
+**Når** den vises
+**Så** står de fire tjenestene som native radioknapper i kort, med navn og pris fra `content.json`, i to kolonner fra 600 px
+**Og** piltastene bytter valg
+**Og** det valgte kortet har `surface`, dobbel kant i `accent` og en hake eller fylt sirkel, så valget ikke bare vises med farge
+**Og** fokus på et kort synes også i nettlesere uten `:has()`
+
+**Gitt** at kunden bytter tjeneste
+**Når** valget endres
+**Så** oppdateres oppsummeringen straks til «Du bestiller <tjeneste> · <pris> kr per oppdrag»
+**Og** på PC står den som et kort ved siden av skjemaet med fire punkter med haker og følger med ved scrolling, og på mobil står den som en linje over send-knappen
+**Og** valgt tjeneste leses opp i en polite-region
+
+**Gitt** de fem feltene
+**Når** skjemaet vises
+**Så** har hvert felt en synlig etikett koblet med `for` og `id`, er påkrevd og bruker de faste navnene (`service`, `address`, `desiredDate`, `name`, `email`, `phone`)
+**Og** adresse har `autocomplete="off"` og hjelpeteksten «Adressen der bildene skal tas. Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.»
+**Og** ønsket dato har `type="date"`, `min` = dagens dato i Europe/Oslo og `color-scheme: dark`
+**Og** e-post har `type="email"`, telefon har `type="tel"`, og navn, e-post og telefon har `autocomplete`
+**Og** feltene er 52 px høye med tekst på minst 16 px, og plassholdertekst bruker `placeholder`-tokenet
+
+**Gitt** knappen «Send bestilling»
+**Når** skjemaet er tomt
+**Så** er knappen aktiv
+**Og** en lenke til personvernerklæringen står ved skjemaet
+**Og** skjemaet er ennå ikke koblet til serveren, det gjøres i Story 1.4
+
+**Gitt** at prisen for Boligfoto endres i `content.json`
+**Når** siden bygges på nytt
+**Så** viser både tjenestekortet og oppsummeringen den nye prisen
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sjekker de `?service=` for alle fire slugene, standardvalget og en ukjent verdi, og bytte av tjeneste med piltastene
+
+### Story 1.4: Sende bestillingen og få bekreftelse
+
+Som megler,
+vil jeg sende bestillingen og se med en gang at den er mottatt,
+slik at jeg slipper å følge opp, og Andreas får alt han trenger på e-post.
+
+Dekker: FR-9 (på serveren), FR-10, FR-11, FR-12, FR-14, FR-36, AR-9, AR-10, AR-14, AR-15, AR-26, UX-DR13, UX-DR18.
+
+**Akseptansekriterier:**
+
+**Gitt** et gyldig utfylt bestillingsskjema
+**Når** kunden trykker «Send bestilling»
+**Så** kontrollerer Server Function i `booking-actions.ts` alle felt med Zod-skjemaet og spamsjekken
+**Og** bestillingen lagres med `emailStatus = 'pending'`, `slug` og prisen slått opp i `content.json` (aldri fra skjemaet), og `created_at`
+**Og** `notifyOwner('booking', id)` sender e-posten til Andreas og setter `emailStatus = 'sent'`
+**Og** svaret er `{ ok: true, sentAt }`
+
+**Gitt** at e-posten til Andreas er sendt
+**Når** `mail-out/` åpnes
+**Så** finnes det en `.eml`-fil til `CONTACT_EMAIL` med tjenestenavn, pris, adresse, ønsket dato, navn, e-post og telefon
+**Og** terminalen viser bare en kort linje uten personopplysninger
+
+**Gitt** den første vellykkede sendingen til Andreas
+**Når** den er ferdig
+**Så** får kunden en e-post som oppsummerer bestillingen, sier at Andreas bekrefter tidspunktet, at bildene kommer som lenke på e-post og at Andreas svarer innen 24 timer
+**Og** e-posten lover ikke at tidspunktet er avtalt
+**Og** feiler e-posten til kunden, vises bekreftelsen likevel, og feilen logges med en kort kode uten personopplysninger
+
+**Gitt** at bestillingen er sendt
+**Når** svaret kommer
+**Så** byttes send-knappen ut med «Bestilling sendt kl. HH:MM» med hake, i samme pilleform
+**Og** klokkeslettet er `sentAt` i Europe/Oslo, formatert for hånd med kolon (ikke `toLocaleTimeString`)
+**Og** under står «Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.»
+**Og** teksten skrives i statusregionen, som finnes tom fra sidelasting, og fokus flyttes til bekreftelsesboksen (`tabindex="-1"`)
+**Og** feltene låses, og tekstlenken «Ny bestilling» låser opp og tømmer skjemaet
+
+**Gitt** at skjemaet sendes
+**Når** svaret ennå ikke har kommet
+**Så** viser knappen «Sender …» med `aria-disabled="true"` og en synlig tilstand
+**Og** feltene er `readonly`, og nye trykk og Enter ignoreres
+
+**Gitt** en innsending med tomt felt, ugyldig e-post eller telefon, dato før i dag i Europe/Oslo eller ukjent `slug`, også når kontrollen i nettleseren omgås
+**Når** serveren mottar den
+**Så** lagres og sendes ingenting, og svaret er `{ ok: false, error: 'VALIDATION', fieldErrors, values }`
+
+**Gitt** en innsending med utfylt `website` eller raskere enn `SPAM_MIN_MS`
+**Når** serveren mottar den
+**Så** lagres og sendes ingenting, og svaret er `{ ok: false, error: 'SPAM' }`
+
+**Gitt** den felles skjemakomponenten
+**Når** storyen er ferdig
+**Så** har den tomme status- og feilregioner fra start og tar imot `ActionResult`, slik at kontaktskjemaet i Epic 2 kan gjenbruke den
+
+**Gitt** Playwright
+**Når** testen åpner `/bestill?service=video`, fyller ut skjemaet og sender
+**Så** vises «Bestilling sendt kl. …»
+**Og** `mail-out/` for testkjøringen har én e-post til Andreas med alle fem feltene og «Video», og én bekreftelse til kunden
+**Og** Vitest dekker server-valideringen (dato rundt midnatt i Europe/Oslo), prisoppslaget og spamsvaret
+
+### Story 1.5: Når noe går galt
+
+Som megler med dårlig dekning,
+vil jeg se tydelig hva som er feil og beholde det jeg har skrevet,
+slik at jeg kan prøve igjen eller ringe. Andreas vil samtidig se bestillinger der e-posten ikke kom fram, slik at ingen går tapt.
+
+Dekker: FR-9 (feltfeil), FR-10 (feilvei), FR-36, AR-9, AR-15, UX-DR13, UX-DR15, UX-DR20.
+
+**Akseptansekriterier:**
+
+**Gitt** svaret `VALIDATION` med `fieldErrors`
+**Når** det kommer tilbake
+**Så** står meldingen ved hvert ugyldig felt med teksten fra EXPERIENCE, for eksempel «Velg en dato fra i dag eller senere.»
+**Og** feltet får `aria-invalid` og `aria-describedby`, kant og tekst i `error`, og fokus flyttes til første ugyldige felt
+**Og** meldingen forsvinner når feltet blir gyldig, og alt kunden har skrevet, står igjen
+
+**Gitt** at e-posten til Andreas feiler
+**Når** kunden sender
+**Så** står bestillingen lagret med `emailStatus = 'failed'`
+**Og** feilregionen (`role="alert"`, tom fra sidelasting) viser «Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.», med telefon- og e-postlenker fra `getPublicContact()`
+**Og** «sendt» vises ikke, knappen blir aktiv igjen, og fokus blir på send-knappen
+
+**Gitt** at kunden prøver igjen med samme `submissionId`
+**Når** serveren mottar innsendingen
+**Så** lagres ingen ny rad, og `notifyOwner` prøver sendingen på nytt
+**Og** lykkes den, vises bekreftelsen, og kunden får totalt én bekreftelses-e-post
+
+**Gitt** svaret `SPAM`
+**Når** det kommer tilbake
+**Så** vises det som en vanlig feil med telefon og e-post som annen kontaktvei, uten å si at spamsjekken slo til
+
+**Gitt** en nettleser uten JavaScript
+**Når** kunden sender skjemaet
+**Så** sendes det med `<form action>` og kontrolleres på serveren
+**Og** ved suksess viser siden bekreftelsen etter ny lasting, og ved feil viser den feilmeldingene og verdiene
+**Og** honeypot-feltet virker fortsatt, mens tidssjekken og `submissionId` faller bort
+
+**Gitt** bestillinger eller meldinger med `emailStatus` `pending` eller `failed`, eller `sending` som er eldre enn 10 minutter
+**Når** ML kjører `npm run unsent` mens dev-serveren er stoppet
+**Så** listes de med type, id, tidspunkt, tjeneste og status, uten navn, e-post, telefon eller adresse
+**Og** kjører dev-serveren, avbrytes skriptet med en tydelig melding
+
+**Gitt** testene
+**Når** de kjører
+**Så** dekker Vitest at sendefeil gir `failed` og samme `submissionId` ikke gir ny rad
+**Og** Playwright dekker feltfeil med fokus, en bestilling fra start til slutt bare med tastatur, og en bestilling med JavaScript slått av
+**Og** skjemaet er sjekket med NVDA, og bekreftelsen leses ikke opp to ganger
+
+## Epic 2: Kunden kan stille spørsmål og finne Andreas
+
+Ola sender et spørsmål fra bunnseksjonen på hvilken som helst side og får «Melding sendt kl. HH:MM». Han kan lese FAQ, finne telefon og e-post på Kontakt og lese personvernerklæringen. Personvern kommer først, fordi bunnseksjonen og bestillingsskjemaet allerede lenker dit fra Epic 1.
+
+### Story 2.1: Personvernerklæringen
+
+Som kunde som skal sende navn, e-post og telefon,
+vil jeg lese kort hva som skjer med opplysningene mine,
+slik at jeg trygt kan bestille eller sende et spørsmål.
+
+Dekker: FR-24, NFR-4, NFR-6, NFR-7, AR-11, AR-12 (utvidet), UX-DR23 (sidetopp), UX-DR31 (Personvern), UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** lenken til personvernerklæringen i bunnseksjonen og ved bestillingsskjemaet
+**Når** kunden følger den
+**Så** åpnes `/personvern` i den felles rammen, forhåndsgjengitt fra `content.json`
+**Og** siden har egen tittel og beskrivelse (`generateMetadata`)
+**Og** siden står ikke i menyen
+
+**Gitt** sidetoppen
+**Når** `/personvern` vises
+**Så** har den eyebrow, `h1` i to linjer, ingress og en skillelinje
+**Og** sidetoppen er en egen komponent som Kontakt, Tjenester og Om oss kan bruke senere
+
+**Gitt** personvernerklæringen
+**Når** kunden leser den
+**Så** sier den hvilke opplysninger som samles inn: for en bestilling tjeneste, adresse, ønsket dato, navn, e-post og telefon, og for en melding navn, e-post og melding
+**Og** den sier at opplysningene bare brukes til å behandle bestillingen eller henvendelsen, at Andreas mottar dem på e-post, og at de lagres i en database
+**Og** den sier hvor lenge opplysningene lagres
+**Og** den sier at innlogget admin kan se opplysningene, og at adminsiden bruker en nødvendig innloggingscookie
+**Og** den sier at de offentlige sidene ikke setter cookies og ikke bruker analyse eller sporing
+**Og** den sier hvordan kunden kan kontakte Andreas om opplysningene sine, med e-post fra `getPublicContact()`
+
+**Gitt** at lagringstiden ikke er avtalt med Andreas (Q-10)
+**Når** erklæringen skrives
+**Så** står lagringstiden i et eget felt i `content.json` med en standardtekst som er merket som utkast
+**Og** Zod-skjemaet for innholdet krever teksten og lagringstiden, og bygget stopper hvis de mangler
+
+**Gitt** teksten
+**Når** den kontrolleres
+**Så** er den kort, på bokmål og i du-form, uten «vi»
+**Og** den nevner ikke sertifikatnummer, privatadresse eller andre personopplysninger om Andreas
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** følges lenken fra bunnseksjonen og fra `/bestill` til `/personvern`
+**Og** axe finner ingen alvorlige brudd på `/personvern`
+
+### Story 2.2: Sende et spørsmål fra bunnseksjonen
+
+Som privat boligselger som vil spørre om noe før jeg bestiller,
+vil jeg sende et kort spørsmål fra bunnen av hvilken som helst side,
+slik at jeg får svar uten å måtte bestille eller ringe.
+
+Dekker: FR-14, FR-22, FR-36, AR-9, AR-10, AR-14, AR-15, AR-26, UX-DR11, UX-DR13, UX-DR15, UX-DR19, UX-DR20, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** bunnseksjonen på en offentlig side
+**Når** den vises
+**Så** står kontaktskjemaet i venstre kolonne fra 900 px, med feltene navn, e-post og melding, uten valgknapper og uten adressefelt
+**Og** skjemaet bruker den felles skjemakomponenten fra Story 1.4, med `<SpamFields />` og de faste feltnavnene `name`, `email`, `message`, `website`, `startedAt` og `submissionId`
+**Og** navn og e-post har `autocomplete`, e-post har `type="email"`, og melding er et `textarea` med en øvre lengde
+**Og** «Send melding» er en strekknapp (`button-ghost`), så den aldri er en ekstra fylt knapp
+**Og** lenken til personvernerklæringen står ved skjemaet
+
+**Gitt** `/bestill`, der både bestillingsskjemaet og kontaktskjemaet finnes
+**Når** siden vises
+**Så** har feltene i de to skjemaene ulike `id`-er, og hver etikett peker på riktig felt
+
+**Gitt** et gyldig utfylt kontaktskjema
+**Når** kunden trykker «Send melding»
+**Så** kontrollerer Server Function i `contact-actions.ts` feltene med Zod-skjemaet og spamsjekken
+**Og** meldingen lagres i `contact_message` med `emailStatus = 'pending'`
+**Og** `notifyOwner('contact', id)` sender en e-post til `CONTACT_EMAIL` med navn, e-post og melding, med kundens e-post som svaradresse (`Reply-To`), og setter `emailStatus = 'sent'`
+**Og** ved første vellykkede sending får kunden en kort kvittering på e-post om at Andreas svarer innen 24 timer (AD-4)
+**Og** svaret er `{ ok: true, sentAt }`
+
+**Gitt** at meldingen er sendt
+**Når** svaret kommer
+**Så** står «Melding sendt kl. HH:MM.» som tekst i statusregionen under knappen, formatert for hånd i Europe/Oslo
+**Og** fokus flyttes ikke
+**Og** skjemaet tømmes og får en ny `submissionId`, så kunden kan sende en ny melding
+
+**Gitt** at skjemaet sendes
+**Når** svaret ennå ikke har kommet
+**Så** viser knappen «Sender …» med `aria-disabled="true"`, feltene er `readonly`, og nye trykk og Enter ignoreres
+
+**Gitt** et tomt felt eller en ugyldig e-post, også når kontrollen i nettleseren omgås
+**Når** serveren mottar innsendingen
+**Så** lagres og sendes ingenting, og svaret er `VALIDATION` med `fieldErrors`
+**Og** meldingene står ved feltene med tekstene fra EXPERIENCE, for eksempel «Skriv inn navnet ditt.» (for et tomt meldingsfelt: «Skriv inn meldingen din.»)
+**Og** feltet får `aria-invalid` og `aria-describedby`, fokus flyttes til første ugyldige felt, og teksten står igjen
+
+**Gitt** at e-posten til Andreas feiler
+**Når** kunden sender
+**Så** står meldingen lagret med `emailStatus = 'failed'`
+**Og** feilregionen viser «Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.», med telefon- og e-postlenker fra `getPublicContact()`
+**Og** et nytt forsøk med samme `submissionId` lagrer ingen ny rad, og kunden får totalt én kvittering
+
+**Gitt** en innsending med utfylt `website` eller raskere enn `SPAM_MIN_MS`
+**Når** serveren mottar den
+**Så** lagres og sendes ingenting, og feilen vises som en vanlig feil med en annen kontaktvei
+
+**Gitt** en nettleser uten JavaScript
+**Når** kunden sender kontaktskjemaet fra en forhåndsgjengitt side
+**Så** sendes det med `<form action>`, og svaret eller feilmeldingene vises etter at siden lastes på nytt
+**Og** honeypot-feltet virker fortsatt
+
+**Gitt** testene
+**Når** de kjører
+**Så** dekker Vitest kontaktskjemaets Zod-skjema, `notifyOwner('contact', …)` med vellykket og feilet sending, og at samme `submissionId` ikke gir ny rad
+**Og** Playwright sender en melding fra bunnseksjonen på `/` og finner én e-post til Andreas og én kvittering i `mail-out/`
+**Og** Playwright sender skjemaet bare med tastatur og med JavaScript slått av
+**Og** `npm run unsent` viser også meldinger, uten navn, e-post eller meldingstekst
+
+### Story 2.3: FAQ i bunnseksjonen
+
+Som kunde som lurer på noe,
+vil jeg finne svar på de vanligste spørsmålene uten å spørre,
+slik at jeg vet hva jeg får før jeg bestiller.
+
+Dekker: FR-23, FR-29, AR-11, AR-12 (utvidet), UX-DR11, UX-DR32, UX-DR41, NFR-8.
+
+**Akseptansekriterier:**
+
+**Gitt** bunnseksjonen
+**Når** den vises
+**Så** står FAQ i høyre kolonne fra 900 px og under kontaktskjemaet på mobil
+
+**Gitt** FAQ-en
+**Når** kunden leser den
+**Så** har den minst fire spørsmål: hvordan bildene leveres, hva det koster, hva som skjer ved dårlig vær («flyttes til første egnede dag») og leveringstid («1–3 dager etter at bildene er tatt»)
+**Og** et svar sier at kunden kan avbestille eller flytte datoen uten frist
+**Og** ingen svar omtaler betalingsmåte, og ingen svar bruker «vi»
+
+**Gitt** svaret om pris
+**Når** det vises
+**Så** hentes prisene fra tjenestene i `content.json`, ikke skrevet inn i FAQ-teksten
+**Og** endres en pris i `content.json`, endres den også i FAQ-en etter neste bygging
+
+**Gitt** spørsmålene og svarene
+**Når** de legges inn
+**Så** står de i `content.json`, og Zod-skjemaet krever minst fire
+**Og** de er merket som utkast som Andreas godkjenner før lansering
+
+**Gitt** et FAQ-element
+**Når** kunden trykker eller bruker Enter eller mellomrom
+**Så** åpnes og lukkes det som et `<details>`, uten JavaScript
+**Og** elementet er minst 60 px høyt med skillelinje, og «+» roteres til «×» når det er åpent, uten rotasjon med `prefers-reduced-motion`
+**Og** flere kan stå åpne samtidig, og `summary` har den totonede fokusringen
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** åpnes og lukkes et FAQ-element med tastatur og med JavaScript slått av
+**Og** Vitest kontrollerer at innholdsskjemaet avviser færre enn fire spørsmål
+
+### Story 2.4: Kontaktsiden
+
+Som kunde som heller vil ringe eller sende e-post,
+vil jeg finne telefonnummeret og e-posten til Andreas på en egen side,
+slik at jeg kan ta kontakt på den måten jeg foretrekker.
+
+Dekker: FR-21, NFR-4, NFR-7, AR-13, AR-19, AR-20, UX-DR31, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** «Kontakt» i menyen
+**Når** kunden trykker
+**Så** åpnes `/kontakt` med sidetoppen fra Story 2.1, og «Kontakt» har `aria-current="page"`
+**Og** siden har egen tittel og beskrivelse
+
+**Gitt** kontaktsiden
+**Når** den vises
+**Så** står e-posten som `mailto:`-lenke og telefonnummeret som `tel:`-lenke, begge fra `getPublicContact()`, ikke skrevet i koden
+**Og** siden sier at Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm, og «Svar innen 24 timer», med tekstene fra `content.json`
+**Og** en lenke uten fyll går til `/bestill`, så «Bestill tjeneste» fortsatt er den eneste fylte knappen
+**Og** lenkene er minst 48 px høye
+
+**Gitt** personvernet
+**Når** kontaktsiden vises
+**Så** har den ikke innebygd kart, ingen postadresse og ingen skript fra tredjeparter
+
+**Gitt** andre verdier for `CONTACT_EMAIL` og `CONTACT_PHONE` i `.env`
+**Når** appen bygges på nytt
+**Så** viser kontaktsiden og bunnseksjonen de nye verdiene
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sjekker de at lenkene har verdiene fra testmiljøet, og at lenken til `/bestill` virker
+**Og** axe finner ingen alvorlige brudd på `/kontakt`
+
+### Story 2.5: Plass til sosiale lenker *(Should)*
+
+Som Andreas,
+vil jeg kunne legge til Instagram, Facebook og YouTube når kontoene finnes, uten å endre kode,
+slik at kundene kan følge arbeidet mitt.
+
+Dekker: FR-30, NFR-4, AR-11, AR-12.
+
+**Akseptansekriterier:**
+
+**Gitt** `content.json` uten sosiale lenker
+**Når** siden bygges
+**Så** vises ingen sosiale lenker, ingen tom plass og ingen plassholdere i bunnseksjonen
+
+**Gitt** at en lenke til Instagram, Facebook eller YouTube legges i `content.json`
+**Når** siden bygges på nytt
+**Så** vises lenken i bunnseksjonen med synlig tekst eller `aria-label` som sier hvilken tjeneste det er
+**Og** bare de lenkene som finnes, vises
+**Og** lenken er minst 48 × 48 px og har den totonede fokusringen
+
+**Gitt** Zod-skjemaet for innholdet
+**Når** en sosial lenke ikke er en gyldig `https`-adresse
+**Så** stopper bygget med en tydelig feilmelding
+
+**Gitt** personvernet
+**Når** lenkene vises
+**Så** er de vanlige lenker, uten innebygd innhold, skript eller sporingsbilder fra tjenestene
+
+**Gitt** Vitest
+**Når** testene kjører
+**Så** godtar innholdsskjemaet ingen, én eller tre sosiale lenker og avviser en ugyldig adresse
+
+## Epic 3: Kunden ser tjenestene og prisen
+
+Ola ser de fire tjenestene med pris og hva som er inkludert, åpner tjenestesiden for den han vil ha, og går derfra rett til bestillingen med tjenesten valgt. Bildeskriptet kommer først, fordi tjenestene trenger bilder.
+
+### Story 3.1: Bilder klare for nett uten GPS-data
+
+Som Andreas,
+vil jeg legge bildene mine inn med én kommando,
+slik at de lastes raskt og aldri avslører hvor de er tatt.
+
+Dekker: FR-18 (bildeskript og GPS-test), NFR-1, AR-23, AR-25 (`.gitignore`).
+
+**Akseptansekriterier:**
+
+**Gitt** originalbilder i en lokal mappe som står i `.gitignore`
+**Når** ML kjører `npm run images`
+**Så** skaleres hvert bilde med `sharp` til høyst 2000 px på den lengste siden
+**Og** bildet roteres etter EXIF-retningen før metadataene fjernes, så det ikke blir liggende på siden
+**Og** alle metadata fjernes, også GPS, og resultatet legges i `public/bilder/`
+**Og** skriptet skriver en kort linje per bilde og stopper med en tydelig melding hvis mappen mangler eller et bilde ikke kan leses
+
+**Gitt** skriptet
+**Når** det kjøres to ganger
+**Så** blir resultatet det samme, og ingen bilder dupliseres
+
+**Gitt** alle filer i `public/bilder/`
+**Når** Vitest kjører
+**Så** feiler testen hvis en fil har GPS-data eller er større enn grensen
+**Og** testen kjører i CI på hver PR
+
+**Gitt** repoet
+**Når** det kontrolleres
+**Så** finnes ingen originalbilder i Git eller historikken
+**Og** README forteller hvor originalene legges og hvordan skriptet kjøres
+
+### Story 3.2: Tjenester med pris og hva som er inkludert
+
+Som privat boligselger som sammenligner priser,
+vil jeg se alle fire tjenestene med pris og hva som er med,
+slik at jeg vet hva jeg betaler før jeg bestiller.
+
+Dekker: FR-4, FR-5, FR-6 (lenker fra Tjenester), FR-29, NFR-1, NFR-7, NFR-8, AR-11, AR-12 (utvidet), AR-19, UX-DR24, UX-DR26, UX-DR33, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** «Tjenester» i menyen
+**Når** kunden trykker
+**Så** åpnes `/tjenester`, forhåndsgjengitt fra `content.json`, med sidetoppen fra Story 2.1 og egen tittel og beskrivelse
+**Og** «Tjenester» har `aria-current="page"`
+
+**Gitt** Tjenester
+**Når** siden vises
+**Så** står Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto som fire tjenesteseksjoner med navn, ingress, en liste med haker og en prisboks
+**Og** på PC står bilde og tekst i to kolonner, med bildet annenhver gang til venstre og høyre
+**Og** Video bruker et stillbilde, og en tjeneste uten bilde vises uten tom bildeflate
+
+**Gitt** prisboksen
+**Når** den vises
+**Så** står prisen fra `content.json` (Foto 2 000 kr, Video 3 000 kr) med «per oppdrag. Ingen mva. i tillegg.»
+**Og** teksten sier aldri «inkl. mva.» eller «eks. mva.»
+**Og** «Bestill <tjeneste>» er en lenke uten fyll til `/bestill?service=<slug>`
+
+**Gitt** faktalisten
+**Når** den vises
+**Så** står etikett og tekst med skillelinjer, i to kolonner fra 700 px
+**Og** den har: «Alt er med i prisen», antallet per tjeneste («Eks. 10–20 bilder» for Boligfoto, «Innholdet avtales på forhånd med Andreas» for Video og «Bildene som trengs for et godt resultat» for de to andre), leveringstiden «1–3 dager etter at bildene er tatt», bruksretten «Du kan bruke bildene så lenge du vil, til det du ønsker.», dekningsområdet (Oslo, Asker, Drammen og Lillestrøm) og forbeholdet om luftrom nær flyplasser og restriksjonsområder
+**Og** siden nevner ikke reisetillegg, redigering, forsikring, tillatelser eller operatørregistrering, og bruker ikke «vi»
+
+**Gitt** at en tekst eller pris endres i `content.json`
+**Når** siden bygges på nytt
+**Så** vises endringen på Tjenester, i bestillingsvisningen og i FAQ-en
+**Og** en test kontrollerer at prisene ikke står skrevet noe sted i `src/` utenom `content.json`
+**Og** Zod-skjemaet krever tekstene til faktalisten, og bygget stopper hvis noe mangler
+
+**Gitt** bildene
+**Når** siden lastes
+**Så** vises de med `next/image`, faste mål og alternativ tekst fra `content.json`
+**Og** bildeflaten har `surface` som bakgrunn, så ingenting hopper mens bildet lastes
+**Og** et bilde som feiler, beholder flaten og den alternative teksten, uten ikon for ødelagt bilde
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** følges «Bestill Video» til `/bestill` med Video valgt
+**Og** axe finner ingen alvorlige brudd på `/tjenester`
+
+### Story 3.3: En egen side for hver tjeneste
+
+Som megler som bare trenger boligfoto,
+vil jeg lese om akkurat den tjenesten og bestille den derfra,
+slik at jeg ikke må lete eller velge på nytt.
+
+Dekker: FR-5, FR-6 (fra tjenestesiden), FR-31, NFR-7, AR-19, AR-20, UX-DR9, UX-DR27.
+
+**Akseptansekriterier:**
+
+**Gitt** de fire slugene `boligfoto`, `video`, `tomt-naeringsbygg` og `annet-dronefoto`
+**Når** prosjektet bygges
+**Så** forhåndsgjengis `/tjenester/<slug>` for hver av dem fra `content.json`
+**Og** en ukjent slug gir 404-siden
+
+**Gitt** en tjenesteside
+**Når** den vises
+**Så** har den sidetoppen og den samme tjenesteseksjonen og faktalisten som Tjenester, med flere bilder der de finnes
+**Og** den har lenker til de tre andre tjenestene og en lenke tilbake til Tjenester
+**Og** den har egen tittel og beskrivelse med tjenestenavnet
+**Og** tekniske tall om dronen står bare på Video-siden
+
+**Gitt** en tjenesteside, for eksempel `/tjenester/video`
+**Når** kunden trykker «Bestill Video» eller den faste «Bestill tjeneste»-knappen
+**Så** åpnes `/bestill?service=video` med Video valgt
+**Og** på andre sider lenker «Bestill tjeneste» fortsatt til `/bestill`, der Boligfoto er valgt
+
+**Gitt** Tjenester
+**Når** storyen er ferdig
+**Så** har hver tjenesteseksjon «Les mer», som går til tjenestesiden
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** åpnes alle fire tjenestesidene, og den faste knappen på hver av dem velger riktig tjeneste i bestillingen
+**Og** en ukjent slug gir 404
+**Og** axe finner ingen alvorlige brudd på én tjenesteside
+
+### Story 3.4: Hurtiglenker til tjenestene *(UX-tillegg, kan kuttes)*
+
+Som kunde på mobil,
+vil jeg se alle tjenestene og prisene øverst og hoppe rett til den jeg vil lese om,
+slik at jeg slipper å scrolle gjennom alle.
+
+Dekker: UX-DR25, UX-DR4, UX-DR5.
+
+**Akseptansekriterier:**
+
+**Gitt** Tjenester
+**Når** siden vises
+**Så** står én pille per tjeneste under sidetoppen, med navn og pris i `accent` fra `content.json`
+**Og** et trykk hopper til tjenesteseksjonen, og toppfeltet dekker ikke overskriften (`scroll-padding-top`)
+**Og** hver pille er minst 48 px høy
+
+**Gitt** en skjerm på 360 px
+**Når** pillene ikke får plass
+**Så** kan raden skrolles sidelengs, uten at siden får vannrett scroll
+
+### Story 3.5: Strukturert data for tjenestene og prisene *(Should)*
+
+Som Andreas,
+vil jeg at søkemotorer forstår hvilke tjenester jeg tilbyr og hva de koster,
+slik at kundene lettere finner siden.
+
+Dekker: FR-7, NFR-7.
+
+**Akseptansekriterier:**
+
+**Gitt** Tjenester og tjenestesidene
+**Når** de bygges
+**Så** har de JSON-LD med `Service` og `Offer` for tjenestene, med navn, beskrivelse og pris i NOK fra `content.json`
+**Og** de har ikke `LocalBusiness`, adresse eller organisasjonsnummer
+
+**Gitt** JSON-LD-en
+**Når** den kontrolleres i Schema.org-validatoren
+**Så** gir den ingen feil, og ML fører resultatet i loggen
+
+**Gitt** Vitest
+**Når** testene kjører
+**Så** kontrollerer de at JSON-LD-en lages fra `content.json`, og at en endret pris gir ny pris i JSON-LD-en
+
+## Epic 4: Kunden ser at Dimmen er til å stole på
+
+Kari ser Andreas' bilder i Galleriet, forstørrer dem, følger tjenestenavnet til tjenestesiden og leser om Andreas på Om oss. Først kommer rutenettet og en lysboks som åpnes og lukkes. Filterknappene og blaing i lysboksen er egne stories som kan kuttes.
+
+### Story 4.1: Galleriet med bildetekst og kreditering
+
+Som megler som vurderer om Dimmen er god nok,
+vil jeg se ekte bilder Andreas har tatt, med hva slags oppdrag de er fra,
+slik at jeg kan bedømme kvaliteten før jeg bestiller.
+
+Dekker: FR-16, FR-17, FR-18 (Galleri-bildene og samtykkelisten), FR-28 (kreditering), NFR-1, NFR-7, AR-12 (utvidet), AR-19, AR-23, UX-DR28 (rutenett, bildetekst og uten JavaScript), UX-DR33.
+
+**Akseptansekriterier:**
+
+**Gitt** «Galleri» i menyen
+**Når** kunden trykker
+**Så** åpnes `/galleri`, forhåndsgjengitt fra `content.json`, med sidetoppen og egen tittel og beskrivelse
+**Og** «Galleri» har `aria-current="page"`, og «Bestill tjeneste» vises som på de andre sidene
+
+**Gitt** Galleri-bildene i `content.json`
+**Når** de legges inn
+**Så** har hvert bilde fil, alternativ tekst, en kort beskrivelse og en gyldig tjeneste-slug, og Zod-skjemaet stopper bygget hvis noe mangler
+**Og** bildene er laget med `npm run images`, så de mangler GPS-data og er skalert for nett
+
+**Gitt** rutenettet
+**Når** det vises
+**Så** bruker det `auto-fill`, med én kolonne under 600 px, to fra 600 px og tre fra 1000 px
+**Og** ett eller to bilder strekkes ikke over hele bredden
+**Og** hvert bilde står i 4:3 med `surface` bak, så ingenting hopper mens det lastes
+**Og** bildene under første skjermbilde lastes sent (`loading="lazy"`)
+
+**Gitt** et bilde i rutenettet
+**Når** det vises
+**Så** står beskrivelsen under, tjenestenavnet som lenke til `/tjenester/<slug>` og «Foto: Dimmen Dronefoto» som ren tekst i `muted`
+**Og** det står ingen pris
+**Og** beskrivelsene nevner ikke adresse, personer eller bilskilt
+**Og** med pekeren over zoomes bildet 4 %, men ikke med `prefers-reduced-motion`
+
+**Gitt** en nettleser uten JavaScript
+**Når** kunden trykker på et bilde
+**Så** åpnes bildefilen som en vanlig lenke
+
+**Gitt** samtykke til bildene (Q-4)
+**Når** storyen er ferdig
+**Så** finnes en liste med filnavnet til hvert Galleri-bilde og om samtykke er mottatt, mangler eller om bildet er anonymt med begrunnelse
+**Og** listen har ingen navn, adresser eller andre opplysninger om eierne
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** følges tjenestenavnet under et bilde til riktig tjenesteside
+**Og** bildene er lenker til bildefilen med JavaScript slått av
+**Og** axe finner ingen alvorlige brudd på `/galleri`
+
+### Story 4.2: Forstørre et bilde
+
+Som kunde på mobil,
+vil jeg trykke på et bilde og se det stort,
+slik at jeg kan se detaljene før jeg bestiller.
+
+Dekker: FR-15, FR-17, FR-28 (kreditering i lysboksen), NFR-3, AR-19, UX-DR5, UX-DR29 (åpne og lukke).
+
+**Akseptansekriterier:**
+
+**Gitt** et bilde i rutenettet med JavaScript
+**Når** kunden trykker eller bruker Enter eller mellomrom
+**Så** åpnes lysboksen som en native `<dialog>` med `showModal()` og bakgrunn i `overlay`, og bestillingen åpnes ikke
+**Og** bildet har en beskrivende `aria-label` i rutenettet
+
+**Gitt** lysboksen
+**Når** den er åpen
+**Så** viser den bildet stort med alternativ tekst, «Lukk» øverst og bildeteksten med «Foto: Dimmen Dronefoto» nederst
+**Og** `aria-labelledby` peker på bildeteksten
+**Og** siden bak scroller ikke
+
+**Gitt** at lysboksen åpnes
+**Når** den vises
+**Så** får «Lukk» fokus
+**Og** «Lukk» er minst 44 × 44 px med en kant med minst 3:1 kontrast og den totonede fokusringen
+
+**Gitt** den åpne lysboksen
+**Når** kunden trykker Esc, «Lukk» eller på bakgrunnen
+**Så** lukkes lysboksen, og fokus går tilbake til bildet som ble åpnet
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** åpnes et bilde med tastatur, fokus står på «Lukk», Esc lukker, og fokus er tilbake på bildet
+**Og** axe finner ingen alvorlige brudd med lysboksen åpen
+
+### Story 4.3: Filtrere Galleriet etter tjeneste *(kan kuttes)*
+
+Som megler som bare bestiller boligfoto,
+vil jeg bare se bilder av den tjenesten,
+slik at jeg raskt finner eksempler som ligner mitt oppdrag.
+
+Dekker: UX-DR28 (filter og antall), UX-DR5, AR-19, AR-20.
+
+**Akseptansekriterier:**
+
+**Gitt** Galleriet med JavaScript
+**Når** det vises
+**Så** står filterknappene Alle, Boligfoto, Tomt og næringsbygg og Annet dronefoto i en `role="group"` med `aria-pressed`
+**Og** den valgte knappen er fylt med `text`, og knappene er minst 48 × 48 px
+
+**Gitt** at kunden velger et filter
+**Når** knappen trykkes
+**Så** vises bare bildene for den tjenesten, og «Viser 5 bilder» med riktig antall skrives i en statusregion
+**Og** fokus blir på knappen
+
+**Gitt** adressen `/galleri?kategori=boligfoto`
+**Når** siden åpnes
+**Så** er Boligfoto valgt, og en ukjent verdi gir Alle
+**Og** filteret leses i nettleseren, så `/galleri` fortsatt forhåndsgjengis
+
+**Gitt** en nettleser uten JavaScript
+**Når** Galleriet vises
+**Så** vises alle bildene, og filterknappene vises ikke
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sjekker de filteret med tastatur, antallet i statusregionen og `?kategori=`
+
+### Story 4.4: Bla mellom bildene i lysboksen *(kan kuttes)*
+
+Som kunde som vil se flere bilder,
+vil jeg bla til neste bilde uten å lukke lysboksen,
+slik at jeg ser mange bilder raskt.
+
+Dekker: UX-DR29 (blaing), UX-DR5, NFR-3.
+
+**Akseptansekriterier:**
+
+**Gitt** den åpne lysboksen
+**Når** den vises
+**Så** står telleren («3 av 8») øverst, og forrige og neste står nederst på hver side av bildeteksten
+**Og** knappene er minst 48 × 48 px med en kant med minst 3:1 kontrast
+
+**Gitt** den åpne lysboksen
+**Når** kunden trykker forrige eller neste, bruker piltastene eller sveiper
+**Så** vises forrige eller neste bilde, bare blant bildene i det valgte filteret
+**Og** én polite-region leser «3 av 8: <bildetekst>»
+**Og** fokus blir på knappen kunden trykket
+
+**Gitt** det første eller siste bildet
+**Når** kunden blar forbi det
+**Så** går lysboksen rundt til det siste eller første bildet
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** blar de med piltastene og knappene og sjekker telleren og at filteret gjelder
+
+### Story 4.5: Om oss
+
+Som kunde som aldri har hørt om Dimmen,
+vil jeg se hvem Andreas er og hva han kan,
+slik at jeg stoler på at han kan ta bildene.
+
+Dekker: FR-20, NFR-7, NFR-8, AR-12 (utvidet), AR-19, UX-DR23 (store tall, mosaikk og avslutningsbånd), UX-DR30, UX-DR33, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** «Om oss» i menyen
+**Når** kunden trykker
+**Så** åpnes `/om-oss`, forhåndsgjengitt fra `content.json`, med sidetoppen og egen tittel og beskrivelse
+**Og** «Om oss» har `aria-current="page"`
+
+**Gitt** profilen
+**Når** den vises
+**Så** står profilbildet i 4:5 og teksten i to kolonner fra 900 px
+**Og** teksten har navnet, en kort presentasjon i første person og sertifikater og erfaring: over fire år som droneoperatør, A1/A3 og DJI Mini 4 Pro
+**Og** mangler profilbildet i `content.json`, vises profilen uten bilde og uten plassholder
+
+**Gitt** resten av siden
+**Når** den vises
+**Så** står tre store tall i kursiv serif, i tre kolonner fra 700 px, uten effektstatistikk og uten pris
+**Og** en faktaliste om erfaring og utstyr, der de tekniske tallene om dronen kan stå
+**Og** en mosaikk med fire bilder (16:10 og 1:1) og et avslutningsbånd med midtstilt `h2`, én linje tekst og en lenke til `/bestill`
+**Og** lenken i avslutningsbåndet har ikke fyll, så «Bestill tjeneste» fortsatt er den eneste fylte knappen
+
+**Gitt** innholdet
+**Når** det kontrolleres
+**Så** nevner siden ikke forsikring, sertifikatnummer, personopplysninger eller QR-kode
+**Og** teksten er merket som utkast som Andreas godkjenner før lansering (Q-15)
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** finner axe ingen alvorlige brudd på `/om-oss`
+**Og** bare én fylt hovedknapp er synlig
+
+## Epic 5: Andreas holder oversikt på adminsiden
+
+Andreas logger inn, ser bestillinger og meldinger med nyeste først og e-poststatus, åpner hver av dem og sender e-posten på nytt når den har feilet. Epicen bygger på innloggingen, `create-admin` og `requireAdmin()` fra Story 1.1.
+
+### Story 5.1: Logge inn og ut
+
+Som Andreas,
+vil jeg logge inn med e-post og passord på en side bare jeg kjenner til,
+slik at ingen andre kan se kundenes opplysninger.
+
+Dekker: FR-36 (bare admin), FR-38 (innlogging), NFR-4, AR-16, AR-17, AR-19, AR-20, AR-21, UX-DR34.
+
+**Akseptansekriterier:**
+
+**Gitt** `/admin/logg-inn`
+**Når** siden åpnes
+**Så** har den en egen enkel layout med de samme tokens, uten meny, bunnseksjon, bestillingsknapp eller droneovergang
+**Og** siden har `noindex` og gjengis per forespørsel
+**Og** ingen offentlig side lenker til `/admin`
+
+**Gitt** innloggingsskjemaet
+**Når** det vises
+**Så** har det feltene e-post og passord med synlige etiketter, `autocomplete="username"` og `autocomplete="current-password"`, og knappen «Logg inn»
+**Og** ingen lenke til registrering finnes, og registrering er slått av (`disableSignUp: true`)
+
+**Gitt** riktig e-post og passord for admin laget med `npm run create-admin`
+**Når** Andreas logger inn
+**Så** settes øktcookien, og han kommer til `/admin`
+
+**Gitt** feil e-post eller feil passord
+**Når** noen prøver å logge inn
+**Så** vises den samme meldingen i begge tilfeller, med teksten fra `messages.ts`, og fokus flyttes til meldingen
+**Og** ingen økt lages
+
+**Gitt** en besøkende uten økt
+**Når** hen åpner `/admin` direkte
+**Så** sender `proxy.ts` hen til `/admin/logg-inn`, fordi øktcookien mangler
+**Og** `/admin` kaller i tillegg `requireAdmin()` først, så siden avviser også en ugyldig eller utløpt cookie
+**Og** en innlogget bruker uten rollen `admin` får ikke tilgang
+
+**Gitt** innlogget admin
+**Når** Andreas trykker «Logg ut»
+**Så** slettes økten, og han kommer til `/admin/logg-inn`
+
+**Gitt** de offentlige sidene
+**Når** en besøkende som ikke er admin bruker dem
+**Så** settes ingen cookie
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sender `/admin` uten innlogging besøkende til `/admin/logg-inn`
+**Og** innlogging med testadmin virker, og feil passord gir feilmeldingen
+**Og** innloggingen kan gjøres bare med tastatur
+
+### Story 5.2: Se bestillinger og meldinger
+
+Som Andreas,
+vil jeg se alle bestillinger og meldinger med nyeste først og om e-posten kom fram,
+slik at ingen kunde blir glemt, selv om e-posten har feilet.
+
+Dekker: FR-36, FR-38 (liste og detaljer), AR-4, AR-8, AR-9, AR-16, AR-18, UX-DR34.
+
+**Akseptansekriterier:**
+
+**Gitt** lesefunksjonene i `services/admin.ts`
+**Når** de kalles
+**Så** kaller hver av dem `requireAdmin()` først
+**Og** uten admin-økt avvises kallet, og ingen opplysninger hentes
+
+**Gitt** innlogget admin på `/admin`
+**Når** siden vises
+**Så** står bestillinger og meldinger i to lister med nyeste først
+**Og** hver rad viser tidspunktet i Europe/Oslo, tjenesten eller «Melding», navnet og e-poststatus som tekst: «Venter», «Sendes», «Sendt» eller «Feilet»
+**Og** statusen vises ikke bare med farge
+**Og** rader med `pending` eller `failed`, og `sending` eldre enn 10 minutter, er merket «Ikke sendt», de samme som `npm run unsent` viser
+
+**Gitt** en rad
+**Når** Andreas åpner den
+**Så** ser han alle feltene: for en bestilling tjeneste, pris, adresse, ønsket dato, navn, e-post og telefon, og for en melding navn, e-post og meldingen
+**Og** e-post og telefon er lenker
+**Og** raden åpnes som et `<details>`, så det trengs ingen nye adresser utenom de som AD-15 slår fast
+
+**Gitt** en tom database
+**Når** `/admin` vises
+**Så** står «Ingen bestillinger ennå.» og «Ingen meldinger ennå.»
+
+**Gitt** loggen
+**Når** adminsiden brukes
+**Så** skrives ingen personopplysninger til terminalen
+
+**Gitt** testene
+**Når** de kjører
+**Så** dekker Vitest at lesefunksjonene avviser uten admin og sorterer med nyeste først
+**Og** Playwright sender en bestilling, logger inn og finner den øverst i listen med status «Sendt»
+
+### Story 5.3: Sende e-posten på nytt
+
+Som Andreas,
+vil jeg sende en e-post som feilet på nytt med ett trykk,
+slik at jeg får bestillingen uten å måtte lete i en database.
+
+Dekker: FR-38 (send på nytt), AR-6, AR-9, AR-14, AR-17, AR-26.
+
+**Akseptansekriterier:**
+
+**Gitt** en rad med `emailStatus` `failed` eller `pending`
+**Når** adminsiden vises
+**Så** har raden knappen «Send e-post på nytt»
+**Og** rader med `sent` eller `sending` har ikke knappen
+
+**Gitt** at Andreas trykker «Send e-post på nytt»
+**Når** handlingen i `admin-actions.ts` kjører
+**Så** kalles `requireAdmin()` før en eventuell `try`, og deretter `notifyOwner(kind, id)`
+**Og** lykkes sendingen, blir statusen «Sendt», og «E-posten er sendt.» skrives i en statusregion
+**Og** feiler den igjen, blir statusen «Feilet», og en feilmelding vises
+
+**Gitt** at Andreas trykker to ganger raskt, eller to faner sender samtidig
+**Når** handlingen kjører to ganger
+**Så** sendes bare én e-post til Andreas, fordi `notifyOwner` tar raden med en betinget oppdatering
+**Og** knappen viser «Sender …» med `aria-disabled="true"` mens den venter
+
+**Gitt** kundens bekreftelse
+**Når** e-posten sendes på nytt
+**Så** får kunden ingen ny bekreftelse hvis hen allerede har fått en
+**Og** var dette den første vellykkede sendingen, får kunden bekreftelsen nå, som AD-4 sier
+
+**Gitt** et direkte kall til handlingen uten admin-økt
+**Når** det kommer inn
+**Så** avvises det, og ingenting sendes eller endres
+
+**Gitt** testene
+**Når** de kjører
+**Så** dekker Vitest at to samtidige kall gir én e-post, at kall uten admin avvises, og at kunden ikke får to bekreftelser
+**Og** Playwright lager en rad med `failed`, logger inn, sender på nytt og ser statusen «Sendt». Sendingen feiles med en egen testverdi i miljøet, for eksempel `EMAIL_FAIL_ONCE=1`, som bare settes i Playwright-oppsettet og ikke står i `.env.example` [forslag]
+
+## Epic 6: Kunden forstår på noen sekunder hva Dimmen gjør, og prosjektet er klart til innlevering
+
+Kari og Ola møter en ferdig forside med hovedbilde, tillitslinje, tjenesterader og bildeeksempler. Sensor kan starte og teste hele siden ved å følge README. Forsiden erstatter den enkle forsiden fra Story 1.2. Store tall, mosaikk, steg og avslutningsbånd er en egen story som kan kuttes. Siste story er innleveringssjekken.
+
+### Story 6.1: Hovedbilde og tillitslinje
+
+Som megler som åpner siden på mobil mellom to visninger,
+vil jeg på noen sekunder se hva Dimmen gjør, hvor Dimmen tar oppdrag og hvordan jeg bestiller,
+slik at jeg kan bestille med en gang.
+
+Dekker: FR-1 (ferdig), FR-3, FR-13, FR-28 (navnebruk), NFR-1, NFR-3, NFR-7, NFR-8, AR-19, UX-DR9 (én fylt knapp på forsiden), UX-DR21, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** forsiden
+**Når** den åpnes
+**Så** viser hovedbildet ett stillbilde av en bolig, lastet med prioritet og høyst 88 % av skjermhøyden
+**Og** over bildet står eyebrow med nøytral tekst (for eksempel «Dronefoto av bolig, tomt og næringsbygg»), `h1` i to linjer (sans-serif og kursiv serif i `accent`), ingress, «Bestill tjeneste» og strekknappen «Se tjenestene» til `/tjenester`
+**Og** husfilmen kommer i Epic 7, og forsiden virker fullt ut uten den
+
+**Gitt** en mobilskjerm på 390 × 844 px
+**Når** forsiden åpnes
+**Så** ser kunden «Dimmen Dronefoto», en setning om at Dimmen tar bildene med egen drone og sender dem, og «Bestill tjeneste» uten å scrolle
+**Og** ingen tekst sier at Dimmen leverer droner
+
+**Gitt** tillitslinjen under knappene
+**Når** den vises
+**Så** står «Oslo, Asker, Drammen og Lillestrøm · Svar innen 24 timer · Bilder 1–3 dager etter opptak», med tekst fra `content.json` og punkter i `accent`
+**Og** den har ingen stjerner, ingen kundeomtaler og ikke ordet «uforpliktende»
+
+**Gitt** toningene i hovedbildet
+**Når** de måles
+**Så** er den samlede toningen bak tekstblokken minst 0,75 på alle brytepunkter
+**Og** tekst, ingress og eyebrow har minst 4,5:1 kontrast mot den lyseste delen av bildet
+
+**Gitt** at knappen i hovedbildet er synlig, med JavaScript
+**Når** forsiden vises
+**Så** er «Bestill tjeneste» i toppfeltet og den faste knappen nederst skjult, så bare én fylt hovedknapp synes
+**Og** når kunden har scrollet forbi hovedbildet, vises den faste knappen igjen
+**Og** uten JavaScript vises begge, fordi kravet om at bestillingsknappen alltid kan nås, går foran (FR-13)
+
+**Gitt** navnebruken
+**Når** forsiden og sidetitlene vises
+**Så** står «Dimmen Dronefoto» i logoen, i sidetitlene og første gang på forsiden, og «Dimmen» etterpå
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** sjekker de FR-1 på 390 × 844 og at bare én fylt hovedknapp er synlig før og etter scrolling forbi hovedbildet
+**Og** axe finner ingen alvorlige brudd på forsiden
+
+### Story 6.2: Tjenesterader og bildeeksempler på forsiden
+
+Som privat boligselger som ikke kjenner bransjen,
+vil jeg se hvilke tjenester som finnes og eksempler på bildene,
+slik at jeg vet hvor jeg skal klikke videre.
+
+Dekker: FR-2, NFR-1, NFR-8, AR-12 (bilder til forsiden), UX-DR22, UX-DR33, UX-DR41.
+
+**Akseptansekriterier:**
+
+**Gitt** forsiden under hovedbildet
+**Når** kunden scroller
+**Så** står en kort beskrivelse av selskapet og hva det gjør, uten «vi», fra `content.json`
+**Og** forsiden har ingen priser og ingen presentasjon av Andreas
+
+**Gitt** tjenesteradene
+**Når** de vises
+**Så** er hver av de fire radene en hel lenke til `/tjenester/<slug>`, med bilde, navn, kort beskrivelse og pil, men uten pris
+**Og** bildet er 72 × 72 px, 56 × 56 px under 360 px og 112 × 84 px på PC
+**Og** fra 900 px står radene i to kolonner, og raden brytes om ved 320 px uten vannrett scroll
+**Og** ved pekeren over får raden `surface-hover` og løftes 2 px, men løftes ikke med `prefers-reduced-motion`
+
+**Gitt** bildeeksemplene
+**Når** de vises
+**Så** står minst tre Galleri-bilder med tjenestenavn, valgt i `content.json`
+**Og** en lenke går til `/galleri`
+**Og** bildene har faste mål og lastes sent, så de ikke forsinker hovedbildet
+
+**Gitt** teksten på forsiden
+**Når** den legges inn
+**Så** er den merket som utkast som Andreas godkjenner før lansering
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** fører hver tjenesterad til riktig tjenesteside, og lenken til Galleriet virker
+
+### Story 6.3: Store tall, mosaikk, steg og avslutningsbånd *(kan kuttes)*
+
+Som kunde som vil vite mer før jeg bestiller,
+vil jeg se kort hva jeg får og hvordan det foregår,
+slik at jeg vet hva som skjer etter at jeg har trykket «Bestill tjeneste».
+
+Dekker: FR-2 (veien fra bestilling til bilder), UX-DR9, UX-DR23, NFR-8.
+
+**Akseptansekriterier:**
+
+**Gitt** forsiden
+**Når** kunden scroller videre
+**Så** står tre store tall i kursiv serif, for eksempel «24 timer», «1–3 dager» og «Dine bilder», uten effektstatistikk og uten pris
+**Og** en mosaikk med fire bilder: ett bredt og to små på mobil, ett stort og tre små på PC
+**Og** tre steg med nummer («01»), tittel og tekst, for eksempel bestill, Andreas bekrefter tidspunktet, og bildene kommer som lenke på e-post
+**Og** et avslutningsbånd med midtstilt `h2`, én linje tekst og «Bestill tjeneste»
+
+**Gitt** avslutningsbåndet med JavaScript
+**Når** knappen i båndet er synlig
+**Så** er den faste knappen skjult, som ved hovedbildet, så bare én fylt hovedknapp synes
+
+**Gitt** tekstene
+**Når** de kontrolleres
+**Så** bruker de ikke «vi», lover ikke mer enn FR-5 og FR-12 sier, og er merket som utkast
+
+### Story 6.4: Innleveringssjekk
+
+Som sensor,
+vil jeg starte siden på min egen maskin ved å følge README og se at den holder kravene,
+slik at jeg kan vurdere arbeidet uten hjelp fra gruppen.
+
+Dekker: NFR-1, NFR-2, NFR-3, NFR-7, NFR-9, AR-25, AR-27, SM-1, SM-4.
+
+**Akseptansekriterier:**
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** finner axe ingen alvorlige brudd på noen offentlig side, på en tjenesteside, på 404-siden og på `/admin/logg-inn`
+**Og** hver offentlig side har en unik tittel og beskrivelse
+**Og** bare én fylt hovedknapp er synlig på hver side, og ingen på `/bestill`
+
+**Gitt** Lighthouse på mobil mot `next build` og `next start`
+**Når** ML kjører det for hånd på Forside og Galleri
+**Så** er LCP høyst 2,5 s og CLS høyst 0,1
+**Og** resultatet føres i README
+
+**Gitt** en ren maskin, eller en ny mappe med en fersk klone og Node 24.15
+**Når** ML følger bare README
+**Så** virker `npm install`, `cp .env.example .env`, `npm run setup` og `npm run dev` uten Docker og uten kontoer
+**Og** en bestilling kan sendes, e-posten finnes i `mail-out/`, og bestillingen vises på adminsiden etter innlogging med testadmin
+**Og** README forklarer hvordan sensor finner admin-innloggingen, `mail-out/` og `npm run unsent`
+
+**Gitt** nettleserne i NFR-2
+**Når** røyktesten og bestillingen kjøres én gang i Chromium, Firefox og WebKit i Playwright
+**Så** virker de i alle tre, og ML sjekker siden for hånd i Edge og Opera
+
+**Gitt** repoet
+**Når** det kontrolleres før innlevering
+**Så** finnes ingen hemmeligheter, `.env`, database eller originalbilder i repoet eller historikken
+**Og** CI er grønn på `main`
+
+**Gitt** alt som venter på Andreas
+**Når** innleveringen forberedes
+**Så** finnes en liste over det han ennå ikke har godkjent: tekstene på Forside og Om oss, FAQ-svarene, lagringstiden i personvernerklæringen, ordlyden om bruksrett og samtykke til hvert Galleri-bilde
+
+## Epic 7: Siden føles som å se boligen fra en drone *(Should)*
+
+Kunden ser husfilmen på forsiden, flys mellom sidene av en drone, ser propellene snurre i logoen og landingslys ved bestillingsknappen. Alt slås av med «reduser bevegelse». Siden virker fullt ut uten denne epicen, som bygges bare hvis Epic 1–6 er ferdige 11. desember om kvelden. Hver story står på egen fot og kan kuttes for seg.
+
+### Story 7.1: Husfilm i hovedbildet
+
+Som kunde som åpner forsiden,
+vil jeg se boligen fra flere vinkler, som fra en drone,
+slik at jeg forstår med en gang hva slags bilder jeg får.
+
+Dekker: FR-32, NFR-1, NFR-3, UX-DR21 (kontrast gjennom hele forløpet), UX-DR35, UX-DR40.
+
+**Akseptansekriterier:**
+
+**Gitt** hovedbildet på forsiden med JavaScript
+**Når** siden er lastet
+**Så** tones fire stillbilder av samme bolig over i hverandre hvert 6. sekund, med langsom zoom
+**Og** det første bildet lastes med prioritet, og de tre andre lastes etter, så LCP ikke blir dårligere
+**Og** ingen tekst kaller husfilmen video
+
+**Gitt** pauseknappen
+**Når** hovedbildet vises
+**Så** er den rund, 48 px, øverst til høyre, med mørk bakgrunn (minst 0,8) og en kant med minst 3:1 kontrast
+**Og** den står først i hovedbildet i DOM-en, har den faste etiketten «Pause bildeserien» og `aria-pressed`, og virker med tastatur
+**Og** et trykk stopper husfilmen på bildet som vises, og et nytt trykk starter den igjen
+
+**Gitt** at fanen ikke er synlig, eller at innstillingen for redusert bevegelse slås på mens siden er åpen
+**Når** det skjer
+**Så** stopper husfilmen
+
+**Gitt** `prefers-reduced-motion` eller en nettleser uten JavaScript
+**Når** forsiden vises
+**Så** vises bare det første bildet, uten zoom og uten pauseknapp
+
+**Gitt** kontrasten
+**Når** den måles mot hvert av de fire bildene
+**Så** har tekst, ingress og eyebrow minst 4,5:1 mot det lyseste bildet
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** stopper pauseknappen husfilmen med tastatur, og med `reducedMotion: 'reduce'` finnes verken husfilm eller pauseknapp
+
+### Story 7.2: Droneovergang mellom sidene
+
+Som kunde som går fra side til side,
+vil jeg se en drone som flyr meg dit,
+slik at siden føles som å fly over boligen.
+
+Dekker: FR-33, NFR-3, NFR-4, AR-18, AR-22, UX-DR36.
+
+**Akseptansekriterier:**
+
+**Gitt** et klikk på en intern lenke på en offentlig side
+**Når** kunden klikker
+**Så** toner skjermen over til `background`, og en drone på 120 px med propeller som snurrer flyr inn
+**Og** siden byttes med ruteren etter 400 ms, og den nye siden vises ikke i et glimt
+**Og** dronen flyr ut når bildene øverst er klare, senest 0,6 s etter byttet
+**Og** overgangen er alltid borte senest 4 s etter klikket, også ved treg lasting
+
+**Gitt** klikk med Ctrl, Cmd, Shift eller midtknappen, `target="_blank"`, nedlasting, anker på samme side, eksterne lenker eller sider under `/admin`
+**Når** kunden klikker
+**Så** virker lenken som vanlig, uten overgang
+
+**Gitt** første innlasting av en side
+**Når** den åpnes
+**Så** vises ingen overgang
+
+**Gitt** tilbake eller frem i nettleseren
+**Når** kunden bruker dem
+**Så** vises bare slutten av animasjonen
+
+**Gitt** overgangen
+**Når** den vises
+**Så** har den `aria-hidden`, og `main` er `inert` så lenge sløret ligger
+**Og** første tastetrykk eller fokusflytting fjerner sløret straks
+**Og** komponenten bruker verken cookies, `localStorage` eller `sessionStorage`
+
+**Gitt** `prefers-reduced-motion`
+**Når** kunden klikker en intern lenke
+**Så** byttes siden med en gang, uten overgang
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** er overgangen borte innen 4 s, Ctrl-klikk og ankre gir ingen overgang, og med `reducedMotion: 'reduce'` byttes siden uten overgang
+
+### Story 7.3: Drone i logoen og menyen
+
+Som kunde,
+vil jeg se små droner i logoen og menyen,
+slik at siden føles levende og personlig.
+
+Dekker: FR-34, NFR-3, UX-DR37.
+
+**Akseptansekriterier:**
+
+**Gitt** logoen
+**Når** kunden holder pekeren over den eller holder fingeren på den
+**Så** snurrer propellene
+**Og** et kort trykk går til forsiden, mens et trykk over ca. 0,5 s bare snurrer, uten å åpne siden eller hurtigmenyen
+
+**Gitt** menyen
+**Når** en side er gjeldende
+**Så** står en drone på 14 px foran menypunktet, i tillegg til streken og `aria-current="page"`
+**Og** dronen har `aria-hidden`, så skjermlesere bare leser `aria-current`
+
+**Gitt** `prefers-reduced-motion`
+**Når** kunden holder pekeren over logoen
+**Så** snurrer ikke propellene, og gjeldende side er fortsatt markert med strek og `aria-current`
+
+### Story 7.4: Myke scrolleffekter
+
+Som kunde som scroller nedover forsiden,
+vil jeg at bildet og innholdet beveger seg rolig,
+slik at siden føles som å sveve over boligen.
+
+Dekker: FR-35, NFR-1, NFR-3, UX-DR38.
+
+**Akseptansekriterier:**
+
+**Gitt** forsiden med JavaScript
+**Når** kunden scroller
+**Så** beveger toppbildet seg litt saktere enn siden, bare med `transform`
+**Og** seksjonene lenger ned glir 18 px opp og tones inn første gang de synes
+
+**Gitt** en seksjon som ennå ikke er tonet inn
+**Når** et element i den får fokus
+**Så** vises seksjonen straks
+
+**Gitt** en nettleser uten JavaScript, en eldre nettleser eller `prefers-reduced-motion`
+**Når** siden vises
+**Så** er alt innhold synlig uten effektene
+**Og** med `prefers-reduced-motion` er det ingen innglidning, ingen løft ved pekeren og ingen myk scrolling
+
+**Gitt** Lighthouse på mobil
+**Når** ML måler forsiden etter storyen
+**Så** er CLS fortsatt høyst 0,1 og LCP høyst 2,5 s
+
+### Story 7.5: Landingslys ved bestillingsknappen
+
+Som kunde som trykker «Bestill tjeneste»,
+vil jeg se små lys tennes rundt knappen,
+slik at jeg ser at trykket ble registrert.
+
+Dekker: FR-37, NFR-3, UX-DR39.
+
+**Akseptansekriterier:**
+
+**Gitt** en «Bestill tjeneste»-knapp
+**Når** kunden trykker
+**Så** tennes små lys i `accent` rundt knappen, uten å blinke, og de er tent før siden byttes
+**Og** de forlenger ikke ventetiden og dekker ikke tekst
+**Og** de har `aria-hidden` og leses ikke opp
+
+**Gitt** at kunden går tilbake til siden
+**Når** siden vises igjen, også fra nettleserens hurtigbuffer (`pageshow`)
+**Så** er lysene slukket
+
+**Gitt** `prefers-reduced-motion`
+**Når** kunden trykker
+**Så** tennes lysene uten overgang
+
+**Gitt** Playwright
+**Når** testene kjører
+**Så** er lysene slukket etter tilbake fra `/bestill`
