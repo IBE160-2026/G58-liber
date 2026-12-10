@@ -59,7 +59,7 @@ describe('customerBookingEmail', () => {
   });
 
   it('says what happens next and promises nothing more', () => {
-    expect(mail.text).toContain('Andreas bekrefter tidspunktet');
+    expect(mail.text).toContain('Andreas går gjennom bestillingen og sender deg en bekreftelse på tidspunktet');
     expect(mail.text).toContain('innen 24 timer');
     expect(mail.text).toContain('lenke på e-post');
     // The time is not agreed yet, and the site does not speak as «vi».

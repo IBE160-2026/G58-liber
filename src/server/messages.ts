@@ -159,7 +159,7 @@ export function customerBookingEmail(input: CustomerBookingEmailInput): {
       `Adresse: ${input.address}`,
       `Ønsket dato: ${formatDesiredDate(input.desiredDate)}`,
       '',
-      'Andreas bekrefter tidspunktet med deg, og han svarer innen 24 timer.',
+      'Andreas går gjennom bestillingen og sender deg en bekreftelse på tidspunktet innen 24 timer.',
       'Bildene får du som en lenke på e-post.',
       '',
       'Du kan svare på denne e-posten hvis noe skal endres.',
