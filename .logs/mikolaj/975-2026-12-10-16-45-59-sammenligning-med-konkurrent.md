@@ -53,3 +53,31 @@ Fjernet: kundens navn ([kunden]), navn på personer hos konkurrenten og lokale s
 - Den nye teksten øverst («Dronefoto og video til boligsalg, levert på 1–3 dager.» og «For eiendomsmeglere og boligselgere.») må [kunden] godkjenne, sammen med de andre tekstene.
 - Vurdere om toppen av forsiden skal skille seg mer ut. Den kan for eksempel løfte fram fast pris eller levering på 1–3 dager i stedet for den vanlige tillitslinjen. Pris på forsiden er i dag utelukket av PRD-en.
 - Velges «Om» i stedet for «Om oss»: bytte i alle skissene, `om-oss.html` (filnavn og lenker), `EXPERIENCE.md`, PRD og `epics.md` (omtrent 40 steder i planene). Teksten «vi» (for eksempel «Slik behandler vi opplysningene») bør da også gjennomgås.
+
+## 2026-12-10 kl. 17:20 — Mikolaj
+
+### Oppgave
+ML valgte stil D og ba om at den legges inn i designet. Begrunnelsen skulle få fram at vi tok inspirasjon og noen elementer fra konkurrenten og flettet dem inn i vår egen side, og at designforslaget var nøkkelen i valget.
+
+### Plan
+- Legge stil D inn i `style.css` og i overskriftene på alle sidene i design-1, og slette testfilene.
+- Oppdatere `DESIGN.md` (typografi, komponenter, regler og en ny begrunnelse) og `EXPERIENCE.md` (meny, lånte grep, «gjort annerledes»).
+- Bytte menyteksten til «Om» med små endringer i PRD-en og `epics.md`, uten å endre adressen `/om-oss`, fordi den står i arkitekturen (AD-regelen for adresser) og i sprint-statusen (`4-5-om-oss`).
+
+### Resultat
+- `style.css`: ingen serif og ingen kursiv. h1 og h2 har tykkelse 500 og én farge. Eyebrow står i monospace, med nummer i seksjonene og koordinatene over h1 på forsiden. Sidetoppen er gjort mindre, så den ikke blir større enn forsiden.
+- Overskriftene er på én linje: forsiden som i D; «Tjenester og priser», «Greit å vite før du bestiller», «Galleri», «Om Andreas», «Erfaring og utstyr», «Bestill tjeneste» og «Klar til å bestille?». Der andre linje var «Fem felt, så er du ferdig.», er teksten flyttet ned i avsnittet under. Menyteksten «Om» er brukt på alle sidene, og `<title>` på Om-siden er «Om».
+- Testfilene (B, C, D og sammenligningssiden) er slettet.
+- `DESIGN.md`: tokens for display og heading er endret, `display-accent` er fjernet, og eyebrow og fact er endret. Ny del under Brand & Style: «Overskriftsstil: hvorfor den ble endret (2026-12-10)», med bakgrunn, inspirasjon som er tatt og flettet inn (både fra UX-arbeidet og nå), hva som bevisst er gjort annerledes, og hvorfor designforslaget var nøkkelen.
+- `EXPERIENCE.md`: menyen er «Om»; tre nye punkter under «Lånt fra oslodroneogfoto.no, tilpasset»; «gjort annerledes» og tabellen er rettet for den nye skriftstilen.
+- PRD §4.6 og MVP-lista: én setning om «Om» og «Om Andreas». `epics.md`: menyen i Epic 1 og Story 4.5 bruker «Om».
+- Sjekket med skjermbilder i Edge (1366 px) av forsiden, Tjenester og Om-siden.
+- Innholdsendringene er ikke committet.
+
+### Prompter og styring
+- «ja lets go, argumenter på at vi tok inspirasjon og noen elementert og har flettet in til vår nettside og designforslaget har også vært nøkkelen i dette valget» → Claude la inn D og skrev begrunnelsen. Det som står som inspirasjon, er bare det som faktisk er dokumentert: grepene i `EXPERIENCE.md` fra UX-arbeidet og de tre nye fra i dag. Claude valgte å beholde adressen `/om-oss`; ML har ikke tatt stilling til det.
+
+### Åpne punkter
+- ML må lese begrunnelsen i `DESIGN.md` og kunne forklare den med egne ord. Den bør også inn i begrunnelsesdokumentet for sensor.
+- `design-endringer/README.md` viser fortsatt den gamle overskriften på Om-siden («Om Andreas. *Mannen bak dronen.*») som en endring fra forslag B. `DESIGN.md` gjelder foran den.
+- Teste de nye overskriftene på en ekte telefon (360–390 px).
