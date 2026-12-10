@@ -82,3 +82,25 @@ ML valgte stil D og ba om at den legges inn i designet. Begrunnelsen skulle få 
 - ML må lese begrunnelsen i `DESIGN.md` og kunne forklare den med egne ord. Den bør også inn i begrunnelsesdokumentet for sensor.
 - `design-endringer/README.md` viser fortsatt den gamle overskriften på Om-siden («Om Andreas. *Mannen bak dronen.*») som en endring fra forslag B. `DESIGN.md` gjelder foran den.
 - Teste de nye overskriftene på en ekte telefon (360–390 px).
+
+## 2026-12-10 kl. 17:40 — Mikolaj
+
+### Oppgave
+Fjerne skjermbildene av konkurrentene fra den lokale historikken, så grenen kan pushes uten dem, og committe.
+
+### Plan
+- Sjekke at commit 2f1cc05 bare legger til skjermbilder, og at ingen senere commits rører dem.
+- Lage en lokal sikkerhetskopi av grenen og fjerne commiten med `git rebase --onto 2f1cc05^ 2f1cc05` (commiten var aldri pushet).
+
+### Resultat
+- 2f1cc05 («Research: skjermbilder av konkurrentene», 16 PNG-filer under `research/competitive-dimmen-dronefoto-konkurrenter-2026-11-21/screenshots/`) er fjernet fra `design/forslag-b`. `git diff` mot sikkerhetskopien viser bare de 16 filene. Ingen tekstfiler viste til dem.
+- Alle commits etter 2f1cc05 har fått nye hasher. Designcommiten for stil D heter nå **fff9a9e** (var c217e5b). Hashene som er nevnt tidligere i denne loggen, gjelder den gamle historikken.
+- Den lokale sikkerhetskopien `backup/for-skjermbilder-fjernet` har fortsatt skjermbildene. Den må ikke pushes.
+- Grenen har 24 lokale commits som ikke er pushet, og ingen av dem har skjermbildene.
+
+### Prompter og styring
+- «ja fjern de og commit deretter /compact men husk det vi har jobbet med» → Claude fjernet commiten, lagde en sikkerhetskopi og oppdaterte minnet. ML kjører `/compact` selv.
+
+### Åpne punkter
+- Slette `backup/for-skjermbilder-fjernet` (`git branch -D backup/for-skjermbilder-fjernet`) når grenen er pushet og alt ser riktig ut. Den må ikke pushes.
+- Push og fletting til `main` gjenstår (forutsetningen før Epic 1).
