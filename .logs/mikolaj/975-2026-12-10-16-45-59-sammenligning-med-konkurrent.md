@@ -105,3 +105,5 @@ Fjerne skjermbildene av konkurrentene fra den lokale historikken, så grenen kan
 - Fletting til `main` (helst med PR) og test av GitHub Actions gjenstår (forutsetningen før Epic 1).
 
 Tillegg kl. 17:50: ML sa ja til push. `design/forslag-b` er pushet til GitHub (c5bbf9d..e562796, uten force) etter `git fetch` og kontroll av at grenen ikke har skjermbildene. Sikkerhetskopien `backup/for-skjermbilder-fjernet` er slettet lokalt. Den gamle commiten finnes bare i reflog, til den utløper.
+
+Tillegg kl. 17:55: ML sa ja til PR. PR #8 fra `design/forslag-b` til `main` er laget (159 filer). GitHub melder at den kan flettes uten konflikter (CLEAN). Ingen sjekker kjører, fordi repoet ikke har noen GitHub Actions-arbeidsflyt ennå. PR-en er ikke flettet: Claude fletter aldri selv.
