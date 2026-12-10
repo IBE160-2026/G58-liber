@@ -204,5 +204,4 @@
 - [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Teste `aria-current="true"` på undersider når de finnes
 - [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — CI: mellomlagre Playwright-nettleseren (jobben tar 7 min)
 - [ ] 2026-12-10 [gitleaks-og-refleksjonsrapport](971-2026-12-10-20-04-56-gitleaks-og-refleksjonsrapport.md) — Refleksjonsrapporten: noter erfaringer fra byggingen underveis (trengs til «Fase 2: Utvikling» og «Tekniske utfordringer»)
-- [x] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — (gjelder punktet om `/bestill` og `showOrderButton`) løst i Story 1.3 med egen rutegruppe (løst 2026-12-10)
 - [ ] 2026-12-10 [story-1-3-velge-tjeneste](970-2026-12-10-20-28-17-story-1-3-velge-tjeneste.md) — Story 1.4: fjerne `method="post"` og forhindringen av sending, legge til `<SpamFields />` og `submissionId`
