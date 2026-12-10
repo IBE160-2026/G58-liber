@@ -1,0 +1,26 @@
+/* Skip links: off screen until they get focus. */
+.skip {
+  position: absolute;
+  top: var(--space-1);
+  left: -9999px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip:focus {
+  left: var(--space-1);
+}
+
+.main {
+  display: block;
+  /* Short pages: the footer stays at the bottom of the screen. */
+  flex: 1 0 auto;
+}

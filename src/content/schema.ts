@@ -27,10 +27,48 @@ export const serviceSchema = z.object({
   priceNok: z.number().int().positive(),
 });
 
+/** Labels for the five menu items. The routes are fixed in code (src/components/routes.ts). */
+export const navigationSchema = z.object({
+  home: nonEmpty,
+  services: nonEmpty,
+  gallery: nonEmpty,
+  about: nonEmpty,
+  contact: nonEmpty,
+});
+
+export type NavigationKey = keyof z.infer<typeof navigationSchema>;
+
+/** Texts of the shared page frame (Story 1.2): skip links, menu, order button, footer. */
+export const frameSchema = z.object({
+  skipToContent: nonEmpty,
+  skipToOrder: nonEmpty,
+  mainMenuLabel: nonEmpty,
+  mobileMenuLabel: nonEmpty,
+  menuButton: nonEmpty,
+  orderButton: nonEmpty,
+  footerMenuLabel: nonEmpty,
+  phoneLabel: nonEmpty,
+  copyright: nonEmpty,
+  privacyLink: nonEmpty,
+});
+
 export const contentSchema = z.object({
   site: z.object({
     name: nonEmpty,
     description: nonEmpty,
+  }),
+  navigation: navigationSchema,
+  frame: frameSchema,
+  home: z.object({
+    eyebrow: nonEmpty,
+    title: nonEmpty,
+    lead: nonEmpty,
+  }),
+  notFound: z.object({
+    title: nonEmpty,
+    text: nonEmpty,
+    homeLink: nonEmpty,
+    orderLink: nonEmpty,
   }),
   services: z
     .array(serviceSchema)

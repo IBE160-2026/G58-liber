@@ -1,0 +1,60 @@
+import { content } from '@/content';
+import { ORDER_BUTTON_ID, OrderButton } from './order-button';
+import { SiteFooter } from './site-footer';
+import { SiteHeader } from './site-header';
+import styles from './public-frame.module.css';
+
+export const MAIN_ID = 'innhold';
+
+/**
+ * Only without JavaScript (inside <noscript>), below 900 px: the mobile panel is shown
+ * and the «Meny» button hidden (it cannot work), the header scrolls with the page so the
+ * open panel does not cover the screen, and the dock is hidden so only the panel's
+ * order button shows. Data attributes, because CSS Module class names are hashed.
+ */
+const NO_JS_STYLES =
+  '@media (max-width: 899.98px) {' +
+  ' [data-mobile-panel] { display: block !important; }' +
+  ' [data-menu-toggle] { display: none !important; }' +
+  ' [data-site-header] { position: static !important; }' +
+  ' [data-order-dock] { display: none !important; }' +
+  ' }';
+
+/**
+ * The shared frame of every public page (Story 1.2): skip links first in the tab order,
+ * header, main, the order button (except on /bestill) and the footer.
+ * /admin does not use this frame.
+ */
+export function PublicFrame({
+  children,
+  phone,
+  showOrderButton = true,
+}: {
+  children: React.ReactNode;
+  phone: string;
+  showOrderButton?: boolean;
+}) {
+  const { frame } = content;
+
+  return (
+    <>
+      <noscript>
+        <style>{NO_JS_STYLES}</style>
+      </noscript>
+      <a className={styles.skip} href={`#${MAIN_ID}`}>
+        {frame.skipToContent}
+      </a>
+      {showOrderButton && (
+        <a className={styles.skip} href={`#${ORDER_BUTTON_ID}`}>
+          {frame.skipToOrder}
+        </a>
+      )}
+      <SiteHeader withOrderButton={showOrderButton} />
+      <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
+        {children}
+      </main>
+      {showOrderButton && <OrderButton />}
+      <SiteFooter phone={phone} />
+    </>
+  );
+}

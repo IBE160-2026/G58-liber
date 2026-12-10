@@ -200,3 +200,6 @@
 - [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Avklare om PGlite tåler to prosesser mot samme `data/`-mappe
 - [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.3/1.4: teste at spamfeltene i skjemaet stoppes på serveren
 - [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — 4 moderate `npm audit`-funn i drizzle-kit/esbuild (kun utvikling)
+- [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Story 1.3: `/bestill` må få rammen med `showOrderButton={false}`
+- [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Teste `aria-current="true"` på undersider når de finnes
+- [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — CI: mellomlagre Playwright-nettleseren (jobben tar 7 min)

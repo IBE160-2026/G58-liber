@@ -1,0 +1,107 @@
+/*
+ * Design tokens from the frontmatter of DESIGN.md
+ * (.docs/planning-artifacts/ux-designs/ux-dimmen-dronefoto-2026-11-22/DESIGN.md).
+ * This is the only file with raw colour values. Components use the variables.
+ * If DESIGN.md changes, update this file by hand, one token per variable.
+ */
+:root {
+  /* colors */
+  --color-background: #242528;
+  --color-alt: #2c2d31;
+  --color-surface: #37383d;
+  --color-surface-hover: #45464c;
+  --color-footer: #1d1e21;
+  --color-text: #f0eeea;
+  --color-muted: #bdbcb8;
+  --color-accent: #dad6ce;
+  --color-button: #f0eeea;
+  --color-on-button: #1d1e21;
+  --color-field-border: #98989f;
+  --color-line: #f0eeea24;
+  --color-error: #f2b8a8;
+  --color-placeholder: #bdbcb8;
+  --color-top-bar: #1d1e21e6;
+  --color-overlay: #0e110df5;
+
+  /* typography: system fonts only (NFR-1), no web fonts */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+
+  --font-display: var(--font-sans);
+  --text-display-size: clamp(2.2rem, 5.6vw, 3.6rem);
+  --text-display-weight: 500;
+  --text-display-line-height: 1.12;
+  --text-display-letter-spacing: -0.025em;
+
+  --font-heading: var(--font-sans);
+  --text-heading-size: clamp(1.7rem, 4vw, 2.5rem);
+  --text-heading-weight: 500;
+  --text-heading-line-height: 1.12;
+  --text-heading-letter-spacing: -0.025em;
+
+  --font-title: var(--font-sans);
+  --text-title-size: 1.3rem;
+  --text-title-weight: 600;
+  --text-title-line-height: 1.2;
+
+  --font-body: var(--font-sans);
+  --text-body-size: 17px;
+  --text-body-weight: 400;
+  --text-body-line-height: 1.6;
+
+  --font-lead: var(--font-sans);
+  --text-lead-size: clamp(1.1rem, 2.4vw, 1.3rem);
+  --text-lead-weight: 400;
+  --text-lead-line-height: 1.6;
+
+  --font-label: var(--font-sans);
+  --text-label-size: 1rem;
+  --text-label-weight: 600;
+
+  --font-small: var(--font-sans);
+  --text-small-size: 0.9rem;
+  --text-small-weight: 400;
+
+  --font-eyebrow: var(--font-mono);
+  --text-eyebrow-size: 0.76rem;
+  --text-eyebrow-weight: 400;
+  --text-eyebrow-letter-spacing: 0.1em;
+
+  --font-fact: var(--font-sans);
+  --text-fact-size: 2.2rem;
+  --text-fact-weight: 500;
+  --text-fact-line-height: 1.1;
+
+  --font-button: var(--font-sans);
+  --text-button-size: 1rem;
+  --text-button-weight: 600;
+  --text-button-line-height: 1;
+
+  /* rounded */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* spacing */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 72px;
+  --space-7: 112px;
+  --space-margin: 20px;
+  --space-content-max: 1180px;
+  --space-tap-min: 48px;
+  --space-button-height: 52px;
+  --space-top-bar-height: 68px;
+  --space-dock-clearance: 76px;
+
+  /* components.focus-ring */
+  --focus-ring-color: var(--color-accent);
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --focus-halo-color: #141517;
+  --focus-halo-width: 6px;
+}
