@@ -77,6 +77,16 @@ export const bookingSchema = z.object({
   summaryPoints: z.array(nonEmpty).length(4),
   privacyLink: nonEmpty,
   submitButton: nonEmpty,
+  /** «Sender …» while the booking is on its way (Story 1.4). */
+  submitPending: nonEmpty,
+  /** «Bestilling sendt kl.», followed by HH:MM. */
+  sentPrefix: nonEmpty,
+  /** Under the confirmation. Never says the time is agreed. */
+  sentNote: nonEmpty,
+  /** Text link that unlocks and clears the form after a sent booking. */
+  newBooking: nonEmpty,
+  /** General send error. Story 1.5 adds field messages and contact links. */
+  sendFailed: nonEmpty,
 });
 
 export type BookingTexts = z.infer<typeof bookingSchema>;

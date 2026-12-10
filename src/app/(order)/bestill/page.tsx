@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 /**
  * The booking page (Story 1.3). Rendered per request because it reads `?service=`;
- * a missing or unknown value preselects Boligfoto (AD-15). The form is not connected
- * to the server yet (Story 1.4).
+ * a missing or unknown value preselects Boligfoto (AD-15). The form sends with the
+ * `submitBooking` Server Function (Story 1.4).
  */
 export default async function BookingPage({ searchParams }: PageProps<'/bestill'>) {
   const { service } = await searchParams;
@@ -36,6 +36,10 @@ export default async function BookingPage({ searchParams }: PageProps<'/bestill'
           texts={booking}
           minDate={todayInOslo()}
           privacyHref={ROUTES.privacy}
+          newBookingHref={ROUTES.order}
+          // A new id per request, so posts without JavaScript (double submit, reload)
+          // are recognised as the same booking (AD-4).
+          submissionId={crypto.randomUUID()}
         />
       </div>
     </>

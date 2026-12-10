@@ -204,4 +204,7 @@
 - [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Teste `aria-current="true"` på undersider når de finnes
 - [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — CI: mellomlagre Playwright-nettleseren (jobben tar 7 min)
 - [ ] 2026-12-10 [gitleaks-og-refleksjonsrapport](971-2026-12-10-20-04-56-gitleaks-og-refleksjonsrapport.md) — Refleksjonsrapporten: noter erfaringer fra byggingen underveis (trengs til «Fase 2: Utvikling» og «Tekniske utfordringer»)
-- [ ] 2026-12-10 [story-1-3-velge-tjeneste](970-2026-12-10-20-28-17-story-1-3-velge-tjeneste.md) — Story 1.4: fjerne `method="post"` og forhindringen av sending, legge til `<SpamFields />` og `submissionId`
+- [x] 2026-12-10 [story-1-3-velge-tjeneste](970-2026-12-10-20-28-17-story-1-3-velge-tjeneste.md) — Story 1.4: fjerne `method="post"` og forhindringen av sending, legge til `<SpamFields />` og `submissionId` (løst 2026-12-10)
+- [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Story 1.5: NVDA-sjekk av at bekreftelsen ikke leses opp to ganger
+- [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ønske fra ML: når Andreas bekrefter bestillingen på adminsiden, får kunden en ny e-post med bekreftet tidspunkt (knapp «Bekreft bestilling», ny status og ny e-postmal). Epic 5 hvis det er tid, ellers etter innleveringen
+- [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ekte e-post (Q-10): i dag skrives e-post bare til `mail-out/`; ekte utsending krever en e-posttjeneste ved lansering

@@ -134,3 +134,38 @@ export function ownerContactEmail(input: OwnerContactEmailInput): {
     ].join('\n'),
   };
 }
+
+export type CustomerBookingEmailInput = {
+  serviceName: string;
+  priceNok: number;
+  address: string;
+  desiredDate: string;
+};
+
+/**
+ * Confirmation to the customer after the first successful send to Andreas (FR-12):
+ * what was ordered and what happens next. Never says the time is agreed.
+ */
+export function customerBookingEmail(input: CustomerBookingEmailInput): {
+  subject: string;
+  text: string;
+} {
+  return {
+    subject: `Bestillingen er mottatt: ${input.serviceName}, ${formatDesiredDate(input.desiredDate)}`,
+    text: [
+      'Takk for bestillingen hos Dimmen Dronefoto. Den er mottatt.',
+      '',
+      `Tjeneste: ${input.serviceName} (${formatPriceNok(input.priceNok)} kr per oppdrag)`,
+      `Adresse: ${input.address}`,
+      `Ønsket dato: ${formatDesiredDate(input.desiredDate)}`,
+      '',
+      'Andreas går gjennom bestillingen og sender deg en bekreftelse på tidspunktet innen 24 timer.',
+      'Bildene får du som en lenke på e-post.',
+      '',
+      'Du kan svare på denne e-posten hvis noe skal endres.',
+      '',
+      'Hilsen Andreas',
+      'Dimmen Dronefoto',
+    ].join('\n'),
+  };
+}

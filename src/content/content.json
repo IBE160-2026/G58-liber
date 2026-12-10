@@ -58,7 +58,12 @@
       "Bildene på e-post 1–3 dager etter"
     ],
     "privacyLink": "Slik behandles opplysningene dine",
-    "submitButton": "Send bestilling"
+    "submitButton": "Send bestilling",
+    "submitPending": "Sender …",
+    "sentPrefix": "Bestilling sendt kl.",
+    "sentNote": "Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.",
+    "newBooking": "Ny bestilling",
+    "sendFailed": "Bestillingen ble ikke sendt. Det du har skrevet er beholdt, så du kan prøve igjen."
   },
   "services": [
     { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
