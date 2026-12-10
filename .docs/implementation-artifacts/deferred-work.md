@@ -21,3 +21,15 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-4-sende-bestillingen.md`
   summary: Check with NVDA that the booking confirmation is not announced twice (status region text plus focus on the confirmation box); adjust in Story 1.5 if it is.
   evidence: Unverified (maybe-false). Story 1.5 already requires the screen reader check.
+- source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
+  summary: Decide and document how bookings and messages are deleted within the 12 months the privacy page promises (database rows and e-mails), or change the text.
+  evidence: No code deletes anything, and the tables have no "completed" date. Needed before real data is collected (PRD Q-10).
+- source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
+  summary: Before launch, decide whether the privacy page needs legal basis, the right to complain to Datatilsynet, data processors and a last-updated date.
+  evidence: GDPR art. 13 normally expects these; the story's acceptance criteria do not ask for them.
+- source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
+  summary: Keep the booking input when the customer opens the privacy link, for example by opening it in a new tab.
+  evidence: Confirmed 2026-12-11: after filling in name, following the link and going back, the field is empty. The link in `booking-form.tsx` is from Story 1.3; fix after Story 1.5 is merged.
+- source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
+  summary: Add one automated check that the routes meant to be static are prerendered.
+  evidence: `next build` succeeds also if a page becomes dynamic.

@@ -65,6 +65,44 @@
     "newBooking": "Ny bestilling",
     "sendFailed": "Bestillingen ble ikke sendt. Det du har skrevet er beholdt, så du kan prøve igjen."
   },
+  "privacy": {
+    "description": "Hva som skjer med opplysningene du sender til Dimmen Dronefoto: hva som samles inn, hvem som ser det og hvor lenge det lagres.",
+    "eyebrow": "Personvern",
+    "title": "Slik behandles opplysningene dine",
+    "lead": "Kort om hva som skjer når du bestiller eller sender en melding til Dimmen Dronefoto.",
+    "sections": [
+      {
+        "heading": "Hva som samles inn",
+        "paragraphs": [
+          "Når du bestiller: tjenesten du velger, adressen for oppdraget, ønsket dato, navnet ditt, e-postadressen din og telefonnummeret ditt.",
+          "Når du sender en melding: navnet ditt, e-postadressen din og meldingen."
+        ]
+      },
+      {
+        "heading": "Hva opplysningene brukes til",
+        "paragraphs": ["De brukes bare til å behandle bestillingen eller henvendelsen din."]
+      },
+      {
+        "heading": "Hvem som får dem",
+        "paragraphs": [
+          "Andreas får opplysningene på e-post, og de lagres i en database.",
+          "En administrator som er logget inn, kan se dem."
+        ]
+      },
+      {
+        "heading": "Cookies og sporing",
+        "paragraphs": [
+          "De offentlige sidene setter ingen cookies og bruker ingen analyse eller sporing.",
+          "Adminsiden bruker én nødvendig cookie for å holde administratoren innlogget."
+        ]
+      }
+    ],
+    "storageHeading": "Hvor lenge",
+    "storageTime": "Opplysningene slettes senest 12 måneder etter at oppdraget eller henvendelsen er avsluttet.",
+    "storageTimeDraft": true,
+    "contactHeading": "Kontakt om opplysningene dine",
+    "contactText": "Andreas driver Dimmen Dronefoto og har ansvaret for opplysningene dine. Send ham en e-post hvis du vil se, rette eller slette dem."
+  },
   "services": [
     { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
     { "slug": "video", "name": "Video", "priceNok": 3000 },
