@@ -102,5 +102,6 @@ Fjerne skjermbildene av konkurrentene fra den lokale historikken, så grenen kan
 - «ja fjern de og commit deretter /compact men husk det vi har jobbet med» → Claude fjernet commiten, lagde en sikkerhetskopi og oppdaterte minnet. ML kjører `/compact` selv.
 
 ### Åpne punkter
-- Slette `backup/for-skjermbilder-fjernet` (`git branch -D backup/for-skjermbilder-fjernet`) når grenen er pushet og alt ser riktig ut. Den må ikke pushes.
-- Push og fletting til `main` gjenstår (forutsetningen før Epic 1).
+- Fletting til `main` (helst med PR) og test av GitHub Actions gjenstår (forutsetningen før Epic 1).
+
+Tillegg kl. 17:50: ML sa ja til push. `design/forslag-b` er pushet til GitHub (c5bbf9d..e562796, uten force) etter `git fetch` og kontroll av at grenen ikke har skjermbildene. Sikkerhetskopien `backup/for-skjermbilder-fjernet` er slettet lokalt. Den gamle commiten finnes bare i reflog, til den utløper.

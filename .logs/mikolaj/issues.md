@@ -158,7 +158,7 @@
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Før første bruk av Impeccable: avgjøre om det nedlastede programmet kan kjøres, gitt Snyk-funnet «Critical»
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Avgjøre om Impeccable-mappen og `skills-lock.json` skal i det offentlige repoet; i så fall sjekke lisenskrav og LF-linjeskift i shell-skriptet
 - [ ] 2026-12-01 [installere-impeccable](980-2026-12-01-09-25-34-installere-impeccable.md) — Etter en eventuell oppdatering av Impeccable: sjekke at filene ikke viser til `.agents/skills`
-- [ ] 2026-12-01 [lukk-prd](981-2026-12-01-09-22-03-lukk-prd.md) — Flette `design/forslag-b` inn i `main` før levering; `main` på GitHub er det sensor ser først og er ikke oppdatert
+- [ ] 2026-12-01 [lukk-prd](981-2026-12-01-09-22-03-lukk-prd.md) — Flette `design/forslag-b` inn i `main` før levering; `main` på GitHub er det sensor ser først og er ikke oppdatert (delvis 2026-12-10: design/forslag-b er pushet; flettingen gjenstår)
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Spørre Andreas om video skal være med i det hele tatt (videodelen i galleriet er fjernet så lenge)
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Godkjenne Claudes ordlyd: «filmen» på Video-siden, «Alt er med i prisen» og «Adresse for oppdraget»
 - [ ] 2026-12-01 [ux-pass-forslag-b](979-2026-12-01-09-47-08-ux-pass-forslag-b.md) — Teste meny, bildevisning, skjemaene (også `?feil=1`) og teksten i toppen på en ekte telefon
@@ -194,4 +194,4 @@
 - [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Lese begrunnelsen for overskriftsstilen i DESIGN.md, kunne forklare den med egne ord, og ta den med i begrunnelsesdokumentet for sensor
 - [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — `design-endringer/README.md` viser fortsatt den gamle overskriften på Om-siden; DESIGN.md gjelder foran
 - [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Teste de nye overskriftene på en ekte telefon (360–390 px)
-- [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Slette den lokale grenen `backup/for-skjermbilder-fjernet` (har skjermbildene) når design/forslag-b er pushet; den må ikke pushes
+- [x] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Slette den lokale grenen `backup/for-skjermbilder-fjernet` (har skjermbildene) når design/forslag-b er pushet; den må ikke pushes (løst 2026-12-10: grenen er pushet, og backup-grenen er slettet)
