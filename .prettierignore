@@ -1,0 +1,19 @@
+# Planning documents, logs and tooling are not formatted by Prettier.
+.docs/
+.logs/
+_bmad/
+.claude/
+AGENTS.md
+CLAUDE.md
+README.md
+skills-lock.json
+
+# Generated files
+src/server/db/migrations/
+package-lock.json
+.next/
+next-env.d.ts
+data/
+mail-out/
+test-results/
+playwright-report/

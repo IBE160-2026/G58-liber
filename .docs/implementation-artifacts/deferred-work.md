@@ -1,0 +1,14 @@
+# Deferred work
+
+- source_spec: `.docs/implementation-artifacts/spec-1-1-fundament.md`
+  summary: A row left in `sending` by a crash mid-send is never claimable again, so retries return `busy` forever; Story 1.5 must add a claim timestamp and let stale `sending` rows (older than 10 minutes, AD-4) be claimed.
+  evidence: `notifyOwner` claims only `pending`/`failed`; there is no column recording when a row entered `sending`, and `createdAt` cannot stand in without breaking the one-e-mail guarantee for retried old rows.
+- source_spec: `.docs/implementation-artifacts/spec-1-1-fundament.md`
+  summary: Two processes opening the same `DATA_DIR` (e.g. `npm run setup` while `npm run dev` runs) may corrupt the PGlite database; only the README warns.
+  evidence: Unverified (maybe-false, would be medium). Settle by checking whether PGlite 0.6.1 locks its data folder, or by trying it on a throwaway folder.
+- source_spec: `.docs/implementation-artifacts/spec-1-1-fundament.md`
+  summary: The `SpamFields` field names (`website`, `startedAt`) are not yet tied to the server spam check by any test; Stories 1.3/1.4 should test a filled honeypot gives `SPAM` and a normal submit passes.
+  evidence: No form renders `SpamFields` yet, so no consumer exists in Story 1.1.
+- source_spec: `.docs/implementation-artifacts/spec-1-1-fundament.md`
+  summary: AD-2 did not list `messages.ts` among what pages may import.
+  evidence: Resolved 2026-12-10: ML approved, AD-2 and AR-4 updated.

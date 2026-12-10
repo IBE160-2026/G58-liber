@@ -1,0 +1,16 @@
+/* Placeholder until Story 1.2 adds the design tokens from DESIGN.md. System fonts only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  padding: 1rem;
+}

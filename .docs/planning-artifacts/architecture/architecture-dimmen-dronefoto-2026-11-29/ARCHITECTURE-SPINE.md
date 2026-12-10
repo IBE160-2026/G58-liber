@@ -7,7 +7,7 @@ paradigm: 'lagdelt (layered) fullstack i ett Next.js-prosjekt'
 scope: 'Hele versjon 1 av nettsiden: offentlige sider, bestilling, kontaktskjema og adminside. Leveres lokalt i IBE160; lansering senere.'
 status: final
 created: '2026-11-29'
-updated: '2026-12-06'
+updated: '2026-12-10'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-17, FR-18, FR-20, FR-21, FR-22, FR-23, FR-24, FR-25, FR-27, FR-28, FR-29, FR-30, FR-31, FR-32, FR-33, FR-34, FR-35, FR-36, FR-37, FR-38, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-9]
 sources:
   - ../../prds/prd-dimmen-dronefoto-2026-11-22/prd.md
@@ -64,7 +64,7 @@ flowchart TD
 
 - **Binds:** all kode
 - **Prevents:** at skjema, regler og lagring blandes, og at serverkode eller hemmeligheter havner i nettleseren.
-- **Rule:** Importer går bare nedover, som i diagrammet. Client Components (`'use client'`) importerer fra `src/server` bare Server Functions i `src/server/actions`. Server Components i `src/app` får i tillegg importere `requireAdmin` og `auth` fra `src/server/auth`, `getPublicContact` fra `src/server/config.ts` og lesefunksjonene i `src/server/services/admin.ts`. Ingenting annet er unntatt. Alle filer i `src/server` har `import 'server-only'`, med tre unntak: `db/schema.ts` og `auth/config.ts`, som leses av verktøy, og `actions`-filene, der `'use server'` står først. Vitest peker `server-only` til en tom modul, og skript kjøres med `tsx --conditions=react-server`. ESLint (`no-restricted-imports`) håndhever grensene. `services` bruker ikke Next.js-funksjoner, så reglene kan testes uten nettleser.
+- **Rule:** Importer går bare nedover, som i diagrammet. Client Components (`'use client'`) importerer fra `src/server` bare Server Functions i `src/server/actions`. Server Components i `src/app` får i tillegg importere `requireAdmin` og `auth` fra `src/server/auth`, `getPublicContact` fra `src/server/config.ts`, lesefunksjonene i `src/server/services/admin.ts` og systemtekstene i `src/server/messages.ts` (lagt til 2026-12-10 i Story 1.1, ML). Ingenting annet er unntatt. Alle filer i `src/server` har `import 'server-only'`, med tre unntak: `db/schema.ts` og `auth/config.ts`, som leses av verktøy, og `actions`-filene, der `'use server'` står først. Vitest peker `server-only` til en tom modul, og skript kjøres med `tsx --conditions=react-server`. ESLint (`no-restricted-imports`) håndhever grensene. `services` bruker ikke Next.js-funksjoner, så reglene kan testes uten nettleser.
 
 ### AD-3 — Én database, bare via Drizzle fra serveren [ADOPTED]
 

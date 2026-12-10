@@ -1,0 +1,8 @@
+/* Out of sight and out of the tab order, but still in the form for bots. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
