@@ -72,10 +72,11 @@ ML valgte stil D og ba om at den legges inn i designet. Begrunnelsen skulle få 
 - `EXPERIENCE.md`: menyen er «Om»; tre nye punkter under «Lånt fra oslodroneogfoto.no, tilpasset»; «gjort annerledes» og tabellen er rettet for den nye skriftstilen.
 - PRD §4.6 og MVP-lista: én setning om «Om» og «Om Andreas». `epics.md`: menyen i Epic 1 og Story 4.5 bruker «Om».
 - Sjekket med skjermbilder i Edge (1366 px) av forsiden, Tjenester og Om-siden.
-- Innholdsendringene er ikke committet.
+- Innholdsendringene er committet som c217e5b på `design/forslag-b`. Ikke pushet: grenen har 24 lokale commits, blant dem 2f1cc05 med skjermbilder av konkurrentene, og det er ikke avgjort om de skal være offentlige (opphavsrett).
 
 ### Prompter og styring
 - «ja lets go, argumenter på at vi tok inspirasjon og noen elementert og har flettet in til vår nettside og designforslaget har også vært nøkkelen i dette valget» → Claude la inn D og skrev begrunnelsen. Det som står som inspirasjon, er bare det som faktisk er dokumentert: grepene i `EXPERIENCE.md` fra UX-arbeidet og de tre nye fra i dag. Claude valgte å beholde adressen `/om-oss`; ML har ikke tatt stilling til det.
+- «yes commit, hvis du syns det er lurt kan vi pushe også etterpå husk hva vi har jobbet med og compress» → Claude committet, men anbefalte å vente med push til skjermbildene av konkurrentene er avgjort.
 
 ### Åpne punkter
 - ML må lese begrunnelsen i `DESIGN.md` og kunne forklare den med egne ord. Den bør også inn i begrunnelsesdokumentet for sensor.
