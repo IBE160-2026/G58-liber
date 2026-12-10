@@ -64,7 +64,7 @@ describe('createBooking', () => {
     }
     const [customer] = toCustomer();
     expect(customer.replyTo).toBe(deps.ownerEmail);
-    expect(customer.text).toContain('Andreas bekrefter tidspunktet');
+    expect(customer.text).toContain('Andreas går gjennom bestillingen');
     expect(customer.text).toContain('Testveien 1, 0150 Oslo');
   });
 

@@ -124,7 +124,7 @@ test.describe('sende bestillingen', () => {
     ]) {
       expect(owner).toContain(text);
     }
-    expect(toCustomer[0]).toContain('Andreas bekrefter tidspunktet');
+    expect(toCustomer[0]).toContain('Andreas går gjennom bestillingen');
 
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter(
