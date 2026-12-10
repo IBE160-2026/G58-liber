@@ -33,6 +33,33 @@
     "homeLink": "Til forsiden",
     "orderLink": "Til bestillingen"
   },
+  "booking": {
+    "description": "Bestill boligfoto, video eller annet dronefoto. Fem felt, og Andreas svarer innen 24 timer.",
+    "eyebrow": "Bestilling",
+    "title": "Bestill tjeneste",
+    "intro": "Fem felt, så er du ferdig. Andreas bekrefter tidspunktet og svarer innen 24 timer.",
+    "requiredNote": "Alle felt må fylles ut.",
+    "serviceLegend": "Tjeneste",
+    "labels": {
+      "address": "Adresse for oppdraget",
+      "desiredDate": "Ønsket dato",
+      "name": "Navn",
+      "email": "E-post",
+      "phone": "Telefon"
+    },
+    "addressHint": "Adressen der bildene skal tas. Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.",
+    "currency": "kr",
+    "summaryPrefix": "Du bestiller",
+    "summarySuffix": "per oppdrag",
+    "summaryPoints": [
+      "Per oppdrag. Ingen mva. i tillegg.",
+      "Alt er med i prisen",
+      "Svar fra Andreas innen 24 timer",
+      "Bildene på e-post 1–3 dager etter"
+    ],
+    "privacyLink": "Slik behandles opplysningene dine",
+    "submitButton": "Send bestilling"
+  },
   "services": [
     { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
     { "slug": "video", "name": "Video", "priceNok": 3000 },

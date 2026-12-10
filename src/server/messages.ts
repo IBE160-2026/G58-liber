@@ -46,6 +46,17 @@ function osloParts(date: Date): OsloParts {
   };
 }
 
+/** Today's date (YYYY-MM-DD) in Europe/Oslo. Also the `min` of the booking date field. */
+export function todayInOslo(now: Date = new Date()): string {
+  // en-CA formats as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Oslo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
 /** «10.12.2026 kl. 14:32» in Europe/Oslo. */
 export function formatOsloDateTime(date: Date): string {
   const p = osloParts(date);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { content } from './index';
+import { content, resolveServiceSlug } from './index';
 import rawContent from './content.json';
 import { parseContent } from './schema';
 
@@ -9,6 +9,7 @@ type RawContent = {
   frame: Record<string, unknown>;
   home: Record<string, unknown>;
   notFound: Record<string, unknown>;
+  booking: Record<string, unknown>;
 };
 const clone = () => structuredClone(rawContent) as RawContent;
 
@@ -41,6 +42,52 @@ describe('content.json', () => {
     expect(content.frame.skipToContent).toBe('Hopp til innhold');
     expect(content.frame.skipToOrder).toBe('Hopp til bestilling');
   });
+});
+
+describe('booking texts (Story 1.3)', () => {
+  it('has the fixed texts of the booking page', () => {
+    const { booking } = content;
+    expect(booking.title).toBe('Bestill tjeneste');
+    expect(booking.addressHint).toBe(
+      'Adressen der bildene skal tas. Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
+    );
+    expect(booking.summaryPrefix).toBe('Du bestiller');
+    expect(booking.summarySuffix).toBe('per oppdrag');
+    expect(booking.submitButton).toBe('Send bestilling');
+    expect(booking.summaryPoints).toEqual([
+      'Per oppdrag. Ingen mva. i tillegg.',
+      'Alt er med i prisen',
+      'Svar fra Andreas innen 24 timer',
+      'Bildene på e-post 1–3 dager etter',
+    ]);
+  });
+
+  it('uses no «vi» on the form (EXPERIENCE «Pronomen»)', () => {
+    const texts = JSON.stringify(content.booking);
+    expect(texts).not.toMatch(/\b[Vv]i\b/);
+  });
+
+  it('needs exactly four summary points', () => {
+    const data = clone();
+    (data.booking.summaryPoints as string[]).pop();
+    expect(() => parseContent(data, 'content.json')).toThrow(/booking\.summaryPoints/);
+  });
+});
+
+describe('resolveServiceSlug', () => {
+  it.each(['boligfoto', 'video', 'tomt-naeringsbygg', 'annet-dronefoto'] as const)(
+    'keeps the known slug %s',
+    (slug) => {
+      expect(resolveServiceSlug(slug)).toBe(slug);
+    },
+  );
+
+  it.each([[undefined], [''], ['droner'], ['VIDEO'], [['video', 'video']]])(
+    'falls back to boligfoto for %j',
+    (value) => {
+      expect(resolveServiceSlug(value)).toBe('boligfoto');
+    },
+  );
 });
 
 describe('parseContent', () => {
@@ -90,6 +137,8 @@ describe('parseContent', () => {
     ['frame', 'orderButton'],
     ['home', 'lead'],
     ['notFound', 'title'],
+    ['booking', 'addressHint'],
+    ['booking', 'submitButton'],
   ] as const)('rejects an empty %s.%s', (section, key) => {
     const data = clone();
     data[section][key] = '';

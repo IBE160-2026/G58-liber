@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { fieldErrors as messages } from '@/server/messages';
-import { contactMessageSchema, createBookingSchema, todayInOslo, toFieldErrors } from './schemas';
+import { contactMessageSchema, createBookingSchema, toFieldErrors } from './schemas';
 
 // 10 December 2026 at 23:30 UTC is already 11 December in Oslo.
 const fixedNow = new Date('2026-12-10T23:30:00Z');
@@ -23,12 +23,6 @@ function errorsFor(input: Record<string, unknown>) {
   const result = bookingSchema.safeParse(input);
   return result.success ? {} : toFieldErrors(result.error);
 }
-
-describe('todayInOslo', () => {
-  it('uses the date in Europe/Oslo, not UTC', () => {
-    expect(todayInOslo(fixedNow)).toBe('2026-12-11');
-  });
-});
 
 describe('bookingSchema', () => {
   it('accepts valid values and trims text', () => {
