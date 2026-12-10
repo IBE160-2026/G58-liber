@@ -63,7 +63,9 @@
     "sentPrefix": "Bestilling sendt kl.",
     "sentNote": "Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.",
     "newBooking": "Ny bestilling",
-    "sendFailed": "Bestillingen ble ikke sendt. Det du har skrevet er beholdt, så du kan prøve igjen."
+    "sendFailed": "Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.",
+    "callLink": "Ring",
+    "emailLink": "Send e-post til"
   },
   "services": [
     { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },

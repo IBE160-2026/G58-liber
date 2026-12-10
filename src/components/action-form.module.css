@@ -13,6 +13,24 @@
   margin-bottom: var(--space-2);
 }
 
+/* After a send error: call or e-mail Andreas. Each link is a full tap target. */
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-text);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
 /* While sending: the text is «Sender …», and the button looks busy. */
 .pending {
   cursor: progress;

@@ -16,8 +16,13 @@ const TEXTS: ActionFormTexts = {
   sentPrefix: 'Bestilling sendt kl.',
   sentNote: 'Du får en bekreftelse på e-post. Andreas bekrefter tidspunktet.',
   startOver: 'Ny bestilling',
-  failed: 'Bestillingen ble ikke sendt. Det du har skrevet er beholdt, så du kan prøve igjen.',
+  failed:
+    'Bestillingen ble ikke sendt. Det kan være dårlig dekning. Det du har skrevet er beholdt, så du kan prøve igjen. Du kan også ringe eller sende e-post til Andreas.',
+  callLink: 'Ring',
+  emailLink: 'Send e-post til',
 };
+
+const CONTACT = { phone: '+47 400 00 000', email: 'andreas@example.test' };
 
 /** An action that answers when the test says so. */
 function controlledAction() {
@@ -50,7 +55,34 @@ function renderForm(action: FormAction, initialSubmissionId?: string) {
           <input id="name" name="name" readOnly={locked} />
           <input type="hidden" name="startedAt" defaultValue="1" />
           <SubmissionIdField />
-          <ActionFormFooter texts={TEXTS} startOverHref="/bestill" />
+          <ActionFormFooter texts={TEXTS} contact={CONTACT} startOverHref="/bestill" />
+        </>
+      )}
+    </ActionForm>,
+  );
+}
+
+/** Two fields that show `fieldErrors` the way the booking form does. */
+function renderWithFieldErrors(action: FormAction) {
+  return render(
+    <ActionForm action={action}>
+      {({ fieldErrors }) => (
+        <>
+          {(['name', 'email'] as const).map((field) => (
+            <div key={field}>
+              <label htmlFor={field}>{field}</label>
+              <input
+                id={field}
+                name={field}
+                type={field === 'email' ? 'email' : 'text'}
+                required
+                aria-invalid={fieldErrors?.[field] ? 'true' : undefined}
+                aria-describedby={fieldErrors?.[field] ? `${field}-error` : undefined}
+              />
+              {fieldErrors?.[field] && <p id={`${field}-error`}>{fieldErrors[field]}</p>}
+            </div>
+          ))}
+          <ActionFormFooter texts={TEXTS} contact={CONTACT} startOverHref="/bestill" />
         </>
       )}
     </ActionForm>,
@@ -96,7 +128,7 @@ describe('ActionForm', () => {
 
     submit();
 
-    await waitFor(() => expect(alert().textContent).toBe(TEXTS.failed));
+    await waitFor(() => expect(alert().textContent).toContain(TEXTS.failed));
     expect(nameField().value).toBe('Kari');
     expect(nameField().readOnly).toBe(false);
     expect(screen.getByRole('button', { name: 'Send bestilling' })).toBeTruthy();
@@ -156,7 +188,7 @@ describe('ActionForm', () => {
     await answer({ ok: false, error: 'SEND_FAILED' });
     const id = calls[0].get('submissionId');
 
-    expect(alert().textContent).toBe(TEXTS.failed);
+    expect(alert().textContent).toContain(TEXTS.failed);
     expect(nameField().value).toBe('Kari');
     expect(nameField().readOnly).toBe(false);
     const button = screen.getByRole('button', { name: 'Send bestilling' });
@@ -199,4 +231,78 @@ describe('ActionForm', () => {
     expect(calls[1].get('submissionId')).not.toBe(id);
     await answer({ ok: false, error: 'SPAM' });
   });
+
+  it('VALIDATION: messages at the fields, focus on the first invalid field, alert empty', async () => {
+    const { action, answer } = controlledAction();
+    renderWithFieldErrors(action);
+    const name = screen.getByLabelText('name') as HTMLInputElement;
+    const email = screen.getByLabelText('email') as HTMLInputElement;
+    fireEvent.change(email, { target: { value: 'kari@' } });
+
+    submit();
+    await answer({
+      ok: false,
+      error: 'VALIDATION',
+      fieldErrors: { email: 'E-postadressen ser ikke riktig ut.', name: 'Skriv inn navnet ditt.' },
+      values: { email: 'kari@' },
+    });
+
+    expect(name.getAttribute('aria-invalid')).toBe('true');
+    expect(email.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById('name-error')!.textContent).toBe('Skriv inn navnet ditt.');
+    // First in form order, not first in the answer.
+    await waitFor(() => expect(document.activeElement).toBe(name));
+    expect(alert().textContent).toBe('');
+    expect(email.value).toBe('kari@');
+  });
+
+  it('hides a field message once the field is valid in the browser, and keeps the others', async () => {
+    const { action, answer } = controlledAction();
+    renderWithFieldErrors(action);
+    submit();
+    await answer({
+      ok: false,
+      error: 'VALIDATION',
+      fieldErrors: { name: 'Skriv inn navnet ditt.', email: 'E-postadressen ser ikke riktig ut.' },
+    });
+    const name = screen.getByLabelText('name') as HTMLInputElement;
+    const email = screen.getByLabelText('email') as HTMLInputElement;
+
+    // Still empty: still invalid, the message stays.
+    fireEvent.input(name, { target: { value: '' } });
+    expect(document.getElementById('name-error')).not.toBeNull();
+
+    fireEvent.input(name, { target: { value: 'Kari' } });
+    await waitFor(() => expect(document.getElementById('name-error')).toBeNull());
+    expect(name.getAttribute('aria-invalid')).toBeNull();
+    expect(email.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById('email-error')).not.toBeNull();
+  });
+
+  it.each(['SEND_FAILED', 'SPAM'] as const)(
+    '%s: the same alert with phone and e-mail links, focus on the active send button',
+    async (error) => {
+      const { action, answer } = controlledAction();
+      renderWithFieldErrors(action);
+      const name = screen.getByLabelText('name') as HTMLInputElement;
+      fireEvent.change(name, { target: { value: 'Kari' } });
+      name.focus();
+
+      submit();
+      await answer({ ok: false, error });
+
+      expect(alert().textContent).toContain(TEXTS.failed);
+      expect(alert().textContent).not.toMatch(/spam/i);
+      const call = screen.getByRole('link', { name: 'Ring +47 400 00 000' });
+      expect(call.getAttribute('href')).toBe('tel:+4740000000');
+      const mail = screen.getByRole('link', { name: 'Send e-post til andreas@example.test' });
+      expect(mail.getAttribute('href')).toBe('mailto:andreas@example.test');
+      const button = screen.getByRole('button', { name: 'Send bestilling' });
+      expect(button.getAttribute('aria-disabled')).toBeNull();
+      await waitFor(() => expect(document.activeElement).toBe(button));
+      expect(document.querySelector('[data-confirmation]')).toBeNull();
+      expect(status().textContent).toBe('');
+      expect(name.value).toBe('Kari');
+    },
+  );
 });

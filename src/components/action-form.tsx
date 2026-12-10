@@ -13,8 +13,9 @@ import {
   type RefObject,
 } from 'react';
 import Link from 'next/link';
-import type { ActionResult, FieldName } from '@/server/actions/result';
+import type { ActionResult, FieldErrors, FieldName } from '@/server/actions/result';
 import styles from './action-form.module.css';
+import { mailtoHref, telHref } from './contact-links';
 import { formatOsloTime } from './oslo-time';
 
 /** A Server Function as `useActionState` calls it. */
@@ -33,6 +34,11 @@ export type ActionFormState = {
   sent: boolean;
   /** What to fill the fields in with after `ok: false` (also after a reload without JavaScript). */
   values?: Partial<Record<FieldName, string>>;
+  /**
+   * After `VALIDATION`: one message per invalid field (Story 1.5). A field's message is
+   * gone as soon as the browser finds its new value valid.
+   */
+  fieldErrors?: FieldErrors;
 };
 
 /** The texts of the form's button, confirmation and regions. */
@@ -47,14 +53,22 @@ export type ActionFormTexts = {
   sentNote: string;
   /** «Ny bestilling»: unlocks and clears the form. */
   startOver: string;
-  /** General text in the alert region when the answer is `ok: false`. */
+  /** Text in the alert region after `SEND_FAILED` or `SPAM` (never `VALIDATION`). */
   failed: string;
+  /** «Ring», before the phone number in the `tel:` link. */
+  callLink: string;
+  /** «Send e-post til», before the address in the `mailto:` link. */
+  emailLink: string;
 };
+
+/** Andreas' phone and e-mail, from getPublicContact() in the page (AD-7). */
+export type PublicContact = { phone: string; email: string };
 
 type Context = ActionFormState & {
   result: ActionResult | null;
   submissionId: string;
   confirmationRef: RefObject<HTMLDivElement | null>;
+  submitRef: RefObject<HTMLButtonElement | null>;
   startOver: () => void;
 };
 
@@ -81,6 +95,21 @@ function firstField(form: HTMLFormElement): HTMLElement | null {
 }
 
 /**
+ * The first invalid field in form order: an element with `aria-invalid="true"`, or a
+ * group marked `data-invalid` (radios cannot take aria-invalid), whose checked or
+ * first input gets the focus.
+ */
+function firstInvalidField(form: HTMLFormElement): HTMLElement | null {
+  const field = form.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid]');
+  if (field instanceof HTMLFieldSetElement) {
+    return (
+      field.querySelector<HTMLElement>('input:checked') ?? field.querySelector<HTMLElement>('input')
+    );
+  }
+  return field;
+}
+
+/**
  * The shared form (Story 1.4; the contact form in Epic 2 reuses it). Posts with
  * `<form action>` through `useActionState`, so it also works without JavaScript
  * (the answer then comes with the reloaded page). With JavaScript:
@@ -88,7 +117,10 @@ function firstField(form: HTMLFormElement): HTMLElement | null {
  * - the fields keep what was typed when the answer is `ok: false`;
  * - after success the fields are locked until «Ny bestilling».
  *
- * - a request that fails (offline, server down) counts as `SEND_FAILED`.
+ * - a request that fails (offline, server down) counts as `SEND_FAILED`;
+ * - after `VALIDATION`, focus goes to the first invalid field, and a field's message
+ *   disappears once the browser finds the field valid (the server still decides);
+ * - after `SEND_FAILED` or `SPAM`, focus goes to the send button.
  *
  * Place the fields as `children` (a function gets the state) and `<ActionFormFooter>`
  * where the button goes. `<SubmissionIdField />` adds the hidden `submissionId`.
@@ -141,14 +173,21 @@ export function ActionForm({
   // after an error reuses it. «Ny bestilling» makes a new one.
   const [clientSubmissionId, setClientSubmissionId] = useState(initialSubmissionId);
   const confirmationRef = useRef<HTMLDivElement>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
   // Blocks a second submit before React has rendered the pending state.
   const busyRef = useRef(false);
+  // Fields whose message has been cleared since the answer `clearedFor` came.
+  const [cleared, setCleared] = useState<{ for: ActionResult | null; names: FieldName[] }>({
+    for: null,
+    names: [],
+  });
 
   const result = state !== null && state === dismissed ? null : state;
   const sent = result?.ok === true;
   const locked = pending || sent;
   const values = result && !result.ok ? result.values : undefined;
   const submissionId = values?.submissionId || clientSubmissionId;
+  const fieldErrors = visibleFieldErrors(result, cleared.for === result ? cleared.names : []);
 
   // A new answer has come: the form may be sent again (unless it is locked).
   useEffect(() => {
@@ -158,9 +197,16 @@ export function ActionForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
-  // After success: focus to the confirmation box (not a live region itself).
+  // After an answer: success -> the confirmation box (not a live region itself);
+  // field errors -> the first invalid field; other errors -> the send button.
   useEffect(() => {
-    if (result?.ok) confirmationRef.current?.focus();
+    if (!result) return;
+    if (result.ok) confirmationRef.current?.focus();
+    else if (result.error === 'VALIDATION' && formRef.current) {
+      firstInvalidField(formRef.current)?.focus();
+    } else submitRef.current?.focus();
+    // Only when a new answer has come.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [result]);
 
   // After «Ny bestilling»: clear the fields, restart the spam timer and focus the first field.
@@ -193,6 +239,24 @@ export function ActionForm({
     startTransition(() => dispatch(formData));
   }
 
+  // A field with a message is valid in the browser again: hide its message.
+  function handleFieldEdit(event: FormEvent<HTMLFormElement>) {
+    const field = event.target;
+    if (!(
+      field instanceof HTMLInputElement ||
+      field instanceof HTMLTextAreaElement ||
+      field instanceof HTMLSelectElement
+    )) {
+      return;
+    }
+    const name = field.name as FieldName;
+    if (!fieldErrors?.[name] || !field.checkValidity()) return;
+    setCleared((previous) => {
+      const names = previous.for === result ? previous.names : [];
+      return { for: result, names: names.includes(name) ? names : [...names, name] };
+    });
+  }
+
   function startOver() {
     setDismissed(state);
     // The next send is a new booking with a new id.
@@ -200,17 +264,36 @@ export function ActionForm({
     setStartOverCount((count) => count + 1);
   }
 
-  const formState: ActionFormState = { pending, locked, sent, values };
+  const formState: ActionFormState = { pending, locked, sent, values, fieldErrors };
 
   return (
     <ActionFormContext.Provider
-      value={{ ...formState, result, submissionId, confirmationRef, startOver }}
+      value={{ ...formState, result, submissionId, confirmationRef, submitRef, startOver }}
     >
-      <form ref={formRef} className={className} action={formAction} onSubmit={handleSubmit}>
+      <form
+        ref={formRef}
+        className={className}
+        action={formAction}
+        onSubmit={handleSubmit}
+        onChange={handleFieldEdit}
+      >
         {typeof children === 'function' ? children(formState) : children}
       </form>
     </ActionFormContext.Provider>
   );
+}
+
+/** The answer's field errors, without those the user has fixed since. */
+function visibleFieldErrors(
+  result: ActionResult | null,
+  cleared: FieldName[],
+): FieldErrors | undefined {
+  if (!result || result.ok || result.error !== 'VALIDATION' || !result.fieldErrors) {
+    return undefined;
+  }
+  const errors: FieldErrors = { ...result.fieldErrors };
+  for (const name of cleared) delete errors[name];
+  return errors;
 }
 
 /**
@@ -241,15 +324,22 @@ function CheckIcon() {
  * Alert region, send button (or the confirmation in its place) and status region.
  * Both regions exist, empty, from page load; only their text changes (EXPERIENCE,
  * Statusmeldinger). `children` comes after the button, e.g. the privacy link.
+ *
+ * After `SEND_FAILED` or `SPAM` the alert region shows `texts.failed` and links to
+ * call or e-mail Andreas (the same text for both, so the spam check is never revealed).
+ * After `VALIDATION` it stays empty: the messages are at the fields.
  */
 export function ActionFormFooter({
   texts,
+  contact,
   startOverHref,
   rowClassName,
   submitClassName,
   children,
 }: {
   texts: ActionFormTexts;
+  /** Andreas' phone and e-mail for the links after a send error. */
+  contact: PublicContact;
   /** Where «Ny bestilling» goes without JavaScript: a fresh, empty form page. */
   startOverHref: string;
   /** Layout of the row with the button and `children`. */
@@ -258,7 +348,9 @@ export function ActionFormFooter({
   submitClassName?: string;
   children?: ReactNode;
 }) {
-  const { pending, result, confirmationRef, startOver } = useActionFormContext();
+  const { pending, result, confirmationRef, submitRef, startOver } = useActionFormContext();
+  const failed = !pending && result !== null && !result.ok && result.error !== 'VALIDATION';
+  const tel = telHref(contact.phone);
   const sentTime = result?.ok ? formatOsloTime(result.sentAt) : '';
   const sentLabel = `${texts.sentPrefix} ${sentTime}`;
 
@@ -269,7 +361,21 @@ export function ActionFormFooter({
   return (
     <div className={styles.footer}>
       <div className={styles.alert} role="alert">
-        {!pending && result && !result.ok ? texts.failed : ''}
+        {failed && (
+          <>
+            <p>{texts.failed}</p>
+            <p className={styles.contact}>
+              {tel && (
+                <a className={styles.contactLink} href={tel}>
+                  {texts.callLink} {contact.phone}
+                </a>
+              )}
+              <a className={styles.contactLink} href={mailtoHref(contact.email)}>
+                {texts.emailLink} {contact.email}
+              </a>
+            </p>
+          </>
+        )}
       </div>
 
       <div className={rowClassName}>
@@ -299,6 +405,7 @@ export function ActionFormFooter({
           </div>
         ) : (
           <button
+            ref={submitRef}
             className={`button-primary ${submitClassName ?? ''} ${pending ? styles.pending : ''}`}
             type="submit"
             aria-disabled={pending ? 'true' : undefined}

@@ -29,6 +29,7 @@ function renderForm(price = `2${NBSP}000`) {
       minDate="2026-12-10"
       privacyHref="/personvern"
       newBookingHref="/bestill"
+      contact={{ phone: '+47 400 00 000', email: 'andreas@example.test' }}
     />,
   );
 }
@@ -104,7 +105,7 @@ describe('BookingForm', () => {
     expect(container.querySelector('form')?.getAttribute('method')).not.toBe('post');
   });
 
-  it('after VALIDATION shows the general error and fills the fields and service from values', async () => {
+  it('after VALIDATION shows each message at its field, focuses the first, and fills in the values', async () => {
     const values = {
       service: 'video',
       address: 'Testveien 1, 0150 Oslo',
@@ -113,16 +114,30 @@ describe('BookingForm', () => {
       email: 'kari@',
       phone: '400 00 001',
     };
-    submitBooking.mockResolvedValue({ ok: false, error: 'VALIDATION', values });
+    const fieldErrors = {
+      email: 'E-postadressen ser ikke riktig ut. Eksempel: navn@eksempel.no',
+      address: 'Skriv inn adressen der bildene skal tas.',
+    };
+    submitBooking.mockResolvedValue({ ok: false, error: 'VALIDATION', fieldErrors, values });
     const { container } = renderForm();
 
     fireEvent.submit(container.querySelector('form')!);
 
-    await waitFor(() =>
-      expect(container.querySelector('[role="alert"]')?.textContent).toBe(
-        content.booking.sendFailed,
-      ),
+    const address = screen.getByLabelText('Adresse for oppdraget');
+    const email = screen.getByLabelText('E-post');
+    await waitFor(() => expect(email.getAttribute('aria-invalid')).toBe('true'));
+    expect(address.getAttribute('aria-invalid')).toBe('true');
+    // The address keeps its hint, and gets the message too.
+    expect(address.getAttribute('aria-describedby')).toBe(
+      'booking-address-error booking-address-hint',
     );
+    expect(document.getElementById('booking-address-error')!.textContent).toBe(fieldErrors.address);
+    expect(email.getAttribute('aria-describedby')).toBe('booking-email-error');
+    expect(document.getElementById('booking-email-error')!.textContent).toBe(fieldErrors.email);
+    expect(screen.getByLabelText('Navn').getAttribute('aria-invalid')).toBeNull();
+    expect(screen.getByLabelText('Navn').getAttribute('aria-describedby')).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(address));
+    expect(container.querySelector('[role="alert"]')?.textContent).toBe('');
     const fields = [
       ['Adresse for oppdraget', values.address],
       ['Ønsket dato', values.desiredDate],
@@ -137,5 +152,46 @@ describe('BookingForm', () => {
     expect(container.querySelector<HTMLInputElement>('input[value="boligfoto"]')!.checked).toBe(
       false,
     );
+  });
+
+  it('after SEND_FAILED shows the error with links to call or e-mail Andreas', async () => {
+    submitBooking.mockResolvedValue({ ok: false, error: 'SEND_FAILED' });
+    const { container } = renderForm();
+
+    fireEvent.submit(container.querySelector('form')!);
+
+    const alert = container.querySelector<HTMLElement>('[role="alert"]')!;
+    await waitFor(() => expect(alert.textContent).toContain(content.booking.sendFailed));
+    expect(
+      screen.getByRole('link', { name: `${content.booking.callLink} +47 400 00 000` }),
+    ).toHaveProperty('href', 'tel:+4740000000');
+    expect(
+      screen.getByRole('link', {
+        name: `${content.booking.emailLink} andreas@example.test`,
+      }),
+    ).toHaveProperty('href', 'mailto:andreas@example.test');
+  });
+
+  it('shows a service error on the group and focuses the checked radio', async () => {
+    submitBooking.mockResolvedValue({
+      ok: false,
+      error: 'VALIDATION',
+      fieldErrors: { service: 'Velg en tjeneste.' },
+    });
+    const { container } = renderForm();
+
+    fireEvent.submit(container.querySelector('form')!);
+
+    const group = container.querySelector('fieldset')!;
+    await waitFor(() =>
+      expect(group.getAttribute('aria-describedby')).toBe('booking-service-error'),
+    );
+    expect(document.getElementById('booking-service-error')!.textContent).toBe('Velg en tjeneste.');
+    const boligfoto = container.querySelector<HTMLInputElement>('input[value="boligfoto"]')!;
+    await waitFor(() => expect(document.activeElement).toBe(boligfoto));
+
+    fireEvent.click(container.querySelector<HTMLInputElement>('input[value="video"]')!);
+    await waitFor(() => expect(document.getElementById('booking-service-error')).toBeNull());
+    expect(group.getAttribute('aria-describedby')).toBeNull();
   });
 });
