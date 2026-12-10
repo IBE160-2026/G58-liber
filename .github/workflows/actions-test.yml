@@ -1,0 +1,22 @@
+# Midlertidig test (forutsetningen før Epic 1): kan GitHub Actions kjøre i repoet?
+# Slettes når testen har kjørt. Den ekte arbeidsflyten (ESLint, Prettier, tsc, Vitest,
+# next build, AD-13) lages i Story 1.1.
+name: Actions-test
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --version && npm --version
+      - run: echo "GitHub Actions kjører i dette repoet."
