@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-// Story 1.3: choose a service and fill in the booking. Not connected to the server yet.
+// Story 1.3: choose a service and fill in the booking. Sending is in booking-submit.spec.ts.
 const MOBILE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 
@@ -18,7 +18,7 @@ const sentence = (service: (typeof SERVICES)[number]) =>
 const radio = (page: Page, slug: string) => page.locator(`input[name="service"][value="${slug}"]`);
 const summaryLine = (page: Page) => page.locator('[data-summary-line]');
 const summaryCard = (page: Page) => page.locator('[data-summary-card]');
-const liveRegion = (page: Page) => page.locator('form [aria-live="polite"]');
+const liveRegion = (page: Page) => page.locator('[data-service-announcement]');
 
 /** Today in Europe/Oslo, YYYY-MM-DD, computed the same way as the server. */
 const todayInOslo = () =>
@@ -169,7 +169,7 @@ test.describe('mobil 390 × 844', () => {
     ).toBe(true);
   });
 
-  test('et utfylt skjema sendes ikke ennå og legger ikke data i adressen', async ({ page }) => {
+  test('et sendt skjema legger ikke data i adressen', async ({ page }) => {
     await page.goto('/bestill');
     await page.getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
     await page.getByLabel('Ønsket dato').fill(todayInOslo());
@@ -177,6 +177,7 @@ test.describe('mobil 390 × 844', () => {
     await page.getByLabel('E-post').fill('kari@example.test');
     await page.getByLabel('Telefon').fill('400 00 001');
     await page.getByRole('button', { name: 'Send bestilling' }).click();
+    await expect(page.locator('[data-confirmation]')).toBeVisible();
     await expect(page).toHaveURL(/\/bestill$/);
     await expect(page.getByLabel('Navn')).toHaveValue('Kari Testesen');
   });

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { formatDesiredDate, formatOsloDateTime, formatPriceNok, todayInOslo } from './messages';
+import {
+  customerBookingEmail,
+  formatDesiredDate,
+  formatOsloDateTime,
+  formatPriceNok,
+  todayInOslo,
+} from './messages';
 
 describe('formatOsloDateTime', () => {
   it('uses UTC+1 in winter', () => {
@@ -34,5 +40,31 @@ describe('todayInOslo', () => {
   it('uses UTC+2 in summer', () => {
     expect(todayInOslo(new Date('2026-06-30T22:30:00Z'))).toBe('2026-07-01');
     expect(todayInOslo(new Date('2026-06-30T21:30:00Z'))).toBe('2026-06-30');
+  });
+});
+
+describe('customerBookingEmail', () => {
+  const mail = customerBookingEmail({
+    serviceName: 'Video',
+    priceNok: 3000,
+    address: 'Testveien 1, 0150 Oslo',
+    desiredDate: '2030-06-01',
+  });
+
+  it('summarises service, price, address and date', () => {
+    expect(mail.subject).toContain('Video');
+    for (const text of ['Video', '3\u00a0000 kr', 'Testveien 1, 0150 Oslo', '01.06.2030']) {
+      expect(mail.text).toContain(text);
+    }
+  });
+
+  it('says what happens next and promises nothing more', () => {
+    expect(mail.text).toContain('Andreas bekrefter tidspunktet');
+    expect(mail.text).toContain('innen 24 timer');
+    expect(mail.text).toContain('lenke på e-post');
+    // The time is not agreed yet, and the site does not speak as «vi».
+    expect(mail.text).not.toMatch(/avtalt|bekreftet tidspunkt/i);
+    expect(`${mail.subject}\n${mail.text}`).not.toMatch(/(^|\s)(vi|oss|vår|våre)(?=[\s.,]|$)/im);
+    expect(`${mail.subject}\n${mail.text}`).not.toContain('!');
   });
 });

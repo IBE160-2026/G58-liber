@@ -18,3 +18,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-2-ramme-logo-forside.md`
   summary: Story 1.3 must put `/bestill` where the frame gets `showOrderButton={false}` (e.g. its own route group), since `(public)/layout.tsx` always shows the button.
   evidence: A layout cannot read the pathname; nothing passes `false` yet.
+- source_spec: `.docs/implementation-artifacts/spec-1-4-sende-bestillingen.md`
+  summary: Check with NVDA that the booking confirmation is not announced twice (status region text plus focus on the confirmation box); adjust in Story 1.5 if it is.
+  evidence: Unverified (maybe-false). Story 1.5 already requires the screen reader check.
