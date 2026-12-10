@@ -208,3 +208,8 @@
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Story 1.5: NVDA-sjekk av at bekreftelsen ikke leses opp to ganger
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ønske fra ML: når Andreas bekrefter bestillingen på adminsiden, får kunden en ny e-post med bekreftet tidspunkt (knapp «Bekreft bestilling», ny status og ny e-postmal). Epic 5 hvis det er tid, ellers etter innleveringen
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ekte e-post (Q-10): i dag skrives e-post bare til `mail-out/`; ekte utsending krever en e-posttjeneste ved lansering
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Før lansering: trenger personvernsiden behandlingsgrunnlag, klagerett til Datatilsynet, databehandlere og dato?
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Andreas må godkjenne personvernteksten og lagringstiden
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Sjekke `/personvern` med skjermleser
