@@ -1,0 +1,40 @@
+/* Below 900 px: full-width dock at the bottom (order-dock). */
+.order {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 12px var(--space-margin) calc(12px + env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--color-footer) 55%, transparent);
+}
+
+.link {
+  width: 100%;
+}
+
+/* While the mobile panel (with its own order button) is open, only one button shows. */
+@media (max-width: 899.98px) {
+  :global(body:has([data-menu-open])) .order {
+    display: none;
+  }
+}
+
+/* From 900 px: in the top bar, aligned with the right edge of the content. */
+@media (min-width: 900px) {
+  .order {
+    top: calc((var(--space-top-bar-height) - var(--space-tap-min)) / 2);
+    bottom: auto;
+    left: auto;
+    right: max(var(--space-margin), calc((100% - var(--space-content-max)) / 2));
+    z-index: 60;
+    padding: 0;
+    background: none;
+  }
+
+  .link {
+    width: auto;
+    min-height: var(--space-tap-min);
+    padding: 0 20px;
+  }
+}

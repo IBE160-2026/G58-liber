@@ -3,6 +3,36 @@
     "name": "Dimmen Dronefoto",
     "description": "Dimmen tar bildene med egen drone og sender dem til deg på e-post."
   },
+  "navigation": {
+    "home": "Forside",
+    "services": "Tjenester",
+    "gallery": "Galleri",
+    "about": "Om",
+    "contact": "Kontakt"
+  },
+  "frame": {
+    "skipToContent": "Hopp til innhold",
+    "skipToOrder": "Hopp til bestilling",
+    "mainMenuLabel": "Hovedmeny",
+    "mobileMenuLabel": "Mobilmeny",
+    "menuButton": "Meny",
+    "orderButton": "Bestill tjeneste",
+    "footerMenuLabel": "Alle sider",
+    "phoneLabel": "Ring Andreas:",
+    "copyright": "© 2026 Dimmen Dronefoto",
+    "privacyLink": "Personvernerklæring"
+  },
+  "home": {
+    "eyebrow": "59°55′ N 10°45′ Ø · Oslo og omegn",
+    "title": "Dimmen Dronefoto",
+    "lead": "Dimmen tar bildene med egen drone og sender dem til deg på e-post."
+  },
+  "notFound": {
+    "title": "Fant ikke siden",
+    "text": "Adressen finnes ikke. Den kan være skrevet feil, eller siden er flyttet.",
+    "homeLink": "Til forsiden",
+    "orderLink": "Til bestillingen"
+  },
   "services": [
     { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
     { "slug": "video", "name": "Video", "priceNok": 3000 },

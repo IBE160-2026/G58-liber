@@ -3,7 +3,14 @@ import { content } from './index';
 import rawContent from './content.json';
 import { parseContent } from './schema';
 
-const clone = () => structuredClone(rawContent) as { services: Array<Record<string, unknown>> };
+type RawContent = {
+  services: Array<Record<string, unknown>>;
+  navigation: Record<string, unknown>;
+  frame: Record<string, unknown>;
+  home: Record<string, unknown>;
+  notFound: Record<string, unknown>;
+};
+const clone = () => structuredClone(rawContent) as RawContent;
 
 describe('content.json', () => {
   it('is valid and has the four services with fixed slugs and prices', () => {
@@ -13,6 +20,26 @@ describe('content.json', () => {
       { slug: 'tomt-naeringsbygg', name: 'Tomt/næringsbygg', priceNok: 2000 },
       { slug: 'annet-dronefoto', name: 'Annet dronefoto', priceNok: 2000 },
     ]);
+  });
+
+  it('has the five menu labels in the fixed wording (Story 1.2)', () => {
+    expect(Object.values(content.navigation)).toEqual([
+      'Forside',
+      'Tjenester',
+      'Galleri',
+      'Om',
+      'Kontakt',
+    ]);
+  });
+
+  it('has the FR-1 texts on the front page and the frame texts', () => {
+    expect(content.home.title).toBe('Dimmen Dronefoto');
+    expect(content.home.lead).toBe(
+      'Dimmen tar bildene med egen drone og sender dem til deg på e-post.',
+    );
+    expect(content.frame.orderButton).toBe('Bestill tjeneste');
+    expect(content.frame.skipToContent).toBe('Hopp til innhold');
+    expect(content.frame.skipToOrder).toBe('Hopp til bestilling');
   });
 });
 
@@ -56,5 +83,22 @@ describe('parseContent', () => {
     const data = clone();
     data.services[2].name = ' ';
     expect(() => parseContent(data, 'content.json')).toThrow(/services\.2\.name/);
+  });
+
+  it.each([
+    ['navigation', 'about'],
+    ['frame', 'orderButton'],
+    ['home', 'lead'],
+    ['notFound', 'title'],
+  ] as const)('rejects an empty %s.%s', (section, key) => {
+    const data = clone();
+    data[section][key] = '';
+    expect(() => parseContent(data, 'content.json')).toThrow(new RegExp(`${section}\\.${key}`));
+  });
+
+  it('rejects content without the frame texts', () => {
+    const data: Partial<RawContent> = clone();
+    delete data.frame;
+    expect(() => parseContent(data, 'content.json')).toThrow(/frame/);
   });
 });

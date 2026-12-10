@@ -1,0 +1,14 @@
+.intro {
+  padding: var(--space-5) 0 var(--space-6);
+}
+
+.title {
+  max-width: 20ch;
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .intro {
+    padding: var(--space-7) 0;
+  }
+}

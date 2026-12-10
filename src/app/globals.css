@@ -1,16 +1,167 @@
-/* Placeholder until Story 1.2 adds the design tokens from DESIGN.md. System fonts only. */
+/* Base styles for every page. Colours and sizes only through the variables in tokens.css. */
+@import './tokens.css';
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+:root {
+  color-scheme: dark;
 }
 
-main {
-  padding: 1rem;
+html {
+  -webkit-text-size-adjust: 100%;
+  /* The fixed top bar and (below 900 px) the order dock never cover the focused element. */
+  scroll-padding-top: var(--space-top-bar-height);
+  scroll-padding-bottom: var(--space-dock-clearance);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  min-width: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  overflow-wrap: break-word;
+  /* Room for the order dock below 900 px, so it never hides the end of the page. */
+  padding-bottom: var(--space-dock-clearance);
+}
+
+@media (min-width: 900px) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-display-size);
+  font-weight: var(--text-display-weight);
+  line-height: var(--text-display-line-height);
+  letter-spacing: var(--text-display-letter-spacing);
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-size);
+  font-weight: var(--text-heading-weight);
+  line-height: var(--text-heading-line-height);
+  letter-spacing: var(--text-heading-letter-spacing);
+}
+
+h3 {
+  font-family: var(--font-title);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
+  line-height: var(--text-title-line-height);
+}
+
+p {
+  margin: 0;
+}
+
+/* Two-tone focus ring (DESIGN.md, focus-ring): light outline plus a dark halo. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: 0 0 0 var(--focus-halo-width) var(--focus-halo-color);
+}
+
+/* main gets focus when a skip link is followed, not by tabbing, so it needs no ring. */
+[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--space-margin), var(--space-content-max));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  font-family: var(--font-eyebrow);
+  font-size: var(--text-eyebrow-size);
+  font-weight: var(--text-eyebrow-weight);
+  letter-spacing: var(--text-eyebrow-letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.lead {
+  font-family: var(--font-lead);
+  font-size: var(--text-lead-size);
+  font-weight: var(--text-lead-weight);
+  line-height: var(--text-lead-line-height);
+  color: var(--color-muted);
+  max-width: 34ch;
+}
+
+/* button-primary: the only light fill on the page (FR-25). */
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--space-button-height);
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-button);
+  color: var(--color-on-button);
+  font-family: var(--font-button);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  line-height: var(--text-button-line-height);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Text links that stand alone (not in running text) are at least 48 px tall. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
 }

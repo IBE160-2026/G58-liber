@@ -1,0 +1,85 @@
+.footer {
+  padding: var(--space-6) 0 var(--space-4);
+  background: var(--color-footer);
+  color: var(--color-text);
+}
+
+/* Below 900 px the footer colour also fills the body's room for the order dock. */
+@media (max-width: 899.98px) {
+  .footer {
+    margin-bottom: calc(-1 * var(--space-dock-clearance));
+    padding-bottom: calc(var(--space-4) + var(--space-dock-clearance));
+  }
+}
+
+/* Two columns from 900 px: contact form and FAQ (filled by Epic 2). */
+.slots {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.slot:empty {
+  display: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-1);
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.4em;
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--text-small-size);
+}
+
+.legalLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-muted);
+}
+
+@media (min-width: 900px) {
+  .slots {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-7);
+  }
+}

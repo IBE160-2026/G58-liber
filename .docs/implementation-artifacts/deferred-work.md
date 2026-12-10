@@ -12,3 +12,9 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-1-fundament.md`
   summary: AD-2 did not list `messages.ts` among what pages may import.
   evidence: Resolved 2026-12-10: ML approved, AD-2 and AR-4 updated.
+- source_spec: `.docs/implementation-artifacts/spec-1-2-ramme-logo-forside.md`
+  summary: Test that a sub-page (e.g. `/tjenester/boligfoto`) gives its menu item `aria-current="true"` once the first sub-page exists.
+  evidence: The branch in `src/components/nav-links.tsx` is unreachable in Story 1.2.
+- source_spec: `.docs/implementation-artifacts/spec-1-2-ramme-logo-forside.md`
+  summary: Story 1.3 must put `/bestill` where the frame gets `showOrderButton={false}` (e.g. its own route group), since `(public)/layout.tsx` always shows the button.
+  evidence: A layout cannot read the pathname; nothing passes `false` yet.

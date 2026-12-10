@@ -1,0 +1,139 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-top-bar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* A line inside the bar, so the bar stays exactly 68 px high. */
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: var(--space-top-bar-height);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  margin-right: auto;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+
+.menu {
+  display: none;
+  gap: var(--space-1);
+}
+
+.menuLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menuLink:hover {
+  color: var(--color-text);
+  background: var(--color-line);
+}
+
+.menuLink[aria-current] {
+  color: var(--color-text);
+}
+
+/* The current page: a 2 px line in accent under the link. */
+.menuLink[aria-current]::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: var(--space-tap-min);
+  height: var(--space-tap-min);
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.iconClose {
+  display: none;
+}
+
+.toggle[aria-expanded='true'] .iconOpen {
+  display: none;
+}
+
+.toggle[aria-expanded='true'] .iconClose {
+  display: block;
+}
+
+/* Push-down panel below the bar (it is the last item in the wrapping flex row). */
+.panel {
+  flex-basis: 100%;
+  max-height: calc(100dvh - var(--space-top-bar-height));
+  overflow-y: auto;
+  padding: var(--space-2) 0 var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+
+.panelLink[aria-current] {
+  color: var(--color-accent);
+}
+
+.panelOrder {
+  width: 100%;
+  margin-top: var(--space-3);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .menu {
+    display: flex;
+  }
+
+  .toggle,
+  .panel {
+    display: none;
+  }
+
+  /* Room for the order button, which is fixed over the right end of the bar. */
+  .withOrder .bar {
+    padding-right: 200px;
+  }
+}
