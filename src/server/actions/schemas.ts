@@ -1,7 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { SERVICE_SLUGS } from '@/content/schema';
-import { fieldErrors as messages } from '@/server/messages';
+import { fieldErrors as messages, todayInOslo } from '@/server/messages';
 import type { FieldErrors, FieldName } from './result';
 
 // Zod schemas for every form, with the fixed field names (AD-8). No 'use server' here (AR-6).
@@ -40,17 +40,6 @@ const submissionId = z.preprocess(
   (value) => (value === '' ? undefined : value),
   z.uuid().optional(),
 );
-
-/** Today's date (YYYY-MM-DD) in Europe/Oslo. */
-export function todayInOslo(now: Date = new Date()): string {
-  // en-CA formats as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Oslo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(now);
-}
 
 function isRealDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

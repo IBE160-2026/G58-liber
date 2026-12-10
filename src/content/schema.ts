@@ -52,6 +52,35 @@ export const frameSchema = z.object({
   privacyLink: nonEmpty,
 });
 
+/** Texts of the booking page (Story 1.3). Service names and prices come from `services`. */
+export const bookingSchema = z.object({
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  title: nonEmpty,
+  intro: nonEmpty,
+  requiredNote: nonEmpty,
+  serviceLegend: nonEmpty,
+  labels: z.object({
+    address: nonEmpty,
+    desiredDate: nonEmpty,
+    name: nonEmpty,
+    email: nonEmpty,
+    phone: nonEmpty,
+  }),
+  addressHint: nonEmpty,
+  /** Shown after a formatted price, e.g. «2 000 kr». */
+  currency: nonEmpty,
+  /** «Du bestiller <tjeneste> · <pris> <currency> <summarySuffix>». */
+  summaryPrefix: nonEmpty,
+  summarySuffix: nonEmpty,
+  /** The four checked points on the desktop summary card (FR-4, FR-5). */
+  summaryPoints: z.array(nonEmpty).length(4),
+  privacyLink: nonEmpty,
+  submitButton: nonEmpty,
+});
+
+export type BookingTexts = z.infer<typeof bookingSchema>;
+
 export const contentSchema = z.object({
   site: z.object({
     name: nonEmpty,
@@ -70,6 +99,7 @@ export const contentSchema = z.object({
     homeLink: nonEmpty,
     orderLink: nonEmpty,
   }),
+  booking: bookingSchema,
   services: z
     .array(serviceSchema)
     .length(4)
