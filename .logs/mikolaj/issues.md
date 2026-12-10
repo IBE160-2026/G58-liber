@@ -212,3 +212,4 @@
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Manuell sjekk: `npm run unsent` mens dev kjører (skal stoppe), og etter at dev er stoppet (liste uten personopplysninger)
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Avgjøre: meldingen om feil telefonnummer forsvinner etter første tastetrykk (`pattern` med nettleserens egen boble, eller la det være)
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Låsen tas først når dev-serveren bruker databasen; før det kan `npm run unsent` kjøre (ufarlig)
+- [ ] 2026-12-11 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Flette PR #17 etter grønn CI, og sette Story 1.5 til `done` i sprint-status
