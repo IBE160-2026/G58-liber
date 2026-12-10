@@ -1,0 +1,125 @@
+import 'server-only';
+
+// System texts in Norwegian (AD-6): field errors, e-mail templates and admin texts.
+// Page content (services, prices, page texts) lives in src/content/content.json.
+
+/** Field error messages. The five booking texts are fixed by EXPERIENCE.md. */
+export const fieldErrors = {
+  service: 'Velg en tjeneste.',
+  address: 'Skriv inn adressen der bildene skal tas.',
+  desiredDate: 'Velg en dato fra i dag eller senere.',
+  name: 'Skriv inn navnet ditt.',
+  email: 'E-postadressen ser ikke riktig ut. Eksempel: navn@eksempel.no',
+  phone: 'Telefonnummeret ser ikke riktig ut.',
+  message: 'Skriv inn meldingen din.',
+} as const;
+
+export const adminTexts = {
+  title: 'Admin',
+  bookingCount: 'Antall bestillinger',
+} as const;
+
+/** Sender shown on e-mails written in test mode. */
+export const EMAIL_FROM = 'Dimmen Dronefoto <ikke-svar@dimmen-dronefoto.invalid>';
+
+type OsloParts = { day: string; month: string; year: string; hour: string; minute: string };
+
+/** Date and time parts in Europe/Oslo, assembled by hand (not toLocaleTimeString). */
+function osloParts(date: Date): OsloParts {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Oslo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? '';
+  return {
+    day: get('day'),
+    month: get('month'),
+    year: get('year'),
+    hour: get('hour'),
+    minute: get('minute'),
+  };
+}
+
+/** «10.12.2026 kl. 14:32» in Europe/Oslo. */
+export function formatOsloDateTime(date: Date): string {
+  const p = osloParts(date);
+  return `${p.day}.${p.month}.${p.year} kl. ${p.hour}:${p.minute}`;
+}
+
+/** «2026-12-24» -> «24.12.2026». */
+export function formatDesiredDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-');
+  return `${day}.${month}.${year}`;
+}
+
+/** «2000» -> «2 000». */
+export function formatPriceNok(priceNok: number): string {
+  return String(priceNok).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+export type OwnerBookingEmailInput = {
+  serviceName: string;
+  priceNok: number;
+  address: string;
+  desiredDate: string;
+  name: string;
+  email: string;
+  phone: string;
+  createdAt: Date;
+};
+
+/** E-mail to Andreas about a new booking (FR-11): service, price and all five fields. */
+export function ownerBookingEmail(input: OwnerBookingEmailInput): {
+  subject: string;
+  text: string;
+} {
+  return {
+    subject: `Ny bestilling: ${input.serviceName}, ${formatDesiredDate(input.desiredDate)}`,
+    text: [
+      'Ny bestilling fra nettsiden.',
+      '',
+      `Tjeneste: ${input.serviceName} (${formatPriceNok(input.priceNok)} kr)`,
+      `Adresse: ${input.address}`,
+      `Ønsket dato: ${formatDesiredDate(input.desiredDate)}`,
+      `Navn: ${input.name}`,
+      `E-post: ${input.email}`,
+      `Telefon: ${input.phone}`,
+      '',
+      `Mottatt: ${formatOsloDateTime(input.createdAt)}`,
+      'Svar kunden for å bekrefte tidspunktet.',
+    ].join('\n'),
+  };
+}
+
+export type OwnerContactEmailInput = {
+  name: string;
+  email: string;
+  message: string;
+  createdAt: Date;
+};
+
+/** E-mail to Andreas about a message from the contact form (FR-22). */
+export function ownerContactEmail(input: OwnerContactEmailInput): {
+  subject: string;
+  text: string;
+} {
+  return {
+    subject: `Ny melding fra ${input.name}`,
+    text: [
+      'Ny melding fra kontaktskjemaet på nettsiden.',
+      '',
+      `Navn: ${input.name}`,
+      `E-post: ${input.email}`,
+      '',
+      input.message,
+      '',
+      `Mottatt: ${formatOsloDateTime(input.createdAt)}`,
+    ].join('\n'),
+  };
+}

@@ -1,0 +1,12 @@
+{
+  "site": {
+    "name": "Dimmen Dronefoto",
+    "description": "Dimmen tar bildene med egen drone og sender dem til deg på e-post."
+  },
+  "services": [
+    { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
+    { "slug": "video", "name": "Video", "priceNok": 3000 },
+    { "slug": "tomt-naeringsbygg", "name": "Tomt/næringsbygg", "priceNok": 2000 },
+    { "slug": "annet-dronefoto", "name": "Annet dronefoto", "priceNok": 2000 }
+  ]
+}

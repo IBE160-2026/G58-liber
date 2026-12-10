@@ -113,7 +113,7 @@ FR-19 og FR-26 er utgått i PRD-en og brukes ikke. Krav merket *(Should)* bygges
 
 **Lag og kodestruktur**
 
-- AR-4 (AD-1, AD-2): Ett Next.js-prosjekt med lagene `src/app` og `src/components` (visning), `src/content`, `src/server/actions`, `src/server/services` og `src/server/db`, `email`, `auth` og `config.ts`. Importer går bare nedover. Client Components importerer fra `src/server` bare Server Functions. Server Components kan i tillegg importere `requireAdmin` og `auth`, `getPublicContact` og lesefunksjonene i `services/admin.ts`. ESLint (`no-restricted-imports`) håndhever grensene. `services` bruker ikke Next.js-funksjoner.
+- AR-4 (AD-1, AD-2): Ett Next.js-prosjekt med lagene `src/app` og `src/components` (visning), `src/content`, `src/server/actions`, `src/server/services` og `src/server/db`, `email`, `auth` og `config.ts`. Importer går bare nedover. Client Components importerer fra `src/server` bare Server Functions. Server Components kan i tillegg importere `requireAdmin` og `auth`, `getPublicContact`, lesefunksjonene i `services/admin.ts` og systemtekstene i `messages.ts`. ESLint (`no-restricted-imports`) håndhever grensene. `services` bruker ikke Next.js-funksjoner.
 - AR-5 (AD-2): Alle filer i `src/server` har `import 'server-only'`, unntatt `db/schema.ts`, `auth/config.ts` og `actions`-filene. Vitest peker `server-only` til en tom modul, og skript kjøres med `tsx --conditions=react-server`.
 - AR-6 (review-rubric F-22): Bare filer som ender på `-actions.ts`, har `'use server'`, og de eksporterer bare handlinger som er ment å kalles fra et skjema eller adminsiden. `schemas.ts`, `result.ts`, `spam.ts` og hjelpefunksjoner har aldri `'use server'`.
 

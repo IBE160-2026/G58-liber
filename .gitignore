@@ -38,6 +38,11 @@ coverage.xml
 test-results/
 playwright-report/
 
+# Local app data (AD-3, AD-5, AD-18): database, test e-mails, original images
+data/
+mail-out/
+bilder-original/
+
 # Secrets and local environment; keep example files
 .env
 .env.*

@@ -4,9 +4,51 @@ Nettside for Dimmen Dronefoto, et nytt, lite firma for dronefoto og -video, før
 
 Prosjektet er laget i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng). Gruppe G58 består av Mikolaj Liber.
 
-## Status per 29. november 2026
+## Kjøre appen
 
-Prosjektet er i planleggingsfasen. **Applikasjonen er ikke bygget ennå**, så det finnes ingen kjøreoppskrift. Hittil er det valgt Next.js, og database sammen med e-post. Arkitekturen er under arbeid. Leveringsfristen er 15. desember 2026.
+Du trenger **Node.js 24.15 eller nyere** (prosjektet bruker 24.19.0, se `.nvmrc`). Du trenger ikke Docker, kontoer eller nøkler. Databasen (PGlite) ligger i `data/`, og e-post skrives som filer til `mail-out/`.
+
+```bash
+npm install
+cp .env.example .env
+npm run setup
+npm run dev
+```
+
+Åpne så <http://localhost:3000>.
+
+- `npm install` viser noen advarsler om peer-avhengigheter fra ESLint-pakkene. De er ventet og ufarlige: `eslint-config-next` er ikke oppdatert for ESLint 10 ennå.
+- `npm run setup` lager en tilfeldig `BETTER_AUTH_SECRET` i `.env`, kjører migrasjonene, lager admin-brukeren og installerer nettleseren til Playwright. Du kan kjøre den flere ganger.
+- `.env.example` har bare testverdier. Kontaktopplysningene er ikke ekte.
+
+### Adminsiden
+
+Admin-brukeren har e-posten og passordet som står i `ADMIN_EMAIL` og `ADMIN_PASSWORD` i `.env` (testverdier: `admin@example.test` / `endre-dette-passordet`). Admin lages bare første gang, så det hjelper ikke å endre `ADMIN_PASSWORD` senere: vil du bytte passord, sletter du `data/pglite` og kjører `npm run setup` på nytt. Adminsiden `/admin` viser foreløpig bare antall bestillinger, så **send en bestilling før adminsiden viser noe** (bestillingsskjemaet kommer i Story 1.3 og 1.4). Uten innlogging sendes du til `/admin/logg-inn`, som lages i Epic 5. Til da kan du logge inn med curl mens `npm run dev` kjører:
+
+```bash
+curl -c cookies.txt -H "Content-Type: application/json" \
+  -d '{"email":"admin@example.test","password":"endre-dette-passordet"}' \
+  http://localhost:3000/api/auth/sign-in/email
+curl -b cookies.txt http://localhost:3000/admin
+```
+
+### Andre kommandoer
+
+| Kommando | Gjør |
+|---|---|
+| `npm run lint` | ESLint, også lagreglene (hva som kan importeres fra `src/server`) |
+| `npm run format` / `npm run format:check` | Formaterer koden med Prettier / sjekker formateringen |
+| `npm run typecheck` | Lager rutetypene og kjører `tsc --noEmit` |
+| `npm test` | Vitest (database i minnet og falsk e-post, ingen nettverk) |
+| `npm run build` og `npm start` | Bygger og starter produksjonsutgaven |
+| `npm run test:e2e` | Playwright mot `next build` + `next start` på port 3100, med egen database i `data/e2e`. Kjør `npm run build` først |
+| `npm run db:generate` | Lager en ny migrasjon fra `src/server/db/schema.ts` |
+| `npm run db:migrate` | Kjører migrasjonene |
+| `npm run create-admin` | Lager admin-brukeren fra `.env` |
+
+Stopp `npm run dev` før du kjører `setup`, `db:migrate` eller `create-admin`. Databasen kan bare brukes av én prosess om gangen.
+
+GitHub Actions kjører ESLint, Prettier-sjekk, `tsc`, Vitest, `next build` og Playwright på hver pull request til `main`.
 
 ## Planlegging
 

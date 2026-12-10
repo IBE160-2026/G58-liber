@@ -196,3 +196,7 @@
 - [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Teste de nye overskriftene på en ekte telefon (360–390 px)
 - [x] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Slette den lokale grenen `backup/for-skjermbilder-fjernet` (har skjermbildene) når design/forslag-b er pushet; den må ikke pushes (løst 2026-12-10: grenen er pushet, og backup-grenen er slettet)
 - [ ] 2026-12-10 [sprint-planning](974-2026-12-10-16-49-50-sprint-planning.md) — Endre AD-13 og ferdig-definisjonen fra én PR per story til én PR per epic før første /goal (Epic 2–5)
+- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.5: la `sending` eldre enn 10 min kunne tas igjen (trenger tidsstempel for sendestart)
+- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Avklare om PGlite tåler to prosesser mot samme `data/`-mappe
+- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.3/1.4: teste at spamfeltene i skjemaet stoppes på serveren
+- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — 4 moderate `npm audit`-funn i drizzle-kit/esbuild (kun utvikling)
