@@ -1,0 +1,89 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 12-10-2026 16:45
+last_updated: 12-10-2026 16:45
+project: Dimmen Dronefoto
+project_key: NOKEY
+tracking_system: file-system
+story_location: .docs/implementation-artifacts
+development_status:
+  epic-1: backlog
+  1-1-fundament-prosjektet-kan-startes-testes-og-bygges-videre-på: backlog
+  1-2-sidens-ramme-logo-og-en-enkel-forside: backlog
+  1-3-velge-tjeneste-og-fylle-ut-bestillingen: backlog
+  1-4-sende-bestillingen-og-få-bekreftelse: backlog
+  1-5-når-noe-går-galt: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-personvernerklæringen: backlog
+  2-2-sende-et-spørsmål-fra-bunnseksjonen: backlog
+  2-3-faq-i-bunnseksjonen: backlog
+  2-4-kontaktsiden: backlog
+  2-5-plass-til-sosiale-lenker-should: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-bilder-klare-for-nett-uten-gps-data: backlog
+  3-2-tjenester-med-pris-og-hva-som-er-inkludert: backlog
+  3-3-en-egen-side-for-hver-tjeneste: backlog
+  3-4-hurtiglenker-til-tjenestene-ux-tillegg-kan-kuttes: backlog
+  3-5-strukturert-data-for-tjenestene-og-prisene-should: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-galleriet-med-bildetekst-og-kreditering: backlog
+  4-2-forstørre-et-bilde: backlog
+  4-3-filtrere-galleriet-etter-tjeneste-kan-kuttes: backlog
+  4-4-bla-mellom-bildene-i-lysboksen-kan-kuttes: backlog
+  4-5-om-oss: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-logge-inn-og-ut: backlog
+  5-2-se-bestillinger-og-meldinger: backlog
+  5-3-sende-e-posten-på-nytt: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-hovedbilde-og-tillitslinje: backlog
+  6-2-tjenesterader-og-bildeeksempler-på-forsiden: backlog
+  6-3-store-tall-mosaikk-steg-og-avslutningsbånd-kan-kuttes: backlog
+  6-4-innleveringssjekk: backlog
+  epic-6-retrospective: optional
+
+  epic-7: backlog
+  7-1-husfilm-i-hovedbildet: backlog
+  7-2-droneovergang-mellom-sidene: backlog
+  7-3-drone-i-logoen-og-menyen: backlog
+  7-4-myke-scrolleffekter: backlog
+  7-5-landingslys-ved-bestillingsknappen: backlog
+  epic-7-retrospective: optional

@@ -1,0 +1,499 @@
+/* Felles stil for designforslag B (matt gråsvart). */
+:root{
+  --bg:#242528;          /* lys, matt svart: hovedflaten */
+  --bg-2:#2C2D31;        /* grafitt: annenhver seksjon */
+  --surface:#37383D;     /* kort og felt */
+  --line:#47484E;
+  --field-line:#98989F;
+  --text:#F0EEEA;        /* dempet hvit */
+  --muted:#BDBCB8;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pad:20px;
+  --bg-rgb:36,37,40;
+  --bg2-rgb:44,45,49;
+  --foot:#1D1E21;
+  --accent:var(--muted);   /* små overskrifter og numre */
+  --mark:transparent;      /* strek under valgt fane og ramme ved hover */
+  --cta:var(--text);       /* «Bestill tjeneste» */
+  --btn-text:#1D1E21;
+  --err:#F2B8A2;          /* feil i skjema: varm, lys rosa. Minst 5,8:1 på alle flatene i alle tre temaene */
+}
+/* Fargetest: mosegrønn og fjordblå, med tonet bakgrunn i samme farge */
+:root[data-tema="mose"]{
+  --bg:#2A3128; --bg-2:#31392F; --surface:#3B4437; --line:#4C5747; --field-line:#9DA795; --muted:#C3C8BB;
+  --bg-rgb:42,49,40; --bg2-rgb:49,57,47; --foot:#222820;
+  --accent:#B4C490; --mark:#8F9E74; --cta:#8F9E74; --btn-text:#141414;
+}
+:root[data-tema="fjord"]{
+  --bg:#22303A; --bg-2:#293844; --surface:#334552; --line:#455A69; --field-line:#94A7B4; --muted:#BFCAD1;
+  --bg-rgb:34,48,58; --bg2-rgb:41,56,68; --foot:#1B2730;
+  --accent:#9CC0D2; --mark:#7FA3B5; --cta:#7FA3B5; --btn-text:#141414;
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{margin:0 0 14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+h1 em,h2 em{display:block;font-style:italic}
+h2{font-size:36px;line-height:1.08;letter-spacing:-.02em}
+h2 em{color:var(--muted)}
+
+/* ---- Toppen ---- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 50%;filter:saturate(.82)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,var(--bg-2) 0,rgba(var(--bg2-rgb),0) 200px),    /* myk overgang til tjenesteraden */
+    linear-gradient(180deg,rgba(var(--bg-rgb),.82) 0%,rgba(var(--bg-rgb),.30) 24%,rgba(var(--bg-rgb),.72) 42%,rgba(var(--bg-rgb),.84) 58%,rgba(var(--bg-rgb),.93) 78%,var(--bg) 100%)}   /* mørkere bak teksten, så den små teksten er lesbar over lyse tak og vegger */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;border-bottom:1px solid rgba(236,234,230,.22);width:calc(100% - 2 * var(--pad));max-width:1120px;margin:0 auto}   /* samme kant som innholdet (.wrap) */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}
+.brand svg{width:38px;height:38px}
+.brand b{display:block;font-size:19px;font-weight:600;letter-spacing:.32em;line-height:1.1}
+.brand span{display:block;font-size:11px;letter-spacing:.26em;color:#CFCDC8}
+.menu{display:none;gap:30px;align-items:center}
+.menu a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}
+.menu a:hover{text-decoration:underline;text-underline-offset:8px}
+.menu a[aria-current="page"]{font-weight:600}
+.menu a.pill{padding:0 22px;border:1px solid rgba(236,234,230,.55);border-radius:999px}
+.burger{width:48px;height:48px;display:grid;place-items:center;background:rgba(var(--bg-rgb),.4);color:var(--text);border:1px solid rgba(236,234,230,.45);border-radius:999px;cursor:pointer}
+.panel{position:absolute;top:86px;left:var(--pad);right:var(--pad);z-index:4;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:6px 18px}
+.panel[hidden]{display:none}
+.panel a{display:flex;align-items:center;min-height:52px;text-decoration:none;border-top:1px solid var(--line)}
+.panel a:first-child{border-top:0}
+.hero-copy{width:100%;padding-top:32px;padding-bottom:108px}
+.hero-copy .eyebrow{color:#D6D4CF}
+h1{font-size:48px;line-height:1;letter-spacing:-.03em}
+.lead{margin:18px 0 0;max-width:46ch;font-size:17px;color:#E2E0DB}
+.ghost{display:inline-flex;align-items:center;gap:22px;min-height:50px;margin-top:22px;padding:0 26px;border:1px solid rgba(236,234,230,.55);border-radius:999px;text-decoration:none;font-size:15px;font-weight:600;background:rgba(var(--bg-rgb),.35)}
+.ghost:hover{background:rgba(236,234,230,.12)}
+.trust{display:flex;flex-wrap:wrap;gap:4px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:13px;color:#CFCDC8}
+
+/* ---- Nummerert tjenesterad ---- */
+.index{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.index ol{display:grid;grid-template-columns:1fr 1fr;margin:0 auto;padding:0;max-width:1200px;list-style:none}
+.index li{border-top:1px solid var(--line)}
+.index li:nth-child(-n+2){border-top:0}
+.index li:nth-child(even){border-left:1px solid var(--line)}
+.index a{display:flex;gap:10px;align-items:center;min-height:60px;padding:10px var(--pad);text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
+.index a:hover{background:var(--surface)}
+.index small{font-size:11px;font-weight:400;color:var(--muted)}
+
+.sec{padding-top:72px;padding-bottom:72px}
+.alt{background:var(--bg-2)}
+.head{display:grid;gap:18px;margin-bottom:36px}
+.head p.side{margin:0;max-width:46ch;color:var(--muted)}
+
+/* ---- Tre fakta med tynne skiller ---- */
+.facts{display:grid;margin:0;border-top:1px solid var(--line)}
+.facts div{padding:24px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--serif);font-size:28px;line-height:1.2}
+.facts dd{margin:6px 0 0;font-size:15px;color:var(--muted)}
+
+/* ---- Tjenestefliser ---- */
+.tiles{display:grid;gap:12px}
+.tile{position:relative;display:flex;align-items:flex-end;min-height:320px;overflow:hidden;border-radius:6px;background:var(--surface);text-decoration:none;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);z-index:-2;filter:saturate(.8)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(var(--bg-rgb),.05) 25%,rgba(var(--bg-rgb),.78) 66%,rgba(var(--bg-rgb),.95) 100%)}
+.tile.plain{background:linear-gradient(150deg,var(--line),var(--bg-2))}
+.tile.plain::after{display:none}
+.tile .play{position:absolute;top:34%;left:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border:1px solid var(--field-line);border-radius:50%;display:grid;place-items:center}
+.tile-copy{padding:24px;width:100%}
+.tile-copy .no{display:block;margin-bottom:8px;font-size:11px;letter-spacing:.2em;color:#C4C2BD}
+.tile-copy h3{font-size:27px;line-height:1.15}
+.tile-copy p{margin:8px 0 14px;max-width:40ch;font-size:14px;color:#D6D4CF}
+.more{display:inline-block;padding-bottom:3px;border-bottom:1px solid rgba(236,234,230,.6);font-size:13px;font-weight:600}
+
+/* ---- Bildeutvalg ---- */
+.mosaic{display:grid;gap:12px}
+.mosaic figure{position:relative;margin:0;overflow:hidden;border-radius:6px;background:var(--surface);aspect-ratio:4/3}
+.mosaic img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.mosaic figcaption{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:999px;background:rgba(var(--bg-rgb),.82);font-size:12px}
+.after{margin:28px 0 0}
+.after .ghost{margin:0}
+
+/* ---- Tre steg ---- */
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.steps li{padding:26px 0;border-bottom:1px solid var(--line)}
+.steps .no{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted)}
+.steps h3{margin:6px 0 6px;font-size:24px}
+.steps p{margin:0;font-size:15px;color:var(--muted)}
+
+/* ---- Bunnseksjon ---- */
+footer{background:var(--foot);border-top:1px solid var(--line);padding-bottom:120px}
+.foot-grid{display:grid;gap:48px;padding-top:64px}
+footer h2{font-size:30px;margin-bottom:10px}
+footer p.sub{margin:0 0 20px;color:var(--muted);font-size:15px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px}
+input,textarea{width:100%;min-height:48px;padding:12px;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--field-line);border-radius:6px}
+.send{justify-self:start;min-height:48px;padding:0 24px;background:transparent;color:var(--text);border:1.5px solid var(--text);border-radius:999px;font:600 16px/1.1 var(--sans);cursor:pointer}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{position:relative;list-style:none;cursor:pointer;padding:16px 32px 16px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:22px;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{margin:0 0 16px;font-size:15px;color:var(--muted)}
+.legal{padding-top:40px;font-size:13px;color:var(--muted)}
+
+/* ---- Ta kontakt: den eneste fylte, lyse knappen ---- */
+.order{position:fixed;z-index:6;left:16px;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 14px;min-height:56px;padding:8px 28px;border-radius:999px;background:var(--cta);color:var(--btn-text);font:600 17px/1.2 var(--sans);text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.order:hover{background:#FFFFFF}
+.order:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.call{margin:20px 0 0;font-size:15px;color:var(--muted)}
+.call a{display:inline-block;margin-left:6px;font-size:20px;font-weight:600;color:var(--text);white-space:nowrap}
+
+@media (min-width:640px){
+  :root{--pad:40px}
+  h1{font-size:76px}
+  .lead{font-size:19px}
+  .hero-copy{padding-bottom:84px}
+  .index ol{grid-template-columns:repeat(4,1fr)}
+  .index li{border-top:0}
+  .index li + li{border-left:1px solid var(--line)}
+  h2{font-size:52px}
+  .sec{padding-top:112px;padding-bottom:112px}
+  .head{grid-template-columns:1.2fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .facts div{padding:30px 28px;border-left:1px solid var(--line)}
+  .facts div:first-child{padding-left:0;border-left:0}
+  .tiles{grid-template-columns:repeat(5,1fr)}
+  .tile{min-height:420px}
+  .tile:nth-child(1),.tile:nth-child(4){grid-column:span 3}
+  .tile:nth-child(2),.tile:nth-child(3){grid-column:span 2}
+  .mosaic{grid-template-columns:2fr 1fr;grid-auto-rows:230px}
+  .mosaic figure{aspect-ratio:auto}
+  .mosaic figure:first-child{grid-row:span 2}
+  .mosaic figure:last-child{grid-column:1/-1;grid-row:span 1}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .steps li{padding:32px 28px;border-left:1px solid var(--line)}
+  .steps li:first-child{padding-left:0;border-left:0}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:72px}
+  .order{left:auto;right:28px;bottom:24px;min-width:240px}
+}
+@media (min-width:900px){
+  .menu{display:flex}
+  .burger,.panel{display:none}
+  h1{font-size:94px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-2;filter:saturate(.8)}
+.tile.plain.has-video::after{display:block}
+.page-title{padding-top:56px;padding-bottom:48px}
+.page-title p.side{margin:18px 0 0;max-width:46ch;color:var(--muted)}
+.service .row2{display:grid;gap:28px;align-items:center}
+.service figure{margin:0;overflow:hidden;border-radius:6px;background:var(--surface);aspect-ratio:4/3}
+.service figure img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.service figure.film{aspect-ratio:9/16;width:100%;max-width:340px;justify-self:center}
+.service figure.film video{display:block;width:100%;height:100%;object-fit:cover}
+.service .text>p:not(.eyebrow){margin:16px 0 0;max-width:44ch;color:var(--muted)}
+.service .text>p.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.price b{font:400 34px/1.1 var(--serif);color:var(--text)}
+.price span{font-size:14px}
+.spec{margin:0;border-top:1px solid var(--line)}
+.spec div{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.spec dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.spec dd{margin:0}
+.note{margin:22px 0 0;font-size:13px;color:var(--muted)}
+@media (min-width:640px){
+  .page-title{padding-top:96px;padding-bottom:72px}
+  .spec div{grid-template-columns:200px 1fr;gap:32px}
+}
+@media (min-width:900px){
+  .service .row2{grid-template-columns:1.35fr 1fr;gap:64px}
+  .service.alt .row2{grid-template-columns:1fr 1.35fr}
+  .service.alt .row2 .text{order:-1}
+}
+.tile .play{background:rgba(var(--bg-rgb),.65);border-color:var(--text)}
+
+/* ---- Interaktiv drone ---- */
+.brand svg{overflow:visible}
+.dl{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dc{fill:currentColor}
+.bl{fill:currentColor;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .2s}
+.ndr{width:18px;height:18px;flex:0 0 18px;margin-right:8px}
+.flyer{position:fixed;z-index:20;width:76px;height:76px;pointer-events:none;color:var(--text);overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly-off{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}25%{transform:translate(0,-60px) rotate(-6deg) scale(1.1);opacity:1}100%{transform:translate(38vw,-85vh) rotate(16deg) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:no-preference){
+  .brand.spin .bl{opacity:.65;animation:spin .35s linear infinite}
+  .flyer{animation:fly-off 2.2s cubic-bezier(.45,0,.75,.6) forwards}
+  .flyer .bl{opacity:.65;animation:spin .3s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.flyer{display:none}}
+
+/* ---- Undersider, Om oss og bestilling ---- */
+.btn-line{display:inline-flex;align-items:center;gap:18px;min-height:50px;margin-top:26px;padding:0 26px;border:1px solid var(--field-line);border-radius:999px;text-decoration:none;font-size:15px;font-weight:600}
+.btn-line:hover{background:var(--surface)}
+.crumb{margin:0 0 22px;font-size:14px;color:var(--muted)}
+.others{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.others a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:0 22px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font:400 21px/1.3 var(--serif)}
+.others a:hover{background:var(--surface)}
+.profile{display:grid;gap:32px;align-items:center}
+.profile figure{margin:0;overflow:hidden;border-radius:6px;background:var(--surface);aspect-ratio:4/5}
+.profile img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:saturate(.85)}
+.profile .text p:not(.eyebrow){margin:18px 0 0;font-size:17px;color:#DEDCD7}
+.profile .facts{margin-top:30px}
+.shots{display:grid;gap:12px}
+.shots img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.booking{max-width:720px}
+.booking form{gap:20px}
+fieldset{margin:0;padding:0;border:0}
+legend{padding:0;margin-bottom:10px;font-size:14px}
+.choices{display:grid;gap:10px}
+.choices label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:1px solid var(--field-line);border-radius:6px;cursor:pointer;font-size:16px}
+.choices label:has(:checked){background:var(--surface);border-color:var(--text);box-shadow:inset 0 0 0 1px var(--text)}
+.choices input{width:18px;min-height:0;height:18px;margin:0;accent-color:var(--text)}
+.err{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--err)}
+.err::before{content:"! "}
+[aria-invalid="true"]{border:2px solid var(--err)}
+.submit{min-height:56px;padding:0 30px;border:0;border-radius:999px;background:var(--cta);color:var(--btn-text);font:600 17px/1.2 var(--sans);cursor:pointer}
+.submit[aria-disabled="true"]{cursor:default}
+.status{margin:0;font-size:15px;color:var(--muted)}
+.status:empty{display:none}
+@media (min-width:640px){
+  .choices{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:repeat(3,1fr)}
+  .others{grid-template-columns:repeat(3,1fr)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+}
+.pair{display:grid;gap:20px}
+@media (min-width:640px){.pair{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.profile{grid-template-columns:5fr 6fr;gap:72px}}
+.ndr{width:21px;height:21px;flex-basis:21px}
+.ndr .dl{stroke-width:4.4}
+
+/* ---- Overgang til Kontakt: skjermen toner over, og dronen flyr deg til siden ---- */
+.trans{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg);color:var(--text)}
+.trans svg{width:120px;height:120px;overflow:visible}
+.trans .bl{opacity:.65;animation:spin .3s linear infinite}
+.trans.leave{animation:veil-in .2s ease both}
+.trans.leave svg{animation:fly-in .4s cubic-bezier(.2,.7,.3,1) both}
+.trans.arrive{animation:veil-out .2s ease .2s both;pointer-events:none}
+.trans.arrive svg{animation:fly-out .35s cubic-bezier(.5,0,.8,.5) both}
+.trans.arrive.wait,.trans.arrive.wait svg{animation:none}      /* dronen svever til siden er klar */
+@keyframes veil-in{from{opacity:0}to{opacity:1}}
+@keyframes veil-out{from{opacity:1}to{opacity:0}}
+@keyframes fly-in{from{transform:translate(-42vw,28vh) rotate(14deg) scale(.5);opacity:0}to{transform:translate(0,0) rotate(0) scale(1);opacity:1}}
+@keyframes fly-out{0%{transform:translate(0,0) rotate(0) scale(1);opacity:1}100%{transform:translate(48vw,-42vh) rotate(16deg) scale(.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.trans{display:none}}
+
+/* ---- Kontaktsiden ---- */
+.cards{display:grid;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;min-height:170px;padding:26px;border:1px solid var(--line);border-radius:6px;background:var(--bg-2);text-decoration:none}
+.card:hover{background:var(--surface)}
+.card .value{font:400 clamp(20px,2.2vw,27px)/1.25 var(--serif);overflow-wrap:anywhere}
+.card .go{margin-top:auto;font-size:13px;font-weight:600}
+@media (min-width:1040px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card .value[data-email]{font-size:clamp(17px,1.5vw,21px)}
+
+/* ---- Logoen skal kunne holdes inne, også på mobil ---- */
+.brand{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* ---- Galleri ---- */
+.grid{display:grid;gap:28px 14px;margin:0;padding:0;list-style:none}
+.shot>a{position:relative;display:block;overflow:hidden;border-radius:6px;background:var(--surface);aspect-ratio:4/3;cursor:zoom-in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform .5s ease}
+.shot>a:hover img{transform:scale(1.04)}
+.shot .t{margin:12px 0 0;font:400 20px/1.3 var(--serif)}
+.shot .m{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.shot .m a{color:var(--text);font-weight:600}
+.lb{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:72px 20px 24px;border:0;background:rgba(20,21,23,.97);color:var(--text)}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lb img{max-width:100%;max-height:calc(100vh - 230px);max-height:calc(100svh - 230px);object-fit:contain;border-radius:6px;touch-action:pan-y;user-select:none}
+.lb p{margin:0;padding:0 20px;font-size:14px;color:var(--muted);text-align:center}
+.lb .lb-close{position:absolute;top:16px;right:16px;min-height:48px;padding:0 24px;border:1px solid var(--text);border-radius:999px;background:transparent;color:var(--text);font:600 15px/1 var(--sans);cursor:pointer}
+.film-wrap figure{margin:0;max-width:320px}
+.film-wrap video{display:block;width:100%;aspect-ratio:9/16;border-radius:6px;background:var(--surface)}
+.film-wrap figcaption{margin-top:12px;font-size:13px;color:var(--muted)}
+@media (min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.shot img{transition:none}}
+
+/* ---- Forsiden: jevn bevegelse. Bare transform og opacity animeres. ---- */
+.hero + .index{border-top:0}
+.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-layer{position:absolute;inset:0;will-change:transform}
+.hero-copy{will-change:transform,opacity}
+
+/* Hero-video: poster nederst, to like videoer oppå som tones over i hverandre */
+.hero-poster,.hero-video,.hero-video video{position:absolute;inset:0;width:100%;height:100%}
+.hero-poster,.hero-video video{object-fit:cover;object-position:50% 68%;filter:saturate(.82)}
+.hero-video{opacity:0;transition:opacity .8s ease;isolation:isolate}
+.hero-video.ready{opacity:1}
+.hero-video video{opacity:0;z-index:0}
+.hero-video video.back{opacity:1;z-index:1}                 /* den gamle blir liggende hel under */
+.hero-video video.front{opacity:1;z-index:2}
+.hero-video video.fade-in{animation:hero-cross var(--cross,1s) linear both}
+@keyframes hero-cross{from{opacity:0}to{opacity:1}}
+.hero.video-on .hero-img{visibility:hidden}
+.hero.video-on.no-poster .hero-img{visibility:visible}
+.hero.no-poster .hero-poster,.hero:not(.video-on) .hero-poster,.hero:not(.video-on) .hero-video{display:none}
+
+/* Seksjonene glir inn. Klassene settes av skriptet, så uten skript er alt synlig. */
+.rv{opacity:0;transform:translate3d(0,24px,0);will-change:transform,opacity}
+.rv.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  .rv.in{transition:none}
+  .hero-layer,.hero-copy{transform:none!important;opacity:1!important}
+  .hero.video-on .hero-img{visibility:visible}
+  .hero-poster,.hero-video{display:none}
+}
+
+/* ---- Aksentfarge ---- */
+.eyebrow,.hero-copy .eyebrow,.steps .no,.index small,.tile-copy .no{color:var(--accent)}
+.menu a[aria-current="page"]:not(.pill){text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:10px}
+.menu a.pill[aria-current="page"]{border-color:var(--mark)}
+.card:hover,.others a:hover,.choices label:hover{border-color:var(--mark)}
+.index a:hover{box-shadow:inset 0 -2px 0 var(--mark)}
+.tile:hover{box-shadow:inset 0 0 0 2px var(--mark)}
+.order:hover{background:var(--cta);filter:brightness(1.1)}
+
+/* ---- Fargevelger (bare i skissen) ---- */
+.tema{position:fixed;z-index:7;left:16px;bottom:84px;display:flex;align-items:center;gap:4px;padding:5px 6px 5px 14px;border:1px solid var(--field-line);border-radius:999px;background:var(--foot);font-size:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.tema span{margin-right:6px;color:var(--muted)}
+.tema button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--text);font:600 13px/1 var(--sans);cursor:pointer}
+.tema button[aria-pressed="true"]{background:var(--text);color:#141414}
+@media (max-width:639px){.tema{position:absolute;top:92px;bottom:auto;left:20px;padding:3px 4px 3px 10px}}
+@media (min-width:640px){.tema{bottom:24px}}
+.hero-copy .eyebrow{color:#E6E4DE}                    /* lys over bildet, ellers vanskelig å lese */
+
+/* ---- Husfilm: fire klipp på 5 s hver, 0,5 s overtoning (kortere gir mindre dobbelteksponering). Bare transform og opacity. ---- */
+.hero-film{position:absolute;inset:0;isolation:isolate;--cycle:20s}
+.cut{position:absolute;inset:0;overflow:hidden;opacity:0}
+.cut img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--pos,50% 50%);transform-origin:var(--origin,50% 50%);filter:saturate(.82);will-change:transform}
+.hero-film.play .cut{animation:cut-show var(--cycle) linear var(--delay) infinite}
+.hero-film.play .cut img{animation:var(--move) var(--cycle) linear var(--delay) infinite}
+.hero-film.paused .cut,.hero-film.paused .cut img{animation-play-state:paused}
+.c1{--delay:0s;--move:move-approach;--origin:50% 40%}   /* dronen nærmer seg huset */
+.c2{--delay:5s;--move:move-rise}                        /* dronen stiger, horisonten kommer til syne */
+.c3{--delay:10s;--move:move-turn;--origin:48% 55%}      /* dronen dreier sakte over tomta */
+.c4{--delay:15s;--move:move-away;--origin:43% 53%}      /* dronen trekker seg ut: huset og alt rundt */
+@media (max-width:639px){ .c1{--pos:46% 50%} .c2{--pos:43% 50%} .c3{--pos:43% 50%} .c4{--pos:40% 50%} }   /* huset midt i bildet */
+@keyframes cut-show{0%{opacity:0;z-index:3}2.5%{opacity:1;z-index:3}25%{opacity:1;z-index:2}31%{opacity:1;z-index:2}31.1%{opacity:0;z-index:1}100%{opacity:0;z-index:1}}
+@keyframes move-approach{0%{transform:translate3d(0,-2%,0) scale(1.04)}31.1%,100%{transform:translate3d(0,1.5%,0) scale(1.18)}}
+@keyframes move-rise{0%{transform:translate3d(7%,-9%,0) scale(1.22)}31.1%,100%{transform:translate3d(6.5%,6%,0) scale(1.16)}}
+@keyframes move-turn{0%{transform:rotate(-6deg) scale(1.32)}31.1%,100%{transform:rotate(3deg) scale(1.16)}}
+@keyframes move-away{0%{transform:translate3d(0,0,0) scale(1.26)}31.1%,100%{transform:translate3d(0,.8%,0) scale(1.02)}}
+.hero.video-on .hero-film{display:none}
+.film-btn{position:absolute;z-index:3;top:100px;right:max(var(--pad),calc((100% - 1120px) / 2));width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(236,234,230,.55);border-radius:50%;background:rgba(var(--bg-rgb),.55);color:var(--text);cursor:pointer}
+.film-btn[hidden]{display:none}
+.film-btn .i-play,.film-btn.stopped .i-pause{display:none}
+.film-btn.stopped .i-play{display:block}
+@media (prefers-reduced-motion:reduce){.hero-film,.film-btn{display:none}}
+
+/* ---- Landingslys rundt «Bestill tjeneste» når man trykker (på prøve). Bare opacity og transform animeres. ---- */
+.landing{position:absolute;inset:-9px;pointer-events:none}
+.landing::before{content:"";position:absolute;inset:9px;border-radius:999px;box-shadow:0 0 22px 3px var(--accent);opacity:0;transition:opacity .3s}
+.landing i{position:absolute;width:3px;height:3px;margin:-1.5px 0 0 -1.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 4px 0 var(--accent);opacity:0;transform:scale(.5);transition:opacity .25s,transform .25s}
+.order.landed{z-index:41}                          /* knappen og lysene ligger over sløret mens dronen flyr */
+.order.landed .landing i{opacity:.6;transform:none;transition:opacity .12s ease var(--wait),transform .12s ease var(--wait)}
+.order.landed .landing::before{opacity:.15;transition:opacity .2s ease .1s}
+@media (prefers-reduced-motion:reduce){.landing i,.landing::before,.order.landed .landing i,.order.landed .landing::before{transition:none;transform:none}}
+
+/* ================= UX-pass 2026-12-01: samme stil, færre hindringer ================= */
+html{scroll-padding-bottom:96px}                      /* felt i fokus havner ikke under den faste knappen */
+::selection{background:var(--text);color:var(--foot)}
+input,textarea{caret-color:var(--text)}
+h1,h2,h3{text-wrap:balance}
+p,dd,li{text-wrap:pretty}                            /* ingen ord alene på siste linje */
+
+/* Mobilmeny: aktiv side vises også uten dronen, og menyen kan lukkes med samme knapp */
+.panel a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
+
+/* Skjema: krav, hjelpetekst, sending og feil */
+.req{margin:0;font-size:14px;color:var(--muted)}
+.hint{margin:8px 0 0;font-size:14px;color:var(--muted)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.priv{font-size:14px;color:var(--muted);text-underline-offset:3px}
+.priv:hover{color:var(--text)}
+.is-busy{cursor:progress;opacity:.75}
+.status.bad{color:var(--err);font-weight:600}
+.status a{margin-left:4px;color:var(--text);font-weight:600;text-underline-offset:3px}
+
+/* Bestilling: pris der kunden velger, og oppgaven øverst på siden */
+.choices .cp{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.choices label:has(:checked) .cp{color:var(--text)}
+.sum{margin:0;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.sum b{font-weight:600}
+.page-title.compact{padding-top:36px;padding-bottom:28px}
+.page-title.compact h1{font-size:42px}
+@media (min-width:640px){
+  .page-title.compact{padding-top:60px;padding-bottom:40px}
+  .page-title.compact h1{font-size:60px}
+}
+
+/* Tjenester: prisen synes i tjenesteraden */
+.index .ip{margin-left:auto;padding-left:8px;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
+
+/* Tjenestesidene på mobil: pris og bestilling før bildet, så den faste knappen ikke dekker dem */
+@media (max-width:899px){
+  .service > .row2:not(.sec) .text{order:-1}
+  .service > .row2:not(.sec) .price{margin-top:0!important;padding-top:0!important;border-top:0!important}
+  .service figure.film{max-width:min(340px,calc(56svh * 9 / 16))}
+}
+
+/* Kontakt: kortene er ikke høyere enn innholdet på mobil */
+@media (max-width:1039px){.card{min-height:0}}
+
+/* Bunnen: vei videre til de andre sidene */
+.foot-nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-top:48px;font-size:14px}
+.foot-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
+.foot-nav a:hover{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+.foot-nav + .legal{padding-top:4px}
+
+/* Galleri: bla i bildene, og hele bredden på mobil */
+.lb-nav{display:flex;align-items:center;gap:20px}
+.lb-nav button{width:48px;height:48px;display:grid;place-items:center;padding:0;border:1px solid var(--field-line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+.lb-nav button:hover{background:var(--surface)}
+.lb-count{min-width:6ch;font-size:14px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+@media (max-width:639px){
+  .lb{padding:72px 0 20px}
+  .lb img{border-radius:0}
+}
+
+/* Galleri: dronen flyr over bildet når du blar, i samme stil som overgangen mellom sidene */
+.lb-fly{position:absolute;top:44%;left:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;pointer-events:none;color:var(--text);overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.lb-fly .bl{opacity:.65;animation:spin .3s linear infinite}
+.lb-fly.next{animation:lb-fly-next .76s cubic-bezier(.45,0,.55,1) both}
+.lb-fly.prev{animation:lb-fly-prev .76s cubic-bezier(.45,0,.55,1) both}
+@keyframes lb-fly-next{0%{transform:translate(-48vw,10vh) rotate(-12deg) scale(.55);opacity:0}18%{opacity:1}50%{transform:translate(0,0) rotate(0) scale(1)}82%{opacity:1}100%{transform:translate(48vw,-10vh) rotate(12deg) scale(.55);opacity:0}}
+@keyframes lb-fly-prev{0%{transform:translate(48vw,10vh) rotate(12deg) scale(.55);opacity:0}18%{opacity:1}50%{transform:translate(0,0) rotate(0) scale(1)}82%{opacity:1}100%{transform:translate(-48vw,-10vh) rotate(-12deg) scale(.55);opacity:0}}
+.lb img.swap{animation:lb-swap .76s ease both}        /* bildet toner ut, byttes ved midten, og toner inn */
+@keyframes lb-swap{0%{opacity:1}36%,44%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lb-fly{display:none}.lb img.swap{animation:none}}
+
+/* ================= Tjenester: litt om hver tjeneste, og bestill direkte ================= */
+.svc-list{padding-top:16px;padding-bottom:48px}
+.svc{display:grid;gap:24px;padding:44px 0;border-bottom:1px solid var(--line);scroll-margin-top:24px}
+.svc:last-child{border-bottom:0}
+.svc-media{margin:0;overflow:hidden;border-radius:6px;background:var(--surface);aspect-ratio:4/3}
+.svc-media img,.svc-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:saturate(.85)}
+.svc-body{display:flex;flex-direction:column;min-width:0}
+.svc h2{font-size:34px;line-height:1.1}
+.svc-lead{margin:12px 0 0;max-width:42ch;color:var(--muted)}
+.svc-facts{display:grid;gap:8px;margin:20px 0 0;padding:0;list-style:none;font-size:15px}
+.svc-facts li{display:flex;align-items:baseline;gap:12px}
+.svc-facts li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
+.svc-foot{display:flex;flex-direction:column;align-items:flex-start;gap:20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.svc-price{display:grid;gap:4px;margin:0}
+.svc-price b{font:400 34px/1 var(--serif);font-variant-numeric:lining-nums}
+.svc-price span{font-size:13px;color:var(--muted)}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.btn-book{display:inline-flex;align-items:center;gap:16px;min-height:52px;padding:0 26px;border:1.5px solid var(--text);border-radius:999px;color:var(--text);text-decoration:none;font-size:15px;font-weight:600;transition:background-color .2s,color .2s}
+.btn-book:hover{background:var(--text);color:var(--btn-text)}
+.svc-more{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--muted);text-underline-offset:4px}
+.svc-more:hover{color:var(--text)}
+@media (min-width:900px){
+  .svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding:64px 0}
+  .svc h2{font-size:46px}
+}
+@media (prefers-reduced-motion:reduce){.btn-book{transition:none}}
+@media (min-width:900px){.svc:nth-child(even) .svc-media{order:2}}   /* annenhver tjeneste: bildet til høyre */

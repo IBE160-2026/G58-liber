@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Bestill tjeneste – Dimmen Dronefoto (Design 5: Moderne og modig)</title>
+<!-- Design 5: Moderne og modig. Skisse, ikke vedtatt. Tekster, tjenester og priser som i PRD og Forslag B. Ingenting sendes eller lagres. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="drone" viewBox="0 0 64 64"><g style="fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="9"/><circle cx="52" cy="12" r="9"/><circle cx="12" cy="52" r="9"/><circle cx="52" cy="52" r="9"/><path d="M19 19L26 26M45 19L38 26M19 45L26 38M45 45L38 38"/><rect x="24" y="24" width="16" height="16" rx="5"/></g><circle cx="32" cy="32" r="4.4" style="fill:currentColor"/></symbol></svg>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="forside.html" aria-label="Dimmen Dronefoto, forside"><svg aria-hidden="true"><use href="#drone"/></svg><span><b>DIMMEN</b><small>Dronefoto</small></span></a>
+    <nav class="menu" aria-label="Hovedmeny"><a href="forside.html">Forside</a><a href="tjenester.html">Tjenester</a><a href="galleri.html">Galleri</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn" href="bestill.html" aria-current="page">Bestill tjeneste</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="panel" aria-label="Meny"><svg class="b" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 7h16M3 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="x" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <nav class="panel wrap" id="panel" aria-label="Mobilmeny" hidden><a href="forside.html">Forside<span aria-hidden="true">&rarr;</span></a><a href="tjenester.html">Tjenester<span aria-hidden="true">&rarr;</span></a><a href="galleri.html">Galleri<span aria-hidden="true">&rarr;</span></a><a href="#kontakt">Kontakt<span aria-hidden="true">&rarr;</span></a><a class="btn" href="bestill.html">Bestill tjeneste</a></nav>
+</header>
+<main id="innhold">
+<div class="page-head"><div class="wrap">
+  <p class="eyebrow">Bestilling</p>
+  <h1>Bestill tjeneste.<em>Fem felt, så er du ferdig.</em></h1>
+  <p class="side">Andreas bekrefter tidspunktet. Svar innen 24 timer.</p>
+</div></div>
+<div class="wrap booking">
+  <form data-form novalidate>
+    <noscript><p>Bestilling krever JavaScript.</p></noscript>
+    <p class="req">Alle felt må fylles ut.</p>
+    <fieldset><legend>Tjeneste</legend><div class="choices"><label><input type="radio" name="service" value="boligfoto" data-name="Boligfoto" data-price="2 000 kr" checked><span>Boligfoto</span><span class="cp">2&nbsp;000&nbsp;kr</span></label><label><input type="radio" name="service" value="video" data-name="Video" data-price="3 000 kr"><span>Video</span><span class="cp">3&nbsp;000&nbsp;kr</span></label><label><input type="radio" name="service" value="tomt-naeringsbygg" data-name="Tomt og næringsbygg" data-price="2 000 kr"><span>Tomt og næringsbygg</span><span class="cp">2&nbsp;000&nbsp;kr</span></label><label><input type="radio" name="service" value="annet-dronefoto" data-name="Annet dronefoto" data-price="2 000 kr"><span>Annet dronefoto</span><span class="cp">2&nbsp;000&nbsp;kr</span></label></div><p class="hint">Prisen gjelder per oppdrag. Ingen mva. i tillegg.</p></fieldset>
+    <div><label for="adresse">Adresse for oppdraget</label><input id="adresse" name="adresse" type="text" required autocomplete="street-address" aria-describedby="hint-adresse err-adresse"><p class="hint" id="hint-adresse">Vi dekker Oslo, Asker, Drammen og Lillestrøm. Nær flyplasser og i restriksjonsområder kan det kreve tillatelse og ta lengre tid.</p><p class="err" id="err-adresse" hidden></p></div>
+    <div><label for="dato">Ønsket dato</label><input id="dato" name="dato" type="date" required  aria-describedby="err-dato"><p class="err" id="err-dato" hidden></p></div>
+    <div><label for="navn">Navn</label><input id="navn" name="navn" type="text" required autocomplete="name" aria-describedby="err-navn"><p class="err" id="err-navn" hidden></p></div>
+    <div class="pair"><div><label for="epost">E-post</label><input id="epost" name="epost" type="email" required autocomplete="email" aria-describedby="err-epost"><p class="err" id="err-epost" hidden></p></div><div><label for="telefon">Telefon</label><input id="telefon" name="telefon" type="tel" required autocomplete="tel" aria-describedby="err-telefon"><p class="err" id="err-telefon" hidden></p></div></div>
+    <p class="sum-line" aria-hidden="true">Du bestiller <b data-sum-name2>Boligfoto</b> · <span data-sum-price2>2 000 kr</span> per oppdrag</p>
+    <div class="act"><button class="btn" type="submit">Send bestilling</button><a class="priv" href="#">Slik behandler vi opplysningene</a></div>
+    <p class="status" role="status"></p>
+    <p class="call">Vil du heller ringe?<a href="tel:">[telefon]</a></p>
+  </form>
+  <aside class="summary" aria-labelledby="h-sum">
+    <h2 id="h-sum">Du bestiller</h2>
+    <p class="svc-name" data-sum-name>Boligfoto</p>
+    <p class="svc-price" data-sum-price>2 000 kr</p>
+    <ul><li>Per oppdrag. Ingen mva. i tillegg.</li><li>Alt er med i prisen</li><li>Svar fra Andreas innen 24 timer</li><li>Bildene på e-post 1–3 dager etter</li></ul>
+  </aside>
+</div>
+</main>
+<footer id="kontakt">
+  <div class="wrap foot-grid">
+    <section aria-labelledby="h-kontakt">
+      <h2 id="h-kontakt">Kontakt</h2>
+      <p class="sub">Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.</p>
+      <form data-form novalidate>
+        <p class="req">Alle felt må fylles ut.</p>
+        <div><label for="k-navn">Navn</label><input id="k-navn" name="navn" type="text" required autocomplete="name" aria-describedby="err-k-navn"><p class="err" id="err-k-navn" hidden></p></div>
+        <div><label for="k-epost">E-post</label><input id="k-epost" name="epost" type="email" required autocomplete="email" aria-describedby="err-k-epost"><p class="err" id="err-k-epost" hidden></p></div>
+        <div><label for="k-melding">Melding</label><textarea id="k-melding" name="melding" rows="4" required aria-describedby="err-k-melding"></textarea><p class="err" id="err-k-melding" hidden></p></div>
+        <div class="act"><button class="btn ghost" type="submit">Send melding</button><a class="priv" href="#">Slik behandler vi opplysningene</a></div>
+        <p class="status" role="status"></p>
+      </form>
+      <p class="call">Eller ring Andreas:<a href="tel:">[telefon]</a></p>
+    </section>
+    <section aria-labelledby="h-faq">
+      <h2 id="h-faq">Ofte stilte spørsmål</h2>
+      <p class="sub">Korte svar på det mange lurer på.</p>
+      <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
+      <details><summary>Hva koster det?</summary><p>Foto koster 2&nbsp;000&nbsp;kr og video 3&nbsp;000&nbsp;kr per oppdrag. Ingen mva. i tillegg. Mer om hver tjeneste under <a href="tjenester.html">Tjenester</a>.</p></details>
+      <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
+      <details><summary>Hvor raskt får jeg bildene?</summary><p>1–3 dager etter at bildene er tatt.</p></details>
+      <details><summary>Kan jeg avbestille eller flytte datoen?</summary><p>Ja. Gi Andreas beskjed på telefon eller e-post.</p></details>
+    </section>
+  </div>
+  <nav class="wrap foot-nav" aria-label="Alle sider"><a href="forside.html">Forside</a><a href="tjenester.html">Tjenester</a><a href="galleri.html">Galleri</a><a href="#kontakt">Kontakt</a><a href="bestill.html">Bestill tjeneste</a></nav>
+  <p class="wrap legal">&copy; 2026 Dimmen Dronefoto &middot; <a href="#">Personvernerklæring</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

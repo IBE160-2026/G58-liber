@@ -45,6 +45,11 @@ playwright-report/
 !.env.*.example
 *.log
 
+# Ekte kontaktopplysninger til lokal visning av skisser (repoet er offentlig)
+kontakt.local.js
+# Videoer på prøve i skissene (rettigheter og filstørrelse ikke avklart)
+video-lokal/
+
 # BMAD: keep shared framework, skills, plans and documentation
 _bmad/config.user.toml
 _bmad/custom/*.user.toml

@@ -1,258 +1,79 @@
 ---
-title: "Tilgjengelighetsreview: DESIGN.md og EXPERIENCE.md"
-status: draft
-created: 2026-11-22
-scope: WCAG 2.1 AA (NFR-3), med målstørrelse etter WCAG 2.2 (24 px) som tillegg
-reviewed:
-  - DESIGN.md
-  - EXPERIENCE.md
-  - prd.md (NFR-3, FR-13, FR-15, FR-22, FR-25, FR-26)
+title: "Tilgjengelighetsreview: DESIGN.md, EXPERIENCE.md og skisse design-1"
+dato: 2026-12-01
+nivå: WCAG 2.1 AA
+omfang: DESIGN.md, EXPERIENCE.md, .working/design-1/ (forside, tjenester, galleri, om-oss, bestill, style.css, script.js, ankomst.js)
 ---
 
-# Tilgjengelighetsreview: Dimmen Dronefoto
+# Tilgjengelighetsreview (WCAG 2.1 AA)
 
-## Konklusjon
+## Samlet vurdering
 
-**Godkjent med forbehold.** Paletten er solid: alle tekstpar som dokumentene faktisk bruker består AA, og tallene i kontrasttabellen i DESIGN.md stemmer med min egen utregning (avvik under 0,1). Ingen critical-funn. Tre high-funn må rettes før spesifikasjonen går videre til arkitektur og bygging, fordi de gjelder hovedløpet (bestilling), mørk bunnseksjon og lightbox. Resten er mangler i spesifikasjonen (ting som ikke er sagt, og som en utvikler vil gjette på), ikke feil i valgene.
+**Ikke klar for bygging uten rettelser.** Fargene i grafittpaletten er sterke. Alle tekstpar i kontrasttabellen i DESIGN.md stemmer når de regnes ut på nytt (13,2 / 8,1 / 10,6 / 10,1 / 6,2 / 14,4 / 4,8 / 8,9). Grunnstrukturen i skissen er også god: `lang="nb"`, landemerker, `aria-current`, `aria-pressed` på filtre, native `<dialog>`, ekte radioknapper, `<details>`, koblede etiketter og `prefers-reduced-motion`. Svakhetene ligger der bilde, bevegelse og tilstand møtes:
 
-| Alvorlighet | Antall |
-|---|---|
-| critical | 0 |
-| high | 3 |
-| medium | 15 |
-| low | 8 |
+1. **Tekst på hovedbildet** er ikke dekket. Tonningen er for svak der teksten faktisk står på mobil, og spesifikasjonen påstår «minst 4,5:1» uten grunnlag.
+2. **Fokusringen** (`#DAD6CE`) er nesten usynlig over lyse bildeområder (pauseknappen) og smelter sammen med den lyse knappen. Påstanden «alle flatene er mørke» stemmer ikke.
+3. **Skjematilstandene i skissen** bryter spesifikasjonen: `disabled` tar fokus, det finnes ingen `role="alert"`, det flyttes ikke fokus til bekreftelsen, og `toLocaleTimeString` brukes.
+4. **Reflow ved 320 px** feiler i prisraden på forsiden.
 
-Alvorlighet er konsekvens for brukere: critical = hindrer oppgaven for en gruppe, high = alvorlig hindring eller brudd på AA i hovedløpet, medium = merkbar hindring eller AA-risiko hvis implementert slik spesifikasjonen står, low = forbedring eller dokumentasjonshull.
+Tellinger: **0 kritiske, 7 høye, 19 middels, 12 lave** (38 funn). Spesifikasjonen har 3 høye, 9 middels og 5 lave. Skissen har 4 høye, 10 middels og 7 lave.
 
-## 1. Kontrastberegninger
+Utregninger (WCAG-formelen, relativ luminans). Toning `rgba(20,24,19,α)` over et hvitt bildeområde (worst case, for eksempel bilde-03 «Hvit enebolig»):
 
-Utregnet med WCAG 2.1-formelen (relativ luminans, `(L1+0,05)/(L2+0,05)`) i Python på tokenverdiene i DESIGN.md. Terskler: 4,5:1 normal tekst, 3:1 stor tekst (≥24 px, eller ≥18,66 px halvfet) og ikke-tekst (1.4.11). «Doc» er verdien DESIGN.md oppgir. `row-hover` `#A9BCD047` (28 % dekning) er blandet over hvit til `#E7ECF2` og over background til `#E1E5E7`. `overlay` `#1C1F26DB` (86 %) er blandet over svart (`#181B21`, best case) og over hvit (`#3C3F45`, verste case bak lightbox).
+| α (samlet toning) | `#F0EEEA` tekst | `#E3E6DC` ingress | `#DAD6CE` aksent |
+|---|---|---|---|
+| 0,30 | 1,7:1 | 1,6:1 | 1,4:1 |
+| 0,45 | 2,5:1 | 2,3:1 | 2,0:1 |
+| 0,55 | 3,4:1 | 3,2:1 | 2,8:1 |
+| 0,70 | 5,7:1 | 5,3:1 | 4,6:1 |
+| 0,80 | 8,2:1 | 7,6:1 | 6,6:1 |
 
-### 1a. Tekst
+Andre par: aksent mot knapp `#F0EEEA` 1,25:1 · aksent mot hvitt 1,45:1 · muted på surface-hover 4,95:1 · field-border mot surface 4,08:1 · ghost-kant (50 %) mot bakgrunn 4,4:1 · `--line` (14 %) mot bakgrunn 1,5:1 · lysboksknappkant (35 %) 2,9:1 · pauseikon på 55 % toning over hvitt 3,4:1 · standard plassholder `#757575` på alt 3,0:1 · error på footer/alt/surface 9,7 / 8,0 / 6,8:1.
 
-| # | Forgrunn | Bakgrunn | Forhold | Doc | Krav | Resultat | Brukes til |
-|---|---|---|---|---|---|---|---|
-| T1 | ink `#1A1A1A` | background `#F7F5F0` | 15,97 | 16,0 | 4,5 | OK | all hovedtekst |
-| T2 | ink | surface `#FFFFFF` | 17,40 | – | 4,5 | OK | tjenesterad, bestillingsskjema |
-| T3 | grey `#5C5C5C` | background | 6,14 | 6,1 | 4,5 | OK | undertekst, kreditering, etikett |
-| T4 | grey | surface | 6,69 | 6,7 | 4,5 | OK | beskrivelse i tjenesterad, etikett |
-| T5 | ink | blue `#A9BCD0` | 8,94 | 8,9 | 4,5 | OK | tjenestebånd |
-| T6 | ink | sky `#C9D5E3` | 11,69 | 11,7 | 4,5 | OK | toppgradient, topp |
-| T7 | ink | sky-soft `#E2E8EE` | 14,10 | – | 4,5 | OK | toppgradient, midt |
-| T8 | ink | gradient-midtpunkt sky/sky-soft `#D6DEE8` | 12,82 | – | 4,5 | OK | tekst mens gradienten er «mellom» stoppene |
-| T9 | **grey** | **sky** | **4,49** | 4,49 | 4,5 | **Under (0,01)** | forbudt i DESIGN.md, men se F-06 (logo, eyebrow) |
-| T10 | grey | sky-soft | 5,42 | – | 4,5 | OK | ikke nevnt i doc |
-| T11 | **grey** | **blue** | **3,44** | 3,4 | 4,5 | **Feiler** | forbudt i DESIGN.md |
-| T12 | dusk `#5E6B7E` | sky | 3,64 | – | 4,5 | Feiler | ikke brukt som tekst, men en tekstkandidat til eyebrow |
-| T13 | ink | gold `#E8A33D` | 8,07 | 8,1 | 4,5 | OK | bestilling, send, bekreftelse |
-| T14 | gold | background | 1,98 | 2,0 | 4,5 | Feiler (som varslet) | aldri som tekst |
-| T15 | gold | surface | 2,16 | – | – | n/a | send-knapp inne i hvit flate: kun tekst bærer |
-| T16 | ink | row-hover over hvit `#E7ECF2` | 14,65 | – | 4,5 | OK | hover på tjenesterad |
-| T17 | grey | row-hover over hvit | 5,63 | – | 4,5 | OK | beskrivelse og mva-linje ved hover |
-| T18 | grey | row-hover over background `#E1E5E7` | 5,27 | – | 4,5 | OK | verste case for hover |
-| T19 | on-night `#F7F5F0` | night `#1C1F26` | 15,14 | 15,1 | 4,5 | OK | bunntekst |
-| T20 | muted-on-night `#B9BEC8` | night | 8,84 | 8,8 | 4,5 | OK | innledning, FAQ-svar, «+» |
-| T21 | subtle-on-night `#9AA0AB` | night | 6,28 | 6,3 | 4,5 | OK | copyright 13 px, plassholder |
-| T22 | on-night | night-field `#252932` | 13,37 | – | 4,5 | OK | tekst i felt |
-| T23 | muted-on-night | night-field | 7,81 | – | 4,5 | OK | – |
-| T24 | subtle-on-night | night-field | 5,54 | 5,5 | 4,5 | OK | plassholder i felt |
-| T25 | muted-on-night | overlay over hvit (verste) | 5,66 | – | 4,5 | OK | kreditering i lightbox |
-| T26 | muted-on-night | overlay over svart | 9,25 | – | 4,5 | OK | – |
-| T27 | **ink** | **night** | **1,06** | – | 4,5 | **Feiler** | se F-01: feilmelding i bunnseksjonen er spesifisert som ink |
-| T28 | **ink** | **night-field** | **1,20** | – | 4,5 | **Feiler** | se F-01 |
-| T29 | grey | night / night-field | 2,47 / 2,18 | – | 4,5 | Feiler | feilbruk å unngå i bunnseksjonen |
-| T30 | background `#F7F5F0` | gold | 1,98 | – | – | n/a | ring ved gull, se 1b |
-| T31 | on-night | dusk `#5E6B7E` | 4,97 | – | 4,5 | OK | dekorbånd: ingen tekst, bare for sikkerhets skyld |
-| T32 | ink | dusk | 3,22 | – | 4,5 | Feiler | ingen tekst skal ligge i dekorbåndet (OK så lenge det er aria-hidden og tomt) |
-| T33 | ink | gradient blue→dusk midt `#8494A7` | 5,62 | – | 4,5 | OK | hvis siste innhold overlapper båndet |
+## Spesifikasjon (DESIGN.md / EXPERIENCE.md)
 
-### 1b. Ikke-tekst (1.4.11) og fokus (2.4.7)
+- **[høy]** Kontrastpåstanden «text på hovedbilde med toning: minst 4,5:1» er ikke underbygget. Toningen er beskrevet som «55 % → 0 % fra venstre» pluss en vertikal toning. På mobil står teksten over hele bredden og i det midtre bildefeltet, der samlet α er ca. 0,2–0,5. Over lyse motiver gir det 1,5–3:1 (se tabellen). Eyebrow (12,8 px, aksent) og ingress krever 4,5:1. (DESIGN.md Colors-tabellen og Elevation «Hovedbildet», 1.4.3) *Retting:* Spesifiser en minste toningsstyrke målt bak hele tekstblokken, for eksempel at den samlede toningen er minst 0,75 bak tekstområdet på alle brytepunkter, eller legg en tonet flate rett bak tekstblokken. Krev en kontrastsjekk mot det lyseste bildet i husfilmen, og gjør det til et akseptansekriterium.
+- **[høy]** Fokusringen sies å «virke på alle flater, fordi alle flatene er mørke». Det stemmer ikke. Lyse flater som finnes: `button` `#F0EEEA` (hovedknapp, aktiv filterknapp, hopp-lenke) og selve bildene (pauseknappen øverst til høyre i hovedbildet, galleribilder ved hover og zoom). Aksent mot knapp er 1,25:1, og aksent mot lyst bildeområde er 1,0–1,45:1. (DESIGN.md Components «Fokusmarkering», 2.4.7, 1.4.11) *Retting:* Bruk en totonet ring: `outline: 3px solid {colors.accent}` pluss `box-shadow: 0 0 0 6px {colors.footer}` (eller omvendt), slik at en mørk kant alltid skiller ringen fra både lyse og mørke flater. Behold `outline-offset` så ringen aldri ligger direkte på den lyse knappen.
+- **[høy]** Droneovergangen dekker skjermen i inntil 4 s (`wait`) etter ankomst, uten krav om at fokus og tastatur håndteres. Tastaturbrukere kan tabbe til elementer under sløret uten å se fokus. Skjermleser får ingen beskjed om sidebytte ut over vanlig sidelasting. (EXPERIENCE.md Interaction Primitives «Droneovergang», 2.4.7, 2.4.3) *Retting:* Krev at sløret fjernes straks ved første tastetrykk eller fokusflytt, at innholdet under er `inert` mens sløret ligger, og senk taket fra 4 s til for eksempel 1 s.
+- **[middels]** Pauseknappen er spesifisert med både `aria-pressed` og etikett som bytter («Pause bildeserien» / «Spill av bildeserien»). Det gir dobbel tilstand: skjermleseren sier «Spill av bildeserien, trykket», som er motsigelsesfullt. (EXPERIENCE.md «Husfilm», 4.1.2) *Retting:* Velg én av dem: fast etikett «Pause bildeserien» med `aria-pressed`, eller byttende etikett uten `aria-pressed`.
+- **[middels]** Det er ikke spesifisert at husfilmen stopper når fokus eller peker er i hovedbildet, eller når siden ikke er synlig. 2.2.2 oppfylles av pauseknappen, men det er ikke sagt om valget skal huskes mellom sider, eller hvor knappen står i tabulatorrekkefølgen. (EXPERIENCE.md «Husfilm», 2.2.2) *Retting:* Pauseknappen skal ligge først i hovedbildet i DOM-en. Pause ved `visibilitychange`. Lytt på endring i `prefers-reduced-motion` (ikke bare ved lasting).
+- **[middels]** Det finnes ingen token eller kontrastkrav for plassholdertekst, men spesifikasjonen krever «plassholder-eksempler synlige». Nettleserens standard (for eksempel `#757575`) gir 3,0:1 på `{colors.alt}`. (EXPERIENCE.md State Patterns «Skjema tomt», DESIGN.md Colors, 1.4.3) *Retting:* Legg til `placeholder: {colors.muted}` (7,2:1 på alt), eller dropp plassholdere og bruk hjelpetekst.
+- **[middels]** Det er ikke spesifisert hvordan sendetilstanden (`aria-disabled`) og skrivebeskyttede felt (`readonly`) skal se ut. Uten visuell endring ser knappen aktiv ut. Med for eksempel 50 % opasitet blir teksten 4,6:1, så den må beregnes. (DESIGN.md Components, 1.4.3, 1.4.1) *Retting:* Definer tilstanden med «Sender …»-tekst pluss spinner eller ikon, og et eksplisitt fargepar som er regnet ut.
+- **[middels]** Det er motstrid om trykkflater: EXPERIENCE sier minst 48 × 48 (Lukk minst 44), mens DESIGN gir filterknapper 44 px og sier at alle lysboksknapper er minst 48. 2.5.5 er AAA i 2.1, så dette er ikke et brudd, men spesifikasjonen må være entydig. (DESIGN.md `filter-chip`, Lysboks; EXPERIENCE.md Accessibility Floor) *Retting:* Sett 48 px på alt som kan trykkes (filter, hurtiglenker, bunnlenker, knapp i toppfeltet), eller skriv at 44 px er minstekravet.
+- **[middels]** Den faste bestillingsknappen og det faste toppfeltet kan skjule elementet som har fokus. Spesifikasjonen nevner bare luft nederst på siden. (DESIGN.md Layout «Fast bestillingsknapp», 2.4.7; 2.4.11 i WCAG 2.2) *Retting:* Krev `scroll-padding-bottom` på minst dockens høyde og `scroll-padding-top` på minst toppfeltets høyde, slik at element med fokus alltid scrolles fri.
+- **[middels]** Innglidningen er ikke sikret mot at innhold med fokus er usynlig. Seksjoner med `opacity: 0` blir synlige bare ved scrolling inn i synsfeltet (med −8 % margin), og det er ikke spesifisert at fokus skal vise dem. (EXPERIENCE.md «Innglidning», 2.4.7) *Retting:* Krev at `focusin` på et skjult `.reveal`-element viser det straks.
+- **[middels]** Interne motsigelser som gjør det uklart hva som gjelder: Responsive-tabellen sier «fra 640 px åpen meny», men DESIGN sier 900 px. Åpne punkter 8 sier at forrige/neste i lysboksen er utelatt, mens Component Patterns spesifiserer dem. Åpne punkter 4 sier «siden har ingen feilfarge», mens DESIGN har `{colors.error}`. Tokenene `{colors.gold}` og `{colors.row-hover}` finnes ikke, og teksten nevner «den gylne bestillingsknappen» og «blå flate». (EXPERIENCE.md flere steder) *Retting:* Rydd i EXPERIENCE.md slik at den bruker grafitt-tokenene og ett brytepunkt (900 px).
+- **[middels]** Lysboksen er ikke spesifisert med tilgjengelig navn per bilde, og det er ikke sagt hvordan telleren og bildeteksten kunngjøres når man blar. «Telleren leses opp» kan gi dobbel opplesing sammen med fokus på knappen. (EXPERIENCE.md «Lightbox», 4.1.2, 4.1.3) *Retting:* Dialogen får `aria-labelledby` som peker på bildeteksten. Én polite-region inneholder «3 av 8: <bildetekst>». Fokus blir på forrige/neste ved blaing.
+- **[lav]** Hopp-lenken «Hopp til bestilling» er spesifisert, men det er ikke sagt hvor den lander på `/bestill`, der bestillingsknappen ikke vises. (EXPERIENCE.md Tastatur, 2.4.1) *Retting:* Utelat den på `/bestill`, eller la den peke til skjemaets første felt.
+- **[lav]** Sideforsinkelsen på 0,4 s er under kravene i 2.2.1, men spesifikasjonen sier ikke at den skal hoppes over ved tastaturnavigasjon eller når «reduser bevegelse» er på (det siste er dekket). (EXPERIENCE.md «Droneovergang», 2.2.1) *Retting:* Vurder ingen forsinkelse ved aktivering med tastatur, og begrunn valget.
+- **[lav]** Valgt tjenestekort er markert med dobbel kant og flatefarge. Det oppfyller 1.4.11 (aksent mot bakgrunn 10,6:1), men det er ingen form- eller ikonendring. (DESIGN.md `choice-card-checked`, 1.4.1) *Retting:* Legg til en hake eller en fylt radiosirkel i det valgte kortet.
+- **[lav]** Ghost-knappens kant er spesifisert som «lys kant 1,5 px» uten verdi. Skissen bruker 50 % opasitet (4,4:1, OK), men menyknappen bruker `{colors.line}` (1,5:1). (DESIGN.md Hovedknapp og strekknapp, 1.4.11) *Retting:* Fest kantverdien til minst 3:1 for menyknapp, lysboksknapper og ghost-knapp.
+- **[lav]** «Ingen tekst under 12 px» er fastsatt, men logoundertittelen er ikke dekket av noen token. (DESIGN.md Typography) *Retting:* Legg til en token for logo-«Dronefoto» på minst 12 px.
 
-| # | Element | Forgrunn | Bakgrunn | Forhold | Krav | Resultat |
-|---|---|---|---|---|---|---|
-| N1 | Feltkant, lys (grey, 1 px) | grey | background (felt) | 6,14 | 3 | OK |
-| N2 | Feltkant mot omgivende flate (grey) | grey | surface (order-form) | 6,69 | 3 | OK |
-| N3 | Feltkant i bunnseksjonen (subtle) | subtle-on-night | night-field | 5,54 | 3 | OK |
-| N4 | Feltkant i bunnseksjonen mot omgivende flate | subtle-on-night | night | 6,28 | 3 | OK |
-| N5 | Prototypens feltkant `#BDB8AC` | `#BDB8AC` | background / surface | 1,82 / 1,98 | 3 | Feiler (erstattet i spec, riktig) |
-| N6 | Prototypens feltkant `line-on-night` | line-on-night `#3A404B` | night-field / night | 1,40 / 1,58 | 3 | Feiler (erstattet i spec, riktig) |
-| N7 | Feltflate mot skjemaflate (ikke krav, kanten bærer) | background | surface | 1,09 | – | Kun kanten teller, OK |
-| N8 | Kontakt-send: 1,5 px kant | on-night | night | 15,14 | 3 | OK |
-| N9 | Gull-knapp mot background (flaten) | gold | background | 1,98 | 3 | Under 3, men knappen identifiseres av etiketten (ink på gold 8,07), så 1.4.11 er oppfylt; skyggen er en bonus |
-| N10 | Gull-knapp mot night (hvile) | gold | night | 7,65 | 3 | OK |
-| N11 | Gull-knapp mot dusk (mens den svever over bunnbåndet) | gold | dusk | 2,51 | 3 | Etikett bærer, OK |
-| N12 | **Fokus, ink-ring på lys flate** | ink | background / sky / blue | 15,97 / 11,69 / 8,94 | 3 | OK |
-| N13 | Fokus, dobbel ring på gull, ytre ink-ring | ink | background / sky | 15,97 / 11,69 | 3 | OK |
-| N14 | Fokus, dobbel ring, indre ring (background) mot night | background | night | 15,14 | 3 | OK (den indre ringen bærer på natta) |
-| N15 | Fokus, dobbel ring, ytre ink-ring mot night | ink | night | 1,06 | 3 | Usynlig alene, men dekket av den indre ringen. Mønsteret består, forutsatt at ringen er `outline` og ikke bare `box-shadow` (F-09) |
-| N16 | Fokus i felt på natta (on-night-ring) | on-night | night | 15,14 | 3 | OK |
-| N17 | **Fokus, ink-ring i lightbox** (hvis implementert som på lys flate) | ink | overlay over svart / hvit | 1,01 / 1,65 | 3 | **Feiler**, se F-02 |
-| N18 | Lukk-knapp (background-fyll) mot overlay | background | overlay over hvit / svart | 9,69 / 15,83 | 3 | OK |
-| N19 | Menyknapp 1 px line-kant | line `#DAD6CB` | sky / background | 1,02 / 1,33 | 3 | Kanten er ikke nødvendig hvis tre-strek-ikonet (ink) identifiserer knappen, men flaten kan bli usynlig for lavsynte (F-17) |
-| N20 | Tjenesterad 1 px line-kant | line | surface | 1,45 | – | Dekorativ, hele raden har tekst. OK |
-| N21 | FAQ-streker line-on-night | line-on-night | night | 1,58 | – | Dekorative skillelinjer. OK, «+/−» (muted, 8,84) bærer kontrollen |
-| N22 | Feilkant 2 px ink på lys / på natta | ink | background / night-field | 15,97 / 1,20 | 3 | OK på lys, **feiler på natta** (F-01) |
-| N23 | Stegsirkel 1,5 px ink | ink | background | 15,97 | 3 | OK |
-| N24 | Plassholdertekst på lys / natta | grey / subtle | background / night-field | 6,14 / 5,54 | 4,5 | OK |
-| N25 | Galleri-flate under lasting (blue mot background) | blue | background | 1,79 | – | Plassholder uten informasjon, krav gjelder ikke |
-| N26 | Gull logolinse mot background | gold | background | 1,98 | – | Logo er unntatt (1.4.11 / 1.4.3), linsen bærer ingen informasjon |
+## Skisse (.working/design-1/)
 
-Forslag til alternativ grå hvis Andreas ønsker grå også i toppgradienten: `#555555` gir 5,01:1 på sky, 6,04 på sky-soft, 6,84 på background, 7,46 på surface og 5,88 på hover-rad. Den gir fortsatt synlig hierarki mot ink (`#1A1A1A`). På blue blir den 3,83, så «aldri grå på blue» gjelder uansett.
+- **[høy]** Hovedbildetekst på lyse bilder: `.hero::after` har vertikal toning 0,15 ved 35 % og 0,92 ved 82 %, og vannrett 0,55 → 0 over 60 % av bredden. På 375 × 740 starter tekstblokken rundt 40 % høyde (α ≈ 0,25–0,45). Eyebrow (`#DAD6CE`, 12,8 px) og ingress (`#E3E6DC`) får ned mot 2:1 over bilde-03 og bilde-16. `text-shadow` på h1 hjelper ikke på eyebrow og ingress. (style.css `.hero::after`, `.hero .lead`, `.trust`; forside.html, 1.4.3) *Retting:* Gjør toningen sterkere fra 30 % høyde (for eksempel 0,75 og mørkere bak hele `.hero-copy`). Mål mot alle fire bildene.
+- **[høy]** Pauseknappen står over den lyse delen av bildet (toning 0,35 øverst). Fokusringen i aksent mot himmel eller hvit fasade gir ca. 1,0–1,45:1, og ikonet gir ca. 3,4:1 mot hvitt. Fokus på knappen er i praksis usynlig. (style.css `.film-btn`, `:focus-visible`; 2.4.7, 1.4.11) *Retting:* Bruk tett mørk bakgrunn (minst 0,8), en totonet fokusring, og en kant med minst 3:1.
+- **[høy]** Ved vellykket sending settes `btn.disabled = true`. Fokus forsvinner til `<body>`, og knappen kan ikke lenger nås. Spesifikasjonen krever `aria-disabled` og fokus på bekreftelsen (`tabindex="-1"`). (script.js, skjemadelen; 2.4.3, 4.1.3) *Retting:* Bruk `aria-disabled="true"`, sett inn en bekreftelsesboks med `tabindex="-1"` og flytt fokus dit.
+- **[høy]** Mobilmenyen er `hidden` i HTML og åpnes bare med JavaScript. Uten JS er det ingen navigasjon under 900 px (bunnlenkene finnes, men langt nede). Spesifikasjonen sier at panelet skal være åpent uten JS. (alle sider `nav.panel hidden`; 2.1.1, EXPERIENCE State «Manglende JavaScript») *Retting:* Skjul panelet med JS (`.js .panel[hidden]`), ikke med attributt i HTML.
+- **[middels]** Reflow ved 320 px: `.prices a` har kolonnene `72px 1fr auto` med `white-space: nowrap` på prisen. Midtkolonnen blir ca. 60 px, og «næringsbygg» (h3, 1,15 rem) har større min-content. Raden flyter over, og siden får vannrett scroll. Spesifikasjonen sier «under 420 px: tjenesterad uten miniatyr», men skissen gjør ikke det. (style.css `.prices`; forside.html; 1.4.10) *Retting:* Under 420 px: skjul bildet eller bruk `grid-template-areas` i stablet form. Bruk `minmax(0,1fr)` og `overflow-wrap: anywhere`.
+- **[middels]** Alle feil og sendefeil skrives i samme `role="status"` (polite). Det finnes ingen `role="alert"`-region, og sendefeilen legger ikke fokus på send-knappen. (bestill.html og alle footer-skjemaer `.status`; script.js; 4.1.3, 3.3.1) *Retting:* Lag en tom status- og en tom feilregion fra sidelasting, som i EXPERIENCE «Statusmeldinger».
+- **[middels]** Valideringen sjekker bare om feltene er tomme og e-postformatet. Dato i fortiden og ugyldig telefonnummer slipper gjennom (`novalidate` slår av `min`). Feilmeldingene avviker fra eksempeltekstene. (script.js `check`, `msgs`; 3.3.1, 3.3.3) *Retting:* Valider `min`-datoen og telefonmønsteret, og bruk tekstene fra EXPERIENCE.md.
+- **[middels]** Bestillingsknappen (`.dock`) står etter `<footer>` i DOM-en. Den nås først etter begge skjemaene og FAQ, mens spesifikasjonen sier rett etter innholdet. Den faste docken og det faste toppfeltet kan også dekke felt med fokus i bunnskjemaet. Det finnes ingen `scroll-padding-bottom`. (alle sider `.dock`; style.css `html`; 2.4.3, 2.4.7) *Retting:* Flytt `.dock` mellom `</main>` og `<footer>`, og legg til `scroll-padding-bottom: 96px` under 900 px.
+- **[middels]** Bare én hopp-lenke («Hopp til innholdet»). «Hopp til bestilling» fra spesifikasjonen mangler. (alle sider `.skip`; 2.4.1) *Retting:* Legg den til.
+- **[middels]** Innglidningen: `.js .reveal` har `opacity: 0` til IntersectionObserver slår til med rootMargin −8 %. En lenke med fokus nederst i synsfeltet (for eksempel en prisrad) kan være usynlig. Regelen `.reveal { opacity: 1 }` i reduce-blokken taper også på spesifisitet mot `.js .reveal`, så den virker bare fordi JS legger på `.in`. (style.css, script.js; 2.4.7) *Retting:* Legg til `focusin` som setter `.in`, og bruk `.js .reveal` i reduce-blokken.
+- **[middels]** Pauseknappen bytter både `aria-pressed` og `aria-label`. Startverdien `aria-pressed="false"` med etiketten «Pause bildeserien» er riktig, men etter trykk blir det «Spill av bildeserien, trykket». (forside.html `.film-btn`, script.js; 4.1.2) *Retting:* Behold fast etikett og bruk bare `aria-pressed`, eller omvendt.
+- **[middels]** Ankomstsløret (`.trans.arrive.wait`) dekker siden i 0,6–4 s etter navigasjon og ved tilbake/frem. Tastaturfokus kan flyttes under det uten å synes. `pointer-events: none` gjelder bare etter at sløret er fjernet. (ankomst.js, script.js del 2, style.css `.trans`; 2.4.7) *Retting:* Fjern sløret ved `keydown` og `focusin`, og sett `inert` på `main` mens det ligger.
+- **[middels]** `prefers-reduced-motion` leses bare én gang ved lasting (`matchMedia(...).matches`). Endrer brukeren innstillingen mens siden er åpen, fortsetter husfilmen. Med CSS-regelen `animation: none !important` hopper bildene da brått hvert 6. sekund uten at pauseknappen gir mening. (script.js, husfilmen; 2.2.2) *Retting:* Lytt på `change` og stopp intervallet.
+- **[middels]** Klokkeslettet bruker `toLocaleTimeString('nb-NO')`, som spesifikasjonen forbyr (kan gi punktum: «14.32»). Meldingen «Takk! … Andreas svarer innen 24 timer» avviker fra den godkjente teksten. (script.js; 3.1 forståelighet / spesifikasjonsbrudd) *Retting:* Formater HH:MM manuelt med kolon, og bruk den godkjente teksten.
+- **[lav]** På `/bestill` vises «Bestill tjeneste» i toppfeltet (med `aria-current`) fra 900 px. Det strider mot «én fylt knapp» og mot at bestillingsknappen ikke skal vises på bestillingssiden. To fylte knapper svekker hierarkiet. (bestill.html toppfelt; spesifikasjon FR-13) *Retting:* Fjern eller dempe den på `/bestill`.
+- **[lav]** Radiokortene viser fokus bare med `:has(input:focus-visible)`. I nettlesere uten `:has` er fokus usynlig, fordi input er 1 × 1 px med `opacity: 0`. (style.css `.choices`; 2.4.7) *Retting:* Legg til en reserve, for eksempel `input:focus-visible + span { outline: … }`.
+- **[lav]** `sum-line` på mobil er `aria-hidden`, og `aside.summary` er ikke en live-region. Bytte av tjeneste kunngjøres bare av radioknappen selv. Det er akseptabelt, men spesifikasjonen ber om en polite-region for «Valgt tjeneste». (bestill.html; 4.1.3) *Retting:* Følg spesifikasjonen, eller endre den.
+- **[lav]** Målstørrelser under målet i spesifikasjonen (48): `.top .btn` 46 px, `.filters button` 44 px, `.jump a` 44 px og `.foot-nav a` 44 px. Lenken `.priv` og innebygde lenker er ikke utvidet. (style.css; 2.5.5 er AAA, spesifikasjonsavvik) *Retting:* Øk til 48 px der spesifikasjonen krever det.
+- **[lav]** Logoundertittelen `.brand small` er 0,72 rem (11,5 px), under spesifikasjonens grense på 12 px. Kommentaren øverst i style.css oppgir kontraster for mosepaletten, ikke for grafitt, som er standard, og det er misvisende. Toppfeltet bruker `rgba(29,30,33,.9)`, mens DESIGN-tokenet `top-bar` har `E6`, som også er 0,9, så det stemmer. (style.css; 1.4.4 indirekte) *Retting:* Sett minst 0,75 rem, og oppdater kommentaren.
+- **[lav]** Videoen på Tjenester har `controls muted` uten tekstspor eller tekstalternativ ut over `aria-label`. Er videoen bare bilde uten lyd, holder et beskrivende tekstalternativ (1.2.1). Har den lyd, trengs teksting (1.2.2). (tjenester.html `#video`; 1.2.1/1.2.2) *Retting:* Bekreft at videoen er uten lyd, og gi en beskrivelse i figcaption.
+- **[lav]** Lenker med `href="#"` (personvern, «Slik behandler vi opplysningene») og `tel:` uten nummer er plassholdere som blir døde lenker hvis de ikke rettes. (alle sider; 2.4.4) *Retting:* Legg ekte mål inn i sjekklisten før lansering.
 
-## 2. Funn
+## Det som er bra (beholdes)
 
-Format: ID, alvorlighet, sted, problem, forslag.
-
-### High
-
-**F-01. High. Feil og statusmeldinger i bunnseksjonen er spesifisert i ink, som er usynlig på natta.**
-Sted: DESIGN.md, «Skjemafelt» (`Feil: kant 2 px ink og meldingstekst ... ink`) og Do's and Don'ts; EXPERIENCE.md, State Patterns (Valideringsfeil, Sending feilet) som gjelder «Bestilling, kontakt». Ink på night er 1,06:1 og på night-field 1,20:1 (T27, T28, N22). En kontaktskjema-bruker ser da verken hvilket felt som feilet, valideringsmeldingen eller «Meldingen ble ikke sendt», og kan tro at meldingen gikk. Det rammer også alle som ikke kan oppfatte at fokus hoppet.
-Forslag: legg til feilvariant for natta i DESIGN.md: kant 2 px `{colors.on-night}`, meldingstekst 14 px 600 `{colors.on-night}` (15,14:1), og la `role="alert"`-meldingen ha samme stil. Skriv «gjelder også `field-on-night`» ved feilregelen, og legg `field-on-night-error` som komponent.
-
-**F-02. High. Fokusmarkering er bare definert for gull-knappene og feltene. Lightbox (mørk flate), lenker, FAQ-summary, galleribilder, radioknapper og hopp-lenker mangler.**
-Sted: EXPERIENCE.md, State Patterns («Fokus: Synlig ring (`DESIGN.md.Components`)») og Accessibility Floor («ink på lys flate, on-night på natta»); DESIGN.md Components definerer bare ring for `button-order` og felt. Lukk-knappen i lightbox ligger på `overlay` (night, 86 %): en ink-ring gir 1,01:1 mot svart og 1,65:1 mot hvit (N17). Hvis utvikler tar «ink-ring» som standard, er fokus usynlig i lightbox (2.4.7). Det samme gjelder alt som ligger på bilder, og elementer i bunnseksjonen.
-Forslag: definer ett globalt fokus-token i DESIGN.md: `:focus-visible { outline: 3px solid ink; outline-offset: 2px; }` på lys flate, `on-night` på natta, og **dobbel ring (3 px background innerst, 3 px ink ytterst) overalt der underlaget ikke er en flat farge**: Lukk i lightbox, galleribilder, tagger og alt over foto. Skriv eksplisitt at `lightbox-close` bruker `on-night`-ring eller dobbel ring. Legg til en rad om fokus for lenker, `summary`, radioknapper («Bytt tjeneste»), hopp-lenker og galleri-knapper.
-
-**F-03. High. Statusmeldinger og fokusflytt ved sending er ikke implementerbare slik de står, og kan gi stum bekreftelse for skjermleserbrukere i hovedløpet.**
-Sted: EXPERIENCE.md, Component Patterns («Send-knapp», «Bekreftelse»), State Patterns (Sender, Sendt), Accessibility Floor («Fokus flyttes til bekreftelsen»; «Bekreftelsen har `role="status"`»). Problemene: (1) en `role="status"`-region som settes inn i DOM-en sammen med innholdet blir ofte ikke annonsert; regionen må finnes tomt først. (2) Å både flytte fokus og bruke `role="status"` kan gi dobbel eller ingen opplesning. (3) `<div>` eller `<a>` uten `tabindex="-1"` kan ikke få programmatisk fokus. (4) «deaktivert» send-knapp (`disabled`) mister fokus i flere nettlesere, og «Sender …» annonseres ikke. (5) «Valgt tjeneste: Video» oppdateres uten ny innlasting uten at noe annonserer endringen. (6) Kontaktskjemaets «Melding sendt kl. HH:MM» står «i teksten under knappen» uten at `role="status"` er nevnt.
-Forslag: skriv slik i EXPERIENCE.md: «Under skjemaet ligger en tom `<div role="status" aria-live="polite" aria-atomic="true">` fra sidelasting. «Sender …» og «Bestilling sendt kl. HH:MM» skrives inn i denne. I tillegg flyttes fokus til bekreftelsesboksen, som har `tabindex="-1"`; ikke bruk `role="status"` på selve den fokuserte boksen. Send-knappen bruker `aria-disabled="true"` og ikke `disabled` mens den sender. `role="alert"` for sendefeil settes inn i en region som finnes fra før, eller flytt fokus til feilboksen.» Gjør samme for kontaktskjema (status i regionen, ikke fokusflytt, siden brukeren står i bunnen) og for «Valgt tjeneste» (polite-region).
-
-### Medium
-
-**F-04. Medium. Faste høyder på tokens kan klippe tekst ved smal bredde, 200 % zoom og tekstavstand (1.4.4, 1.4.10, 1.4.12).**
-Sted: DESIGN.md front matter: `service-row.height: 84px`, `button-order.height`/`button-send.height`/`confirmation.height: 54px`, `field.height: 48px`. Brødteksten sier «minst 84 px», men tokenet sier `height`. På 320–360 px med tittel, 14 px beskrivelse, pris og pil blir raden høyere enn 84 px, og «Bestilling sendt kl. HH:MM» med hake (omtrent 300 px bred) bryter på to linjer i en 54 px pill med `lineHeight 1.1`; med brukerens tekstavstand (linjehøyde 1,5) klippes den.
-Forslag: bytt til `minHeight` for alle fire (`min-height: 84px`, `54px`, `48px`), bruk `padding` i stedet for fast høyde, og la pillen få `border-radius` 9999px med nok vertikal padding (for eksempel 12 px) slik at to linjer får plass. Test på 320 px med `line-height: 1.5; letter-spacing: .12em; word-spacing: .16em; p { margin-bottom: 2em }`.
-
-**F-05. Medium. Lysshowet motsier regelen om stabil tekstbakgrunn og mangler kontrastgrenser.**
-Sted: DESIGN.md, Elevation & Depth: «Lysshowet kan bare nyansere dekorlag (toppgradient, dekorbånd, bunnseksjon)» og to linjer senere «Lesbar tekst ligger aldri direkte på en flate som endrer farge mens man scroller». Toppgradienten og bunnseksjonen bærer tekst. Hvis lysshowet endrer toppgradienten eller bunnseksjonen i løpet av scroll, vil bakgrunn bak tekst endres.
-Forslag: presiser at lysshowet bare animerer et *eget*, tekstløst, `aria-hidden` lag (pseudo-element eller dekorbånd) bak eller mellom tekstseksjoner, og at selve toppgradienten (T6–T8) og `night` (T19–T24) er faste. Hvis tekstflater likevel nyanseres: sett grenseverdier («ink ≥ 7:1 mot alle mellomtrinn i toppen, on-night ≥ 7:1 og subtle ≥ 4,5:1 mot alle mellomtrinn i bunnen») og test dem i verste stoppunkt. Dekorbåndet: ingen tekst, `aria-hidden` (er allerede spesifisert, behold).
-
-**F-06. Medium. Grå «Dronefoto» i logoen og eyebrow-linjen ligger på toppgradienten, som DESIGN.md forbyr grått på.**
-Sted: DESIGN.md Colors («Grå brukes aldri på ... toppgradienten»), Components/Logo («Dronefoto» i `{colors.grey}`, header 168/200 px) og Typography (eyebrow 13 px, farge ikke angitt). Headeren ligger i toppgradienten (`sky` 0 %), og grey på sky er 4,49:1 (T9). Logoer er unntatt 1.4.3, men FR-28 gjør «Dronefoto» til en bærende del av navnet, og teksten er liten. Eyebrow-fargen står ikke noe sted, og prototypen bruker sannsynligvis grått; dusk gir bare 3,64:1 på sky (T12).
-Forslag: (a) bestem at «Dronefoto» i den lyse logoutgaven er `#555555` (5,01:1 på sky, 6,84:1 på background) eller ink, og beskriv at logoen på `sky` bruker denne varianten. Alternativt gjør `grey` `#555555` globalt. (b) Skriv «eyebrow: `{colors.ink}`» i DESIGN.md. (c) Legg til «hero-ingress» (leadavsnittet under overskriften) i listen av tekst som er ink på toppgradient.
-
-**F-07. Medium. Lenkestil i løpende tekst og i bunnseksjonen er ikke definert, og ink-lenker i ink-tekst skilles ikke av farge (1.4.1).**
-Sted: DESIGN.md Colors og Components. Eneste definerte lenke er tjenestenavnet under galleribilder (understreket). EXPERIENCE.md bruker «med lenker» i feilmeldinger («Ring eller send e-post»), «Bestilling krever JavaScript», personvernlenke ved skjemaene, «Ny bestilling», «Bytt tjeneste», telefon/e-post på Kontakt. Gull er forbudt som lenkefarge, og ink mot ink er 1,0:1.
-Forslag: legg til komponent `link`: ink, understreket (`text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px`), 2 px ved hover og fokus; på natta `on-night` understreket (15,14:1). Skriv at understreking aldri fjernes i løpende tekst, og at hjelpelenker i bunnlinjen (13 px, subtle, T21) også er understreket.
-
-**F-08. Medium. Hopp-lenker er nevnt, men uten utseende, mål og DOM-plassering (2.4.1).**
-Sted: EXPERIENCE.md, Interaction Primitives («Tastatur») og Accessibility Floor. «Hopp til innhold» og «Hopp til bestilling»: ingen spesifikasjon for synlighet ved fokus, kontrast, mål, eller hva «bestilling» peker på på sider uten skjema (bestillingsknappen eller `/bestill`). Bestillingsknappen «står i DOM-en rett etter innholdet og før bunnseksjonen»: hvis den står utenfor `<main>` og `<footer>` ligger den utenfor alle landemerker.
-Forslag: «Hopp-lenker er første fokuserbare elementer, skjult utenfor skjermen til de får fokus, og vises da øverst til venstre med `background`-fyll, ink-tekst, 3 px dobbel ring, minst 48 px høy. «Hopp til innhold» går til `<main id="innhold" tabindex="-1">`. «Hopp til bestilling» går til bestillingsknappen (`#bestill-knapp`) på sider med knappen, og til skjemaets første felt på `/bestill`.» Plasser bestillingsknappen inne i `<main>` (siste barn) eller i en `<aside aria-label="Bestill">`.
-
-**F-09. Medium. «Dobbel ring» er sannsynligvis tenkt som `box-shadow`, som forsvinner i Windows høykontrast (forced-colors) og kan klippes av overflow.**
-Sted: DESIGN.md, Bestillingsknapp («Fokus: dobbel ring, innerst 3 px background, ytterst 3 px ink»), EXPERIENCE.md State Patterns («Fokus»).
-Forslag: spesifiser `outline: 3px solid ink; outline-offset: 3px` som ytre ring og `box-shadow: 0 0 0 3px background` som indre (outline følger systemfarge i forced-colors-modus), og legg til `@media (forced-colors: active) { * { outline-color: Highlight } }` og `border: 1px solid ButtonText` på gull-knappene, slik at knappeflaten ikke forsvinner. Bruk `:focus-visible`, men la tekstfelt alltid få ring ved fokus.
-
-**F-10. Medium. Skjemaene mangler sikre krav til obligatorisk markering, native validering, feiloppsummering, radiogruppe og autofyll.**
-Sted: EXPERIENCE.md, Component Patterns («Skjemafelt», «Valgt tjeneste»), Accessibility Floor.
-Hull:
-- Alle fem felt er påkrevde, men ingen tekst sier det (3.3.2). Legg til «Alle felt må fylles ut» over skjemaet (og `required`/`aria-required` på feltene).
-- Native valideringsbobler må slås av (`novalidate`) siden egne meldinger brukes; skriv det.
-- Feil: bare første felt får fokus. Legg til en kort oppsummering over skjemaet («2 felt må rettes: Adresse, E-post», med lenker til feltene, `role="alert"`) eller la meldingene stå i en felles polite-region. Meldingene bør starte med «Feil:» for skjermleser og for dem som ikke ser forskjellen mellom 1 px og 2 px kant (se F-18).
-- «Bytt tjeneste» er en knapp: trenger `aria-expanded` og `aria-controls`, radiogruppen trenger `<fieldset>` med `<legend>`, og fokus går til valgt radio ved åpning og tilbake til knappen etter valg.
-- Autofyll er bare en [ASSUMPTION] og gjelder bare bestillingsskjemaet. Gjør det til krav (1.3.5): `autocomplete="name"`, `"email"`, `"tel"` på bestilling **og** kontaktskjema; adresse `off` er riktig siden det er eiendommens adresse, men bruk `autocomplete="off"` kun der, og ikke `name="address"`.
-- Dato: skriv hva som skjer hvis nettleseren ikke har datovelger (Safari-eldre, Firefox desktop viser egen velger): legg til format «dd.mm.åååå» i hjelpeteksten og parse tekst.
-
-**F-11. Medium. Alternativ tekst, logo og lightbox mangler tilgjengelige navn.**
-Sted: EXPERIENCE.md Accessibility Floor (alt-regler) og Lightbox; DESIGN.md Logo.
-Hull:
-- Logoen (SVG, ordmerket «tegnes om til kurver») har ingen spesifisert tilgjengelig tekst. Forslag: `<a href="/" aria-label="Dimmen Dronefoto, til forsiden"><svg role="img" aria-label="Dimmen Dronefoto">…</svg></a>` (ikke begge hvis lenken allerede har navn: bruk `aria-hidden` på SVG-en og navn på lenken). Utelat bokstavene fra navnet hvis de er kurver, bruk tekst.
-- Galleri-bildeknappen: bildets `alt` blir knappens navn. Legg til skjult tekst eller `aria-label` «Forstørr bilde: <alt>» slik at handlingen er tydelig.
-- Lightbox: `<dialog aria-labelledby>` eller `aria-label="Forstørret bilde"`, og bildet gjentar samme `alt`. Skriv at bakgrunnen er `inert` (følger med `showModal()`), og at siden ikke scroller bak (`body { overflow: hidden }` eller `:has(dialog[open])`).
-- Spill-av-sirkelen på kort uten bilde er dekor, men antyder en video som ikke finnes: `aria-hidden="true"` og vurder å fjerne den (se F-20).
-- Forside-hovedbilde og bildebånd: avgjør om `alt` er beskrivende eller tom (dekor); tagg på bilde («Boligfoto») gjentar tjenestenavn, så bildets `alt` skal ikke gjenta det.
-- Bildefeil: «blå flate beholdes og alternativ tekst står» krever at `alt`-teksten vises i ink (ikke arvet grå på blue = 3,44:1). Legg til `color: ink` på `img`-beholderen.
-
-**F-12. Medium. Sticky knapp kan dekke for mye på lav viewport (landskap, 200–400 % zoom, tastatur oppe) og dekke felt i bunnseksjonen.**
-Sted: DESIGN.md Layout («sticky-inset 16 px, 54 px høy», skrivebord minst 240 px bred, 28/22 px), EXPERIENCE.md Interaction Primitives. Knappen tar 70 px på mobil og 76 px på skrivebord. På 360 px høyt vindu (mobil i landskap, eller 200 % zoom på 720p) er det 19–21 % av høyden, på 256 px (400 % zoom) 27–30 %. På mobil med skjermtastatur kan en fast knapp ligge over kontaktfeltene i bunnen (Android skalerer viewporten, iOS ikke). Dessuten ligger den på 640–720 px bredde (200 % zoom på laptop) i høyre halvdel og kan skjule innhold ved siden av.
-Forslag: (a) behold `scroll-padding-bottom: 88px` (dekker 70 px + luft), men skriv også `scroll-padding-bottom: 96px` for skrivebord (76 + luft). (b) `@media (max-height: 480px) { sticky-knappen blir `position: static` og ligger etter innholdet, eller krymper til 48 px }`. (c) Skjul knappen mens et felt i bunnseksjonen har fokus (`:has(footer :focus-within)`) eller når `visualViewport.height < 400`. (d) Test eksplisitt: 360×640, 320×256, 640×360 og med skjermtastatur på kontaktskjemaet. Skriv testen inn som akseptansekriterium under FR-13 i arkitektur eller testplan.
-
-**F-13. Medium. Trykkflater under 24 px: tjenestenavn-lenken (13 px), personvernlenken (13 px), «Ny bestilling», «Bytt tjeneste», radioknapper og desktop-menylenker mangler størrelsesregel.**
-Sted: DESIGN.md Layout («Trykkflater er minst 48 px»), Components (tjenestenavn: 13 px, 600, linjehøyde 1,5 gir cirka 19,5 px høyde; copyright og personvernlenke 13 px), EXPERIENCE.md Accessibility Floor («Trykkflater er minst 48 × 48 px»). Regelen står for knapper og felt, men inline tekstlenker, «Bytt tjeneste» og «Ny bestilling» får ingen minstestørrelse, og radioknappene (native 13 px) trenger en 48 px høy etikett som er klikkbar. WCAG 2.2 (2.5.8) krever minst 24 × 24 px (med unntak for lenker i løpende tekst og for avstand); 44–48 px er målet.
-Forslag: skriv «alle selvstendige lenker og knapper har minst 44 px høyde via `padding` (usynlig om nødvendig), og minst 24 px mellomrom til neste mål; tjenestenavn-lenken får `padding-block: 12px`». Radioknapper: hele etiketten er klikkbar, min-høyde 48 px, ikon 24 px. Desktop-menylenker: `padding-block: 10px` (til 44 px). Personvernlenke i bunnlinjen: `padding-block: 12px` og mellomrom til neste lenke.
-
-**F-14. Medium. Sidetittel, overskriftsnivåer og zoom er ikke spesifisert (2.4.2, 1.3.1, 1.4.4).**
-Sted: EXPERIENCE.md Accessibility Floor.
-Hull: (a) `<title>` per side (for eksempel «Tjenester – Dimmen Dronefoto»), og at tittelen endres i bestillingsvisningen etter sending ikke er nødvendig, men at `/bestill?service=…` har samme tittel. (b) Overskriftsnivå er bundet til visuell størrelse i typografi-tabellen: «heading-small» (20 px, «Kontakt», «Ofte stilte spørsmål» i bunnseksjonen) og «title» (18 px, tjenestenavn) må ha riktig nivå uavhengig av størrelse: skriv `h2` for bunnseksjonens overskrifter og `h3` for tjenestenavn/kort, og at siden ikke hopper over nivå. På Kontakt-siden finnes både sidens `h1 Kontakt` og bunnseksjonens `h2 Kontakt`; gi bunnseksjonens overskrift navnet «Send en melding». (c) Skriv `<meta name="viewport" content="width=device-width, initial-scale=1">` uten `maximum-scale` eller `user-scalable=no`. (d) All tekst er i px: bruk `rem` (16 px = 1 rem) slik at bruker-innstilt skriftstørrelse følger med (1.4.4 / 1.4.12 på mobilnettlesere med «stor tekst»).
-
-**F-15. Medium. Lightbox: manglende detaljer som gir feil fokusoppførsel eller tomt stengemål.**
-Sted: EXPERIENCE.md, Component Patterns («Lightbox») og Interaction Primitives.
-Hull: (a) «Fokus flyttes til ‹Lukk› ved åpning»: native `showModal()` setter fokus på første fokuserbare element, men bare hvis ingenting annet i dialogen er fokuserbart. Skriv `autofocus` på Lukk. (b) «Trykk på mørk bakgrunn lukker»: krever klikk-håndtering på `dialog` selv med `padding: 0` slik at bilde og Lukk ikke utløser det; skriv at Esc og Lukk er de tastaturvennlige veiene (bakgrunnsklikk er bonus). (c) Fokus tilbake til bildet gjøres automatisk av nettleseren bare hvis utløseren fortsatt finnes; skriv det som test. (d) «fokusfelle følger med»: native `dialog` gjør resten av siden `inert`, men Tab kan gå til nettleserens UI; det er akseptabelt, men ikke kalt fokusfelle i testplanen. (e) Ingen forrige/neste i v1 er greit.
-
-**F-16. Medium. Manglende kontrastpar i DESIGN.md-tabellen, slik at kravet i FR-25 («alle par») ikke er dokumentert.**
-Sted: DESIGN.md Colors, kontrasttabellen. Mangler: ink på surface (17,4), ink og grey på row-hover (T16–T18), ink på sky-soft (14,1), grey på sky-soft (5,4), kreditering i lightbox (5,7–9,3), on-night/muted/subtle mot night-field (13,4/7,8/5,5), fokusringer (N12–N17), feltkanter (N1–N4), kontakt-send-kant (N8), tagg (ink på background 16,0), feilfarger på natta (F-01), «+/−» på night (8,8).
-Forslag: legg til tabellrader fra seksjon 1 her, og skriv «ikke-tekst ≥ 3:1» som egen kolonne.
-
-**F-17. Medium. Menyknappen har bare 1 px `line`-kant (1,02–1,33:1) som eneste markering av trykkflaten på toppgradienten.**
-Sted: DESIGN.md, Navigasjon (`navigation-toggle`: transparent bakgrunn, 1 px `{colors.line}`). Tre-strek-ikonet (ink) identifiserer knappen, så 1.4.11 er oppfylt, men for lavsynte er trykkflaten usynlig, og «Meny» står ikke som tekst.
-Forslag: vis teksten «Meny» ved siden av ikonet (får også label-in-name), eller gi knappen `background: surface` og `border: 1px solid grey` (6,1:1).
-
-**F-18. Medium. Feilvisningen skiller 1 px grey-kant og 2 px ink-kant bare med tykkelse og mørkhet (2,6:1 mellom grey og ink), uten ikon eller «Feil»-ord.**
-Sted: DESIGN.md Colors («Feil markeres uten egen feilfarge») og Skjemafelt. Meldingsteksten er der, så 1.4.1 er oppfylt, men for lavsynte som ikke finner meldingen under feltet (zoom, skjermforstørrer) er signalet svakt.
-Forslag: la meldingen starte med «Feil: » (som dokumentene allerede gjør implisitt) og legg til et enkelt ink-ikon (utropstegn i sirkel, 16 px, `aria-hidden`) foran meldingen. Behold 2 px kant. Hvis Andreas godkjenner en feilfarge i Q-16, kommer den i tillegg til tekst og ikon, ikke i stedet.
-
-### Low
-
-**F-19. Low. Kreditering på 12 px grå (6,14:1) består, men er den minste teksten og ligger rett under hvert bilde.**
-Sted: DESIGN.md credit, Typography («ingen tekst under 12 px»).
-Forslag: 13 px (samme som eyebrow og bunnlinje), og skriv at kreditering på blå eller toppgradient er ink (ikke grey). Legg til test av 200 % tekstforstørring. Samme gjelder mva-linjen under pris (12 px).
-
-**F-20. Low. Spill-av-sirkelen på «Video» uten bilde antyder en avspillbar video, selv om siden ikke har noen (FR-26: ingen video som starter selv).**
-Sted: DESIGN.md Tjenestekort, EXPERIENCE.md State Patterns («Tjeneste uten bilde»).
-Forslag: bruk et nøytralt kamera- eller filmrull-ikon, eller ingen ikon, og marker som `aria-hidden="true"`.
-
-**F-21. Low. Honeypot og autofyll kan krasje (2.1-uavhengig, men påvirker hjelpemidler).**
-Sted: EXPERIENCE.md, Skjemafelt («skjult honeypot ... utenfor tabulatorrekkefølgen og skjult for skjermleser») og åpent punkt 8.
-Forslag: bruk `tabindex="-1"`, `aria-hidden="true"` på feltets innpakning, `autocomplete="off"`, og et navn som ikke ligner skjemafelt («website»). Tidsjekken må godta bestillinger sendt innen 3 sekunder (autofyll), ellers avvises brukere som bruker autofyll eller assisterende teknologi.
-
-**F-22. Low. Gull-knapp mot background (1,98:1) holdes på plass av skygge og etikett.**
-Sted: DESIGN.md Elevation («Skyggen og den mørke teksten er det som skiller knappen»). Passer 1.4.11 via etikett (8,07:1). Ingen endring nødvendig, men dokumenter at skyggen ikke er et tilgjengelighetskrav og ikke skal fjernes av forenkling i høykontrast; legg `border: 1px solid ink` i `forced-colors` (se F-09).
-
-**F-23. Low. `row-hover` er et 8-sifret hex-token (`#A9BCD047`); kontrasten avhenger av underlaget.**
-Sted: DESIGN.md front matter. Verste tilfelle ink 13,7:1 og grey 5,27:1 (T16–T18), så trygt. Skriv i prosa at hover ikke endrer teksten.
-
-**F-24. Low. FAQ med `<details>` skal beholde nativ semantikk.**
-Sted: DESIGN.md faq-item («+» blir «−» når åpen), EXPERIENCE.md FAQ-element. Skjult standardmarkør (`list-style: none`) ødelegger rollen i noen Safari/VoiceOver-kombinasjoner; «+/−» lages med `::after` og er `aria-hidden` (ikke leses). Skriv at `summary` er 48 px høy og at hele raden er klikkbar.
-
-**F-25. Low. Orientering og preferanser er ikke nevnt (1.3.4).**
-Sted: EXPERIENCE.md Responsive. Skriv at siden ikke låser orientering, og at `prefers-reduced-motion` er den eneste bevegelsesbryteren i v1 (se åpent punkt 2).
-
-**F-26. Low. Lysshowets «kan slås av» (FR-26) er løst bare via `prefers-reduced-motion`.**
-Sted: EXPERIENCE.md Interaction Primitives og åpent punkt 2. For AA er dette tilstrekkelig (ingen autostart-animasjon over 5 s, og effekten er scroll-styrt), men FR-26 sier «kunden kan slå den av». Anbefaling: behold OS-innstillingen som eneste bryter i v1, og skriv eksplisitt i PRD-oppfølgingen at dette tilfredsstiller «kan slå av». En synlig bryter ville kreve lagring av valget (cookies er utelukket, NFR-4), så avstå i v1.
-
-## 3. Sjekk mot WCAG 2.1 AA, sammenfatning
-
-| Område | Status | Merknad |
-|---|---|---|
-| 1.4.3 Kontrast (tekst) | Bestått for definerte par; hull i feilvisning på natta (F-01) og logo/eyebrow (F-06) | |
-| 1.4.11 Ikke-tekst | Bestått (feltkanter 6,1:1, 5,5:1; fokus dobbel ring) | Lightbox-fokus (F-02) |
-| 1.4.1 Ikke bare farge | Bestått i hovedtrekk (feil = kant + tekst) | Lenker i tekst (F-07), feilsignal (F-18) |
-| 1.4.4 / 1.4.10 / 1.4.12 | Risiko | Faste høyder (F-04), sticky knapp (F-12), px-størrelser (F-14) |
-| 2.1.1 / 2.1.2 Tastatur | Bestått | Radioknapp-piltaster, `dialog`, `details` er native |
-| 2.4.1 Hopp over blokker | Delvis | F-08 |
-| 2.4.2 Sidetittel | Mangler | F-14 |
-| 2.4.3 Fokusrekkefølge | Bestått | Bestillingsknapp før bunnseksjon er riktig valg |
-| 2.4.6 Overskrifter og etiketter | Delvis | F-14 |
-| 2.4.7 Synlig fokus | Delvis | F-02, F-09 |
-| 1.3.1 / 4.1.2 | Delvis | Radiogruppe, navn på logo, galleriknapp, dialog (F-10, F-11) |
-| 1.3.5 Formål med inndata | Delvis | F-10 |
-| 3.3.1 / 3.3.2 / 3.3.3 | Delvis | Obligatorisk-markering og oppsummering (F-10), feil på natta (F-01) |
-| 4.1.3 Statusmeldinger | Risiko | F-03 |
-| 2.3.1 / 2.2.2 Bevegelse | Bestått | `prefers-reduced-motion` er dekket; scroll-styrt, ingen autospill |
-| 2.5.x Pekerinndata | Bestått med forbehold | 48 px knapper OK, inline lenker (F-13) |
-| 3.1.1 Språk | Bestått | `lang="nb"` |
-| 1.1.1 Ikke-tekstinnhold | Delvis | F-11 |
-
-## 4. Prioritert rettelsesliste
-
-1. F-01: feilvariant for natta (on-night).
-2. F-02: globalt fokus-token, lightbox og alt som ligger på bilder.
-3. F-03: tom live-region fra start, `aria-disabled` i stedet for `disabled`, fokus på `tabindex="-1"`.
-4. F-04: `min-height` i stedet for `height`.
-5. F-06 og F-07: logo/eyebrow på toppgradient og lenkestil.
-6. F-05, F-08, F-09, F-10, F-11, F-12: resten av medium.
-7. Low-funn samles i en rettingsrunde sammen med Q-16.
-
-## 5. Metode
-
-Kontrast regnet med WCAG 2.1-formelen i Python (`python -I`), tokenverdier fra DESIGN.md front matter. Semitransparente tokens (`row-hover`, `overlay`) er blandet mot hver mulig bakgrunn og verste tilfelle er oppgitt. Skript: scratchpad (`contrast.py`, `extra.py`). Dokumentene er lest som spesifikasjon; ingen kjørbar side ble testet, så funn om skjermleseratferd (F-03, F-15, F-24) bør verifiseres med NVDA, VoiceOver og TalkBack når siden er bygget.
+Ekte `<button>` på galleribilder med beskrivende `aria-label`. Filtergruppe med `role="group"` og `aria-pressed`. Telling i `role="status"`. Native `<dialog>` med `showModal()` (fokusfelle og Esc). Felt med `for`/`id`, `aria-describedby` og `aria-invalid`. `required` med synlig «Alle felt må fylles ut». Datovelger med `color-scheme: dark`. FAQ med `<details>`. Dekorative SVG-er har `aria-hidden`. Hovedbildene er `aria-hidden` med tom `alt`. Overgangen hoppes over ved Ctrl/Cmd/Shift, ny fane og eksterne lenker. Alle tekstpar i grafittpaletten ligger godt over AA.

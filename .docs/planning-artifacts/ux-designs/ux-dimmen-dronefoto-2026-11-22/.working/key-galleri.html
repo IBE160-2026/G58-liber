@@ -274,6 +274,11 @@ img,svg{max-width:100%}
   .gal{grid-template-columns:repeat(3,1fr);gap:24px}
   .lb{padding:72px 40px 32px}
 }
+/* Video på prøve: stående opptak, starter aldri selv */
+.vid figure{margin:0;max-width:320px}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:12px;background:var(--night)}
+.vid figcaption{margin-top:12px;font-size:15px;color:var(--grey)}
+.vid figcaption a{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
@@ -348,6 +353,13 @@ img,svg{max-width:100%}
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-11.jpg" data-cap="Boligfelt og skog under skyet himmel. Foto: Dimmen Dronefoto" style="--pos:50% 50%" aria-label="Se bildet større: Boligfelt og skog under skyet himmel"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-11.jpg" alt="Boligfelt og skog under skyet himmel, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Boligfelt og skog under skyet himmel</p><p class="t-meta"><a href="#">Tomt og næringsbygg</a><sup class="utk" aria-hidden="true">*</sup> &middot; Foto: Dimmen Dronefoto</p></div></li>
     </ul>
   </section>
+  <section class="sec vid" aria-label="Video">
+    <div class="sec-head"><p class="eyebrow">På prøve</p><h2 class="h2">Video</h2></div>
+    <figure>
+      <video src="video-lokal/video-kyst.mov#t=0.1" controls muted playsinline preload="metadata" aria-label="Video av kystvei og strand, sett fra luften"></video>
+      <figcaption>Kystvei og strand &middot; <a href="#">Video</a> &middot; Video: Dimmen Dronefoto</figcaption>
+    </figure>
+  </section>
 </main>
   <div class="fade after-band" aria-hidden="true"></div>
   <footer class="foot">
@@ -407,6 +419,13 @@ img,svg{max-width:100%}
 <li class="tile"><button class="tile-img" type="button" data-full="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-11.jpg" data-cap="Boligfelt og skog under skyet himmel. Foto: Dimmen Dronefoto" style="--pos:50% 50%" aria-label="Se bildet større: Boligfelt og skog under skyet himmel"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-11.jpg" alt="Boligfelt og skog under skyet himmel, sett fra luften" loading="lazy"><span class="zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="#1A1A1A" stroke-width="1.8" fill="none"/><path d="M13 13l4.5 4.5M8.5 6v5M6 8.5h5" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></span></button><div class="tile-cap"><p class="t-desc">Boligfelt og skog under skyet himmel</p><p class="t-meta"><a href="#">Tomt og næringsbygg</a><sup class="utk" aria-hidden="true">*</sup> &middot; Foto: Dimmen Dronefoto</p></div></li>
     </ul>
   </section>
+  <section class="sec vid" aria-label="Video">
+    <div class="sec-head"><p class="eyebrow">På prøve</p><h2 class="h2">Video</h2></div>
+    <figure>
+      <video src="video-lokal/video-kyst.mov#t=0.1" controls muted playsinline preload="metadata" aria-label="Video av kystvei og strand, sett fra luften"></video>
+      <figcaption>Kystvei og strand &middot; <a href="#">Video</a> &middot; Video: Dimmen Dronefoto</figcaption>
+    </figure>
+  </section>
 </main>
   <div class="fade after-band" aria-hidden="true"></div>
   <footer class="foot">
@@ -443,6 +462,7 @@ img,svg{max-width:100%}
     <ol><li><b>Lightbox</b> Følger EXPERIENCE: trykk på bildet åpner, Esc, «Lukk» og trykk på mørk bakgrunn lukker, fokus går til «Lukk» og tilbake til bildet. Ingen piler (v1). Et trykk på bildet åpner aldri bestilling (FR-17).</li>
 <li><b>Tjenestenavn under bildene</b> Lenker til Tjenester (FR-16). Landskapsbildene (bilde-10 og bilde-11) har fått «Tomt og næringsbygg», men Andreas har ikke sagt hvilken tjeneste de hører til.<sup class="utk" aria-hidden="true">*</sup></li>
 <li><b>Beskrivelser</b> Forslag. Andreas godkjenner dem. Boligeiers samtykke til de ekte boligbildene er ikke avklart (Q-4).</li>
+<li><b>Video (på prøve)</b> PRD §6.2 holder video i galleriet utenfor versjon 1, og PRD-en er ikke endret. Videofila ligger bare lokalt i <code>video-lokal/</code>, som er holdt utenfor Git. Uten fila skjules seksjonen. Videoen starter ikke selv.</li>
 </ol>
   </aside>
 </div>
@@ -450,6 +470,12 @@ img,svg{max-width:100%}
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Skjul videoseksjonen hvis den lokale videofila mangler */
+  Array.prototype.forEach.call(document.querySelectorAll(".vid video"), function (v) {
+    function hide() { v.closest(".vid").hidden = true; }
+    if (v.error) { hide(); } else { v.addEventListener("error", hide); }
+  });
   Array.prototype.forEach.call(document.querySelectorAll(".frame"), function (fr) {
     var scroller = fr.querySelector(".frame-scroll");
 

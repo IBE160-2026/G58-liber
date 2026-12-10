@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eksempel: lysshow (Dimmen Dronefoto)</title>
+<style>
+:root{--bg:#F7F5F0;--sky:#C9D5E3;--sky-soft:#E2E8EE;--blue:#A9BCD0;--dusk:#5E6B7E;--night:#1C1F26;--gold:#E8A33D;--ink:#1A1A1A;--muted:#4A4A4A;--on-night:#F7F5F0;--on-night-muted:#B9BEC8;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+h1{margin:0 0 14px;font-size:clamp(34px,6vw,62px);line-height:1.08;letter-spacing:-.01em}
+h2{margin:0 0 20px;font-size:clamp(24px,3.4vw,34px);line-height:1.2}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+/* Toppen: lys himmel. Over den ligger et kveldslag og sola. Bare opacity og transform endres. */
+.top{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--sky) 0%,var(--sky-soft) 52%,var(--bg) 100%);isolation:isolate}
+.evening{position:absolute;inset:0;z-index:-2;opacity:0;background:linear-gradient(180deg,#B8C3DA 0%,#E9CFC0 40%,#F6DDB4 66%,var(--bg) 100%);will-change:opacity}
+.sun{position:absolute;z-index:-1;right:6%;top:9%;width:min(58vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,1) 0 17%,rgba(232,163,61,.85) 19%,rgba(232,163,61,.28) 38%,rgba(232,163,61,0) 70%);will-change:transform}
+.brand{padding-top:26px;font-weight:700;letter-spacing:.34em;line-height:1.1}
+.brand span{display:block;font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.intro{padding-top:9vh}
+.top .wrap{width:100%}
+.intro h1{max-width:620px}
+.intro p{margin:0;max-width:520px;color:var(--muted)}
+@media (max-width:639px){.sun{top:34%;right:-8%;width:62vw}}
+.horizon{margin-top:auto;padding-top:36px}
+.horizon .photo{height:38vh;min-height:220px;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -6px 30px rgba(28,31,38,.14)}
+
+/* Midten: rolig off-white, ingen endring mens man ruller */
+.mid{padding:70px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.grid figure{margin:0;background:#fff;border:1px solid #DAD6CB;border-radius:10px;overflow:hidden}
+.grid .ph{aspect-ratio:4/3}
+.grid figcaption{padding:10px 14px;font-size:15px}
+.band{margin-top:60px;padding:46px 0;background:var(--blue)}
+.band ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.band li{padding:18px;background:#fff;border-radius:10px;font-weight:600}
+
+/* Skumringen før bunnseksjonen (fast fargeovergang) og natten */
+.fade{height:260px;background:linear-gradient(to bottom,var(--bg) 0%,var(--blue) 34%,var(--dusk) 70%,var(--night) 100%)}
+footer{position:relative;overflow:hidden;background:var(--night);color:var(--on-night);padding:40px 0 170px;isolation:isolate}
+.glow{position:absolute;z-index:-1;left:50%;bottom:-300px;width:760px;height:480px;margin-left:-380px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,163,61,.55),rgba(232,163,61,.16) 55%,rgba(232,163,61,0));opacity:0;will-change:opacity,transform}
+footer p{max-width:560px;color:var(--on-night-muted)}
+footer details{max-width:560px;border-top:1px solid #3A404B;padding:14px 0}
+footer summary{cursor:pointer}
+
+/* Bestillingsknappen: «sola» som følger med */
+.order{position:fixed;z-index:5;left:16px;right:16px;bottom:18px;display:flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(28,31,38,.3)}
+@media (min-width:640px){.order{left:50%;right:auto;width:300px;margin-left:-150px}}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer summary:focus-visible{outline-color:var(--on-night)}
+
+/* Bryter for eksempelet. Den er ikke en del av nettsiden. */
+.demo{position:fixed;z-index:6;top:14px;right:14px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:14px;font-weight:600}
+.demo input{width:20px;height:20px;margin:0}
+</style>
+</head>
+<body>
+
+<label class="demo"><input type="checkbox" id="on" checked> Lysshow på</label>
+
+<header class="top">
+  <div class="evening" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap brand">DIMMEN<span>Dronefoto</span></div>
+  <div class="wrap intro">
+    <h1>Boligen sett fra luften.</h1>
+    <p>Rull sakte nedover: sola synker bak bildet, himmelen blir varmere, og siden ender i kveld.</p>
+  </div>
+  <div class="wrap horizon">
+    <div class="photo"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-03.jpg" alt="Hvit enebolig med flaggstang og utsikt"></div>
+  </div>
+</header>
+
+<main>
+  <section class="mid wrap">
+    <h2>Huset, hagen og nabolaget.</h2>
+    <div class="grid">
+      <figure><div class="ph"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-23.jpg" alt="Enebolig med svart tak og uteplass"></div><figcaption>Boligfoto</figcaption></figure>
+      <figure><div class="ph"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-16.jpg" alt="Bolig i etablert villastrøk"></div><figcaption>Boligfoto</figcaption></figure>
+      <figure><div class="ph"><img src="../../../../brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/bilder/bilde-10.jpg" alt="Utsikt over dalen mot åsen"></div><figcaption>Tomt og næringsbygg</figcaption></figure>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <h2>Fire tjenester.</h2>
+      <ul><li>Boligfoto</li><li>Video</li><li>Tomt og næringsbygg</li><li>Annet dronefoto</li></ul>
+    </div>
+  </section>
+  <div class="fade" aria-hidden="true"></div>
+</main>
+
+<footer>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2>God kveld. Lurer du på noe?</h2>
+    <p>Nederst blir siden mørk, og den gylne knappen er det varmeste punktet.</p>
+    <details><summary>Hvordan får jeg bildene?</summary><p>Andreas sender bildene til deg på e-post som en lenke.</p></details>
+    <details><summary>Hva hvis det er dårlig vær?</summary><p>Oppdraget flyttes til første egnede dag.</p></details>
+  </div>
+</footer>
+
+<a class="order" href="#" onclick="return false">Bestill foto</a>
+
+<script>
+(function () {
+  "use strict";
+  var box = document.getElementById("on");
+  var top = document.querySelector(".top"), sun = document.querySelector(".sun"), evening = document.querySelector(".evening");
+  var foot = document.querySelector("footer"), glow = document.querySelector(".glow");
+  var queued = false;
+  /* Har enheten «reduser bevegelse» på, starter eksempelet avslått. */
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { box.checked = false; }
+  function part(x) { return Math.min(1, Math.max(0, x)); }
+  function draw() {
+    queued = false;
+    if (!box.checked) { sun.style.transform = ""; evening.style.opacity = ""; glow.style.opacity = ""; glow.style.transform = ""; return; }
+    var down = part(window.scrollY / (top.offsetHeight * 0.75));            /* 0 øverst, 1 når toppen er rullet forbi */
+    sun.style.transform = "translate3d(0," + (down * top.offsetHeight * 0.62) + "px,0) scale(" + (1 + down * 0.25) + ")";
+    evening.style.opacity = down;
+    var end = part((window.innerHeight - foot.getBoundingClientRect().top) / (foot.offsetHeight * 0.9));   /* 0 før bunnen, 1 nederst */
+    glow.style.opacity = end;
+    glow.style.transform = "translate3d(0," + ((1 - end) * 90) + "px,0)";
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  box.addEventListener("change", queue);
+  draw();
+})();
+</script>
+</body>
+</html>
