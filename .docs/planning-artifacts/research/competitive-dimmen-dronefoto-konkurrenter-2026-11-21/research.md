@@ -151,7 +151,7 @@ Red-team-passet ble ikke kjørt (validering «normal», red team av). Svakhetene
 - Hva dekker 2 000 kr (antall bilder, redigering, bruksrett, leveringstid) og er prisen inkl. eller eks. mva? Uten dette kan ikke prisposisjonen vurderes.
 - Hva viser Kvadratfotos pakkepris faktisk i nettleseren (2 100 eller ca. 2 993)? Ikke testet.
 - Kan Andreas fly i de delene av Oslo som har begrenset luftrom, og vil han si noe om det på siden? (Eiendomsfotografen nevner begrensningene [11].)
-- Konkurrentenes visuelle design er bare lest ut av kode og tekst. Skjermbilder med nettleser-verktøyet vil gi bedre grunnlag for grafikkfasen.
+- Konkurrentenes visuelle design er bare lest ut av kode og tekst. Skjermbilder med nettleser-verktøyet vil gi bedre grunnlag for grafikkfasen. *Oppdatert 2026-12-10:* 16 skjermbilder ble tatt og brukt i designarbeidet. Repoet er offentlig, og nettsidene tilhører konkurrentene, så skjermbildene ligger lokalt hos ML og ikke i repoet (opphavsrett). De kan vises på forespørsel.
 - Premanis priser og FAQ er JS-gjengitt og kun lest via WebFetch [13].
 - Nettleserstøtten for CSS scroll-driven animations er oppgitt av én kilde [19] og bør sjekkes mot en støttetabell (f.eks. MDN/Can I use) før valg.
 - Ingen aktører med åpen pris i Bærum, Asker, Lillestrøm og Drammen ble funnet (kun Finn-annonser og kataloger).

@@ -82,7 +82,7 @@ ML ba om en oppsummering av prosjektet («recap») og valgte deretter å fullfø
 - Versjoner er kontrollert i npm-registeret 2026-12-06, blant annet next 16.5.0. TypeScript 7 passer ikke med eslint-config-next 16.5.0.
 - **Feil fra Claude:** Claude sa først at bildene i repoet har GPS-data. Kontrollen viste at ingen av de 10 JPEG-filene som noen gang er lagt inn, har GPS. Det gjelder bare originalene utenfor repoet. Rettet i arkitekturen og i memloggen.
 - PRD: ny FR-38 Adminside, og oppdatert §0, §2.2, FR-14, FR-21, FR-24, FR-36, NFR-4, NFR-5, §5, §6.1, Q-7 og Q-10. Addendum §2 og EXPERIENCE er også oppdatert: innlogging bare for admin, låste stier, 404 og admin i IA, skjemaer uten JavaScript, droneovergang uten lagring, og åpne punkter 6 og 7 lukket.
-- Committet som `df6d26b`. Ikke pushet.
+- Committet som `c16999f`. Ikke pushet.
 - Lukket i issues.md: fullføre arkitekturen, NFR-5/Foundation, gren og PR per oppgave, bekrefte databasevalget og droneovergangen uten sessionStorage.
 
 ### Prompter og styring

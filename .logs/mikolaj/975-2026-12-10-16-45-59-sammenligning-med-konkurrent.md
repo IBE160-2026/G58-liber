@@ -72,7 +72,7 @@ ML valgte stil D og ba om at den legges inn i designet. Begrunnelsen skulle få 
 - `EXPERIENCE.md`: menyen er «Om»; tre nye punkter under «Lånt fra oslodroneogfoto.no, tilpasset»; «gjort annerledes» og tabellen er rettet for den nye skriftstilen.
 - PRD §4.6 og MVP-lista: én setning om «Om» og «Om Andreas». `epics.md`: menyen i Epic 1 og Story 4.5 bruker «Om».
 - Sjekket med skjermbilder i Edge (1366 px) av forsiden, Tjenester og Om-siden.
-- Innholdsendringene er committet som c217e5b på `design/forslag-b`. Ikke pushet: grenen har 24 lokale commits, blant dem 2f1cc05 med skjermbilder av konkurrentene, og det er ikke avgjort om de skal være offentlige (opphavsrett).
+- Innholdsendringene er committet som fff9a9e på `design/forslag-b`. Ikke pushet: grenen har 24 lokale commits, blant dem 2f1cc05 med skjermbilder av konkurrentene, og det er ikke avgjort om de skal være offentlige (opphavsrett).
 
 ### Prompter og styring
 - «ja lets go, argumenter på at vi tok inspirasjon og noen elementert og har flettet in til vår nettside og designforslaget har også vært nøkkelen i dette valget» → Claude la inn D og skrev begrunnelsen. Det som står som inspirasjon, er bare det som faktisk er dokumentert: grepene i `EXPERIENCE.md` fra UX-arbeidet og de tre nye fra i dag. Claude valgte å beholde adressen `/om-oss`; ML har ikke tatt stilling til det.
@@ -94,7 +94,7 @@ Fjerne skjermbildene av konkurrentene fra den lokale historikken, så grenen kan
 
 ### Resultat
 - 2f1cc05 («Research: skjermbilder av konkurrentene», 16 PNG-filer under `research/competitive-dimmen-dronefoto-konkurrenter-2026-11-21/screenshots/`) er fjernet fra `design/forslag-b`. `git diff` mot sikkerhetskopien viser bare de 16 filene. Ingen tekstfiler viste til dem.
-- Alle commits etter 2f1cc05 har fått nye hasher. Designcommiten for stil D heter nå **fff9a9e** (var c217e5b). Hashene som er nevnt tidligere i denne loggen, gjelder den gamle historikken.
+- Alle commits etter 2f1cc05 har fått nye hasher. Designcommiten for stil D heter nå **fff9a9e** (var fff9a9e). Hashene som er nevnt tidligere i denne loggen, gjelder den gamle historikken.
 - Den lokale sikkerhetskopien `backup/for-skjermbilder-fjernet` har fortsatt skjermbildene. Den må ikke pushes.
 - Grenen har 24 lokale commits som ikke er pushet, og ingen av dem har skjermbildene.
 
