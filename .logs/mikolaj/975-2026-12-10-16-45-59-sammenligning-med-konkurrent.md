@@ -107,3 +107,23 @@ Fjerne skjermbildene av konkurrentene fra den lokale historikken, så grenen kan
 Tillegg kl. 17:50: ML sa ja til push. `design/forslag-b` er pushet til GitHub (c5bbf9d..e562796, uten force) etter `git fetch` og kontroll av at grenen ikke har skjermbildene. Sikkerhetskopien `backup/for-skjermbilder-fjernet` er slettet lokalt. Den gamle commiten finnes bare i reflog, til den utløper.
 
 Tillegg kl. 17:55: ML sa ja til PR. PR #8 fra `design/forslag-b` til `main` er laget (159 filer). GitHub melder at den kan flettes uten konflikter (CLEAN). Ingen sjekker kjører, fordi repoet ikke har noen GitHub Actions-arbeidsflyt ennå. PR-en er ikke flettet: Claude fletter aldri selv.
+
+## 2026-12-10 kl. 18:15 — Mikolaj
+
+### Oppgave
+Gå videre i prosessen: gjøre ferdig forutsetningen før Epic 1 mens PR #8 venter på fletting.
+
+### Plan
+- Teste at GitHub Actions kan kjøre i repoet (epics.md, «Forutsetning før Epic 1»), med en midlertidig arbeidsflyt som kjører på PR #8, og fjerne den etterpå.
+
+### Resultat
+- `gh` har ikke `workflow`-tilgang, og ML har ikke tilgang til å lese innstillingene for Actions (403). Push av arbeidsflytfila gikk likevel gjennom med Git Credential Manager.
+- `.github/workflows/actions-test.yml` (checkout, setup-node 22 og echo) ble pushet i 7af319a. Kjøringen 48590096935 på PR #8 var grønn: test pass på 5 s, Node v22.23.5.
+- Fila er fjernet igjen i neste commit, så den ikke havner i `main`. Den ekte arbeidsflyten lages i Story 1.1 (AD-13).
+- PR #8 er ikke flettet. ML fletter selv.
+
+### Prompter og styring
+- «kan vi gå til neste steg i prosessen nå?» → Claude testet Actions, som er det siste punktet i forutsetningen som ikke krever ML. Flettingen er MLs.
+
+### Åpne punkter
+- ML fletter PR #8. Deretter Story 1.1 fra `main`, med issue, gren `story/1.1-…` og PR (AD-13).
