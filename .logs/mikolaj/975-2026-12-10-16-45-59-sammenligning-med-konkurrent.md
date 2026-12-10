@@ -24,7 +24,13 @@ ML var redd for at nettsiden ligner for mye på en konkurrent i Oslo, og vurdert
   - Deres side går gjennom et kontaktskjema. Vår har bestilling med fem felt.
   - Vi lover levering på 1–3 dager og har FAQ, husfilm og droneovergang. De har ikke noe av dette.
   - De har Google-omtaler, kundelogoer fra meglere, 3D-visning, plantegning og AI-visualisering. Vi har ikke noe av dette.
-- Ingen filer i prosjektet er endret. Konkurrentens HTML og CSS ble lastet ned bare til scratchpad, ikke til repoet.
+- Konkurrentens HTML og CSS ble lastet ned bare til scratchpad, ikke til repoet.
+- Test av ny overskriftsstil i `.working/design-1/` (originalen `forside.html` og `style.css` er ikke endret):
+  - `forside-ny.html`: kopi av forsiden. Hovedoverskriften er nå «Dronebilder av boligen din, levert på 1–3 dager.», og h2-ene er «Fire tjenester fra luften», «Huset, hagen og nabolaget», «Slik bestiller du» og «Klar til å bestille?». Linja over hovedoverskriften er bare «Oslo og omegn».
+  - `overskrift-ny.css`: én sans-skrift, ingen kursiv seriff. Ett ledd i hver overskrift får aksentfargen. Fargene er de samme, så kontrasten er uendret.
+  - `sammenlign-overskrift.html`: før og etter side om side, med en bryter for mobilbredde.
+  - Sjekket med skjermbilder i Edge (headless) i 1366 px. Mobilbredden ble ikke målt riktig, fordi Edge i headless-modus beskjærer under omtrent 500 px.
+  - Ikke committet.
 
 ### Prompter og styring
 Fjernet: kundens navn ([kunden]), navn på personer hos konkurrenten og lokale stier.
@@ -33,7 +39,9 @@ Fjernet: kundens navn ([kunden]), navn på personer hos konkurrenten og lokale s
 - «jeg luer på en ting, jeg er redd for at siden skal ligne mye på oslodronefoto.no, og tenker derfor å kjøre 3/4 designvarianter basert på den men som gir noe siden ikke her, tror du det er lurt å kjøre ny design variant beholde vår vi har nå men teste ut de andre, hva innebærer du?» → Claude anbefalte ikke å lage 3–4 varianter nå, på grunn av fristen og faren for at varianter «basert på» konkurrenten blir mer like, ikke mindre. Forslaget var å sammenligne først. ML godtok.
 - «ja, sammenlign med forslag B» → Claude fant at adressen sendte videre til et domene som ikke finnes.
 - «https://oslodroneogfoto.no Den jeg prater om» → ML rettet adressen, og sammenligningen ble gjort.
+- «ja kjør» (svar på om Claude skulle prøve ny overskriftsstil) → Claude laget testversjonen ved siden av originalen. ML har ikke valgt mellom før og etter ennå.
 
 ### Åpne punkter
-- Avgjøre om overskriftene skal endres: droppe kursiv seriff på andre linje (eller bytte skrift), og skrive h1 og noen h2 om bort fra «X. Y.»-stilen. Endringen gjelder `style.css` og forsiden i design-1, og `DESIGN.md`.
+- Velge før eller etter i `sammenlign-overskrift.html`. Velges etter, skal stilen inn i `style.css`, gjelde alle sidene i design-1 (ikke bare forsiden), og `DESIGN.md` (typografi) og `EXPERIENCE.md` (overskriftstekstene) må oppdateres. Testfilene slettes da.
+- Hovedoverskriften lover «levert på 1–3 dager». Det må [kunden] godkjenne, sammen med de andre tekstene.
 - Vurdere om toppen av forsiden skal skille seg mer ut. Den kan for eksempel løfte fram fast pris eller levering på 1–3 dager i stedet for den vanlige tillitslinjen. Pris på forsiden er i dag utelukket av PRD-en.
