@@ -1,13 +1,8 @@
 import Link from 'next/link';
 import { content } from '@/content';
+import { telHref } from './contact-links';
 import { getNavItems, ROUTES } from './routes';
 import styles from './site-footer.module.css';
-
-/** `tel:` needs the number without spaces. Returns undefined if there is no number. */
-function telHref(phone: string): string | undefined {
-  const digits = phone.replace(/[^\d+]/g, '');
-  return /\d/.test(digits) ? `tel:${digits}` : undefined;
-}
 
 /**
  * The footer: reserved space for the contact form and FAQ (Epic 2 fills them), a link row

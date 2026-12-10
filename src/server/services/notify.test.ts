@@ -16,7 +16,10 @@ afterEach(async () => {
   await deps.close();
 });
 
-async function insertBooking(emailStatus: EmailStatus = 'pending'): Promise<string> {
+async function insertBooking(
+  emailStatus: EmailStatus = 'pending',
+  sendingSince: Date | null = null,
+): Promise<string> {
   const [row] = await deps.db
     .insert(booking)
     .values({
@@ -29,9 +32,20 @@ async function insertBooking(emailStatus: EmailStatus = 'pending'): Promise<stri
       email: 'kari@example.test',
       phone: '+47 400 00 001',
       emailStatus,
+      sendingSince,
     })
     .returning({ id: booking.id });
   return row.id;
+}
+
+const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60 * 1000);
+
+async function sendingSinceOf(id: string): Promise<Date | null> {
+  const [row] = await deps.db
+    .select({ sendingSince: booking.sendingSince })
+    .from(booking)
+    .where(eq(booking.id, id));
+  return row.sendingSince;
 }
 
 async function statusOf(id: string): Promise<EmailStatus> {
@@ -113,6 +127,87 @@ describe('notifyOwner', () => {
     await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('already-sent');
 
     expect(deps.email.sent).toHaveLength(0);
+    expect(await statusOf(id)).toBe('sent');
+  });
+
+  it('stamps sending_since when it claims the row', async () => {
+    const id = await insertBooking();
+    const before = Date.now();
+
+    await notifyOwner(deps, 'booking', id);
+
+    const stamped = await sendingSinceOf(id);
+    expect(stamped).not.toBeNull();
+    expect(stamped!.getTime()).toBeGreaterThanOrEqual(before - 1000);
+  });
+
+  it('takes over a sending claim older than 10 minutes and sends', async () => {
+    const id = await insertBooking('sending', minutesAgo(11));
+
+    await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('sent');
+
+    expect(await statusOf(id)).toBe('sent');
+    expect(deps.email.sent).toHaveLength(1);
+  });
+
+  it('takes over an old sending row without sending_since, going by created_at', async () => {
+    const id = await insertBooking('sending');
+    await deps.db
+      .update(booking)
+      .set({ createdAt: minutesAgo(11) })
+      .where(eq(booking.id, id));
+
+    await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('sent');
+    expect(deps.email.sent).toHaveLength(1);
+  });
+
+  it('leaves a fresh sending claim alone (busy)', async () => {
+    const since = minutesAgo(2);
+    const id = await insertBooking('sending', since);
+
+    await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('busy');
+
+    expect(deps.email.sent).toHaveLength(0);
+    expect(await statusOf(id)).toBe('sending');
+    expect((await sendingSinceOf(id))!.getTime()).toBe(since.getTime());
+  });
+
+  it('sets failed again when a taken-over claim fails to send', async () => {
+    const id = await insertBooking('sending', minutesAgo(30));
+    deps.email.fail = true;
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('failed');
+
+    expect(await statusOf(id)).toBe('failed');
+  });
+
+  it('does not overwrite the status when its own claim was taken over meanwhile', async () => {
+    const id = await insertBooking();
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    // The first send hangs and then fails; later sends succeed.
+    let calls = 0;
+    const send = deps.email.send.bind(deps.email);
+    deps.email.send = async (message) => {
+      calls += 1;
+      if (calls === 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        throw new Error('Fake e-mail failure');
+      }
+      await send(message);
+    };
+
+    const first = notifyOwner(deps, 'booking', id);
+    // While the first call is sending, its claim gets old and a second call takes over.
+    await vi.waitFor(async () => expect(await statusOf(id)).toBe('sending'));
+    await deps.db
+      .update(booking)
+      .set({ sendingSince: minutesAgo(11) })
+      .where(eq(booking.id, id));
+    await expect(notifyOwner(deps, 'booking', id)).resolves.toBe('sent');
+
+    // The first call fails afterwards, but the row belongs to the second claim.
+    await expect(first).resolves.toBe('failed');
     expect(await statusOf(id)).toBe('sent');
   });
 

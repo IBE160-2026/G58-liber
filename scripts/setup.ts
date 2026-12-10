@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { closeDb } from '@/server/db/client';
 import { loadEnv } from './lib/env';
+import { failScript } from './lib/fail';
 import { withSecret } from './lib/secret';
 import { ensureAdmin, runMigrations } from './lib/tasks';
 
@@ -43,7 +44,4 @@ async function main() {
   console.log('Ferdig. Start appen med: npm run dev');
 }
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exit(1);
-});
+main().catch(failScript);

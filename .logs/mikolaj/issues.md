@@ -196,9 +196,9 @@
 - [ ] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Teste de nye overskriftene på en ekte telefon (360–390 px)
 - [x] 2026-12-10 [sammenligning-med-konkurrent](975-2026-12-10-16-45-59-sammenligning-med-konkurrent.md) — Slette den lokale grenen `backup/for-skjermbilder-fjernet` (har skjermbildene) når design/forslag-b er pushet; den må ikke pushes (løst 2026-12-10: grenen er pushet, og backup-grenen er slettet)
 - [ ] 2026-12-10 [sprint-planning](974-2026-12-10-16-49-50-sprint-planning.md) — Endre AD-13 og ferdig-definisjonen fra én PR per story til én PR per epic før første /goal (Epic 2–5)
-- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.5: la `sending` eldre enn 10 min kunne tas igjen (trenger tidsstempel for sendestart)
-- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Avklare om PGlite tåler to prosesser mot samme `data/`-mappe
-- [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.3/1.4: teste at spamfeltene i skjemaet stoppes på serveren
+- [x] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.5: la `sending` eldre enn 10 min kunne tas igjen (trenger tidsstempel for sendestart) (løst 2026-12-10: sending_since og overtakelse, se [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md))
+- [x] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Avklare om PGlite tåler to prosesser mot samme `data/`-mappe (løst 2026-12-10: låsefil ved databasen, se [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md))
+- [x] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — Story 1.3/1.4: teste at spamfeltene i skjemaet stoppes på serveren (løst 2026-12-10: e2e-test med utfylt honeypot, se [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md))
 - [ ] 2026-12-10 [story-1-1-fundament](973-2026-12-10-18-02-42-story-1-1-fundament.md) — 4 moderate `npm audit`-funn i drizzle-kit/esbuild (kun utvikling)
 - [x] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Story 1.3: `/bestill` må få rammen med `showOrderButton={false}` (løst 2026-12-10)
 - [ ] 2026-12-10 [story-1-2-ramme-logo-forside](972-2026-12-10-19-24-32-story-1-2-ramme-logo-forside.md) — Teste `aria-current="true"` på undersider når de finnes
@@ -208,3 +208,8 @@
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Story 1.5: NVDA-sjekk av at bekreftelsen ikke leses opp to ganger
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ønske fra ML: når Andreas bekrefter bestillingen på adminsiden, får kunden en ny e-post med bekreftet tidspunkt (knapp «Bekreft bestilling», ny status og ny e-postmal). Epic 5 hvis det er tid, ellers etter innleveringen
 - [ ] 2026-12-10 [story-1-4-sende-bestillingen](969-2026-12-10-23-16-39-story-1-4-sende-bestillingen.md) — Ekte e-post (Q-10): i dag skrives e-post bare til `mail-out/`; ekte utsending krever en e-posttjeneste ved lansering
+- [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Stoppe `npm run dev`, kjøre `npm run db:migrate` og starte på nytt (ny kolonne `sending_since`)
+- [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Manuell sjekk: `npm run unsent` mens dev kjører (skal stoppe), og etter at dev er stoppet (liste uten personopplysninger)
+- [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Avgjøre: meldingen om feil telefonnummer forsvinner etter første tastetrykk (`pattern` med nettleserens egen boble, eller la det være)
+- [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Låsen tas først når dev-serveren bruker databasen; før det kan `npm run unsent` kjøre (ufarlig)
+- [ ] 2026-12-11 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Flette PR #17 etter grønn CI, og sette Story 1.5 til `done` i sprint-status

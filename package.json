@@ -18,7 +18,8 @@
     "setup": "tsx --conditions=react-server scripts/setup.ts",
     "create-admin": "tsx --conditions=react-server scripts/create-admin.ts",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx --conditions=react-server scripts/migrate.ts"
+    "db:migrate": "tsx --conditions=react-server scripts/migrate.ts",
+    "unsent": "tsx --conditions=react-server scripts/unsent.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.1",

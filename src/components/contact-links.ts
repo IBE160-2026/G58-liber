@@ -1,0 +1,10 @@
+/** `tel:` needs the number without spaces. Returns undefined if there is no number. */
+export function telHref(phone: string): string | undefined {
+  const digits = phone.replace(/[^\d+]/g, '');
+  return /\d/.test(digits) ? `tel:${digits}` : undefined;
+}
+
+/** `mailto:` link to an address. */
+export function mailtoHref(email: string): string {
+  return `mailto:${email}`;
+}
