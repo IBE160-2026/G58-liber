@@ -32,7 +32,9 @@ ML var redd for at nettsiden ligner for mye på en konkurrent i Oslo, og vurdert
   - Sjekket med skjermbilder i Edge (headless) i 1366 px. Mobilbredden ble ikke målt riktig, fordi Edge i headless-modus beskjærer under omtrent 500 px.
   - Stil C, `forside-c.html` med `overskrift-c.css`, har samme tekst som B. Kontrasten kommer fra tykkelse (tynn 300 og kraftig 650 i samme farge), ikke fra farge eller seriff. Småoverskriftene står i monospace med nummer (01, 02 …) og en strek, som en flylogg. Linja øverst viser koordinatene til Oslo sentrum.
   - «Om oss» er byttet til «Om» i B og C (meny, mobilmeny og bunn). Originalen har fortsatt «Om oss».
-  - Sammenligningssiden har nå to rammer der du velger A, B eller C i hver.
+  - Stil D, `forside-d.html` med `overskrift-d.css`: én tykkelse (500), én farge, ingen fremhevet ord, roligere størrelse. Koordinatene fra C er beholdt, og nummeret foran småoverskriftene står dempet, uten boks og strek.
+  - Teksten øverst i B, C og D er rettet mot meglere (PRD §2: megler er hovedkunden, privat selger nummer to). Hovedoverskriften er nå «Dronefoto og video til boligsalg, levert på 1–3 dager.», og ingressen begynner med «For eiendomsmeglere og boligselgere.» og slutter med «sender dem på e-post».
+  - Sammenligningssiden har nå to rammer der du velger A, B, C eller D i hver.
   - Ikke committet.
 
 ### Prompter og styring
@@ -44,9 +46,10 @@ Fjernet: kundens navn ([kunden]), navn på personer hos konkurrenten og lokale s
 - «https://oslodroneogfoto.no Den jeg prater om» → ML rettet adressen, og sammenligningen ble gjort.
 - «ja kjør» (svar på om Claude skulle prøve ny overskriftsstil) → Claude laget testversjonen ved siden av originalen. ML har ikke valgt mellom før og etter ennå.
 - «kan du kjøre enda en still? noe annet som er penbt,m og kanskje bytte om oss til om siden det er drevet kun av andreas» → Claude laget stil C og byttet til «Om» i testversjonene. ML har ikke valgt.
+- «jeg liker det med grader på overskriften men teksten er kanskje ikke riktig nok, andreas tar bilder og selger til meglere ikke nødvendigvis private personer som det må endres men tekststilen liker jegikke helt det skal være noe enkelt men elegant samtidig» → ML godtok koordinatene og avviste skriftstilen i C. Claude laget stil D og skrev teksten øverst om for meglere.
 
 ### Åpne punkter
-- Velge A, B eller C i `sammenlign-overskrift.html`. Velges etter, skal stilen inn i `style.css`, gjelde alle sidene i design-1 (ikke bare forsiden), og `DESIGN.md` (typografi) og `EXPERIENCE.md` (overskriftstekstene) må oppdateres. Testfilene slettes da.
-- Hovedoverskriften lover «levert på 1–3 dager». Det må [kunden] godkjenne, sammen med de andre tekstene.
+- Velge A, B, C eller D i `sammenlign-overskrift.html`. Velges etter, skal stilen inn i `style.css`, gjelde alle sidene i design-1 (ikke bare forsiden), og `DESIGN.md` (typografi) og `EXPERIENCE.md` (overskriftstekstene) må oppdateres. Testfilene slettes da.
+- Den nye teksten øverst («Dronefoto og video til boligsalg, levert på 1–3 dager.» og «For eiendomsmeglere og boligselgere.») må [kunden] godkjenne, sammen med de andre tekstene.
 - Vurdere om toppen av forsiden skal skille seg mer ut. Den kan for eksempel løfte fram fast pris eller levering på 1–3 dager i stedet for den vanlige tillitslinjen. Pris på forsiden er i dag utelukket av PRD-en.
 - Velges «Om» i stedet for «Om oss»: bytte i alle skissene, `om-oss.html` (filnavn og lenker), `EXPERIENCE.md`, PRD og `epics.md` (omtrent 40 steder i planene). Teksten «vi» (for eksempel «Slik behandler vi opplysningene») bør da også gjennomgås.
