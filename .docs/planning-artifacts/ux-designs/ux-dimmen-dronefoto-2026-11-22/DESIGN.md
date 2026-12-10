@@ -2,7 +2,7 @@
 title: "DESIGN: Dimmen Dronefoto"
 status: final
 created: 2026-11-22
-updated: 2026-12-01
+updated: 2026-12-10
 name: Dimmen Dronefoto
 description: Mørk, matt og rolig nettside for et lite dronefotofirma. Grafitt med lys tekst, én lys knapp og bilder som lyser fram. Designforslag 1 («Mørk premium»).
 sources:
@@ -30,21 +30,16 @@ colors:
 typography:
   display:
     fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
-    fontSize: clamp(2.4rem, 8vw, 4.6rem)
-    fontWeight: '600'
-    lineHeight: '1.1'
-    letterSpacing: -0.02em
-  display-accent:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontStyle: italic
-    fontWeight: '400'
-    letterSpacing: -0.01em
+    fontSize: clamp(2.2rem, 5.6vw, 3.6rem)
+    fontWeight: '500'
+    lineHeight: '1.12'
+    letterSpacing: -0.025em
   heading:
     fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
-    fontSize: clamp(1.9rem, 5vw, 3rem)
-    fontWeight: '600'
-    lineHeight: '1.1'
-    letterSpacing: -0.02em
+    fontSize: clamp(1.7rem, 4vw, 2.5rem)
+    fontWeight: '500'
+    lineHeight: '1.12'
+    letterSpacing: -0.025em
   title:
     fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
     fontSize: 1.3rem
@@ -69,14 +64,14 @@ typography:
     fontSize: 0.9rem
     fontWeight: '400'
   eyebrow:
-    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
-    fontSize: 0.8rem
-    fontWeight: '600'
-    letterSpacing: 0.14em
-  fact:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontSize: 2.2rem
+    fontFamily: "ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace"
+    fontSize: 0.76rem
     fontWeight: '400'
+    letterSpacing: 0.1em
+  fact:
+    fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
+    fontSize: 2.2rem
+    fontWeight: '500'
     lineHeight: '1.1'
   button:
     fontFamily: "'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif"
@@ -205,9 +200,23 @@ Dimmen Dronefoto er et lite firma med én person bak. Siden er mørk, matt og ro
 Grunnlaget er **designforslag 1, «Mørk premium»**, en finpusset utgave av Forslag B. Andreas godkjente grafittfargene 2026-12-01 (ifølge ML; PRD FR-25, Q-16). Referanseskissen er [`.working/design-1/`](.working/design-1/forside.html). Endringene fra Forslag B står i [`design-endringer/README.md`](design-endringer/README.md). Ved uenighet vinner denne filen over skissen.
 
 Kjennetegn:
-- Overskrifter i to linjer: første linje i rett sans-serif, andre linje i kursiv serif i `{colors.accent}` (for eksempel «Boligen. / *Og alt rundt.*»).
+- Enkle, elegante overskrifter: én sans-serif, én tykkelse (500) og én farge, uten kursiv og uten fremhevede ord. Teksten er konkret og rettet mot meglere (for eksempel «Dronefoto og video til boligsalg, levert på 1–3 dager.»).
+- Småoverskrifter i monospace, som verdier i en flylogg: nummer foran i seksjonene («01 TJENESTER») og koordinatene til Oslo sentrum over h1 på forsiden («59°55′ N 10°45′ Ø · OSLO OG OMEGN»).
 - Bildene vises i naturlige farger, uten filtre eller vannmerker. Mørk toning legges bare der tekst står oppå et bilde.
 - Bevegelsen gir følelsen av å se boligen fra en drone: rolig overtoning i hovedbildet og en drone som flyr kunden mellom sidene (FR-32, FR-33).
+
+### Overskriftsstil: hvorfor den ble endret (2026-12-10)
+
+**Bakgrunn.** ML var redd for at siden skulle ligne for mye på en konkurrent i Oslo, [Oslo Drone og Foto](https://oslodroneogfoto.no). Vi sammenlignet derfor konkurrentens forside, portefølje, Om- og Kontakt-side og stilark med designforslag 1, element for element.
+
+**Inspirasjon vi tok og flettet inn i vår egen side.** Konkurrenten viste at noen grep fungerer godt i denne bransjen. Allerede i UX-arbeidet lånte og tilpasset vi tillitslinjen under hovedbildet, bestilling med tjenesten forhåndsvalgt, porteføljen delt etter tjeneste og den rolige, redaksjonelle tekststilen (`EXPERIENCE.md`, «Lånt fra oslodroneogfoto.no, tilpasset»). Nå kom tre grep til. Vi tok idéene, ikke tekst, bilder eller kode, og ga dem vår egen form:
+- **Tydelig kunde.** Konkurrenten snakker direkte til meglere og profesjonelle bestillere. Det stemmer med vår egen målgruppe (PRD §2: megler først, privat selger nummer to). Teksten øverst er derfor skrevet for meglere og boligselgere, ikke for «boligen din».
+- **Nummererte seksjoner.** Konkurrenten nummererer tjenester og menypunkter (01, 02 …). Vi bruker nummer foran småoverskriftene, men i monospace og sammen med koordinatene, så det blir vårt eget dronepreg (en flylogg) og ikke en kopi.
+- **Én person i front.** Konkurrenten skriver at henvendelsen går «direkte til» innehaveren. Dimmen drives også av én person, så menypunktet heter nå «Om», og siden har overskriften «Om Andreas», i stedet for «Om oss».
+
+**Det vi bevisst gjorde annerledes.** Den største likheten var overskriftene. Begge sidene hadde to linjer med kursiv serif på andre linje, i samme skrift (Iowan Old Style), og korte, poetiske par som «Hele historien. / Fra bakken og opp.» og vår «Boligen. / Og alt rundt.». Den stilen er fjernet. Vi har nå én skrift, én tykkelse og konkrete løfter. Resten skilte seg allerede ut og er beholdt: mørk mosegrønn mot konkurrentens lyse krem og marineblå, fast pris mot «fra»-priser, bestilling med fem felt mot kontaktskjema, levering på 1–3 dager (konkurrenten lover ingen leveringstid), husfilm og droneovergang.
+
+**Designforslaget var nøkkelen.** Designforslag 1 (den finpussede utgaven av forslag B) var ferdig, og Andreas hadde godkjent fargene og logoen (Q-16). Derfor kunne vi sammenligne element for element og endre bare det som faktisk lignet, i stedet for å lage 3–4 nye designvarianter fem dager før fristen. Farger, oppsett, komponenter, bestillingsløpet og husfilmen er uendret. Fire overskriftsstiler ble prøvd side om side på forsiden: A (slik den var), B (ett ledd i aksentfarge), C (tynn og kraftig skrift som en flylogg) og D (én tykkelse og koordinatene fra C). ML valgte D: enkel, men elegant.
 
 ## Colors
 
@@ -216,7 +225,7 @@ Grafitt, med én lys knappefarge. Verdiene samsvarer med «Grå» i addendumet. 
 - **`{colors.background}`** er sidens bakgrunn. **`{colors.alt}`** brukes annenhver seksjon for å gi rytme, og som bakgrunn i skjemafelt.
 - **`{colors.surface}`** er kort og flater: tjenesterader, steg, prisboks og oppsummeringen. **`{colors.surface-hover}`** brukes ved hover.
 - **`{colors.footer}`** er bunnseksjonen og bakgrunnen bak den faste bestillingsknappen på mobil.
-- **`{colors.text}`** er all hovedtekst. **`{colors.muted}`** brukes til undertekst og beskrivelser. **`{colors.accent}`** brukes til kursiv overskriftslinje, eyebrow, store tall, haker og fokusring.
+- **`{colors.text}`** er all hovedtekst. **`{colors.muted}`** brukes til undertekst og beskrivelser. **`{colors.accent}`** brukes til eyebrow, haker og fokusring.
 - **`{colors.button}`** er fyll på hovedknappene («Bestill tjeneste», «Send bestilling»), med tekst i `{colors.on-button}`. Det er den eneste lyse flaten på siden, og øyet finner den derfor først (FR-25).
 - **`{colors.field-border}`** er kant på skjemafelt og filterknapper. **`{colors.line}`** brukes til tynne skillelinjer.
 - **`{colors.error}`** er feiltekst og feilkant. Feil vises alltid også med tekst.
@@ -228,7 +237,7 @@ Kontrast (WCAG 2.1 AA, NFR-3). Forholdene er regnet ut med WCAG-formelen 2026-12
 |---|---|---|
 | text på background | 13,2:1 | hovedtekst |
 | muted på background | 8,1:1 | undertekst |
-| accent på background | 10,6:1 | eyebrow, kursiv linje, tall |
+| accent på background | 10,6:1 | eyebrow, haker |
 | text på surface | 10,1:1 | tekst i kort |
 | muted på surface | 6,2:1 | undertekst i kort |
 | on-button på button | 14,4:1 | tekst på hovedknapp |
@@ -238,19 +247,18 @@ Kontrast (WCAG 2.1 AA, NFR-3). Forholdene er regnet ut med WCAG-formelen 2026-12
 
 ## Typography
 
-Systemets sans-serif til alt, og systemets serif i kursiv som aksent. Ingen nettfonter (NFR-1). [ASSUMPTION: endelig skrift kan velges ved bygging, men da må NFR-1 vurderes.]
+Systemets sans-serif til alt, og systemets monospace bare i småoverskrifter (eyebrow). Ingen serif og ingen kursiv (endret 2026-12-10, se «Overskriftsstil» under Brand & Style). Ingen nettfonter (NFR-1). [ASSUMPTION: endelig skrift kan velges ved bygging, men da må NFR-1 vurderes.]
 
 | Rolle | Token | Bruk |
 |---|---|---|
 | Hovedoverskrift | `{typography.display}` | én per side |
-| Kursiv andre linje | `{typography.display-accent}` i `{colors.accent}` | andre linje i h1 og h2 |
 | Seksjonsoverskrift | `{typography.heading}` | h2 |
 | Tittel | `{typography.title}` | tjenestenavn, steg, tjenesterad |
 | Ingress | `{typography.lead}` i `{colors.muted}` | tekst under hovedoverskriften |
 | Brødtekst | `{typography.body}` | løpende tekst, felt (aldri under 16 px i felt) |
 | Etikett | `{typography.label}` | feltetiketter |
 | Liten tekst | `{typography.small}` | hjelpetekst, mva-linje, kreditering |
-| Eyebrow | `{typography.eyebrow}`, store bokstaver, `{colors.accent}` | liten linje over overskrifter |
+| Eyebrow | `{typography.eyebrow}` (monospace), store bokstaver, `{colors.accent}` | liten linje over overskrifter. I seksjoner med nummer foran («01») i 60 % styrke. Over h1 på forsiden med koordinatene «59°55′ N 10°45′ Ø ·» foran |
 | Store tall | `{typography.fact}` | «24 timer», «1–3 dager», «Dine bilder» |
 | Knapp | `{typography.button}` | alle knapper |
 
@@ -291,7 +299,7 @@ Ikoner er enkle streker uten fyll. Logoen er en drone sett ovenfra (fire propell
 
 Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
-**Toppfelt (`top-bar`).** Logo til venstre: dronesymbol 34 px og DIMMEN med bred bokstavavstand over «Dronefoto» i små versaler. Til høyre: menyen (Forside, Tjenester, Galleri, Om oss, Kontakt) og «Bestill tjeneste» (`button-primary`). Gjeldende side har en strek på 2 px i `{colors.accent}` under lenken. På mobil erstattes meny og knapp av en menyknapp på 48 × 48 px.
+**Toppfelt (`top-bar`).** Logo til venstre: dronesymbol 34 px og DIMMEN med bred bokstavavstand over «Dronefoto» i små versaler. Til høyre: menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste» (`button-primary`). Gjeldende side har en strek på 2 px i `{colors.accent}` under lenken. På mobil erstattes meny og knapp av en menyknapp på 48 × 48 px.
 
 **Mobilmeny.** Panel under toppfeltet. Hver lenke er en rad på 56 px med pil til høyre og skillelinje. Nederst står «Bestill tjeneste» i full bredde.
 
@@ -299,19 +307,19 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Fast bestillingsknapp (`order-dock`).** Bare under 900 px: «Bestill tjeneste» i full bredde nederst på skjermen, på en toning fra `{colors.footer}`. Vises ikke på bestillingssiden.
 
-**Hovedbilde (forsiden).** Fire stillbilder av samme bolig tones over i hverandre (husfilm, FR-32). Over bildet ligger eyebrow, h1 med kursiv andre linje, ingress, to knapper («Bestill tjeneste» og strekknappen «Se tjenestene») og tillitslinjen med to punkter i `{colors.accent}`. Pauseknapp øverst til høyre: rund, 48 px.
+**Hovedbilde (forsiden).** Fire stillbilder av samme bolig tones over i hverandre (husfilm, FR-32). Over bildet ligger eyebrow med koordinater, h1 (høyst 20 tegn bred), ingress, to knapper («Bestill tjeneste» og strekknappen «Se tjenestene») og tillitslinjen med to punkter i `{colors.accent}`. Pauseknapp øverst til høyre: rund, 48 px.
 
 **Tjenesterad (`service-row`, Forside).** Bilde til venstre, tjenestenavn og beskrivelse i midten, pil til høyre. **Ingen pris** (PRD FR-2). Hele raden er en lenke til tjenestesiden. Ved hover får den `{colors.surface-hover}` og løftes 2 px. To kolonner fra 900 px.
 
-**Store tall (`fact`).** Tre kolonner fra 700 px. Strek over hver, tall i kursiv serif og forklaring i `{colors.muted}`.
+**Store tall (`fact`).** Tre kolonner fra 700 px. Strek over hver, tall i `{typography.fact}` og forklaring i `{colors.muted}`.
 
-**Mosaikk.** Fire bilder på forsiden og Om oss. Mobil: ett bredt bilde og to små. PC: ett stort bilde til venstre og tre til høyre.
+**Mosaikk.** Fire bilder på forsiden og Om-siden. Mobil: ett bredt bilde og to små. PC: ett stort bilde til venstre og tre til høyre.
 
-**Steg (`step-card`).** Tre kort med nummer i kursiv serif («01»), tittel og tekst.
+**Steg (`step-card`).** Tre kort med nummer («01»), tittel og tekst.
 
 **Avslutningsbånd.** Midtstilt h2, en linje tekst og «Bestill tjeneste».
 
-**Sidetopp (undersider).** Eyebrow, h1 med kursiv andre linje og ingress, med skillelinje under.
+**Sidetopp (undersider).** Eyebrow, h1 på én linje og ingress, med skillelinje under.
 
 **Tjenesteseksjon (`service-section`).** Bilde (eller video for Video) og tekst. På PC står bilde og tekst i to kolonner, og bildet bytter side annenhver gang. Teksten har navn, ingress, liste med haker og prisboks (`price-box`). Prisboksen har prisen stort, «per oppdrag. Ingen mva. i tillegg.» under, og «Bestill …» til høyre.
 
@@ -329,7 +337,7 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Tjenestevalg (`choice-card`).** Fire kort med navn og pris. Kortene står i to kolonner fra 600 px. Det valgte har `{colors.surface}` og dobbel kant i `{colors.accent}`.
 
-**Oppsummering (`order-summary`).** «Du bestiller», tjenestenavn, pris i stor kursiv serif og fire punkter med haker. På PC står kortet til høyre for skjemaet og følger med når man blar. På mobil er det en linje over send-knappen («Du bestiller Video · 3 000 kr per oppdrag»).
+**Oppsummering (`order-summary`).** «Du bestiller», tjenestenavn, pris i `{typography.fact}` og fire punkter med haker. På PC står kortet til høyre for skjemaet og følger med når man blar. På mobil er det en linje over send-knappen («Du bestiller Video · 3 000 kr per oppdrag»).
 
 **Bunnseksjon (`footer`).** `{colors.footer}`. To kolonner fra 900 px: kontaktskjema (med «Send melding» som strekknapp) og spørsmål og svar. Svarene åpnes med et «+» som roteres til «×». Nederst står en lenkerad til alle sider og © med lenke til personvernerklæringen.
 
@@ -349,14 +357,14 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Droneovergang (`page-transition`).** Flaten er `{colors.background}`, og dronen (120 px, linjetegning med propeller som spinner) står i midten.
 
-**Om oss.** Profilbilde 4:5 og tekst i to kolonner fra 900 px. Under kommer tre store tall, faktaliste om erfaring og utstyr, mosaikk og avslutningsbånd.
+**Om-siden («Om Andreas»).** Profilbilde 4:5 og tekst i to kolonner fra 900 px. Under kommer tre store tall, faktaliste om erfaring og utstyr, mosaikk og avslutningsbånd.
 
 ## Do's and Don'ts
 
 | Do | Don't |
 |---|---|
 | Én lys hovedknapp, «Bestill tjeneste» | Flere fylte knapper som konkurrerer |
-| Kursiv serif bare i andre linje av overskrifter og i store tall | Serif i brødtekst eller knapper |
+| Én skrift og én tykkelse i overskriftene, konkret tekst | Kursiv serif, to-linjers ordspill eller fremhevede ord i overskrifter |
 | Mørk toning bak tekst på bilder | Tekst rett på et urolig bilde |
 | Bilder i naturlige farger, tatt av Andreas | Filtre, vannmerker eller logo over bildene |
 | Feil med tekst og farge | Feil som bare vises med farge |

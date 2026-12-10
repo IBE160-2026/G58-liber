@@ -562,7 +562,7 @@ Dekker: FR-1 (grunnform), FR-13, FR-25, FR-27, UX-DR1 til UX-DR12, UX-DR31 (404)
 
 **Gitt** et vindu som er 900 px eller bredere
 **Når** siden vises
-**Så** viser toppfeltet logoen, menyen (Forside, Tjenester, Galleri, Om oss, Kontakt) og «Bestill tjeneste»
+**Så** viser toppfeltet logoen, menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste»
 **Og** toppfeltet er fast øverst og 68 px høyt
 **Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent`
 
@@ -1319,10 +1319,10 @@ Dekker: FR-20, NFR-7, NFR-8, AR-12 (utvidet), AR-19, UX-DR23 (store tall, mosaik
 
 **Akseptansekriterier:**
 
-**Gitt** «Om oss» i menyen
+**Gitt** «Om» i menyen
 **Når** kunden trykker
-**Så** åpnes `/om-oss`, forhåndsgjengitt fra `content.json`, med sidetoppen og egen tittel og beskrivelse
-**Og** «Om oss» har `aria-current="page"`
+**Så** åpnes `/om-oss`, forhåndsgjengitt fra `content.json`, med sidetoppen, overskriften «Om Andreas» og egen tittel og beskrivelse
+**Og** «Om» har `aria-current="page"`
 
 **Gitt** profilen
 **Når** den vises

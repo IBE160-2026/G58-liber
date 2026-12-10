@@ -2,7 +2,7 @@
 title: "EXPERIENCE: Dimmen Dronefoto"
 status: final
 created: 2026-11-22
-updated: 2026-12-01
+updated: 2026-12-10
 name: Dimmen Dronefoto
 sources:
   - .docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md
@@ -33,7 +33,7 @@ Fem sider i menyen (PRD §6.1), fire tjenestesider (FR-31), en bestillingsvisnin
 | **Tjenester** `/tjenester` | Meny, «Se tjenestene» og tekstlenke på Forside | Fire tjenester med pris, inkludert, levering, bruksrett, dekning, trygghet | FR-4, FR-5, FR-6, FR-7 (usynlig) | UJ-2 |
 | **Tjenesteside** `/tjenester/<tjeneste>` (fire sider) | «Les mer» på Tjenester, tjenesteradene på Forside, tjenestenavn under Galleri-bilde | Én tjeneste: pris, hva som er inkludert, bilder, og «Bestill <tjeneste>» | FR-31, FR-4, FR-5, FR-6, FR-16 | UJ-2 |
 | **Galleri** `/galleri` | Meny, Forside | Bevis på kvalitet i rutenett med forstørrelse | FR-15, FR-16, FR-17, FR-18 | UJ-3 |
-| **Om oss** `/om-oss` | Meny | Andreas som ekte person, sertifikater og erfaring | FR-20 | UJ-3 |
+| **Om** `/om-oss` (overskrift «Om Andreas») | Meny | Andreas som ekte person, sertifikater og erfaring | FR-20 | UJ-3 |
 | **Kontakt** `/kontakt` | Meny | E-post, telefon, dekningsområde, «Svar innen 24 timer» og lenke til bestilling. Egen side; skissen peker foreløpig til bunnseksjonen | FR-21 | UJ-2 (gren) |
 | **Bestillingsvisning** `/bestill` | Bestillingsknapp, tjenesterad, lenke på Kontakt | Bestillingsskjema med fem felt, bekreftelse på siden | FR-6, FR-8, FR-9, FR-10, FR-14 | UJ-1, UJ-2, UJ-3 (slutt) |
 | **Bunnseksjon** (alle sider) | Scroll til bunnen | Kontaktskjema, FAQ, personvernlenke, sosiale lenker | FR-22, FR-23, FR-24, FR-30 *(Should)* | UJ-2 |
@@ -58,7 +58,7 @@ Stiene er låst i arkitekturen (AD-15, 2026-12-06). Tjenesten forhåndsvelges me
 
 Kontakt, Personvern og 404 bygges ut fra tabellene her, med samme sidetopp som de andre undersidene. Eldre skisser (`key-*.html`, `forslag-b-*.html`) er bare historikk.
 
-**Navigasjon.** Menyen har Forside, Tjenester, Galleri, Om oss og Kontakt (brainstorming §3; Prosess tatt ut 2026-11-29, PRD Q-5). Prototypen har bare logoen som lenke til Forside; begge fungerer, og menyen har Forside i tillegg. Bestillingsvisningen og Personvern står aldri i menyen. Bestillingsknappen og bunnseksjonen finnes på alle sider. Ingen drop-down, ingen undermenyer, ingen søk.
+**Navigasjon.** Menyen har Forside, Tjenester, Galleri, Om og Kontakt (brainstorming §3; Prosess tatt ut 2026-11-29, PRD Q-5; «Om oss» ble «Om» 2026-12-10, fordi Dimmen drives av én person. Adressen er fortsatt `/om-oss`). Prototypen har bare logoen som lenke til Forside; begge fungerer, og menyen har Forside i tillegg. Bestillingsvisningen og Personvern står aldri i menyen. Bestillingsknappen og bunnseksjonen finnes på alle sider. Ingen drop-down, ingen undermenyer, ingen søk.
 
 **Bestillingsvisning: egen side eller dialog.** PRD lot dette stå åpent (ordliste, §3). Avgjort av ML 2026-11-22: egen side på `/bestill`, ikke dialog. Begrunnelse: (1) den virker uten dialog-teknikk, har en delbar lenke og en bakoverknapp som gjør det folk forventer; (2) på mobil med tastatur og datovelger i bilen (UJ-1) er en hel side enklere enn en dialog med fokusfelle og skjermtastatur; (3) forhåndsvalg via URL er gratis (`?service=`, FR-6); (4) «skjul bestillingsknappen når send-knappen er synlig» (FR-13) blir enkelt, fordi bestillingsknappen ikke vises på siden i det hele tatt. Prisen er at kunden forlater siden hun var på; hun kommer tilbake med bakoverknappen.
 
@@ -256,6 +256,9 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 - **Bestilling med tjenesten forhåndsvalgt.** Hos dem `?service=`. Samme mekanisme hos Dimmen, og kunden kan bytte tjeneste på stedet.
 - **Portefølje delt etter tjeneste, med kategori under bildet.** Hos Dimmen er tjenestenavnet en lenke til Tjenester.
 - **Rolig, redaksjonell tekststil** med små etiketter og tynne skillelinjer.
+- **Tydelig kunde (2026-12-10).** Hos dem snakker teksten til meglere og profesjonelle bestillere. Hos Dimmen begynner forsiden med «For eiendomsmeglere og boligselgere.», og hovedoverskriften er «Dronefoto og video til boligsalg, levert på 1–3 dager.».
+- **Nummererte seksjoner (2026-12-10).** Hos dem nummererte tjenester og menypunkter. Hos Dimmen et dempet nummer foran småoverskriftene, i monospace og sammen med koordinatene over hovedoverskriften, som en flylogg.
+- **Én person i front (2026-12-10).** Hos dem går henvendelsen «direkte til» innehaveren. Hos Dimmen heter menypunktet «Om», og siden har overskriften «Om Andreas».
 
 **Gjort annerledes**
 
@@ -263,13 +266,13 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 - Egen Tjenester-side i stedet for priser som ankerseksjon på en lang forside.
 - Fem definerte felt i stedet for ett fritekstfelt.
 - Fire tjenester i stedet for seks.
-- Eget uttrykk i stedet for deres «Hele historien. Fra bakken og opp.»: grafitt, dronen i logoen og overgangen, og kursiv i overskriftene.
+- Eget uttrykk i stedet for deres «Hele historien. Fra bakken og opp.»: grafitt, dronen i logoen og overgangen, og enkle overskrifter i én skrift og én tykkelse. Den kursive serifen på andre linje er fjernet (2026-12-10), fordi den var nesten lik deres (samme skrift, samme to-linjers oppsett). Begrunnelsen står i `DESIGN.md`, «Overskriftsstil».
 
 **Ikke for proft.** Andreas er amatør, og favorittsiden hans er «litt for proff» (NFR-8). Dimmen holder seg enklere og varmere:
 
 | Oslo Drone og Foto (research) | Dimmen |
 |---|---|
-| Mørkeblå palett med blågrønn aksent, Georgia og Inter | Grafitt, systemfont med systemets serif som aksent, én lys knapp |
+| Mørkeblå palett med blågrønn aksent, Georgia og Inter | Grafitt, systemfont i én tykkelse i overskriftene, monospace i småoverskriftene, én lys knapp |
 | Korn, drivende hero, marquee, scroll-reveal, uskarphet | Rolig husfilm som kan pauses, droneovergang og diskret innglidning; alt slås av med «reduser bevegelse» |
 | Seks tjenester, ankerseksjoner, mange etiketter | Fire tjenester, få seksjoner, få knapper |
 | Kundelogoer, selvrapportert «Google 5,0» uten antall | Ingen omtaler, Andreas som navngitt person |
@@ -280,7 +283,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 - **Defekte skjemaer og døde knapper** (reCAPTCHA-feil hos Kvadratfoto, døde knapper hos Nyebilder): skjemaene testes ved lansering, alle tilstander er spesifisert over.
 - **Loopet bakgrunnsvideo i hero** (Foss) og animert Lottie-logo (Kvadratfoto): ikke i v1, kan skade LCP.
 - **Karuseller** (Kvadratfoto): rutenett og lightbox i stedet.
-- **Rotete skriftblanding** (Foss): én skriftfamilie, med systemets serif bare som kursiv aksent.
+- **Rotete skriftblanding** (Foss): én skriftfamilie, med monospace bare i småoverskriftene.
 - **Umerket pris eller «fra»-pris uten innhold**: pris står med «Ingen mva. i tillegg» og hva som er inkludert.
 - **Selvrapporterte stjerner og tall uten kilde:** ikke brukt.
 - **Ingen leveringstid og bruksrett** (de fleste): synlig på Tjenester.

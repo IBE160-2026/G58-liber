@@ -19,13 +19,14 @@
   --err: #F2B8A8;
   --radius: 14px;
   --wrap: 1180px;
-  /* Skrift: én sans til brødtekst, overskrifter, tall og småoverskrifter; serif bare i kursiv på
-     andre linje i hovedoverskriftene (h1/h2 em). */
+  /* Skrift (endret 2026-12-10, stil D): én sans til brødtekst, overskrifter og tall, i én tykkelse
+     og én farge i overskriftene. Ingen serif og ingen kursiv. Monospace bare i småoverskrifter
+     (nummer og koordinater). Begrunnelse i DESIGN.md, «Overskriftsstil». */
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-heading: var(--font-body);
-  --font-accent: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
   --sans: var(--font-body);   /* gamle navn, beholdt for eksisterende regler */
-  --serif: var(--font-accent);
+
   /* Lys seksjon: samme verdier i alle paletter. Kontrast mot --light-bg #F4EFE6:
      tekst #1F2320 13.9:1, dempet #4A4F47 7.3:1, aksent #4F5A3A 6.4:1; mot kort #FFFDF9 enda høyere. */
   --light-bg: #F4EFE6;
@@ -53,12 +54,17 @@ a { color: inherit; }
 .skip:focus { left: 8px; }
 
 h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.4rem, 8vw, 4.6rem); }
-h2 { font-size: clamp(1.9rem, 5vw, 3rem); }
+h1, h2 { font-weight: 500; letter-spacing: -.025em; line-height: 1.12; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.6rem); }
+h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
 h3 { font-size: 1.3rem; letter-spacing: -.01em; }
-h1 em, h2 em { display: block; font-family: var(--font-accent); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.01em; }
+
 p { margin: 0; }
-.eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--s2); }
+.eyebrow { font-family: var(--font-mono); font-size: .76rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--s2); }
+/* Nummer foran småoverskriftene i seksjonene (01, 02 …), og koordinatene til Oslo sentrum over h1 på forsiden. */
+main { counter-reset: sek; }
+.sec .head .eyebrow::before { counter-increment: sek; content: counter(sek, decimal-leading-zero) "   "; white-space: pre; opacity: .6; }
+.hero .eyebrow::before { content: "59°55′ N   10°45′ Ø   ·   "; white-space: pre; opacity: .7; }
 .lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 34ch; }
 .muted { color: var(--muted); }
 
@@ -127,7 +133,7 @@ p { margin: 0; }
   background: linear-gradient(90deg, rgba(20, 24, 19, .55) 0%, rgba(20, 24, 19, 0) 60%),
               linear-gradient(180deg, rgba(20, 24, 19, .35) 0%, rgba(20, 24, 19, .15) 35%, rgba(26, 31, 25, .92) 82%, var(--bg) 100%); }
 .hero-copy { padding: var(--s7) 0 var(--s5); }
-.hero h1 { margin-bottom: var(--s3); text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
+.hero h1 { max-width: 20ch; margin-bottom: var(--s4); text-shadow: 0 2px 24px rgba(0, 0, 0, .35); }
 .hero .lead { color: #E3E6DC; margin-bottom: var(--s4); }
 .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .trust { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; padding: 0; margin: var(--s4) 0 0; font-size: .95rem; color: #E3E6DC; }
@@ -204,7 +210,7 @@ p { margin: 0; }
 
 /* Lys seksjon (Tre steg): varm sand med mørk tekst, lik i alle paletter */
 .sec.light { background: var(--light-bg); color: var(--light-text); --line: var(--light-line); }
-.sec.light .eyebrow, .sec.light h2 em, .sec.light .steps .no { color: var(--light-accent); }
+.sec.light .eyebrow, .sec.light .steps .no { color: var(--light-accent); }
 .sec.light .head .side, .sec.light .steps p, .sec.light .factline { color: var(--light-muted); }
 .sec.light .steps li { background: var(--light-card); box-shadow: 0 1px 0 var(--light-line), 0 8px 24px rgba(31, 35, 32, .06); }
 .sec.light :focus-visible { outline-color: var(--light-text); }
@@ -215,7 +221,7 @@ p { margin: 0; }
 
 /* ---------- Sidetopp (undersider) ---------- */
 .page-head { padding: var(--s6) 0 var(--s5); border-bottom: 1px solid var(--line); }
-.page-head h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin-bottom: var(--s2); }
+.page-head h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: var(--s2); }
 .page-head .side { color: var(--muted); max-width: 46ch; font-size: 1.1rem; }
 
 /* ---------- Tjenester ---------- */

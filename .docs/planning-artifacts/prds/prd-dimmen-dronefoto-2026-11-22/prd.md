@@ -2,7 +2,7 @@
 title: "PRD: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # PRD: Dimmen Dronefoto – nettside
@@ -312,6 +312,8 @@ ID-en brukes ikke på nytt.
 
 **Description:** Andreas som ekte, navngitt person: Siden skaper tillit til en ukjent aktør. Andreas vises bare her. Realizes UJ-3.
 
+I menyen heter siden «Om», og overskriften er «Om Andreas», fordi firmaet drives av én person (ML 2026-12-10). Adressen er fortsatt `/om-oss`, og dokumentene kaller siden «Om oss».
+
 #### FR-20: Presentasjon av Andreas
 
 Om oss viser profilbilde av Andreas, navn, kort presentasjon, og sertifikater og erfaring. Realizes UJ-3.
@@ -502,7 +504,7 @@ Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturer
 
 ### 6.1 In Scope
 
-- **Must:** fem hovedsider (Forside, Tjenester, Galleri, Om oss, Kontakt), fire tjenestesider og bestillingsvisningen, med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, bestillingen til Andreas på e-post og lagring av bestillingen; adminside der Andreas ser bestillinger og meldinger og kan sende e-posten på nytt (FR-38); bestillingsknapp som følger med; mørk, rolig design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies; appen kan kjøres og testes lokalt (NFR-9).
+- **Must:** fem hovedsider (Forside, Tjenester, Galleri, Om oss (i menyen «Om»), Kontakt), fire tjenestesider og bestillingsvisningen, med bunnseksjon (kontaktskjema og FAQ) på alle; bestillingsskjema med fem felt, bekreftelse på siden og automatisk bekreftelse på e-post, bestillingen til Andreas på e-post og lagring av bestillingen; adminside der Andreas ser bestillinger og meldinger og kan sende e-posten på nytt (FR-38); bestillingsknapp som følger med; mørk, rolig design med logo og palett; Galleri med bilder tatt av Andreas, og samtykke eller anonymisering på plass; personvernerklæring, innholdsfil og vern mot søppelpost uten cookies; appen kan kjøres og testes lokalt (NFR-9).
 - **Should:** husfilm (FR-32), droneovergang (FR-33), drone i logo og meny (FR-34), myke scrolleeffekter (FR-35), landingslys på bestillingsknappen (FR-37), strukturert prisdata (FR-7), klar for sosiale medier (FR-30). Siden fungerer uten dem. Bevegelsen er Should, ikke Must, fordi lastetid og lesbarhet på mobil går foran.
 
 ### 6.2 Out of Scope for MVP
