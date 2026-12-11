@@ -255,6 +255,6 @@
 - [ ] 2026-12-11 [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md) — Se lysboksen selv, også på ekte telefon, og sjekke den med skjermleser (Story 6.4)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Andreas må godkjenne teksten på Om-siden, de tre tallene og profilbildet (PRD Q-15)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Se Om-siden selv, også på ekte telefon, og sjekke den med skjermleser (Story 6.4)
-- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Story 4.5 er ikke kodegjennomgått (Blind Hunter ble ikke kjørt); spesifikasjonen står som `in-review`
+- [x] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Story 4.5 er ikke kodegjennomgått (Blind Hunter ble ikke kjørt); spesifikasjonen står som `in-review` (løst 2026-12-11: gjennomgått, 3 av 12 funn rettet i `8a229c6`)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Avklare hva ML mente med «skal vi ikke merge mer»
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Én Vitest-kjøring feilet én gang under last, uten at vi vet hvilken test; finn den hvis det skjer igjen
