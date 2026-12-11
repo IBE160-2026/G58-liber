@@ -246,4 +246,4 @@
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Story 6.3 er ikke kodegjennomgått
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Vise «Slik bestiller du» til Andreas: PRD-en sier at siden Prosess ble tatt ut etter svar fra ham (Q-5)
 - [x] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Området er ulikt på nettsiden: kontaktsiden sier «Oslo, Akershus, Drammen, Lillestrøm og omegn», mens forsiden, bestillingsskjemaet, tjenestene og beskrivelsen for søkemotorer sier «Oslo, Asker, Drammen og Lillestrøm» (løst 2026-12-11: ML valgte å beholde det slik)
-- [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Flette PR #25 etter grønn CI, og sette Story 6.1–6.3 til `done` i sprint-status
+- [x] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Flette PR #25 etter grønn CI, og sette Story 6.1–6.3 til `done` i sprint-status (løst 2026-12-11: flettet, og storyene er `done`)
