@@ -55,13 +55,16 @@
   z-index: -1;
   border-radius: var(--space-4);
   background: var(--hero-scrim);
-  box-shadow: 0 0 var(--space-6) var(--space-5) var(--hero-scrim);
+  /* Spread as wide as the blur, so no edge shows where the solid part ends. */
+  box-shadow: 0 0 var(--space-6) var(--space-6) var(--hero-scrim);
   pointer-events: none;
 }
 
+/* Smaller than other h1s: on the picture, a short line says enough. */
 .title {
   max-width: 20ch;
   margin: var(--space-2) 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   text-shadow: 0 2px 24px var(--hero-scrim);
 }
 
@@ -70,6 +73,7 @@
   max-width: 48ch;
   margin-bottom: var(--space-3);
   color: var(--color-text);
+  font-size: var(--text-body-size);
 }
 
 .buttons {

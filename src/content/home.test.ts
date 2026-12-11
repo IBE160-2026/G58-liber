@@ -47,10 +47,10 @@ describe('front page texts', () => {
     expect(frontPageTexts).not.toMatch(/leverer droner/i);
   });
 
-  it('give the full name once, in the lead, and «Dimmen» after that (FR-28)', () => {
-    expect(frontPageTexts.match(/Dimmen Dronefoto/g)).toHaveLength(1);
+  it('give the full name in the lead and in the description of the company (FR-28)', () => {
     expect(content.home.lead).toContain('Dimmen Dronefoto');
-    expect(content.home.services.about).toMatch(/^Dimmen /);
+    // ML wants the full name here too, although FR-28 allows just «Dimmen» the second time.
+    expect(content.home.services.about).toMatch(/^Dimmen Dronefoto er et lite firma/);
   });
 });
 

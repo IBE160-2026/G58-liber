@@ -40,8 +40,8 @@ describe('content.json', () => {
   });
 
   it('has the FR-1 texts on the front page and the frame texts', () => {
-    expect(content.home.title).toBe('Dronefoto og video til boligsalg, levert på 1–3 dager.');
-    expect(content.home.lead).toMatch(/Dimmen Dronefoto tar .* med egen drone, og sender dem/);
+    expect(content.home.title).toBe('Gi neste boligannonse et løft.');
+    expect(content.home.lead).toMatch(/Dimmen Dronefoto tar bildene med egen drone og sender dem/);
     expect(content.home.draft).toBe(true);
     expect(content.frame.orderButton).toBe('Bestill tjeneste');
     expect(content.frame.skipToContent).toBe('Hopp til innhold');
