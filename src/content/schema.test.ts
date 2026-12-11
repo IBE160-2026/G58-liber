@@ -41,7 +41,7 @@ describe('content.json', () => {
 
   it('has the FR-1 texts on the front page and the frame texts', () => {
     expect(content.home.title).toBe('Gi neste boligannonse et løft.');
-    expect(content.home.lead).toMatch(/Dimmen Dronefoto tar bildene med egen drone og sender dem/);
+    expect(content.home.lead).toMatch(/skille seg ut – for meglere og private boligselgere/);
     expect(content.home.draft).toBe(true);
     expect(content.frame.orderButton).toBe('Bestill tjeneste');
     expect(content.frame.skipToContent).toBe('Hopp til innhold');

@@ -95,9 +95,14 @@ test.describe('mobil 390 × 844', () => {
     await expect(page.locator('main')).not.toContainText(/uforpliktende|★|stjerner|anmeldelse/i);
   });
 
-  test('«Se tjenestene» går til Tjenester', async ({ page }) => {
+  test('hovedbildet har bare bestillingsknappen', async ({ page }) => {
     await page.goto('/');
-    await hero(page).getByRole('link', { name: home.servicesButton }).click();
+    await expect(hero(page).getByRole('link')).toHaveText([frame.orderButton]);
+  });
+
+  test('den faste knappen synes på neste side', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: home.services.pricesLink }).click();
     await expect(page).toHaveURL(/\/tjenester$/);
     // The hidden state does not follow the customer to the next page.
     await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1');

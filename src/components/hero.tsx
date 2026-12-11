@@ -1,13 +1,11 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { content } from '@/content';
 import { PageOrderButton } from './page-order-button';
-import { ROUTES } from './paths';
 import styles from './hero.module.css';
 
 /**
  * The top of the front page (Story 6.1): one picture of a house, loaded first, with the
- * heading, lead, two buttons and the trust line over it. Epic 7 turns the picture into
+ * heading, lead, order button and the trust line over it. Epic 7 turns the picture into
  * the house film; the page works fully without it.
  */
 export function Hero() {
@@ -33,9 +31,6 @@ export function Hero() {
           <p className={`lead ${styles.lead}`}>{home.lead}</p>
           <div className={styles.buttons}>
             <PageOrderButton label={frame.orderButton} atTop />
-            <Link className="button-ghost" href={ROUTES.services}>
-              {home.servicesButton}
-            </Link>
           </div>
           <ul className={styles.trust}>
             {home.trust.map((promise) => (

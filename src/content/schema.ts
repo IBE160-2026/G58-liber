@@ -248,10 +248,8 @@ export const homeSchema = z.object({
   eyebrow: nonEmpty,
   /** The page's only `h1`. */
   title: nonEmpty,
-  /** The first mention of the full name on the page (FR-28). */
+  /** The line under the heading: what you get, and who it is for. */
   lead: nonEmpty,
-  /** The outlined button to /tjenester. */
-  servicesButton: nonEmpty,
   /** The trust line (FR-3): area, response time and delivery time. */
   trust: z.array(nonEmpty).length(3),
   /** The picture behind the text at the top. */
