@@ -244,14 +244,12 @@
     ]
   },
   "contactPage": {
-    "title": "Kontakt Andreas",
+    "title": "Kontakt",
     "description": "Ring eller send e-post til Dimmen Dronefoto. Oppdrag i Oslo, Asker, Drammen og Lillestrøm, og svar innen 24 timer.",
-    "eyebrow": "Kontakt",
-    "lead": "Ring eller send en e-post hvis du lurer på noe før du bestiller.",
     "emailLabel": "E-post",
     "phoneLabel": "Telefon",
     "areaLabel": "Område",
-    "area": "Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.",
+    "area": "Oslo, Akershus, Drammen, Lillestrøm og omegn",
     "responseLabel": "Svartid",
     "responseTime": "Svar innen 24 timer",
     "orderLink": "Gå til bestillingen"

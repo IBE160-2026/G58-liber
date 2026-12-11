@@ -137,9 +137,7 @@ describe('FAQ (Story 2.3)', () => {
 
 describe('contact page texts (Story 2.4)', () => {
   it('says where Dimmen takes jobs and how fast the answer comes', () => {
-    expect(content.contactPage.area).toBe(
-      'Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
-    );
+    expect(content.contactPage.area).toBe('Oslo, Akershus, Drammen, Lillestrøm og omegn');
     expect(content.contactPage.responseTime).toBe('Svar innen 24 timer');
   });
 

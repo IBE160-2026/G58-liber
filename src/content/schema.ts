@@ -205,8 +205,6 @@ export const videoSpecsSchema = z.object({
 export const contactPageSchema = z.object({
   title: nonEmpty,
   description: nonEmpty,
-  eyebrow: nonEmpty,
-  lead: nonEmpty,
   emailLabel: nonEmpty,
   phoneLabel: nonEmpty,
   areaLabel: nonEmpty,

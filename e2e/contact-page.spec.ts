@@ -43,8 +43,6 @@ test('siden har e-post, telefon, område og svartid', async ({ page }) => {
   const response = await page.goto('/kontakt');
   expect(response?.status()).toBe(200);
   const main = page.locator('main');
-  await expect(main.getByText(contactPage.eyebrow, { exact: true })).toBeVisible();
-  await expect(main.getByText(contactPage.lead, { exact: true })).toBeVisible();
   await expect(mailLink(page)).toHaveText('andreas@example.test');
   await expect(phoneLink(page)).toHaveText('+47 400 00 000');
   await expect(main.getByText(contactPage.area)).toBeVisible();
