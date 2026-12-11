@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { BookingTexts, ServiceSlug } from '@/content';
 import { submitBooking } from '@/server/actions/booking-actions';
-import { ActionForm, ActionFormFooter, SubmissionIdField } from './action-form';
+import type { FieldErrors } from '@/server/actions/result';
+import { ActionForm, ActionFormFooter, SubmissionIdField, type PublicContact } from './action-form';
 import styles from './booking-form.module.css';
 import { SpamFields } from './spam-fields';
 
@@ -25,6 +26,27 @@ const IDS = {
   phone: 'booking-phone',
   summaryTitle: 'booking-summary-title',
 } as const;
+
+type ErrorField = 'service' | 'address' | 'desiredDate' | 'name' | 'email' | 'phone';
+
+/** Id of a field's error message, for `aria-describedby`. */
+const errorId = (field: ErrorField) =>
+  `booking-${field.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}-error`;
+
+/** `aria-describedby` from the ids that apply, or nothing. */
+const describedBy = (...ids: Array<string | undefined>) =>
+  ids.filter(Boolean).join(' ') || undefined;
+
+/** The message under an invalid field (Story 1.5). The text comes from the server. */
+function FieldError({ field, errors }: { field: ErrorField; errors?: FieldErrors }) {
+  const message = errors?.[field];
+  if (!message) return null;
+  return (
+    <p className={styles.error} id={errorId(field)}>
+      {message}
+    </p>
+  );
+}
 
 function CheckIcon({ className }: { className?: string }) {
   return (
@@ -50,6 +72,10 @@ function CheckIcon({ className }: { className?: string }) {
  * Sent with `submitBooking` through the shared `ActionForm`, which handles the
  * sending, locked and confirmation states. While sending and after success the text
  * fields are `readonly` and the service choice is locked.
+ *
+ * After `VALIDATION` each invalid field gets its message below it, `aria-invalid` and
+ * `aria-describedby` (Story 1.5); `ActionForm` moves focus and hides a message once the
+ * field is valid in the browser. After a send error the alert links to `contact`.
  */
 export function BookingForm({
   services,
@@ -60,6 +86,7 @@ export function BookingForm({
   newBookingHref,
   submissionId,
   values: initialValues,
+  contact,
 }: {
   services: ReadonlyArray<BookingService>;
   initialService: ServiceSlug;
@@ -72,6 +99,8 @@ export function BookingForm({
   /** Made by the server for this page request (AD-4). */
   submissionId?: string;
   values?: BookingFieldValues;
+  /** Andreas' phone and e-mail, shown as links after a send error. */
+  contact: PublicContact;
 }) {
   const [selected, setSelected] = useState<ServiceSlug>(initialService);
   const [announcement, setAnnouncement] = useState('');
@@ -129,8 +158,18 @@ export function BookingForm({
         setAnnouncement('');
       }}
     >
-      {({ locked, values: resultValues }) => {
+      {({ locked, values: resultValues, fieldErrors: errors }) => {
         const values: BookingFieldValues | undefined = resultValues ?? initialValues;
+        /** `aria-invalid`, `aria-describedby` and the error look of a text field. */
+        const invalidProps = (field: ErrorField, hintId?: string) => {
+          const invalid = Boolean(errors?.[field]);
+          return {
+            className: `${styles.input} ${invalid ? styles.invalid : ''}`,
+            'aria-invalid': invalid ? ('true' as const) : undefined,
+            'aria-describedby': describedBy(invalid ? errorId(field) : undefined, hintId),
+          };
+        };
+        const serviceInvalid = Boolean(errors?.service);
         // After an error, the service that was sent (if it is a known one).
         const checkedService =
           services.find((service) => service.slug === resultValues?.service)?.slug ??
@@ -140,7 +179,12 @@ export function BookingForm({
             <div className={styles.fields}>
               <p className={styles.required}>{texts.requiredNote}</p>
 
-              <fieldset className={styles.fieldset}>
+              <fieldset
+                className={styles.fieldset}
+                // Radios do not take aria-invalid: the group carries the message.
+                aria-describedby={serviceInvalid ? errorId('service') : undefined}
+                data-invalid={serviceInvalid ? '' : undefined}
+              >
                 <legend className={styles.legend}>{texts.serviceLegend}</legend>
                 <div className={styles.choices}>
                   {services.map((service) => (
@@ -165,6 +209,7 @@ export function BookingForm({
                     </label>
                   ))}
                 </div>
+                <FieldError field="service" errors={errors} />
               </fieldset>
 
               <div className={styles.field}>
@@ -172,17 +217,17 @@ export function BookingForm({
                   {texts.labels.address}
                 </label>
                 <input
-                  className={styles.input}
+                  {...invalidProps('address', IDS.addressHint)}
                   id={IDS.address}
                   name="address"
                   type="text"
                   required
                   autoComplete="off"
                   maxLength={200}
-                  aria-describedby={IDS.addressHint}
                   readOnly={locked}
                   defaultValue={values?.address}
                 />
+                <FieldError field="address" errors={errors} />
                 <p className={styles.hint} id={IDS.addressHint}>
                   {texts.addressHint}
                 </p>
@@ -193,7 +238,7 @@ export function BookingForm({
                   {texts.labels.desiredDate}
                 </label>
                 <input
-                  className={styles.input}
+                  {...invalidProps('desiredDate')}
                   id={IDS.desiredDate}
                   name="desiredDate"
                   type="date"
@@ -202,6 +247,7 @@ export function BookingForm({
                   readOnly={locked}
                   defaultValue={values?.desiredDate}
                 />
+                <FieldError field="desiredDate" errors={errors} />
               </div>
 
               <div className={styles.field}>
@@ -209,7 +255,7 @@ export function BookingForm({
                   {texts.labels.name}
                 </label>
                 <input
-                  className={styles.input}
+                  {...invalidProps('name')}
                   id={IDS.name}
                   name="name"
                   type="text"
@@ -219,6 +265,7 @@ export function BookingForm({
                   readOnly={locked}
                   defaultValue={values?.name}
                 />
+                <FieldError field="name" errors={errors} />
               </div>
 
               <div className={styles.pair}>
@@ -227,7 +274,7 @@ export function BookingForm({
                     {texts.labels.email}
                   </label>
                   <input
-                    className={styles.input}
+                    {...invalidProps('email')}
                     id={IDS.email}
                     name="email"
                     type="email"
@@ -237,13 +284,14 @@ export function BookingForm({
                     readOnly={locked}
                     defaultValue={values?.email}
                   />
+                  <FieldError field="email" errors={errors} />
                 </div>
                 <div className={styles.field}>
                   <label className={styles.label} htmlFor={IDS.phone}>
                     {texts.labels.phone}
                   </label>
                   <input
-                    className={styles.input}
+                    {...invalidProps('phone')}
                     id={IDS.phone}
                     name="phone"
                     type="tel"
@@ -252,6 +300,7 @@ export function BookingForm({
                     readOnly={locked}
                     defaultValue={values?.phone}
                   />
+                  <FieldError field="phone" errors={errors} />
                 </div>
               </div>
 
@@ -272,7 +321,10 @@ export function BookingForm({
                   sentNote: texts.sentNote,
                   startOver: texts.newBooking,
                   failed: texts.sendFailed,
+                  callLink: texts.callLink,
+                  emailLink: texts.emailLink,
                 }}
+                contact={contact}
                 startOverHref={newBookingHref}
                 rowClassName={styles.actions}
                 submitClassName={styles.submit}

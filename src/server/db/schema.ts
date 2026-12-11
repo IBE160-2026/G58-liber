@@ -23,6 +23,9 @@ export type EmailStatus = (typeof emailStatus.enumValues)[number];
 
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
 
+/** When `notifyOwner` claimed the row (`sending`). A claim older than 10 minutes may be taken over. */
+const sendingSince = () => timestamp({ withTimezone: true });
+
 export const booking = pgTable(
   'booking',
   {
@@ -37,6 +40,7 @@ export const booking = pgTable(
     email: text().notNull(),
     phone: text().notNull(),
     emailStatus: emailStatus().notNull().default('pending'),
+    sendingSince: sendingSince(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('booking_submission_id_idx').on(table.submissionId)],
@@ -51,6 +55,7 @@ export const contactMessage = pgTable(
     email: text().notNull(),
     message: text().notNull(),
     emailStatus: emailStatus().notNull().default('pending'),
+    sendingSince: sendingSince(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('contact_message_submission_id_idx').on(table.submissionId)],

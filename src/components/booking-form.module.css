@@ -172,6 +172,17 @@
   color-scheme: dark;
 }
 
+/* Field errors (Story 1.5): error border and the message under the field, never colour alone. */
+.invalid {
+  border-color: var(--color-error);
+}
+
+.error {
+  margin-top: var(--space-1);
+  color: var(--color-error);
+  font-size: var(--text-small-size);
+}
+
 .pair {
   display: grid;
   gap: var(--space-3);

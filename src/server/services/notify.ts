@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, inArray, isNull, lt, or } from 'drizzle-orm';
 import { getService, SERVICE_SLUGS, type ServiceSlug } from '@/content';
 import { booking, contactMessage, type EmailStatus } from '@/server/db/schema';
 import type { Deps } from '@/server/deps';
@@ -18,6 +18,14 @@ export type NotifyOutcome = 'sent' | 'failed' | 'already-sent' | 'busy' | 'not-f
 
 const CLAIMABLE: EmailStatus[] = ['pending', 'failed'];
 
+/**
+ * A `sending` claim older than this is treated as left behind (e.g. a crash) and may be
+ * taken over. This assumes a send always finishes well within 10 minutes: otherwise a
+ * slow send and the takeover can both succeed, and Andreas and the customer get two
+ * e-mails. A real `EmailSender` must therefore time out well below this.
+ */
+export const STALE_SENDING_MS = 10 * 60 * 1000;
+
 function serviceName(slug: string): string {
   return (SERVICE_SLUGS as readonly string[]).includes(slug)
     ? getService(slug as ServiceSlug).name
@@ -27,8 +35,10 @@ function serviceName(slug: string): string {
 /**
  * Sends the e-mail about a stored booking or message to Andreas (AD-4, steps 2 and 3).
  * This is the only code that changes `email_status`. It first claims the row with a
- * conditional update (`pending`/`failed` -> `sending`), so two calls at the same time
- * send only one e-mail. Never throws because sending failed.
+ * conditional update (`pending`/`failed` -> `sending`, and stamps `sending_since`), so
+ * two calls at the same time send only one e-mail. A row left in `sending` for more
+ * than 10 minutes (the process stopped while sending) is claimed again (Story 1.5).
+ * Never throws because sending failed.
  */
 export async function notifyOwner(
   deps: Deps,
@@ -36,11 +46,28 @@ export async function notifyOwner(
   id: string,
 ): Promise<NotifyOutcome> {
   const table = kind === 'booking' ? booking : contactMessage;
+  const claimedAt = new Date();
+  const staleBefore = new Date(claimedAt.getTime() - STALE_SENDING_MS);
 
   const claimed = await deps.db
     .update(table)
-    .set({ emailStatus: 'sending' })
-    .where(and(eq(table.id, id), inArray(table.emailStatus, CLAIMABLE)))
+    .set({ emailStatus: 'sending', sendingSince: claimedAt })
+    .where(
+      and(
+        eq(table.id, id),
+        or(
+          inArray(table.emailStatus, CLAIMABLE),
+          and(
+            eq(table.emailStatus, 'sending'),
+            or(
+              lt(table.sendingSince, staleBefore),
+              // Rows from before `sending_since` existed: go by when they were stored.
+              and(isNull(table.sendingSince), lt(table.createdAt, staleBefore)),
+            ),
+          ),
+        ),
+      ),
+    )
     .returning({ id: table.id });
 
   if (claimed.length === 0) {
@@ -67,7 +94,10 @@ export async function notifyOwner(
     await deps.db
       .update(table)
       .set({ emailStatus: setStatus })
-      .where(and(eq(table.id, id), eq(table.emailStatus, 'sending')));
+      // Only our own claim: if it went stale and another call took it over, that call decides.
+      .where(
+        and(eq(table.id, id), eq(table.emailStatus, 'sending'), eq(table.sendingSince, claimedAt)),
+      );
   } catch {
     // The row stays `sending`; `npm run unsent` shows it after 10 minutes.
     console.error('EMAIL_STATUS_UPDATE_FAILED', id);

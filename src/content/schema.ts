@@ -85,8 +85,12 @@ export const bookingSchema = z.object({
   sentNote: nonEmpty,
   /** Text link that unlocks and clears the form after a sent booking. */
   newBooking: nonEmpty,
-  /** General send error. Story 1.5 adds field messages and contact links. */
+  /** In the alert region after `SEND_FAILED` or `SPAM` (Story 1.5), followed by the two links. */
   sendFailed: nonEmpty,
+  /** «Ring <telefon>»: the `tel:` link after a send error. */
+  callLink: nonEmpty,
+  /** «Send e-post til <adresse>»: the `mailto:` link after a send error. */
+  emailLink: nonEmpty,
 });
 
 export type BookingTexts = z.infer<typeof bookingSchema>;

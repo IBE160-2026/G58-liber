@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { BookingForm } from '@/components/booking-form';
 import { ROUTES } from '@/components/routes';
 import { content, resolveServiceSlug } from '@/content';
+import { getPublicContact } from '@/server/config';
 import { todayInOslo } from '@/server/messages';
 import { toBookingServices } from './booking-services';
 import styles from './page.module.css';
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 /**
  * The booking page (Story 1.3). Rendered per request because it reads `?service=`;
  * a missing or unknown value preselects Boligfoto (AD-15). The form sends with the
- * `submitBooking` Server Function (Story 1.4).
+ * `submitBooking` Server Function (Story 1.4); errors are shown at the fields or, with
+ * contact links, in the alert region (Story 1.5).
  */
 export default async function BookingPage({ searchParams }: PageProps<'/bestill'>) {
   const { service } = await searchParams;
@@ -40,6 +42,8 @@ export default async function BookingPage({ searchParams }: PageProps<'/bestill'
           // A new id per request, so posts without JavaScript (double submit, reload)
           // are recognised as the same booking (AD-4).
           submissionId={crypto.randomUUID()}
+          // Phone and e-mail links after a send error (Story 1.5, AD-7).
+          contact={getPublicContact()}
         />
       </div>
     </>

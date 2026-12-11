@@ -45,8 +45,13 @@ curl -b cookies.txt http://localhost:3000/admin
 | `npm run db:generate` | Lager en ny migrasjon fra `src/server/db/schema.ts` |
 | `npm run db:migrate` | Kjører migrasjonene |
 | `npm run create-admin` | Lager admin-brukeren fra `.env` |
+| `npm run unsent` | Viser bestillinger og meldinger der e-posten til Andreas ikke er sendt |
 
-Stopp `npm run dev` før du kjører `setup`, `db:migrate` eller `create-admin`. Databasen kan bare brukes av én prosess om gangen.
+Stopp `npm run dev` før du kjører `setup`, `db:migrate`, `create-admin` eller `unsent`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
+
+### Bestillinger som ikke ble sendt
+
+En bestilling lagres alltid før e-posten til Andreas sendes. Feiler sendingen, står bestillingen med e-poststatus `failed`, og kunden kan prøve igjen. `npm run unsent` viser alt som venter: status `pending` eller `failed`, og `sending` som er eldre enn 10 minutter (for eksempel hvis serveren stoppet midt i sendingen). For hver rad vises type (bestilling eller melding), id, når den kom inn (norsk tid), tjeneste (`-` for meldinger) og status, eldste først. Navn, e-post, telefon og adresse vises aldri. Er alt sendt, skriver skriptet «Ingen bestillinger eller meldinger venter. Alle e-poster til Andreas er sendt.» Selve bestillingen leser Andreas på adminsiden (Epic 5).
 
 GitHub Actions kjører ESLint, Prettier-sjekk, `tsc`, Vitest, `next build` og Playwright på hver pull request til `main`.
 
