@@ -38,6 +38,47 @@
       "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
       "width": 1600,
       "height": 900
+    },
+    "services": {
+      "eyebrow": "Tjenester",
+      "heading": "Fire tjenester fra luften",
+      "about": "Dimmen er et lite firma med egen drone. Du velger tjeneste og skriver inn adressen, så blir bildene tatt fra luften og sendt til deg på e-post.",
+      "pricesLink": "Se priser og hva som er med"
+    },
+    "examples": {
+      "eyebrow": "Bilder fra luften",
+      "heading": "Huset, hagen og nabolaget",
+      "text": "Et lite utvalg av bildene.",
+      "galleryLink": "Åpne galleriet",
+      "items": [
+        {
+          "service": "boligfoto",
+          "image": {
+            "src": "/bilder/bilde-23.jpg",
+            "alt": "Bolig med terrasse og klippet hekk, sett på skrå ovenfra",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "tomt-naeringsbygg",
+          "image": {
+            "src": "/bilder/bilde-02.jpg",
+            "alt": "Boligområde med veier og hager, sett fra luften",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "annet-dronefoto",
+          "image": {
+            "src": "/bilder/bilde-10.jpg",
+            "alt": "Utsikt over bebyggelse, skog og åser under en skyet himmel",
+            "width": 1600,
+            "height": 900
+          }
+        }
+      ]
     }
   },
   "notFound": {
@@ -222,6 +263,7 @@
       "slug": "boligfoto",
       "name": "Boligfoto",
       "priceNok": 2000,
+      "summary": "Oversiktsbilder av bolig og tomt fra luften.",
       "lead": "Oversiktsbilder av boligen og tomten fra luften, til salgsoppgaven eller annonsen.",
       "amount": "Eks. 10–20 bilder",
       "images": [
@@ -249,6 +291,7 @@
       "slug": "video",
       "name": "Video",
       "priceNok": 3000,
+      "summary": "Film av bolig, næringsbygg og andre motiver.",
       "lead": "Film fra luften av bolig, næringsbygg eller andre motiver.",
       "amount": "Innholdet avtales på forhånd med Andreas",
       "images": [
@@ -264,6 +307,7 @@
       "slug": "tomt-naeringsbygg",
       "name": "Tomt/næringsbygg",
       "priceNok": 2000,
+      "summary": "Foto som viser tomter og bygg med omgivelsene.",
       "lead": "Oversikt over tomt eller større bygg, med omgivelsene rundt.",
       "amount": "Bildene som trengs for et godt resultat",
       "images": [
@@ -285,6 +329,7 @@
       "slug": "annet-dronefoto",
       "name": "Annet dronefoto",
       "priceNok": 2000,
+      "summary": "Andre fotooppdrag fra luften.",
       "lead": "Andre fotooppdrag fra luften. Samme vilkår som boligfoto.",
       "amount": "Bildene som trengs for et godt resultat",
       "images": [

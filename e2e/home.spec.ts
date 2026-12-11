@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import content from '../src/content/content.json';
 
 // Epic 6: the front page.
-const { home, frame } = content;
+const { home, frame, services } = content;
 const MOBILE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 
@@ -139,6 +139,122 @@ test.describe('uten JavaScript', () => {
     await expect(fixedOrder(page)).toBeVisible();
     await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1');
   });
+});
+
+// Story 6.2: the service rows and the example pictures.
+const rows = (page: Page) => page.getByRole('region', { name: home.services.heading });
+const examples = (page: Page) => page.getByRole('region', { name: home.examples.heading });
+const row = (page: Page, slug: string) => rows(page).locator(`a[href="/tjenester/${slug}"]`);
+
+for (const service of services) {
+  test(`tjenesteraden «${service.name}» går til tjenestesiden`, async ({ page }) => {
+    await page.goto('/');
+    const link = row(page, service.slug);
+    await expect(link.getByRole('heading', { level: 3 })).toHaveText(service.name);
+    await expect(link).toContainText(service.summary);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`/tjenester/${service.slug}$`));
+    await expect(page.getByRole('heading', { level: 1, name: service.name })).toBeVisible();
+  });
+}
+
+test('forsiden beskriver firmaet, uten priser og uten Andreas', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(home.services.about)).toBeVisible();
+  const main = page.locator('main');
+  await expect(main).not.toContainText(/\d\s?kr\b|kroner/i);
+  await expect(main).not.toContainText('Andreas');
+  await rows(page).getByRole('link', { name: home.services.pricesLink }).click();
+  await expect(page).toHaveURL(/\/tjenester$/);
+});
+
+test('minst tre bilder med tjenestenavn, lastet sent', async ({ page }) => {
+  await page.goto('/');
+  const figures = examples(page).locator('figure');
+  await expect(figures).toHaveCount(home.examples.items.length);
+  expect(home.examples.items.length).toBeGreaterThanOrEqual(3);
+  for (const [index, item] of home.examples.items.entries()) {
+    const figure = figures.nth(index);
+    const name = services.find((service) => service.slug === item.service)!.name;
+    await expect(figure.locator('figcaption')).toHaveText(name);
+    const image = figure.getByRole('img', { name: item.image.alt });
+    await expect(image).toHaveAttribute('loading', 'lazy');
+    await expect(image).toHaveAttribute('width', String(item.image.width));
+  }
+});
+
+test('lenken til Galleriet går til /galleri', async ({ page }) => {
+  // The page itself is built in Story 4.1; until then the address shows the 404 page.
+  await page.goto('/');
+  await examples(page).getByRole('link', { name: home.examples.galleryLink }).click();
+  await expect(page).toHaveURL(/\/galleri$/);
+});
+
+for (const { width, thumb, columns } of [
+  { width: 320, thumb: [56, 56], columns: 1 },
+  { width: 390, thumb: [72, 72], columns: 1 },
+  { width: 899, thumb: [72, 72], columns: 1 },
+  { width: 900, thumb: [112, 84], columns: 2 },
+  { width: 1440, thumb: [112, 84], columns: 2 },
+]) {
+  test(`tjenesteradene ved ${width} px: bildestørrelse, kolonner og ingen vannrett scroll`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const lefts = new Set<number>();
+    for (const service of services) {
+      const link = row(page, service.slug);
+      const image = (await link.locator('img').boundingBox())!;
+      expect([Math.round(image.width), Math.round(image.height)]).toEqual(thumb);
+      const box = (await link.boundingBox())!;
+      lefts.add(Math.round(box.x));
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+    }
+    expect(lefts.size).toBe(columns);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      ),
+    ).toBeLessThanOrEqual(0);
+  });
+}
+
+for (const { motion, lift } of [
+  { motion: 'no-preference', lift: -2 },
+  { motion: 'reduce', lift: 0 },
+] as const) {
+  test(`pekeren over en rad: ny flate, og ${lift} px løft med motion «${motion}»`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.setViewportSize(DESKTOP);
+    await page.goto('/');
+    const link = row(page, services[0].slug);
+    const look = () =>
+      link.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          background: style.backgroundColor,
+          lift: new DOMMatrix(style.transform === 'none' ? undefined : style.transform).m42,
+        };
+      });
+    const before = await look();
+    await link.hover();
+    await expect.poll(async () => (await look()).lift).toBe(lift);
+    await expect.poll(async () => (await look()).background).not.toBe(before.background);
+  });
+}
+
+test('axe finner ingen alvorlige brudd på forsiden på PC', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/');
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(
+    results.violations
+      .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+      .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`),
+  ).toEqual([]);
 });
 
 // The lightest picture possible is a white one. The text is made invisible, and the

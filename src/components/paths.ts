@@ -6,6 +6,7 @@ export const ROUTES = {
   home: '/',
   order: '/bestill',
   services: '/tjenester',
+  gallery: '/galleri',
   contact: '/kontakt',
   privacy: '/personvern',
 } as const;

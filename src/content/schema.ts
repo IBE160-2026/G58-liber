@@ -21,6 +21,8 @@ export const serviceSchema = z.object({
   name: nonEmpty,
   /** Whole kroner per job, e.g. 2000. */
   priceNok: z.number().int().positive(),
+  /** A few words for the row on the front page. Never with a price (FR-2). */
+  summary: nonEmpty,
   /** What the service is, in one or two sentences. */
   lead: nonEmpty,
   /** How much the customer gets, e.g. «Eks. 10–20 bilder» (FR-5). */
@@ -254,6 +256,23 @@ export const homeSchema = z.object({
   trust: z.array(nonEmpty).length(3),
   /** The picture behind the text at the top. */
   image: imageSchema,
+  /** The heading over the four service rows, and the short description of the company. */
+  services: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    /** What the company is and does. No «vi», no prices and nothing about Andreas (FR-2). */
+    about: nonEmpty,
+    /** The text link to /tjenester, where the prices are. */
+    pricesLink: nonEmpty,
+  }),
+  /** Example pictures with the service each one is from (FR-2). At least three (AR-12). */
+  examples: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    text: nonEmpty,
+    galleryLink: nonEmpty,
+    items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).min(3),
+  }),
 });
 
 export const contentSchema = z.object({
