@@ -26,6 +26,8 @@ export default defineConfig({
       DATA_DIR: 'data/e2e',
       MAIL_OUT_DIR: 'mail-out/e2e',
       SPAM_MIN_MS: '0',
+      // Story 5.3: the first send of an e-mail containing this text fails once.
+      EMAIL_FAIL_ONCE: 'FEIL-EN-GANG',
       ADMIN_EMAIL: E2E_ADMIN.email,
       ADMIN_PASSWORD: E2E_ADMIN.password,
       BETTER_AUTH_URL: BASE_URL,

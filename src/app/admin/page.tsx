@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { AdminList, type AdminRow } from '@/components/admin-list';
+import { ResendProvider } from '@/components/resend-email';
 import { mailtoHref, telHref } from '@/components/contact-links';
 import { content } from '@/content';
+import { resendEmail } from '@/server/actions/admin-actions';
+import type { EmailStatus } from '@/server/db/schema';
 import { requireAdmin } from '@/server/auth';
 import {
   adminTexts,
@@ -24,6 +27,10 @@ export const metadata: Metadata = {
 
 const { fields, status } = adminTexts;
 
+/** Only `failed` and `pending` can be sent again; `sent` and `sending` have no button. */
+const resendFor = (kind: 'booking' | 'contact', id: string, emailStatus: EmailStatus) =>
+  emailStatus === 'failed' || emailStatus === 'pending' ? { kind, id } : undefined;
+
 const serviceName = (slug: string) =>
   content.services.find((service) => service.slug === slug)?.name ?? slug;
 
@@ -36,6 +43,7 @@ function bookingRow(row: AdminBooking): AdminRow {
     name: row.name,
     status: status[row.emailStatus],
     unsent: row.unsent ? adminTexts.unsent : undefined,
+    resend: resendFor('booking', row.id, row.emailStatus),
     fields: [
       { label: fields.service, value: serviceName(row.serviceSlug) },
       { label: fields.price, value: `${formatPriceNok(row.priceNok)} kr` },
@@ -56,6 +64,7 @@ function messageRow(row: AdminMessage): AdminRow {
     name: row.name,
     status: status[row.emailStatus],
     unsent: row.unsent ? adminTexts.unsent : undefined,
+    resend: resendFor('contact', row.id, row.emailStatus),
     fields: [
       { label: fields.name, value: row.name },
       { label: fields.email, value: row.email, href: mailtoHref(row.email) },
@@ -72,16 +81,18 @@ export default async function AdminPage() {
   return (
     <main>
       <h1 className={styles.title}>{adminTexts.title}</h1>
-      <AdminList
-        title={adminTexts.bookings.title}
-        empty={adminTexts.bookings.empty}
-        rows={bookings.map(bookingRow)}
-      />
-      <AdminList
-        title={adminTexts.messages.title}
-        empty={adminTexts.messages.empty}
-        rows={messages.map(messageRow)}
-      />
+      <ResendProvider action={resendEmail} texts={adminTexts.resend}>
+        <AdminList
+          title={adminTexts.bookings.title}
+          empty={adminTexts.bookings.empty}
+          rows={bookings.map(bookingRow)}
+        />
+        <AdminList
+          title={adminTexts.messages.title}
+          empty={adminTexts.messages.empty}
+          rows={messages.map(messageRow)}
+        />
+      </ResendProvider>
     </main>
   );
 }

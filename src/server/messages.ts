@@ -36,6 +36,13 @@ export const adminTexts = {
     sent: 'Sendt',
     failed: 'Feilet',
   },
+  /** Sending the e-mail to Andreas again (Story 5.3). */
+  resend: {
+    button: 'Send e-post på nytt',
+    pending: 'Sender …',
+    done: 'E-posten er sendt.',
+    failed: 'E-posten ble ikke sendt. Prøv igjen.',
+  },
   /** Marks a row whose e-mail to Andreas has not arrived. */
   unsent: 'Ikke sendt',
   fields: {

@@ -1,4 +1,5 @@
 import styles from './admin-list.module.css';
+import { ResendEmailButton } from './resend-email';
 
 /** One line in an opened row: a label and a value, which may be a link. */
 export type AdminField = {
@@ -20,6 +21,8 @@ export type AdminRow = {
   /** «Ikke sendt», or undefined when the e-mail needs no attention. */
   unsent?: string;
   fields: AdminField[];
+  /** Set when the e-mail to Andreas is `failed` or `pending`: the row gets «Send e-post på nytt». */
+  resend?: { kind: 'booking' | 'contact'; id: string };
 };
 
 /**
@@ -77,6 +80,11 @@ export function AdminList({
                   ))}
                 </dl>
               </details>
+              {row.resend && (
+                <div className={styles.actions}>
+                  <ResendEmailButton kind={row.resend.kind} id={row.resend.id} />
+                </div>
+              )}
             </li>
           ))}
         </ul>

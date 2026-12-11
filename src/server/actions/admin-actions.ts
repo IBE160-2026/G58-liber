@@ -1,9 +1,13 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { getAuth, LOGIN_PATH } from '@/server/auth';
+import { z } from 'zod';
+import { getAuth, LOGIN_PATH, requireAdmin } from '@/server/auth';
 import { signInAdmin } from '@/server/auth/sign-in';
+import { getDeps } from '@/server/deps';
+import { resendOwnerEmail } from '@/server/services/resend';
 import type { ActionResult } from './result';
 
 // Only Server Functions are exported from this file (AR-6).
@@ -40,4 +44,30 @@ export async function signOut(): Promise<void> {
     console.error('ADMIN_SIGNOUT_FAILED');
   }
   redirect(LOGIN_PATH);
+}
+
+const resendSchema = z.object({
+  kind: z.enum(['booking', 'contact']),
+  id: z.uuid(),
+});
+
+/**
+ * Andreas sends the e-mail about a booking or message again (Story 5.3). `requireAdmin()`
+ * comes first and outside any `try` (AR-17), so a call without an admin session is turned
+ * away and nothing is sent or changed. A second call at the same time sends nothing more,
+ * because `notifyOwner` claims the row. On the first successful send the customer gets the
+ * confirmation. `ok: true` means Andreas now has the e-mail (sent now or by an earlier call).
+ */
+export async function resendEmail(kind: string, id: string): Promise<ActionResult> {
+  await requireAdmin();
+
+  const input = resendSchema.safeParse({ kind, id });
+  if (!input.success) return { ok: false, error: 'VALIDATION' };
+
+  const outcome = await resendOwnerEmail(getDeps(), input.data.kind, input.data.id);
+  // The list shows the new status («Sendt» or «Feilet»).
+  revalidatePath(ADMIN_PATH);
+  if (outcome === 'sent' || outcome === 'already-sent')
+    return { ok: true, sentAt: new Date().toISOString() };
+  return { ok: false, error: 'SEND_FAILED' };
 }

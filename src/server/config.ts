@@ -11,6 +11,9 @@ const envSchema = z.object({
   DATA_DIR: z.preprocess(emptyAsUndefined, z.string().default('data/pglite')),
   EMAIL_MODE: z.preprocess(emptyAsUndefined, z.enum(['file']).default('file')),
   MAIL_OUT_DIR: z.preprocess(emptyAsUndefined, z.string().default('mail-out')),
+  // Only for the Playwright server, never in .env.example: the first send of every
+  // e-mail whose text contains this marker fails once (see email/fail-once.ts).
+  EMAIL_FAIL_ONCE: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
   SPAM_MIN_MS: z.preprocess(emptyAsUndefined, z.coerce.number().int().min(0).default(3000)),
   CONTACT_EMAIL: z.email(),
   CONTACT_PHONE: z.string().trim().min(1),

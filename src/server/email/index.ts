@@ -2,16 +2,19 @@ import 'server-only';
 import path from 'node:path';
 import { getConfig } from '@/server/config';
 import { createFileSender } from './file-sender';
+import { failOnce } from './fail-once';
 import type { EmailSender } from './types';
 
 export type { EmailMessage, EmailSender } from './types';
 
 function createSender(): EmailSender {
   const config = getConfig();
+  let sender: EmailSender;
   switch (config.EMAIL_MODE) {
     case 'file':
-      return createFileSender(path.resolve(config.MAIL_OUT_DIR));
+      sender = createFileSender(path.resolve(config.MAIL_OUT_DIR));
   }
+  return config.EMAIL_FAIL_ONCE ? failOnce(sender, config.EMAIL_FAIL_ONCE) : sender;
 }
 
 let sender: EmailSender | undefined;

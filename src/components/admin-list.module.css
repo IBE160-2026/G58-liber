@@ -28,6 +28,12 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+/* The resend button sits under its row, in view without opening it. */
+.actions {
+  padding: var(--space-1) 0 var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+}
+
 /* One line on a wide screen; on a phone the parts stack. At least 48 px tall to tap. */
 .summary {
   display: grid;

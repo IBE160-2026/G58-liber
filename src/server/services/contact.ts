@@ -2,7 +2,7 @@ import 'server-only';
 import { eq, inArray } from 'drizzle-orm';
 import { contactMessage } from '@/server/db/schema';
 import type { Deps } from '@/server/deps';
-import { customerContactEmail } from '@/server/messages';
+import { sendCustomerConfirmation } from './customer-confirmation';
 import { followUpId } from './follow-up-id';
 import { notifyOwner } from './notify';
 
@@ -72,11 +72,6 @@ export async function createContactMessage(
   if (outcome !== 'sent') return { status: outcome, id: row.id };
 
   const sentAt = now();
-  try {
-    await deps.email.send({ to: row.email, replyTo: deps.ownerEmail, ...customerContactEmail() });
-  } catch {
-    // Short code and id only, no personal data (AD-10). Andreas still has the message.
-    console.error('CUSTOMER_EMAIL_FAILED', row.id);
-  }
+  await sendCustomerConfirmation(deps, 'contact', row.id);
   return { status: 'sent', id: row.id, sentAt };
 }

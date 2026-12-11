@@ -1,0 +1,21 @@
+/* «Send e-post på nytt» (Story 5.3). Colours only via tokens. */
+
+.status {
+  min-height: 1.6em;
+  margin: 0 0 var(--space-2);
+  font-weight: 600;
+}
+
+.button {
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+}
+
+.pending {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.pending:hover {
+  background: transparent;
+}

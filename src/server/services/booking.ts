@@ -3,7 +3,7 @@ import { eq, inArray } from 'drizzle-orm';
 import { getService, type ServiceSlug } from '@/content';
 import { booking } from '@/server/db/schema';
 import type { Deps } from '@/server/deps';
-import { customerBookingEmail } from '@/server/messages';
+import { sendCustomerConfirmation } from './customer-confirmation';
 import { followUpId } from './follow-up-id';
 import { notifyOwner } from './notify';
 
@@ -96,21 +96,7 @@ export async function createBooking(
   if (outcome !== 'sent') return { status: outcome, id: row.id };
 
   const sentAt = now();
-  try {
-    // The stored row: after a retry it holds the corrected values.
-    await deps.email.send({
-      to: row.email,
-      replyTo: deps.ownerEmail,
-      ...customerBookingEmail({
-        serviceName: getService(row.serviceSlug as ServiceSlug).name,
-        priceNok: row.priceNok,
-        address: row.address,
-        desiredDate: row.desiredDate,
-      }),
-    });
-  } catch {
-    // Short code and id only, no personal data (AD-10). The booking is still confirmed.
-    console.error('CUSTOMER_EMAIL_FAILED', row.id);
-  }
+  // Reads the stored row: after a retry it holds the corrected values.
+  await sendCustomerConfirmation(deps, 'booking', row.id);
   return { status: 'sent', id: row.id, sentAt };
 }
