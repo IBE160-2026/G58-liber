@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { MAX_SIDE, processImages, publicImageProblems, publicName } from './images';
+import { isSystemFile, MAX_SIDE, processImages, publicImageProblems, publicName } from './images';
 
 // Story 3.1: published images are small enough and carry no GPS data.
 const PUBLIC_IMAGES = path.join(process.cwd(), 'public', 'bilder');
@@ -107,7 +107,8 @@ describe('npm run images', () => {
 describe('public/bilder', () => {
   it('has no file with GPS or other metadata, and none above the size limit', async () => {
     const files = await readdir(PUBLIC_IMAGES, { recursive: true, withFileTypes: true });
-    const images = files.filter((entry) => entry.isFile());
+    // Git ignores Thumbs.db and .DS_Store, so they are never published.
+    const images = files.filter((entry) => entry.isFile() && !isSystemFile(entry.name));
     expect(images.length).toBeGreaterThan(0);
 
     const problems: string[] = [];

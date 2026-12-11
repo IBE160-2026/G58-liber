@@ -52,7 +52,11 @@ export default async function ServicePage({ params }: PageProps<'/tjenester/[slu
           </h2>
           <div className={styles.images}>
             {moreImages.map((image) => (
-              <Photo key={image.src} image={image} sizes="(min-width: 600px) 50vw, 100vw" />
+              <Photo
+                key={image.src}
+                image={image}
+                sizes="(min-width: 1220px) 780px, (min-width: 600px) 67vw, 133vw"
+              />
             ))}
           </div>
         </section>

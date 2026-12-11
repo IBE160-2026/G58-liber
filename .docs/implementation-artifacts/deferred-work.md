@@ -48,3 +48,9 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Epic 2, 2026-12-11)
   summary: `npm run test:e2e` right after an earlier run can stop with «Databasen er i bruk av en annen prosess».
   evidence: Seen twice on Windows. The killed test server leaves `data/e2e.lock`, and the process id in it no longer existed when checked; running again worked. Cause not confirmed (possibly a reused process id).
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 3.1, code review 2026-12-11)
+  summary: `npm run images` turns a file name with æ, ø or å in decomposed Unicode (as macOS can store it) into e.g. `ga-rd.jpg` instead of `gard.jpg`.
+  evidence: `publicName` in `scripts/lib/images.ts` replaces only the precomposed letters. Fix: `.normalize('NFC')` first. Read from the code, not reproduced.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 3.1, code review 2026-12-11)
+  summary: A transparent PNG or WebP original gets a black background after `npm run images`.
+  evidence: The output is JPEG and the image is not flattened first. Only matters for graphics, not photos.

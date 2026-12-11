@@ -10,8 +10,10 @@ export const MAX_SIDE = 2000;
 
 const JPEG_QUALITY = 82;
 
-/** Files the operating system puts in a folder by itself. */
-const SYSTEM_FILES = new Set(['thumbs.db', 'desktop.ini']);
+/** Files the operating system puts in a folder by itself, e.g. Thumbs.db or .DS_Store. */
+export function isSystemFile(name: string): boolean {
+  return name.startsWith('.') || ['thumbs.db', 'desktop.ini'].includes(name.toLowerCase());
+}
 
 /** A problem the person running the script can fix. The message is meant to be read. */
 export class ImagesError extends Error {}
@@ -62,7 +64,7 @@ export async function processImages(
   const files = (await readdir(sourceDir, { withFileTypes: true }))
     .filter((entry) => entry.isFile())
     .map((entry) => entry.name)
-    .filter((name) => !name.startsWith('.') && !SYSTEM_FILES.has(name.toLowerCase()))
+    .filter((name) => !isSystemFile(name))
     .sort();
   if (files.length === 0) {
     throw new ImagesError(`Mappen ${sourceDir} har ingen bilder.`);

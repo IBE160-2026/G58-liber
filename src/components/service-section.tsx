@@ -35,7 +35,12 @@ export function ServiceSection({
     >
       {image && (
         <div className={styles.media}>
-          <Photo image={image} sizes="(min-width: 900px) 50vw, 100vw" eager={eager} />
+          {/* A 16:9 picture cropped to 4:3 is drawn 4/3 as wide as its frame. */}
+          <Photo
+            image={image}
+            sizes="(min-width: 1220px) 740px, (min-width: 900px) 67vw, 133vw"
+            eager={eager}
+          />
         </div>
       )}
       <div className={styles.body}>

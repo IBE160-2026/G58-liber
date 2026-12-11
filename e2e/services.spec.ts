@@ -6,7 +6,7 @@ import content from '../src/content/content.json';
 const { servicesPage, services, facts } = content;
 
 const price = (priceNok: number) =>
-  new RegExp(`${String(priceNok).replace(/(\d)(?=(\d{3})+$)/, '$1\\s')}\\skr`);
+  new RegExp(`^${String(priceNok).replace(/(\d)(?=(\d{3})+$)/, '$1\\s')}\\skr$`);
 
 async function expectNoSeriousAxeViolations(page: Page) {
   const results = await new AxeBuilder({ page }).analyze();
@@ -81,6 +81,10 @@ test('et bilde som ikke lastes, beholder flaten og den alternative teksten', asy
   await page.goto('/tjenester');
   const image = page.locator(`#${services[0].slug} img`);
   await expect(image).toHaveAttribute('alt', services[0].images[0].alt);
+  // First make sure the picture really failed, or the rest proves nothing.
+  await expect
+    .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0))
+    .toBe(true);
   const box = (await image.boundingBox())!;
   // The frame is still 4:3, and the cover with the alt text lies over the broken image.
   expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
