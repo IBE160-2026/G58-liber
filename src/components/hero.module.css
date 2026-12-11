@@ -112,13 +112,6 @@
   background: var(--color-accent);
 }
 
-/* The open mobile menu has its own order button, so this one steps aside. */
-@media (max-width: 899.98px) {
-  :global(body:has([data-menu-open])) .order {
-    visibility: hidden;
-  }
-}
-
 @media (min-width: 900px) {
   .copy {
     padding: var(--space-7) 0 var(--space-6);

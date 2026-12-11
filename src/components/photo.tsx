@@ -10,15 +10,18 @@ export function Photo({
   image,
   sizes,
   eager = false,
+  className,
 }: {
   image: ContentImage;
   /** How wide the picture is shown, so the browser downloads a fitting size. */
   sizes: string;
   /** For the picture at the top of a page: load it first (NFR-1). */
   eager?: boolean;
+  /** For a frame with another shape than 4:3. */
+  className?: string;
 }) {
   return (
-    <div className={styles.frame}>
+    <div className={className ? `${styles.frame} ${className}` : styles.frame}>
       <Image
         src={image.src}
         alt={image.alt}

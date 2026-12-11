@@ -36,9 +36,23 @@ describe('front page texts', () => {
     expect(frontPageTexts).not.toMatch(/uforpliktende|stjerner|anmeldelse|omtale/i);
   });
 
-  it('have no prices and nothing about Andreas (FR-2)', () => {
+  it('have no prices and no presentation of Andreas (FR-2)', () => {
     expect(frontPageTexts).not.toMatch(/\d\s?kr\b|kroner|,-/i);
-    expect(frontPageTexts).not.toContain('Andreas');
+    // Andreas is named once, as the one who confirms the time (Story 6.3).
+    expect(frontPageTexts.match(/Andreas/g)).toHaveLength(1);
+    expect(content.home.steps.items[1].title).toBe('Andreas bekrefter tidspunktet');
+  });
+
+  it('promise no more than the services page and the confirmation e-mail do', () => {
+    const [response, delivery, rights] = content.home.numbers;
+    expect([response.value, delivery.value, rights.value]).toEqual([
+      '24 timer',
+      '1–3 dager',
+      'Dine bilder',
+    ]);
+    expect(content.facts.rights).toContain('så lenge du vil, til det du ønsker');
+    expect(rights.text).toContain('så lenge du vil, til det du ønsker');
+    expect(content.home.steps.items[2].text).toMatch(/lenke på e-post/);
   });
 
   it('use no «vi», no exclamation marks and never say that Dimmen delivers drones', () => {
@@ -55,7 +69,13 @@ describe('front page texts', () => {
 });
 
 describe('front page content in content.json', () => {
-  it('needs at least three example pictures (AR-12)', () => {
+  it.each(['numbers', 'steps', 'closing'])('stops the build without home.%s', (field) => {
+    const data = clone();
+    delete (data.home as Record<string, unknown>)[field];
+    expect(() => parseContent(data, 'content.json')).toThrow(new RegExp(`home\\.${field}`));
+  });
+
+  it('needs the four pictures of the mosaic', () => {
     const data = clone();
     data.home.examples.items.pop();
     expect(() => parseContent(data, 'content.json')).toThrow(/home\.examples\.items/);

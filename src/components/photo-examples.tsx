@@ -7,7 +7,11 @@ import styles from './photo-examples.module.css';
 
 const HEADING_ID = 'forside-bilder';
 
-/** A few pictures on the front page, each with the service it is from (Story 6.2). */
+/**
+ * Four pictures on the front page, each with the service it is from (Story 6.2), laid out
+ * as a mosaic (Story 6.3): one wide and two small on a phone, one big and three small
+ * from 900 px.
+ */
 export function PhotoExamples() {
   const { examples } = content.home;
 
@@ -22,12 +26,18 @@ export function PhotoExamples() {
           text={examples.text}
         />
         <ul className={styles.list}>
-          {examples.items.map((item) => (
-            <li key={item.image.src}>
+          {examples.items.map((item, index) => (
+            <li key={item.image.src} className={styles.item}>
               <figure className={styles.figure}>
                 <Photo
+                  className={styles.photo}
                   image={item.image}
-                  sizes="(min-width: 1220px) 380px, (min-width: 700px) 33vw, 100vw"
+                  // The pictures are cut to squarer shapes, so they need extra width.
+                  sizes={
+                    index === 0
+                      ? '(min-width: 900px) 950px, 100vw'
+                      : '(min-width: 900px) 600px, 90vw'
+                  }
                 />
                 <figcaption className={styles.caption}>{getService(item.service).name}</figcaption>
               </figure>

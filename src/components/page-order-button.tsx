@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ROUTES } from './paths';
-import styles from './hero.module.css';
+import styles from './order-button.module.css';
 
 /** The height of the fixed top bar (--space-top-bar-height). A button under it is not seen. */
 const TOP_BAR_PX = 68;
@@ -12,18 +12,19 @@ const TOP_BAR_PX = 68;
 const ENOUGH = 0.5;
 
 /**
- * «Bestill tjeneste» in the picture on the front page. While at least half of it is on
- * screen it carries `data-in-view`, and CSS hides the other order button
- * (order-button.module.css), so only one filled button shows (FR-13).
+ * «Bestill tjeneste» inside the page: in the picture at the top of the front page, and in
+ * the band at the bottom. While at least half of it is on screen it carries
+ * `data-in-view`, and CSS hides the fixed order button (order-button.module.css), so only
+ * one filled button shows (FR-13).
  *
- * Until the browser has measured, it carries `data-pending`. CSS then hides the other
- * button too, so nothing blinks, but only for a few seconds: if the JavaScript never
- * arrives, the button comes back.
+ * The one at the top (`atTop`) is on screen when the page opens. Until the browser has
+ * measured, it carries `data-pending`: CSS then hides the fixed button too, so nothing
+ * blinks, but only for a few seconds. If the JavaScript never arrives, it comes back.
  */
-export function HeroOrderButton({ label }: { label: string }) {
+export function PageOrderButton({ label, atTop = false }: { label: string; atTop?: boolean }) {
   const ref = useRef<HTMLAnchorElement>(null);
   /** `null` until measured. */
-  const [inView, setInView] = useState<boolean | null>(null);
+  const [inView, setInView] = useState<boolean | null>(atTop ? null : false);
 
   useEffect(() => {
     const button = ref.current;
@@ -39,9 +40,10 @@ export function HeroOrderButton({ label }: { label: string }) {
   return (
     <Link
       ref={ref}
-      className={`button-primary ${styles.order}`}
+      className={`button-primary ${styles.inPage}`}
       href={ROUTES.order}
-      data-hero-order=""
+      data-page-order=""
+      data-hero-order={atTop ? '' : undefined}
       data-pending={inView === null ? '' : undefined}
       data-in-view={inView ? '' : undefined}
     >

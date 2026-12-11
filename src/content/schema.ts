@@ -265,14 +265,25 @@ export const homeSchema = z.object({
     /** The text link to /tjenester, where the prices are. */
     pricesLink: nonEmpty,
   }),
-  /** Example pictures with the service each one is from (FR-2). At least three (AR-12). */
+  /** The pictures in the mosaic, each with the service it is from (FR-2, Story 6.3). */
   examples: z.object({
     eyebrow: nonEmpty,
     heading: nonEmpty,
     text: nonEmpty,
     galleryLink: nonEmpty,
-    items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).min(3),
+    items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).length(4),
   }),
+  /** Three big figures. Only what Andreas promises: no prices and no statistics (NFR-8). */
+  numbers: z.array(z.object({ value: nonEmpty, text: nonEmpty })).length(3),
+  /** «Slik bestiller du»: from the order to the finished pictures, in three steps. */
+  steps: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    text: nonEmpty,
+    items: z.array(z.object({ title: nonEmpty, text: nonEmpty })).length(3),
+  }),
+  /** The band at the bottom of the page, over the last order button. */
+  closing: z.object({ heading: nonEmpty, text: nonEmpty }),
 });
 
 export const contentSchema = z.object({

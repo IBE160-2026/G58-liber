@@ -77,8 +77,45 @@
             "width": 1600,
             "height": 900
           }
+        },
+        {
+          "service": "tomt-naeringsbygg",
+          "image": {
+            "src": "/bilder/bilde-04.jpg",
+            "alt": "Eiendom med hus, garasje og hage, sett rett ovenfra",
+            "width": 1600,
+            "height": 900
+          }
         }
       ]
+    },
+    "numbers": [
+      { "value": "24 timer", "text": "Så raskt får du svar på bestillingen." },
+      { "value": "1–3 dager", "text": "Fra bildene er tatt til du har dem." },
+      { "value": "Dine bilder", "text": "Bruk dem så lenge du vil, til det du ønsker." }
+    ],
+    "steps": {
+      "eyebrow": "Bestilling",
+      "heading": "Slik bestiller du",
+      "text": "Tre steg fra bestilling til ferdige bilder.",
+      "items": [
+        {
+          "title": "Du bestiller",
+          "text": "Velg tjeneste, og skriv inn adresse og ønsket dato."
+        },
+        {
+          "title": "Andreas bekrefter tidspunktet",
+          "text": "Du får svar innen 24 timer, og bildene tas med egen drone."
+        },
+        {
+          "title": "Du får bildene",
+          "text": "De kommer som en lenke på e-post, 1–3 dager etter at de er tatt."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Klar til å bestille?",
+      "text": "Fem felt, så er du ferdig."
     }
   },
   "notFound": {

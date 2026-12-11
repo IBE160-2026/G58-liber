@@ -138,10 +138,11 @@ test.describe('uten JavaScript', () => {
     await expect(heroOrder(page)).toBeVisible();
     await expect(fixedOrder(page)).toBeVisible();
     await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1');
-    // Those two and no more: the open menu panel has no button of its own here.
+    // Those two and the one at the bottom of the page, and no more: the open menu panel
+    // has no button of its own here.
     await expect(
       page.locator('a.button-primary:visible', { hasText: frame.orderButton }),
-    ).toHaveCount(2);
+    ).toHaveCount(3);
   });
 });
 
@@ -188,12 +189,11 @@ for (const service of services) {
   });
 }
 
-test('forsiden beskriver firmaet, uten priser og uten Andreas', async ({ page }) => {
+test('forsiden beskriver firmaet, uten priser', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText(home.services.about)).toBeVisible();
   const main = page.locator('main');
   await expect(main).not.toContainText(/\d\s?kr\b|kroner/i);
-  await expect(main).not.toContainText('Andreas');
   await rows(page).getByRole('link', { name: home.services.pricesLink }).click();
   await expect(page).toHaveURL(/\/tjenester$/);
 });
@@ -285,6 +285,64 @@ test('axe finner ingen alvorlige brudd på forsiden på PC', async ({ page }) =>
       .filter((v) => v.impact === 'serious' || v.impact === 'critical')
       .map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(', ')}`),
   ).toEqual([]);
+});
+
+// Story 6.3: the figures, the mosaic, the steps and the band at the bottom.
+const band = (page: Page) => page.getByRole('region', { name: home.closing.heading });
+
+test('de tre store tallene og de tre stegene vises i rekkefølge', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main dt')).toHaveText(home.numbers.map((number) => number.value));
+  const steps = page.getByRole('region', { name: home.steps.heading });
+  await expect(steps.getByRole('heading', { level: 3 })).toHaveText(
+    home.steps.items.map((step) => step.title),
+  );
+  for (const [index, step] of home.steps.items.entries()) {
+    const card = steps.getByRole('listitem').nth(index);
+    await expect(card).toContainText(`0${index + 1}`);
+    await expect(card).toContainText(step.text);
+  }
+});
+
+for (const viewport of [MOBILE, DESKTOP]) {
+  test(`nederst synes bare knappen i avslutningsbåndet, ${viewport.width} px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    const button = band(page).getByRole('link', { name: frame.orderButton });
+    await button.evaluate((element) =>
+      element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    );
+    await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '0');
+    expect(await filledButtonsOnScreen(page)).toBe(1);
+    await button.click();
+    await expect(page).toHaveURL(/\/bestill$/);
+  });
+}
+
+test('mosaikken har ett bredt og to små bilder på mobil', async ({ page }) => {
+  await page.setViewportSize(MOBILE);
+  await page.goto('/');
+  const figures = examples(page).locator('figure');
+  await expect(figures.nth(3)).toBeHidden();
+  const [wide, left, right] = await Promise.all(
+    [0, 1, 2].map(async (index) => (await figures.nth(index).boundingBox())!),
+  );
+  expect(wide.width).toBeGreaterThan(left.width * 1.9);
+  expect(left.y).toBeGreaterThan(wide.y + wide.height - 1);
+  expect(right.y).toBeCloseTo(left.y, 0);
+});
+
+test('mosaikken har ett stort og tre små bilder på PC', async ({ page }) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto('/');
+  const figures = examples(page).locator('figure');
+  const [big, ...small] = await Promise.all(
+    [0, 1, 2, 3].map(async (index) => (await figures.nth(index).boundingBox())!),
+  );
+  for (const box of small) {
+    expect(box.x).toBeGreaterThan(big.x + big.width - 1);
+    expect(box.height).toBeLessThan(big.height / 1.8);
+  }
 });
 
 // The lightest picture possible is a white one. The text is made invisible, and the

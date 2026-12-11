@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { content } from '@/content';
-import { HeroOrderButton } from './hero-order-button';
+import { PageOrderButton } from './page-order-button';
 import { ROUTES } from './paths';
 import styles from './hero.module.css';
 
@@ -32,7 +32,7 @@ export function Hero() {
           <h1 className={styles.title}>{home.title}</h1>
           <p className={`lead ${styles.lead}`}>{home.lead}</p>
           <div className={styles.buttons}>
-            <HeroOrderButton label={frame.orderButton} />
+            <PageOrderButton label={frame.orderButton} atTop />
             <Link className="button-ghost" href={ROUTES.services}>
               {home.servicesButton}
             </Link>
