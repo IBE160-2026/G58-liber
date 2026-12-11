@@ -216,5 +216,7 @@
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Før lansering: trenger personvernsiden behandlingsgrunnlag, klagerett til Datatilsynet, databehandlere og dato?
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Andreas må godkjenne personvernteksten og lagringstiden
-- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake
+- [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake (løst 2026-12-11: lenken ved skjemaet åpner i ny fane)
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Sjekke `/personvern` med skjermleser
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Personvernlenken i bunnseksjonen og menylenkene på `/bestill` tømmer fortsatt skjemaet
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Story 2.2: personvernlenken ved kontaktskjemaet bør også åpne i ny fane
