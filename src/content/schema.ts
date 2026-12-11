@@ -282,6 +282,27 @@ export const homeSchema = z.object({
   closing: z.object({ heading: nonEmpty, text: nonEmpty }),
 });
 
+/** Texts and pictures of the gallery (Story 4.1). */
+export const gallerySchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  /** True until Andreas has approved the captions. Never shown on the page. */
+  draft: z.boolean(),
+  /** Under every picture (FR-28). */
+  credit: nonEmpty,
+  items: z
+    .array(
+      z.object({
+        /** The service the picture is from. Its name links to the service page. */
+        service: z.enum(SERVICE_SLUGS),
+        /** A few words under the picture. No address, people or number plates (FR-16). */
+        text: nonEmpty,
+        image: imageSchema,
+      }),
+    )
+    .min(1),
+});
+
 export const contentSchema = z.object({
   site: z.object({
     name: nonEmpty,
@@ -304,6 +325,7 @@ export const contentSchema = z.object({
   facts: factsSchema,
   servicePage: servicePageSchema,
   videoSpecs: videoSpecsSchema,
+  gallery: gallerySchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

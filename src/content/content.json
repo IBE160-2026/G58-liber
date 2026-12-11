@@ -254,6 +254,94 @@
     "responseTime": "Svar innen 24 timer",
     "orderLink": "Gå til bestillingen"
   },
+  "gallery": {
+    "title": "Galleri",
+    "description": "Dronebilder av boliger, tomter og landskap, tatt av Dimmen Dronefoto.",
+    "draft": true,
+    "credit": "Foto: Dimmen Dronefoto",
+    "items": [
+      {
+        "service": "boligfoto",
+        "text": "Enebolig med hage og store trær",
+        "image": {
+          "src": "/bilder/bilde-24.jpg",
+          "alt": "Bolig i to etasjer med hage og store trær, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "tomt-naeringsbygg",
+        "text": "Hele tomten rett ovenfra",
+        "image": {
+          "src": "/bilder/bilde-04.jpg",
+          "alt": "Eiendom med hus, garasje og hage, sett rett ovenfra",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Huset og plenen på nært hold",
+        "image": {
+          "src": "/bilder/bilde-03.jpg",
+          "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "tomt-naeringsbygg",
+        "text": "Tomten og nabolaget rundt",
+        "image": {
+          "src": "/bilder/bilde-02.jpg",
+          "alt": "Boligområde med veier og hager, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Uteplassen og hagen",
+        "image": {
+          "src": "/bilder/bilde-23.jpg",
+          "alt": "Bolig med terrasse og klippet hekk, sett på skrå ovenfra",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "annet-dronefoto",
+        "text": "Utsikt mot vann og åser",
+        "image": {
+          "src": "/bilder/bilde-11.jpg",
+          "alt": "Utsikt over skog, vann og bebyggelse under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Boligen med skogen bak",
+        "image": {
+          "src": "/bilder/bilde-16.jpg",
+          "alt": "Hus med skifertak i et villaområde med skog bak, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "annet-dronefoto",
+        "text": "Landskap og regnskyer",
+        "image": {
+          "src": "/bilder/bilde-10.jpg",
+          "alt": "Utsikt over bebyggelse, skog og åser under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        }
+      }
+    ]
+  },
   "privacy": {
     "description": "Hva som skjer med opplysningene du sender til Dimmen Dronefoto: hva som samles inn, hvem som ser det og hvor lenge det lagres.",
     "eyebrow": "Personvern",

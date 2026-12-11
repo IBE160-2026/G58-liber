@@ -1,0 +1,58 @@
+/*
+ * `auto-fill` keeps the columns also when there are only one or two pictures, so they are
+ * never stretched over the whole width. The 1px less leaves room for rounding.
+ */
+.grid {
+  --gap: var(--space-3);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+  gap: var(--space-4) var(--gap);
+  margin: 0;
+  padding: var(--space-4) 0 var(--space-6);
+  list-style: none;
+}
+
+.figure {
+  margin: 0;
+}
+
+.picture {
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: var(--space-1);
+}
+
+.credit {
+  color: var(--color-muted);
+  font-size: var(--text-small-size);
+}
+
+/* The picture grows 4 % under the pointer, inside its frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .picture img {
+    transition: transform 0.3s ease;
+  }
+
+  .picture:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc((100% - var(--gap)) / 2 - 1px), 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc((100% - 2 * var(--gap)) / 3 - 1px), 1fr));
+  }
+}
