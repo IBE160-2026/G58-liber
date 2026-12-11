@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { content } from '@/content';
-import { ROUTES } from './routes';
+import { OrderLink } from './order-link';
 import styles from './order-button.module.css';
 
 export const ORDER_BUTTON_ID = 'bestill-tjeneste';
@@ -13,9 +12,9 @@ export const ORDER_BUTTON_ID = 'bestill-tjeneste';
 export function OrderButton() {
   return (
     <div className={styles.order} data-order-dock="">
-      <Link id={ORDER_BUTTON_ID} href={ROUTES.order} className={`button-primary ${styles.link}`}>
+      <OrderLink id={ORDER_BUTTON_ID} className={`button-primary ${styles.link}`}>
         {content.frame.orderButton}
-      </Link>
+      </OrderLink>
     </div>
   );
 }

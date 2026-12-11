@@ -1,16 +1,10 @@
 import { content } from '@/content';
 import type { NavigationKey } from '@/content/schema';
+import { ROUTES } from './paths';
 
-/** Fixed routes (AD-15). Labels come from content.json; only the paths live here. */
-export const ROUTES = {
-  home: '/',
-  order: '/bestill',
-  services: '/tjenester',
-  contact: '/kontakt',
-  privacy: '/personvern',
-} as const;
+export { ROUTES };
 
-/** The five menu items, in menu order (Story 1.2). */
+/** The five menu items, in menu order (Story 1.2). Labels come from content.json. */
 export const NAV_ROUTES: ReadonlyArray<{ key: NavigationKey; href: string }> = [
   { key: 'home', href: '/' },
   { key: 'services', href: ROUTES.services },

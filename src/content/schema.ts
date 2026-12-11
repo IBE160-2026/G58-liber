@@ -1,14 +1,7 @@
 import { z } from 'zod';
+import { SERVICE_SLUGS } from './slugs';
 
-/** Fixed service keys (AD-6, AD-15). Used in URLs, forms and the database. */
-export const SERVICE_SLUGS = [
-  'boligfoto',
-  'video',
-  'tomt-naeringsbygg',
-  'annet-dronefoto',
-] as const;
-
-export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+export { SERVICE_SLUGS, type ServiceSlug } from './slugs';
 
 const nonEmpty = z.string().trim().min(1);
 
@@ -186,6 +179,23 @@ export const factsSchema = z.object({
   airspace: nonEmpty,
 });
 
+/** Texts of the page of one service (Story 3.3). */
+export const servicePageSchema = z.object({
+  /** «Les mer», followed for screen readers by `readMoreAbout` and the service name. */
+  readMore: nonEmpty,
+  readMoreAbout: nonEmpty,
+  moreImages: nonEmpty,
+  /** Heading above the links to the three other services. */
+  otherServices: nonEmpty,
+  backLink: nonEmpty,
+});
+
+/** Technical figures about the drone. Shown only on the Video page (FR-20, NFR-8). */
+export const videoSpecsSchema = z.object({
+  heading: nonEmpty,
+  items: z.array(z.object({ label: nonEmpty, text: nonEmpty })).min(1),
+});
+
 /**
  * Texts of the contact page (Story 2.4). Phone and e-mail are not here: the page gets
  * them from the environment (AD-7).
@@ -253,6 +263,8 @@ export const contentSchema = z.object({
   contactPage: contactPageSchema,
   servicesPage: servicesPageSchema,
   facts: factsSchema,
+  servicePage: servicePageSchema,
+  videoSpecs: videoSpecsSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

@@ -137,6 +137,22 @@
     "airspaceLabel": "Luftrom",
     "airspace": "Adresser nær flyplasser eller i restriksjonsområder kan kreve tillatelse og ta lengre tid."
   },
+  "servicePage": {
+    "readMore": "Les mer",
+    "readMoreAbout": "om",
+    "moreImages": "Flere bilder",
+    "otherServices": "Andre tjenester",
+    "backLink": "Tilbake til Tjenester"
+  },
+  "videoSpecs": {
+    "heading": "Teknisk om videoen",
+    "items": [
+      { "label": "Drone", "text": "DJI Mini 4 Pro" },
+      { "label": "Video", "text": "Opptil 4K i 60 bilder per sekund, med HDR" },
+      { "label": "Sakte film", "text": "4K i 100 og Full HD i 200 bilder per sekund" },
+      { "label": "Datahastighet", "text": "Opptil 150 Mbps" }
+    ]
+  },
   "contactPage": {
     "title": "Kontakt Andreas",
     "description": "Ring eller send e-post til Dimmen Dronefoto. Oppdrag i Oslo, Asker, Drammen og Lillestrøm, og svar innen 24 timer.",
