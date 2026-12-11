@@ -57,7 +57,7 @@ development_status:
 
   epic-3: in-progress
   3-1-bilder-klare-for-nett-uten-gps-data: review
-  3-2-tjenester-med-pris-og-hva-som-er-inkludert: backlog
+  3-2-tjenester-med-pris-og-hva-som-er-inkludert: review
   3-3-en-egen-side-for-hver-tjeneste: backlog
   3-4-hurtiglenker-til-tjenestene-ux-tillegg-kan-kuttes: backlog
   3-5-strukturert-data-for-tjenestene-og-prisene-should: backlog
