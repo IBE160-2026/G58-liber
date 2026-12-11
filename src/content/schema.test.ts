@@ -40,10 +40,9 @@ describe('content.json', () => {
   });
 
   it('has the FR-1 texts on the front page and the frame texts', () => {
-    expect(content.home.title).toBe('Dimmen Dronefoto');
-    expect(content.home.lead).toBe(
-      'Dimmen tar bildene med egen drone og sender dem til deg på e-post.',
-    );
+    expect(content.home.title).toBe('Gi neste boligannonse et løft.');
+    expect(content.home.lead).toMatch(/skille seg ut – for meglere og private boligselgere/);
+    expect(content.home.draft).toBe(true);
     expect(content.frame.orderButton).toBe('Bestill tjeneste');
     expect(content.frame.skipToContent).toBe('Hopp til innhold');
     expect(content.frame.skipToOrder).toBe('Hopp til bestilling');
@@ -138,9 +137,7 @@ describe('FAQ (Story 2.3)', () => {
 
 describe('contact page texts (Story 2.4)', () => {
   it('says where Dimmen takes jobs and how fast the answer comes', () => {
-    expect(content.contactPage.area).toBe(
-      'Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
-    );
+    expect(content.contactPage.area).toBe('Oslo, Akershus, Drammen, Lillestrøm og omegn');
     expect(content.contactPage.responseTime).toBe('Svar innen 24 timer');
   });
 

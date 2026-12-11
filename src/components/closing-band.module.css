@@ -1,0 +1,16 @@
+.band {
+  padding: var(--space-6) 0;
+  background: var(--color-alt);
+  text-align: center;
+}
+
+.text {
+  margin: var(--space-2) 0 var(--space-4);
+  color: var(--color-muted);
+}
+
+@media (min-width: 900px) {
+  .band {
+    padding: var(--space-7) 0;
+  }
+}

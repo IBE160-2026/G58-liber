@@ -3,9 +3,8 @@ import { E2E_ADMIN } from './admin-user';
 
 test('forsiden åpner', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1, name: 'Dimmen Dronefoto' })).toBeVisible();
   await expect(
-    page.getByText('Dimmen tar bildene med egen drone og sender dem til deg på e-post.'),
+    page.getByRole('heading', { level: 1, name: /Gi neste boligannonse et løft/ }),
   ).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'nb');
 });

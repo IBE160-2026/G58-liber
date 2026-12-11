@@ -21,6 +21,8 @@ export const serviceSchema = z.object({
   name: nonEmpty,
   /** Whole kroner per job, e.g. 2000. */
   priceNok: z.number().int().positive(),
+  /** A few words for the row on the front page. Never with a price (FR-2). */
+  summary: nonEmpty,
   /** What the service is, in one or two sentences. */
   lead: nonEmpty,
   /** How much the customer gets, e.g. «Eks. 10–20 bilder» (FR-5). */
@@ -203,8 +205,6 @@ export const videoSpecsSchema = z.object({
 export const contactPageSchema = z.object({
   title: nonEmpty,
   description: nonEmpty,
-  eyebrow: nonEmpty,
-  lead: nonEmpty,
   emailLabel: nonEmpty,
   phoneLabel: nonEmpty,
   areaLabel: nonEmpty,
@@ -239,6 +239,49 @@ export const privacySchema = z.object({
 
 export type PrivacyTexts = z.infer<typeof privacySchema>;
 
+/** Texts and pictures of the front page (Epic 6). */
+export const homeSchema = z.object({
+  /** True until Andreas has approved the front page texts. Never shown on the page. */
+  draft: z.boolean(),
+  eyebrow: nonEmpty,
+  /** The page's only `h1`. */
+  title: nonEmpty,
+  /** The line under the heading: what you get, and who it is for. */
+  lead: nonEmpty,
+  /** The trust line (FR-3): area, response time and delivery time. */
+  trust: z.array(nonEmpty).length(3),
+  /** The picture behind the text at the top. */
+  image: imageSchema,
+  /** The heading over the four service rows, and the short description of the company. */
+  services: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    /** What the company is and does. No «vi», no prices and nothing about Andreas (FR-2). */
+    about: nonEmpty,
+    /** The text link to /tjenester, where the prices are. */
+    pricesLink: nonEmpty,
+  }),
+  /** The pictures in the mosaic, each with the service it is from (FR-2, Story 6.3). */
+  examples: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    text: nonEmpty,
+    galleryLink: nonEmpty,
+    items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).length(4),
+  }),
+  /** Three big figures. Only what Andreas promises: no prices and no statistics (NFR-8). */
+  numbers: z.array(z.object({ value: nonEmpty, text: nonEmpty })).length(3),
+  /** «Slik bestiller du»: from the order to the finished pictures, in three steps. */
+  steps: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    text: nonEmpty,
+    items: z.array(z.object({ title: nonEmpty, text: nonEmpty })).length(3),
+  }),
+  /** The band at the bottom of the page, over the last order button. */
+  closing: z.object({ heading: nonEmpty, text: nonEmpty }),
+});
+
 export const contentSchema = z.object({
   site: z.object({
     name: nonEmpty,
@@ -246,11 +289,7 @@ export const contentSchema = z.object({
   }),
   navigation: navigationSchema,
   frame: frameSchema,
-  home: z.object({
-    eyebrow: nonEmpty,
-    title: nonEmpty,
-    lead: nonEmpty,
-  }),
+  home: homeSchema,
   notFound: z.object({
     title: nonEmpty,
     text: nonEmpty,

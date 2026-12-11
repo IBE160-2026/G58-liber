@@ -24,7 +24,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow={contactPage.eyebrow} title={contactPage.title} lead={contactPage.lead} />
+      <PageHeader title={contactPage.title} />
       <div className={`wrap ${styles.body}`}>
         <dl className={styles.facts}>
           <div className={styles.row}>

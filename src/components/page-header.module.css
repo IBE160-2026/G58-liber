@@ -9,6 +9,11 @@
   margin: var(--space-2) 0;
 }
 
+/* A heading alone sits in the middle of the space. */
+.title:only-child {
+  margin: 0;
+}
+
 .lead {
   max-width: 46ch;
 }

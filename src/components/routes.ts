@@ -8,7 +8,7 @@ export { ROUTES };
 export const NAV_ROUTES: ReadonlyArray<{ key: NavigationKey; href: string }> = [
   { key: 'home', href: '/' },
   { key: 'services', href: ROUTES.services },
-  { key: 'gallery', href: '/galleri' },
+  { key: 'gallery', href: ROUTES.gallery },
   { key: 'about', href: '/om-oss' },
   { key: 'contact', href: ROUTES.contact },
 ];

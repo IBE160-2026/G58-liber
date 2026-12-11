@@ -1,0 +1,41 @@
+/* No space above: the section before it has enough. */
+.section {
+  padding-bottom: var(--space-6);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: 0;
+}
+
+.item {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-line);
+}
+
+.value {
+  margin-bottom: var(--space-1);
+  color: var(--color-accent);
+  font-family: var(--font-fact);
+  font-size: var(--text-fact-size);
+  font-weight: var(--text-fact-weight);
+  line-height: var(--text-fact-line-height);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (min-width: 700px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-bottom: var(--space-7);
+  }
+}

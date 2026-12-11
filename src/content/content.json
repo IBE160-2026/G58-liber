@@ -23,9 +23,99 @@
     "privacyLink": "Personvernerklæring"
   },
   "home": {
+    "draft": true,
     "eyebrow": "59°55′ N 10°45′ Ø · Oslo og omegn",
-    "title": "Dimmen Dronefoto",
-    "lead": "Dimmen tar bildene med egen drone og sender dem til deg på e-post."
+    "title": "Gi neste boligannonse et løft.",
+    "lead": "Dronebilder som får annonsen til å skille seg ut – for meglere og private boligselgere.",
+    "trust": [
+      "Oslo, Asker, Drammen og Lillestrøm",
+      "Svar innen 24 timer",
+      "Bilder 1–3 dager etter opptak"
+    ],
+    "image": {
+      "src": "/bilder/bilde-03.jpg",
+      "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+      "width": 1600,
+      "height": 900
+    },
+    "services": {
+      "eyebrow": "Tjenester",
+      "heading": "Fire tjenester fra luften",
+      "about": "Dimmen Dronefoto er et lite firma med egen drone. Du velger tjeneste og skriver inn adressen, så blir bildene tatt fra luften og sendt til deg på e-post.",
+      "pricesLink": "Se priser og hva som er med"
+    },
+    "examples": {
+      "eyebrow": "Bilder fra luften",
+      "heading": "Huset, hagen og nabolaget",
+      "text": "Et lite utvalg av bildene.",
+      "galleryLink": "Åpne galleriet",
+      "items": [
+        {
+          "service": "boligfoto",
+          "image": {
+            "src": "/bilder/bilde-23.jpg",
+            "alt": "Bolig med terrasse og klippet hekk, sett på skrå ovenfra",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "tomt-naeringsbygg",
+          "image": {
+            "src": "/bilder/bilde-02.jpg",
+            "alt": "Boligområde med veier og hager, sett fra luften",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "annet-dronefoto",
+          "image": {
+            "src": "/bilder/bilde-10.jpg",
+            "alt": "Utsikt over bebyggelse, skog og åser under en skyet himmel",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "tomt-naeringsbygg",
+          "image": {
+            "src": "/bilder/bilde-04.jpg",
+            "alt": "Eiendom med hus, garasje og hage, sett rett ovenfra",
+            "width": 1600,
+            "height": 900
+          }
+        }
+      ]
+    },
+    "numbers": [
+      { "value": "24 timer", "text": "Så raskt får du svar på bestillingen." },
+      { "value": "1–3 dager", "text": "Fra bildene er tatt til du har dem." },
+      { "value": "Dine bilder", "text": "Bruk dem så lenge du vil, til det du ønsker." }
+    ],
+    "steps": {
+      "eyebrow": "Bestilling",
+      "heading": "Slik bestiller du",
+      "text": "Tre steg fra bestilling til ferdige bilder.",
+      "items": [
+        {
+          "title": "Du bestiller",
+          "text": "Velg tjeneste, og skriv inn adresse og ønsket dato."
+        },
+        {
+          "title": "Andreas bekrefter tidspunktet",
+          "text": "Du får svar innen 24 timer, og bildene tas med egen drone."
+        },
+        {
+          "title": "Du får bildene",
+          "text": "De kommer som en lenke på e-post, 1–3 dager etter at de er tatt."
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Klar til å bestille?",
+      "text": "Fem felt, så er du ferdig."
+    }
   },
   "notFound": {
     "title": "Fant ikke siden",
@@ -154,14 +244,12 @@
     ]
   },
   "contactPage": {
-    "title": "Kontakt Andreas",
+    "title": "Kontakt",
     "description": "Ring eller send e-post til Dimmen Dronefoto. Oppdrag i Oslo, Asker, Drammen og Lillestrøm, og svar innen 24 timer.",
-    "eyebrow": "Kontakt",
-    "lead": "Ring eller send en e-post hvis du lurer på noe før du bestiller.",
     "emailLabel": "E-post",
     "phoneLabel": "Telefon",
     "areaLabel": "Område",
-    "area": "Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.",
+    "area": "Oslo, Akershus, Drammen, Lillestrøm og omegn",
     "responseLabel": "Svartid",
     "responseTime": "Svar innen 24 timer",
     "orderLink": "Gå til bestillingen"
@@ -209,6 +297,7 @@
       "slug": "boligfoto",
       "name": "Boligfoto",
       "priceNok": 2000,
+      "summary": "Oversiktsbilder av bolig og tomt fra luften.",
       "lead": "Oversiktsbilder av boligen og tomten fra luften, til salgsoppgaven eller annonsen.",
       "amount": "Eks. 10–20 bilder",
       "images": [
@@ -236,6 +325,7 @@
       "slug": "video",
       "name": "Video",
       "priceNok": 3000,
+      "summary": "Film av bolig, næringsbygg og andre motiver.",
       "lead": "Film fra luften av bolig, næringsbygg eller andre motiver.",
       "amount": "Innholdet avtales på forhånd med Andreas",
       "images": [
@@ -251,6 +341,7 @@
       "slug": "tomt-naeringsbygg",
       "name": "Tomt/næringsbygg",
       "priceNok": 2000,
+      "summary": "Foto som viser tomter og bygg med omgivelsene.",
       "lead": "Oversikt over tomt eller større bygg, med omgivelsene rundt.",
       "amount": "Bildene som trengs for et godt resultat",
       "images": [
@@ -272,6 +363,7 @@
       "slug": "annet-dronefoto",
       "name": "Annet dronefoto",
       "priceNok": 2000,
+      "summary": "Andre fotooppdrag fra luften.",
       "lead": "Andre fotooppdrag fra luften. Samme vilkår som boligfoto.",
       "amount": "Bildene som trengs for et godt resultat",
       "images": [
