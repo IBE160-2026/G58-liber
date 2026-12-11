@@ -26,6 +26,9 @@ const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow()
 /** When `notifyOwner` claimed the row (`sending`). A claim older than 10 minutes may be taken over. */
 const sendingSince = () => timestamp({ withTimezone: true });
 
+/** When Andreas marked the row as read in `/admin`. `null` means unread (Story 5.5). */
+const readAt = () => timestamp({ withTimezone: true });
+
 export const booking = pgTable(
   'booking',
   {
@@ -41,6 +44,10 @@ export const booking = pgTable(
     phone: text().notNull(),
     emailStatus: emailStatus().notNull().default('pending'),
     sendingSince: sendingSince(),
+    readAt: readAt(),
+    /** When Andreas confirmed the booking to the customer, and the date he agreed (Story 5.6). */
+    confirmedAt: timestamp({ withTimezone: true }),
+    confirmedDate: date({ mode: 'string' }),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('booking_submission_id_idx').on(table.submissionId)],
@@ -56,6 +63,7 @@ export const contactMessage = pgTable(
     message: text().notNull(),
     emailStatus: emailStatus().notNull().default('pending'),
     sendingSince: sendingSince(),
+    readAt: readAt(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('contact_message_submission_id_idx').on(table.submissionId)],

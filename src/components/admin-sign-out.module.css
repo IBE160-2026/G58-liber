@@ -1,0 +1,5 @@
+/* Smaller than the page's main button, but still a 48 px tap target. */
+.button {
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+}

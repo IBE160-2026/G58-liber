@@ -15,6 +15,20 @@
       "when": 1796942477062,
       "tag": "0001_sending_since",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797023099901,
+      "tag": "0002_read_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797024206218,
+      "tag": "0003_booking_confirmed",
+      "breakpoints": true
     }
   ]
 }

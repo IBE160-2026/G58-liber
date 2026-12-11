@@ -52,7 +52,7 @@ describe('ESLint layer rules (AD-2)', () => {
     [PAGE, 'requireAdmin', '../../server/auth'],
     [PAGE, 'getPublicContact', '@/server/config'],
     [PAGE, 'getPublicContact', '../../server/config'],
-    [PAGE, 'getBookingCount', '@/server/services/admin'],
+    [PAGE, 'getBookings', '@/server/services/admin'],
     [PAGE, 'adminTexts', '@/server/messages'],
     [PAGE, 'submitBooking', '@/server/actions/booking-actions'],
   ])('%s may import %s from %s', async (file, name, from) => {
