@@ -45,6 +45,9 @@ export const booking = pgTable(
     emailStatus: emailStatus().notNull().default('pending'),
     sendingSince: sendingSince(),
     readAt: readAt(),
+    /** When Andreas confirmed the booking to the customer, and the date he agreed (Story 5.6). */
+    confirmedAt: timestamp({ withTimezone: true }),
+    confirmedDate: date({ mode: 'string' }),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('booking_submission_id_idx').on(table.submissionId)],

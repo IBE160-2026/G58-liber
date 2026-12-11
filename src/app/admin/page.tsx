@@ -3,7 +3,7 @@ import { AdminList, type AdminRow } from '@/components/admin-list';
 import { ResendProvider } from '@/components/resend-email';
 import { mailtoHref, telHref } from '@/components/contact-links';
 import { content } from '@/content';
-import { markRead, resendEmail } from '@/server/actions/admin-actions';
+import { confirmBookingAction, markRead, resendEmail } from '@/server/actions/admin-actions';
 import type { EmailStatus } from '@/server/db/schema';
 import { requireAdmin } from '@/server/auth';
 import {
@@ -12,6 +12,7 @@ import {
   formatDesiredDate,
   formatOsloDateTime,
   formatPriceNok,
+  todayInOslo,
 } from '@/server/messages';
 import {
   getBookings,
@@ -37,6 +38,7 @@ const serviceName = (slug: string) =>
 
 function bookingRow(row: AdminBooking): AdminRow {
   const phoneHref = telHref(row.phone);
+  const today = todayInOslo();
   return {
     id: row.id,
     time: formatOsloDateTime(row.createdAt),
@@ -51,11 +53,18 @@ function bookingRow(row: AdminBooking): AdminRow {
       label: adminTexts.reply.label,
     },
     resend: resendFor('booking', row.id, row.emailStatus),
+    confirmed: row.confirmedDate ? adminTexts.confirm.badge : undefined,
+    confirm: row.confirmedDate
+      ? undefined
+      : { defaultDate: row.desiredDate < today ? today : row.desiredDate, min: today },
     fields: [
       { label: fields.service, value: serviceName(row.serviceSlug) },
       { label: fields.price, value: `${formatPriceNok(row.priceNok)} kr` },
       { label: fields.address, value: row.address },
       { label: fields.desiredDate, value: formatDesiredDate(row.desiredDate) },
+      ...(row.confirmedDate
+        ? [{ label: fields.confirmedDate, value: formatDesiredDate(row.confirmedDate) }]
+        : []),
       { label: fields.name, value: row.name },
       { label: fields.email, value: row.email, href: mailtoHref(row.email) },
       { label: fields.phone, value: row.phone, href: phoneHref },
@@ -106,6 +115,8 @@ export default async function AdminPage() {
         texts={adminTexts.resend}
         readAction={markRead}
         readTexts={adminTexts.read}
+        confirmAction={confirmBookingAction}
+        confirmTexts={adminTexts.confirm}
       >
         <AdminList
           title={adminTexts.bookings.title}

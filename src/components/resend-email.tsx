@@ -22,7 +22,23 @@ export type ReadTexts = {
   failed: string;
 };
 
+export type ConfirmAction = (id: string, date: string) => Promise<ActionResult>;
+
+export type ConfirmTexts = {
+  button: string;
+  dateLabel: string;
+  send: string;
+  sending: string;
+  cancel: string;
+  done: string;
+  failed: string;
+  invalidDate: string;
+  badge: string;
+};
+
 type ResendContext = {
+  confirmAction: ConfirmAction;
+  confirmTexts: ConfirmTexts;
   action: ResendAction;
   texts: ResendTexts;
   readAction: ReadAction;
@@ -36,30 +52,44 @@ const Context = createContext<ResendContext | null>(null);
  * Holds the one status region for «Send e-post på nytt» (Story 5.3). The region is on the
  * page from the start, empty, and only its text changes. It stands outside the rows,
  * because a row loses its button once the e-mail is sent, and the text must stay.
- * The same region says the result of «Merk som lest» (Story 5.5).
+ * The same region says the result of «Merk som lest» (Story 5.5) and of «Bekreft bestilling»
+ * (Story 5.6).
  */
 export function ResendProvider({
   action,
   texts,
   readAction,
   readTexts,
+  confirmAction,
+  confirmTexts,
   children,
 }: {
   action: ResendAction;
   texts: ResendTexts;
   readAction: ReadAction;
   readTexts: ReadTexts;
+  confirmAction: ConfirmAction;
+  confirmTexts: ConfirmTexts;
   children: ReactNode;
 }) {
   const [message, setMessage] = useState('');
   return (
-    <Context.Provider value={{ action, texts, readAction, readTexts, setMessage }}>
+    <Context.Provider
+      value={{ action, texts, readAction, readTexts, confirmAction, confirmTexts, setMessage }}
+    >
       <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">
         {message}
       </p>
       {children}
     </Context.Provider>
   );
+}
+
+/** For the other row buttons that share the status region and the actions of this page. */
+export function useAdminContext(): ResendContext {
+  const context = useContext(Context);
+  if (!context) throw new Error('Use inside <ResendProvider>');
+  return context;
 }
 
 /**

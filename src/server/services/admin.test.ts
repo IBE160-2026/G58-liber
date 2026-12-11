@@ -141,6 +141,7 @@ describe('listBookings and listMessages', () => {
     await addMessage('Ola', minutesBefore(5));
 
     expect((await listBookings(deps, NOW))[0].read).toBe(false);
+    expect((await listBookings(deps, NOW))[0].confirmedDate).toBeNull();
     expect((await listMessages(deps, NOW))[0].read).toBe(false);
   });
 

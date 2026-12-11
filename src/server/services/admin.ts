@@ -24,6 +24,8 @@ export type AdminBooking = {
   unsent: boolean;
   /** Andreas has marked it as read (Story 5.5). */
   read: boolean;
+  /** The date Andreas agreed with the customer (YYYY-MM-DD), or null if not confirmed (Story 5.6). */
+  confirmedDate: string | null;
 };
 
 export type AdminMessage = {
@@ -64,6 +66,7 @@ export async function listBookings(
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
     read: row.readAt !== null,
+    confirmedDate: row.confirmedAt ? row.confirmedDate : null,
   }));
   return unsentFirst(list);
 }

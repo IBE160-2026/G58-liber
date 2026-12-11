@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { getAuth, LOGIN_PATH, requireAdmin } from '@/server/auth';
 import { signInAdmin } from '@/server/auth/sign-in';
 import { getDeps } from '@/server/deps';
+import { confirmBooking } from '@/server/services/confirm-booking';
 import { markReadState } from '@/server/services/read-state';
 import { resendOwnerEmail } from '@/server/services/resend';
 import type { ActionResult } from './result';
@@ -93,4 +94,28 @@ export async function markRead(kind: string, id: string): Promise<ActionResult> 
   if (!found) return { ok: false, error: 'VALIDATION' };
   revalidatePath(ADMIN_PATH);
   return { ok: true, sentAt: new Date().toISOString() };
+}
+
+const confirmSchema = z.object({
+  id: z.uuid(),
+  date: z.iso.date(),
+});
+
+/**
+ * Andreas confirms a booking to the customer with an agreed date (Story 5.6): the customer
+ * gets a fixed e-mail and the booking is marked «Bekreftet». `requireAdmin()` comes first
+ * and outside any `try` (AR-17). A second press changes and sends nothing more.
+ */
+export async function confirmBookingAction(id: string, date: string): Promise<ActionResult> {
+  await requireAdmin();
+
+  const input = confirmSchema.safeParse({ id, date });
+  if (!input.success) return { ok: false, error: 'VALIDATION' };
+
+  const outcome = await confirmBooking(getDeps(), input.data.id, input.data.date);
+  revalidatePath(ADMIN_PATH);
+  if (outcome === 'confirmed' || outcome === 'already-confirmed')
+    return { ok: true, sentAt: new Date().toISOString() };
+  if (outcome === 'send-failed') return { ok: false, error: 'SEND_FAILED' };
+  return { ok: false, error: 'VALIDATION' };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   adminSummary,
+  bookingConfirmedEmail,
   customerBookingEmail,
   formatDesiredDate,
   formatOsloDateTime,
@@ -77,7 +78,7 @@ describe('customerBookingEmail', () => {
 
   it('says what happens next and promises nothing more', () => {
     expect(mail.text).toContain(
-      'Andreas går gjennom bestillingen og sender deg en bekreftelse på tidspunktet',
+      'Andreas går gjennom bestillingen og sender deg en bekreftelse på datoen',
     );
     expect(mail.text).toContain('innen 24 timer');
     expect(mail.text).toContain('lenke på e-post');
@@ -85,5 +86,20 @@ describe('customerBookingEmail', () => {
     expect(mail.text).not.toMatch(/avtalt|bekreftet tidspunkt/i);
     expect(`${mail.subject}\n${mail.text}`).not.toMatch(/(^|\s)(vi|oss|vår|våre)(?=[\s.,]|$)/im);
     expect(`${mail.subject}\n${mail.text}`).not.toContain('!');
+  });
+});
+
+describe('bookingConfirmedEmail', () => {
+  it('gives the agreed date and says the time is agreed later', () => {
+    const { subject, text } = bookingConfirmedEmail({
+      serviceName: 'Video',
+      priceNok: 3000,
+      address: 'Testveien 1, 0150 Oslo',
+      date: '2026-12-22',
+    });
+    expect(subject).toBe('Bestillingen er bekreftet: Video, 22.12.2026');
+    expect(text).toContain('Avtalt dato: 22.12.2026');
+    expect(text).toContain('Klokkeslett avtaler vi nærmere');
+    expect(text).not.toMatch(/kl\./);
   });
 });

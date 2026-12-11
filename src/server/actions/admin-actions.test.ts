@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { booking, contactMessage } from '@/server/db/schema';
 import { createTestDeps, type TestDeps } from '@/server/test-deps';
-import { markRead, resendEmail } from './admin-actions';
+import { confirmBookingAction, markRead, resendEmail } from './admin-actions';
 
 // requireAdmin() is replaced by a stand-in that rejects like the real one (a redirect)
 // unless the test lets it through. getDeps() hands out the in-memory test dependencies.
@@ -187,5 +187,61 @@ describe('markRead', () => {
       error: 'VALIDATION',
     });
     expect(revalidatePath).not.toHaveBeenCalled();
+  });
+});
+
+describe('confirmBookingAction', () => {
+  const inTenDays = () => new Date(Date.now() + 10 * 86_400_000).toISOString().slice(0, 10);
+
+  it('turns a call without an admin session away: nothing is sent or changed', async () => {
+    const id = await insertFailedBooking();
+
+    await expect(confirmBookingAction(id, inTenDays())).rejects.toThrow('NEXT_REDIRECT');
+
+    expect(deps.email.sent).toHaveLength(0);
+    expect(
+      (await deps.db.select().from(booking).where(eq(booking.id, id)))[0].confirmedAt,
+    ).toBeNull();
+    expect(getDeps).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('confirms for an admin: the customer gets the e-mail and /admin is refreshed', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+
+    await expect(confirmBookingAction(id, inTenDays())).resolves.toMatchObject({ ok: true });
+
+    expect(deps.email.sent.map((mail) => mail.to)).toEqual(['kari@example.test']);
+    expect(revalidatePath).toHaveBeenCalledWith('/admin');
+  });
+
+  it('answers SEND_FAILED when the e-mail cannot be sent', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    deps.email.fail = true;
+
+    await expect(confirmBookingAction(id, inTenDays())).resolves.toMatchObject({
+      ok: false,
+      error: 'SEND_FAILED',
+    });
+  });
+
+  it('refuses a bad id, a bad date and a date in the past', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+
+    for (const [badId, date] of [
+      ['ikke-en-id', inTenDays()],
+      [id, '22.12.2030'],
+      [id, '2020-01-01'],
+    ]) {
+      await expect(confirmBookingAction(badId, date)).resolves.toMatchObject({
+        ok: false,
+        error: 'VALIDATION',
+      });
+    }
+    expect(deps.email.sent).toHaveLength(0);
   });
 });

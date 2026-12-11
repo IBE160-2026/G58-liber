@@ -1,4 +1,5 @@
 import styles from './admin-list.module.css';
+import { ConfirmBookingButton } from './confirm-booking';
 import { MarkReadButton, ResendEmailButton } from './resend-email';
 
 /** One line in an opened row: a label and a value, which may be a link. */
@@ -25,6 +26,10 @@ export type AdminRow = {
   fields: AdminField[];
   /** Andreas has marked the row as read. An unread row gets the badge «Ulest». */
   read: boolean;
+  /** «Bekreftet» when the booking has been confirmed to the customer (Story 5.6). */
+  confirmed?: string;
+  /** Set on a booking that is not confirmed: the date field starts at `defaultDate`. */
+  confirm?: { defaultDate: string; min: string };
   /** «Svar»: a `mailto:` link to the customer with a ready-made subject. */
   reply?: { href: string; label: string };
   /** Set when the e-mail to Andreas is `failed` or `pending`: the row gets «Send e-post på nytt». */
@@ -123,6 +128,9 @@ export function AdminList({
                       <StateIcon state={row.state} />
                       {row.status}
                     </span>
+                    {row.confirmed && (
+                      <span className={`${styles.badge} ${styles.confirmed}`}>{row.confirmed}</span>
+                    )}
                     {row.unsent && (
                       <span className={`${styles.badge} ${styles.unsent}`}>{row.unsent}</span>
                     )}
@@ -152,9 +160,16 @@ export function AdminList({
                   </p>
                 )}
               </details>
-              {(!row.read || row.resend) && (
+              {(!row.read || row.resend || row.confirm) && (
                 <div className={styles.actions}>
                   {!row.read && <MarkReadButton kind={kind} id={row.id} />}
+                  {row.confirm && (
+                    <ConfirmBookingButton
+                      id={row.id}
+                      defaultDate={row.confirm.defaultDate}
+                      min={row.confirm.min}
+                    />
+                  )}
                   {row.resend && <ResendEmailButton kind={row.resend.kind} id={row.resend.id} />}
                 </div>
               )}

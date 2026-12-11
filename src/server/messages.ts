@@ -50,6 +50,18 @@ export const adminTexts = {
     markedRead: 'Markert som lest.',
     failed: 'Kunne ikke endre. Prøv igjen.',
   },
+  /** Andreas confirms a booking to the customer with an agreed date, no time (Story 5.6). */
+  confirm: {
+    button: 'Bekreft bestilling',
+    dateLabel: 'Avtalt dato',
+    send: 'Send bekreftelse',
+    sending: 'Sender …',
+    cancel: 'Avbryt',
+    done: 'Bekreftelsen er sendt til kunden.',
+    failed: 'Bekreftelsen ble ikke sendt. Prøv igjen.',
+    invalidDate: 'Velg en dato fra og med i dag.',
+    badge: 'Bekreftet',
+  },
   /** Marks a row whose e-mail to Andreas has not arrived. */
   unsent: 'Ikke sendt',
   /** The «Svar» link in an opened row, and the subject it fills in. */
@@ -63,6 +75,7 @@ export const adminTexts = {
     price: 'Pris',
     address: 'Adresse',
     desiredDate: 'Ønsket dato',
+    confirmedDate: 'Avtalt dato',
     name: 'Navn',
     email: 'E-post',
     phone: 'Telefon',
@@ -249,7 +262,43 @@ export function customerBookingEmail(input: CustomerBookingEmailInput): {
       `Adresse: ${input.address}`,
       `Ønsket dato: ${formatDesiredDate(input.desiredDate)}`,
       '',
-      'Andreas går gjennom bestillingen og sender deg en bekreftelse på tidspunktet innen 24 timer.',
+      'Andreas går gjennom bestillingen og sender deg en bekreftelse på datoen innen 24 timer.',
+      'Bildene får du som en lenke på e-post.',
+      '',
+      'Du kan svare på denne e-posten hvis noe skal endres.',
+      '',
+      'Hilsen Andreas',
+      'Dimmen Dronefoto',
+    ].join('\n'),
+  };
+}
+
+export type BookingConfirmedEmailInput = {
+  serviceName: string;
+  priceNok: number;
+  address: string;
+  /** The date Andreas agreed, YYYY-MM-DD. */
+  date: string;
+};
+
+/**
+ * The confirmation Andreas sends from `/admin` (Story 5.6): the agreed date, no time of day.
+ * The time is agreed with the customer afterwards.
+ */
+export function bookingConfirmedEmail(input: BookingConfirmedEmailInput): {
+  subject: string;
+  text: string;
+} {
+  return {
+    subject: `Bestillingen er bekreftet: ${input.serviceName}, ${formatDesiredDate(input.date)}`,
+    text: [
+      'Bestillingen din hos Dimmen Dronefoto er bekreftet.',
+      '',
+      `Tjeneste: ${input.serviceName} (${formatPriceNok(input.priceNok)} kr per oppdrag)`,
+      `Adresse: ${input.address}`,
+      `Avtalt dato: ${formatDesiredDate(input.date)}`,
+      '',
+      'Klokkeslett avtaler vi nærmere på e-post eller telefon.',
       'Bildene får du som en lenke på e-post.',
       '',
       'Du kan svare på denne e-posten hvis noe skal endres.',
