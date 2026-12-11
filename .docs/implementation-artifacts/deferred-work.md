@@ -68,4 +68,7 @@
   evidence: `signInEmail` sets the cookie before the role is checked. `requireAdmin()` still rejects that session, and no such user can exist while sign-up is off and `create-admin` only makes admins.
 - source_spec: `.docs/implementation-artifacts/spec-5-1-logge-inn-og-ut.md`
   summary: After signing in or out with the keyboard, focus is left on the page itself, so the first Tab may go to the browser's own controls.
-  evidence: Found in the Playwright keyboard test: after the redirect the removed button leaves focus on `body`. A fix would move focus to the `h1` or `main` of the new page.
+  evidence: Found in the Playwright keyboard test: after the redirect the removed button leaves the focus starting point where it was, so the first Tab skips «Logg ut» and lands on the first row of the list (checked in Story 5.2). A fix would move focus to the `h1` or `main` of the new page, with «Logg ut» reachable next.
+- source_spec: `.docs/implementation-artifacts/spec-5-2-se-bestillinger-og-meldinger.md`
+  summary: `/admin` loads every booking and message, with no paging or limit.
+  evidence: Fine for the expected few dozen rows. With hundreds the page gets long and the per-request query grows. A limit of the newest 100 per list, plus a note, would be the simple fix.

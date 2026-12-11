@@ -14,7 +14,7 @@ test('adminsiden sender den som ikke er innlogget til innloggingen', async ({ pa
   await expect(page).toHaveURL(/\/admin\/logg-inn$/);
 });
 
-test('admin logger inn og ser antall bestillinger', async ({ page }) => {
+test('admin logger inn og ser listen over bestillinger', async ({ page }) => {
   const response = await page.request.post('/api/auth/sign-in/email', {
     data: { email: E2E_ADMIN.email, password: E2E_ADMIN.password },
   });
@@ -22,5 +22,5 @@ test('admin logger inn og ser antall bestillinger', async ({ page }) => {
 
   await page.goto('/admin');
   await expect(page).toHaveURL(/\/admin$/);
-  await expect(page.getByTestId('booking-count')).toHaveText(/^\d+$/);
+  await expect(page.getByRole('heading', { level: 2, name: 'Bestillinger' })).toBeVisible();
 });

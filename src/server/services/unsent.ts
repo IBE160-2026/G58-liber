@@ -18,6 +18,21 @@ export type UnsentRow = {
 };
 
 /**
+ * The same rule as `listUnsent` below, for one row: `pending` or `failed`, or `sending`
+ * for more than 10 minutes (by `sendingSince`, or `createdAt` if it is missing). The admin
+ * page uses it to mark a row «Ikke sendt»; a test keeps the two in step.
+ */
+export function isUnsent(
+  row: { emailStatus: EmailStatus; sendingSince: Date | null; createdAt: Date },
+  now: Date,
+): boolean {
+  if (row.emailStatus === 'pending' || row.emailStatus === 'failed') return true;
+  if (row.emailStatus !== 'sending') return false;
+  const staleBefore = now.getTime() - STALE_SENDING_MS;
+  return (row.sendingSince ?? row.createdAt).getTime() < staleBefore;
+}
+
+/**
  * Bookings and messages with `pending` or `failed`, or `sending` that is older than
  * 10 minutes (by `sending_since`, or `created_at` if it is missing), oldest first.
  * Used by `npm run unsent`.

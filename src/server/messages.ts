@@ -19,7 +19,36 @@ export const fieldErrors = {
 
 export const adminTexts = {
   title: 'Admin',
-  bookingCount: 'Antall bestillinger',
+  bookings: {
+    title: 'Bestillinger',
+    empty: 'Ingen bestillinger ennå.',
+  },
+  messages: {
+    title: 'Meldinger',
+    empty: 'Ingen meldinger ennå.',
+    /** Shown in the row where a booking shows its service. */
+    kind: 'Melding',
+  },
+  /** E-mail status as text, never colour alone (UX-DR34). */
+  status: {
+    pending: 'Venter',
+    sending: 'Sendes',
+    sent: 'Sendt',
+    failed: 'Feilet',
+  },
+  /** Marks a row whose e-mail to Andreas has not arrived. */
+  unsent: 'Ikke sendt',
+  fields: {
+    service: 'Tjeneste',
+    price: 'Pris',
+    address: 'Adresse',
+    desiredDate: 'Ønsket dato',
+    name: 'Navn',
+    email: 'E-post',
+    phone: 'Telefon',
+    message: 'Melding',
+    received: 'Mottatt',
+  },
   signOut: 'Logg ut',
   login: {
     title: 'Logg inn',

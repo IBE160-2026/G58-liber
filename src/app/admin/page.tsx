@@ -1,25 +1,87 @@
 import type { Metadata } from 'next';
+import { AdminList, type AdminRow } from '@/components/admin-list';
+import { mailtoHref, telHref } from '@/components/contact-links';
+import { content } from '@/content';
 import { requireAdmin } from '@/server/auth';
-import { getBookingCount } from '@/server/services/admin';
-import { adminTexts } from '@/server/messages';
+import {
+  adminTexts,
+  formatDesiredDate,
+  formatOsloDateTime,
+  formatPriceNok,
+} from '@/server/messages';
+import {
+  getBookings,
+  getMessages,
+  type AdminBooking,
+  type AdminMessage,
+} from '@/server/services/admin';
+import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: adminTexts.title,
   robots: { index: false, follow: false },
 };
 
-// Placeholder admin page (Epic 5 builds the real one). Proves that the database is
-// read per request and that only a signed-in admin gets in.
+const { fields, status } = adminTexts;
+
+const serviceName = (slug: string) =>
+  content.services.find((service) => service.slug === slug)?.name ?? slug;
+
+function bookingRow(row: AdminBooking): AdminRow {
+  const phoneHref = telHref(row.phone);
+  return {
+    id: row.id,
+    time: formatOsloDateTime(row.createdAt),
+    title: serviceName(row.serviceSlug),
+    name: row.name,
+    status: status[row.emailStatus],
+    unsent: row.unsent ? adminTexts.unsent : undefined,
+    fields: [
+      { label: fields.service, value: serviceName(row.serviceSlug) },
+      { label: fields.price, value: `${formatPriceNok(row.priceNok)} kr` },
+      { label: fields.address, value: row.address },
+      { label: fields.desiredDate, value: formatDesiredDate(row.desiredDate) },
+      { label: fields.name, value: row.name },
+      { label: fields.email, value: row.email, href: mailtoHref(row.email) },
+      { label: fields.phone, value: row.phone, href: phoneHref },
+    ],
+  };
+}
+
+function messageRow(row: AdminMessage): AdminRow {
+  return {
+    id: row.id,
+    time: formatOsloDateTime(row.createdAt),
+    title: adminTexts.messages.kind,
+    name: row.name,
+    status: status[row.emailStatus],
+    unsent: row.unsent ? adminTexts.unsent : undefined,
+    fields: [
+      { label: fields.name, value: row.name },
+      { label: fields.email, value: row.email, href: mailtoHref(row.email) },
+      { label: fields.message, value: row.message },
+    ],
+  };
+}
+
+// Rendered per request, and only for a signed-in admin (the readers check it again).
 export default async function AdminPage() {
   await requireAdmin();
-  const bookingCount = await getBookingCount();
+  const [bookings, messages] = await Promise.all([getBookings(), getMessages()]);
 
   return (
     <main>
-      <h1>{adminTexts.title}</h1>
-      <p>
-        {adminTexts.bookingCount}: <span data-testid="booking-count">{bookingCount}</span>
-      </p>
+      <h1 className={styles.title}>{adminTexts.title}</h1>
+      <AdminList
+        title={adminTexts.bookings.title}
+        empty={adminTexts.bookings.empty}
+        rows={bookings.map(bookingRow)}
+      />
+      <AdminList
+        title={adminTexts.messages.title}
+        empty={adminTexts.messages.empty}
+        rows={messages.map(messageRow)}
+      />
     </main>
   );
 }

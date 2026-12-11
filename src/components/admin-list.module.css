@@ -1,0 +1,119 @@
+/* Admin lists (Story 5.2). Colours only via tokens; status is always text. */
+
+.section {
+  margin-bottom: var(--space-5);
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-title);
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
+  line-height: var(--text-title-line-height);
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-line);
+}
+
+.row {
+  border-bottom: 1px solid var(--color-line);
+}
+
+/* One line on a wide screen; on a phone the parts stack. At least 48 px tall to tap. */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px var(--space-2);
+  align-items: center;
+  min-height: var(--space-tap-min);
+  padding: var(--space-1) 0;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .summary {
+    grid-template-columns: 11rem 12rem 1fr auto;
+  }
+}
+
+.time {
+  color: var(--color-muted);
+  font-size: var(--text-small-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.badge {
+  padding: 2px 10px;
+  border: 1.5px solid var(--color-field-border);
+  border-radius: var(--radius-full);
+  font-size: var(--text-small-size);
+  white-space: nowrap;
+}
+
+/* «Ikke sendt»: the error colour together with the words. */
+.unsent {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-3);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--space-2);
+}
+
+@media (min-width: 700px) {
+  .field {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+
+.field dt {
+  color: var(--color-muted);
+  font-size: var(--text-small-size);
+}
+
+.field dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  color: var(--color-text);
+  text-underline-offset: 0.2em;
+}
