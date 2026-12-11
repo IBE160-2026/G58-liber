@@ -136,6 +136,14 @@ describe('listBookings and listMessages', () => {
     ]);
   });
 
+  it('start every row as unread', async () => {
+    await addBooking('Kari', minutesBefore(5));
+    await addMessage('Ola', minutesBefore(5));
+
+    expect((await listBookings(deps, NOW))[0].read).toBe(false);
+    expect((await listMessages(deps, NOW))[0].read).toBe(false);
+  });
+
   it('give a booking every field Andreas needs, and keep bookings and messages apart', async () => {
     await addBooking('Kari', minutesBefore(5));
     await addMessage('Ola', minutesBefore(5));

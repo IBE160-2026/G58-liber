@@ -22,6 +22,8 @@ export type AdminBooking = {
   emailStatus: EmailStatus;
   /** The e-mail to Andreas has not been sent (the rule of `npm run unsent`). */
   unsent: boolean;
+  /** Andreas has marked it as read (Story 5.5). */
+  read: boolean;
 };
 
 export type AdminMessage = {
@@ -32,6 +34,7 @@ export type AdminMessage = {
   message: string;
   emailStatus: EmailStatus;
   unsent: boolean;
+  read: boolean;
 };
 
 /** Rows whose e-mail has not been sent first; each group keeps its order (newest first). */
@@ -60,6 +63,7 @@ export async function listBookings(
     phone: row.phone,
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
+    read: row.readAt !== null,
   }));
   return unsentFirst(list);
 }
@@ -81,6 +85,7 @@ export async function listMessages(
     message: row.message,
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
+    read: row.readAt !== null,
   }));
   return unsentFirst(list);
 }

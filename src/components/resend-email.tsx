@@ -13,9 +13,20 @@ export type ResendTexts = {
   failed: string;
 };
 
+export type ReadAction = (kind: string, id: string) => Promise<ActionResult>;
+
+export type ReadTexts = {
+  unreadBadge: string;
+  markRead: string;
+  markedRead: string;
+  failed: string;
+};
+
 type ResendContext = {
   action: ResendAction;
   texts: ResendTexts;
+  readAction: ReadAction;
+  readTexts: ReadTexts;
   setMessage: (text: string) => void;
 };
 
@@ -25,19 +36,24 @@ const Context = createContext<ResendContext | null>(null);
  * Holds the one status region for «Send e-post på nytt» (Story 5.3). The region is on the
  * page from the start, empty, and only its text changes. It stands outside the rows,
  * because a row loses its button once the e-mail is sent, and the text must stay.
+ * The same region says the result of «Merk som lest» (Story 5.5).
  */
 export function ResendProvider({
   action,
   texts,
+  readAction,
+  readTexts,
   children,
 }: {
   action: ResendAction;
   texts: ResendTexts;
+  readAction: ReadAction;
+  readTexts: ReadTexts;
   children: ReactNode;
 }) {
   const [message, setMessage] = useState('');
   return (
-    <Context.Provider value={{ action, texts, setMessage }}>
+    <Context.Provider value={{ action, texts, readAction, readTexts, setMessage }}>
       <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">
         {message}
       </p>
@@ -79,6 +95,42 @@ export function ResendEmailButton({ kind, id }: { kind: 'booking' | 'contact'; i
       onClick={resend}
     >
       {pending ? texts.pending : texts.button}
+    </button>
+  );
+}
+
+/**
+ * «Merk som lest» on an unread row. A row that is read has no button, because it cannot
+ * be marked unread again. The row shows the new state after the page is rendered again,
+ * and the status region says it in words. Further clicks are ignored while it works.
+ */
+export function MarkReadButton({ kind, id }: { kind: 'booking' | 'contact'; id: string }) {
+  const context = useContext(Context);
+  const [pending, startTransition] = useTransition();
+  if (!context) throw new Error('Use inside <ResendProvider>');
+  const { readAction, readTexts, setMessage } = context;
+
+  function markRead() {
+    if (pending) return;
+    setMessage('');
+    startTransition(async () => {
+      try {
+        const result = await readAction(kind, id);
+        setMessage(result.ok ? readTexts.markedRead : readTexts.failed);
+      } catch {
+        setMessage(readTexts.failed);
+      }
+    });
+  }
+
+  return (
+    <button
+      className={`button-ghost ${styles.button} ${pending ? styles.pending : ''}`}
+      type="button"
+      aria-disabled={pending ? 'true' : undefined}
+      onClick={markRead}
+    >
+      {readTexts.markRead}
     </button>
   );
 }

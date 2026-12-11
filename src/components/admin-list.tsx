@@ -1,5 +1,5 @@
 import styles from './admin-list.module.css';
-import { ResendEmailButton } from './resend-email';
+import { MarkReadButton, ResendEmailButton } from './resend-email';
 
 /** One line in an opened row: a label and a value, which may be a link. */
 export type AdminField = {
@@ -23,6 +23,8 @@ export type AdminRow = {
   /** «Ikke sendt», or undefined when the e-mail needs no attention. */
   unsent?: string;
   fields: AdminField[];
+  /** Andreas has marked the row as read. An unread row gets the badge «Ulest». */
+  read: boolean;
   /** «Svar»: a `mailto:` link to the customer with a ready-made subject. */
   reply?: { href: string; label: string };
   /** Set when the e-mail to Andreas is `failed` or `pending`: the row gets «Send e-post på nytt». */
@@ -77,10 +79,16 @@ function StateIcon({ state }: { state: AdminRow['state'] }) {
 export function AdminList({
   title,
   empty,
+  unreadLabel,
+  kind,
   rows,
 }: {
   title: string;
   empty: string;
+  /** «Ulest». */
+  unreadLabel: string;
+  /** What the rows are, for the read buttons. */
+  kind: 'booking' | 'contact';
   rows: AdminRow[];
 }) {
   const headingId = `admin-list-${title.toLowerCase()}`;
@@ -104,8 +112,13 @@ export function AdminList({
                 <summary className={styles.summary}>
                   <span className={styles.time}>{row.time}</span>
                   <span className={styles.title}>{row.title}</span>
-                  <span className={styles.name}>{row.name}</span>
+                  <span className={`${styles.name} ${row.read ? '' : styles.nameUnread}`}>
+                    {row.name}
+                  </span>
                   <span className={styles.status}>
+                    {!row.read && (
+                      <span className={`${styles.badge} ${styles.unread}`}>{unreadLabel}</span>
+                    )}
                     <span className={styles.badge}>
                       <StateIcon state={row.state} />
                       {row.status}
@@ -139,9 +152,10 @@ export function AdminList({
                   </p>
                 )}
               </details>
-              {row.resend && (
+              {(!row.read || row.resend) && (
                 <div className={styles.actions}>
-                  <ResendEmailButton kind={row.resend.kind} id={row.resend.id} />
+                  {!row.read && <MarkReadButton kind={kind} id={row.id} />}
+                  {row.resend && <ResendEmailButton kind={row.resend.kind} id={row.resend.id} />}
                 </div>
               )}
             </li>

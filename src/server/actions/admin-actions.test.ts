@@ -1,9 +1,9 @@
 import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { booking } from '@/server/db/schema';
+import { booking, contactMessage } from '@/server/db/schema';
 import { createTestDeps, type TestDeps } from '@/server/test-deps';
-import { resendEmail } from './admin-actions';
+import { markRead, resendEmail } from './admin-actions';
 
 // requireAdmin() is replaced by a stand-in that rejects like the real one (a redirect)
 // unless the test lets it through. getDeps() hands out the in-memory test dependencies.
@@ -119,5 +119,73 @@ describe('resendEmail', () => {
       ok: false,
       error: 'SEND_FAILED',
     });
+  });
+});
+
+const readAtOf = async (id: string) =>
+  (await deps.db.select().from(booking).where(eq(booking.id, id)))[0].readAt;
+
+describe('markRead', () => {
+  it('turns a call without an admin session away: nothing is changed', async () => {
+    const id = await insertFailedBooking();
+
+    await expect(markRead('booking', id)).rejects.toThrow('NEXT_REDIRECT');
+
+    expect(await readAtOf(id)).toBeNull();
+    expect(getDeps).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('marks a booking as read, refreshes /admin, and leaves the e-mail status alone', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+
+    await expect(markRead('booking', id)).resolves.toMatchObject({ ok: true });
+    expect(await readAtOf(id)).toBeInstanceOf(Date);
+    expect(revalidatePath).toHaveBeenCalledWith('/admin');
+
+    // The e-mail status is not touched.
+    expect(await statusOf(id)).toBe('failed');
+  });
+
+  it('marks a message as read, and leaves a booking with the same kind of id alone', async () => {
+    auth.allowed = true;
+    const bookingId = await insertFailedBooking();
+    const [message] = await deps.db
+      .insert(contactMessage)
+      .values({
+        submissionId: randomUUID(),
+        name: 'Ola',
+        email: 'ola@example.test',
+        message: 'Hei',
+      })
+      .returning({ id: contactMessage.id });
+
+    await expect(markRead('contact', message.id)).resolves.toMatchObject({ ok: true });
+
+    const [row] = await deps.db
+      .select()
+      .from(contactMessage)
+      .where(eq(contactMessage.id, message.id));
+    expect(row.readAt).toBeInstanceOf(Date);
+    expect(await readAtOf(bookingId)).toBeNull();
+  });
+
+  it('refuses bad input and an id that does not exist', async () => {
+    auth.allowed = true;
+
+    await expect(markRead('booking', 'ikke-en-id')).resolves.toMatchObject({
+      ok: false,
+      error: 'VALIDATION',
+    });
+    await expect(markRead('annet', randomUUID())).resolves.toMatchObject({
+      ok: false,
+      error: 'VALIDATION',
+    });
+    await expect(markRead('booking', randomUUID())).resolves.toMatchObject({
+      ok: false,
+      error: 'VALIDATION',
+    });
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 });

@@ -43,6 +43,13 @@ export const adminTexts = {
     done: 'E-posten er sendt.',
     failed: 'E-posten ble ikke sendt. Prøv igjen.',
   },
+  /** Unread rows can be marked as read; there is no way back (Story 5.5). */
+  read: {
+    unreadBadge: 'Ulest',
+    markRead: 'Merk som lest',
+    markedRead: 'Markert som lest.',
+    failed: 'Kunne ikke endre. Prøv igjen.',
+  },
   /** Marks a row whose e-mail to Andreas has not arrived. */
   unsent: 'Ikke sendt',
   /** The «Svar» link in an opened row, and the subject it fills in. */
@@ -74,12 +81,18 @@ export const adminTexts = {
   },
 } as const;
 
-/** One line above the lists: what needs attention, and how many there are. */
-export function adminSummary(unsent: number, bookings: number, messages: number): string {
-  const lead = unsent === 0 ? 'Alt er sendt' : `${unsent} ikke sendt`;
-  const bookingText = `${bookings} ${bookings === 1 ? 'bestilling' : 'bestillinger'}`;
-  const messageText = `${messages} ${messages === 1 ? 'melding' : 'meldinger'}`;
-  return `${lead} · ${bookingText} · ${messageText}`;
+/** One line above the lists: what needs attention, and how many rows there are. */
+export function adminSummary(
+  unsent: number,
+  unread: number,
+  bookings: number,
+  messages: number,
+): string {
+  const parts = [unsent === 0 ? 'Alt er sendt' : `${unsent} ikke sendt`];
+  if (unread > 0) parts.push(unread === 1 ? '1 ulest' : `${unread} uleste`);
+  parts.push(`${bookings} ${bookings === 1 ? 'bestilling' : 'bestillinger'}`);
+  parts.push(`${messages} ${messages === 1 ? 'melding' : 'meldinger'}`);
+  return parts.join(' · ');
 }
 
 /** Sender shown on e-mails written in test mode. */

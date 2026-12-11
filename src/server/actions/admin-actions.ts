@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { getAuth, LOGIN_PATH, requireAdmin } from '@/server/auth';
 import { signInAdmin } from '@/server/auth/sign-in';
 import { getDeps } from '@/server/deps';
+import { markReadState } from '@/server/services/read-state';
 import { resendOwnerEmail } from '@/server/services/resend';
 import type { ActionResult } from './result';
 
@@ -70,4 +71,26 @@ export async function resendEmail(kind: string, id: string): Promise<ActionResul
   if (outcome === 'sent' || outcome === 'already-sent')
     return { ok: true, sentAt: new Date().toISOString() };
   return { ok: false, error: 'SEND_FAILED' };
+}
+
+const readSchema = z.object({
+  kind: z.enum(['booking', 'contact']),
+  id: z.uuid(),
+});
+
+/**
+ * Andreas marks a booking or message as read (Story 5.5). There is no way back: a row that
+ * is read stays read. `requireAdmin()` comes first and outside any `try` (AR-17), so a call
+ * without an admin session changes nothing.
+ */
+export async function markRead(kind: string, id: string): Promise<ActionResult> {
+  await requireAdmin();
+
+  const input = readSchema.safeParse({ kind, id });
+  if (!input.success) return { ok: false, error: 'VALIDATION' };
+
+  const found = await markReadState(getDeps(), input.data.kind, input.data.id);
+  if (!found) return { ok: false, error: 'VALIDATION' };
+  revalidatePath(ADMIN_PATH);
+  return { ok: true, sentAt: new Date().toISOString() };
 }

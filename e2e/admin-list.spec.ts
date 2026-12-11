@@ -146,7 +146,7 @@ test('sammendraget øverst teller radene, og «Svar» åpner en e-post med emnet
   await signIn(page);
 
   await expect(page.locator('main [data-summary]')).toHaveText(
-    /^(Alt er sendt|\d+ ikke sendt) · \d+ bestilling(er)? · \d+ melding(er)?$/,
+    /^(Alt er sendt|\d+ ikke sendt) · (\d+ uleste? · )?\d+ bestilling(er)? · \d+ melding(er)?$/,
   );
 
   const row = rowWith(page, 'Bestillinger', name);
@@ -173,4 +173,26 @@ test('en rad som ikke er sendt står over de sendte, selv om den er eldre', asyn
   expect(failedIndex).toBeGreaterThanOrEqual(0);
   expect(failedIndex).toBeLessThan(sentIndex);
   await expect(rowWith(page, 'Bestillinger', failed)).toContainText('Ikke sendt');
+});
+
+test('en ny rad er «Ulest», og når Andreas har merket den som lest, er den lest for godt', async ({
+  page,
+}) => {
+  const name = uniqueName('Lest');
+  await sendMessage(page, name, 'Er du ledig i januar?');
+  await signIn(page);
+
+  const row = rowWith(page, 'Meldinger', name);
+  await expect(row.locator('summary')).toContainText('Ulest');
+  await row.getByRole('button', { name: 'Merk som lest' }).click();
+  await expect(page.locator('main [role="status"]')).toHaveText('Markert som lest.');
+  await expect(row.locator('summary')).not.toContainText('Ulest');
+  // There is no way back: the button is gone.
+  await expect(row.getByRole('button', { name: /Merk som/ })).toHaveCount(0);
+
+  // The change is stored: it is still read after the page is loaded again.
+  await page.reload();
+  const again = rowWith(page, 'Meldinger', name);
+  await expect(again.locator('summary')).not.toContainText('Ulest');
+  await expect(again.getByRole('button', { name: /Merk som/ })).toHaveCount(0);
 });

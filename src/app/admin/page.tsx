@@ -3,7 +3,7 @@ import { AdminList, type AdminRow } from '@/components/admin-list';
 import { ResendProvider } from '@/components/resend-email';
 import { mailtoHref, telHref } from '@/components/contact-links';
 import { content } from '@/content';
-import { resendEmail } from '@/server/actions/admin-actions';
+import { markRead, resendEmail } from '@/server/actions/admin-actions';
 import type { EmailStatus } from '@/server/db/schema';
 import { requireAdmin } from '@/server/auth';
 import {
@@ -44,6 +44,7 @@ function bookingRow(row: AdminBooking): AdminRow {
     name: row.name,
     status: status[row.emailStatus],
     state: row.emailStatus,
+    read: row.read,
     unsent: row.unsent ? adminTexts.unsent : undefined,
     reply: {
       href: mailtoHref(row.email, adminTexts.reply.bookingSubject),
@@ -70,6 +71,7 @@ function messageRow(row: AdminMessage): AdminRow {
     name: row.name,
     status: status[row.emailStatus],
     state: row.emailStatus,
+    read: row.read,
     unsent: row.unsent ? adminTexts.unsent : undefined,
     reply: {
       href: mailtoHref(row.email, adminTexts.reply.messageSubject),
@@ -89,23 +91,34 @@ export default async function AdminPage() {
   await requireAdmin();
   const [bookings, messages] = await Promise.all([getBookings(), getMessages()]);
 
-  const unsentCount = [...bookings, ...messages].filter((row) => row.unsent).length;
+  const all = [...bookings, ...messages];
+  const unsentCount = all.filter((row) => row.unsent).length;
+  const unreadCount = all.filter((row) => !row.read).length;
 
   return (
     <main>
       <h1 className={styles.title}>{adminTexts.title}</h1>
       <p className={styles.summary} data-summary="">
-        {adminSummary(unsentCount, bookings.length, messages.length)}
+        {adminSummary(unsentCount, unreadCount, bookings.length, messages.length)}
       </p>
-      <ResendProvider action={resendEmail} texts={adminTexts.resend}>
+      <ResendProvider
+        action={resendEmail}
+        texts={adminTexts.resend}
+        readAction={markRead}
+        readTexts={adminTexts.read}
+      >
         <AdminList
           title={adminTexts.bookings.title}
           empty={adminTexts.bookings.empty}
+          unreadLabel={adminTexts.read.unreadBadge}
+          kind="booking"
           rows={bookings.map(bookingRow)}
         />
         <AdminList
           title={adminTexts.messages.title}
           empty={adminTexts.messages.empty}
+          unreadLabel={adminTexts.read.unreadBadge}
+          kind="contact"
           rows={messages.map(messageRow)}
         />
       </ResendProvider>

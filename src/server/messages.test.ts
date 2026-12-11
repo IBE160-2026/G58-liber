@@ -20,12 +20,17 @@ describe('formatOsloDateTime', () => {
 
 describe('adminSummary', () => {
   it('says what is not sent, then counts the rows', () => {
-    expect(adminSummary(2, 4, 2)).toBe('2 ikke sendt · 4 bestillinger · 2 meldinger');
+    expect(adminSummary(2, 0, 4, 2)).toBe('2 ikke sendt · 4 bestillinger · 2 meldinger');
   });
 
   it('says everything is sent when nothing waits, and uses the singular for one', () => {
-    expect(adminSummary(0, 1, 1)).toBe('Alt er sendt · 1 bestilling · 1 melding');
-    expect(adminSummary(0, 0, 0)).toBe('Alt er sendt · 0 bestillinger · 0 meldinger');
+    expect(adminSummary(0, 0, 1, 1)).toBe('Alt er sendt · 1 bestilling · 1 melding');
+    expect(adminSummary(0, 0, 0, 0)).toBe('Alt er sendt · 0 bestillinger · 0 meldinger');
+  });
+
+  it('counts unread rows only when there are some', () => {
+    expect(adminSummary(0, 1, 2, 1)).toBe('Alt er sendt · 1 ulest · 2 bestillinger · 1 melding');
+    expect(adminSummary(1, 3, 2, 2)).toBe('1 ikke sendt · 3 uleste · 2 bestillinger · 2 meldinger');
   });
 });
 
