@@ -68,6 +68,72 @@
     "callLink": "Ring",
     "emailLink": "Send e-post til"
   },
+  "contactForm": {
+    "heading": "Kontakt",
+    "lead": "Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.",
+    "requiredNote": "Alle felt må fylles ut.",
+    "labels": {
+      "name": "Navn",
+      "email": "E-post",
+      "message": "Melding"
+    },
+    "privacyLink": "Slik behandles opplysningene dine",
+    "newTabNote": "(åpnes i ny fane)",
+    "submitButton": "Send melding",
+    "submitPending": "Sender …",
+    "sentPrefix": "Melding sendt kl.",
+    "sendFailed": "Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.",
+    "callLink": "Ring",
+    "emailLink": "Send e-post til"
+  },
+  "faq": {
+    "heading": "Ofte stilte spørsmål",
+    "lead": "Korte svar på det mange lurer på.",
+    "draft": true,
+    "items": [
+      {
+        "question": "Hvordan får jeg bildene?",
+        "answer": "Andreas sender dem til deg på e-post, som en lenke."
+      },
+      {
+        "question": "Hva koster det?",
+        "answer": "Prisene finner du under Tjenester.",
+        "servicesLink": "Gå til Tjenester"
+      },
+      {
+        "question": "Hva skjer ved dårlig vær?",
+        "answer": "Da flyttes oppdraget til første egnede dag."
+      },
+      {
+        "question": "Hvor raskt får jeg bildene?",
+        "answer": "1–3 dager etter at bildene er tatt."
+      },
+      {
+        "question": "Kan jeg avbestille eller flytte datoen?",
+        "answer": "Ja. Du kan avbestille eller flytte datoen uten frist. Gi Andreas beskjed på telefon eller e-post."
+      }
+    ]
+  },
+  "servicesPage": {
+    "title": "Tjenester og priser",
+    "description": "Priser på boligfoto, video, tomt og næringsbygg og annet dronefoto fra Dimmen Dronefoto.",
+    "eyebrow": "Tjenester",
+    "lead": "Prisen gjelder per oppdrag, og det kommer ingen mva. i tillegg.",
+    "orderLink": "Bestill"
+  },
+  "contactPage": {
+    "title": "Kontakt Andreas",
+    "description": "Ring eller send e-post til Dimmen Dronefoto. Oppdrag i Oslo, Asker, Drammen og Lillestrøm, og svar innen 24 timer.",
+    "eyebrow": "Kontakt",
+    "lead": "Ring eller send en e-post hvis du lurer på noe før du bestiller.",
+    "emailLabel": "E-post",
+    "phoneLabel": "Telefon",
+    "areaLabel": "Område",
+    "area": "Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.",
+    "responseLabel": "Svartid",
+    "responseTime": "Svar innen 24 timer",
+    "orderLink": "Gå til bestillingen"
+  },
   "privacy": {
     "description": "Hva som skjer med opplysningene du sender til Dimmen Dronefoto: hva som samles inn, hvem som ser det og hvor lenge det lagres.",
     "eyebrow": "Personvern",

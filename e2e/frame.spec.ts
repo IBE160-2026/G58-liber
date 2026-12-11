@@ -116,6 +116,8 @@ test.describe('mobil 390 × 844', () => {
   test('bestillingsknappen ligger fast nederst og dekker ikke elementet med fokus', async ({
     page,
   }) => {
+    // No smooth scrolling, so the position can be measured right after scrolling.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const dock = orderButton(page);
     await expect(dock).toBeVisible();

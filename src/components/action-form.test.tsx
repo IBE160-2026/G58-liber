@@ -306,3 +306,91 @@ describe('ActionForm', () => {
     },
   );
 });
+
+/** The contact form's variant: the fields are emptied after success (Story 2.2). */
+function renderClearingForm(action: FormAction) {
+  return render(
+    <ActionForm action={action} afterSuccess="clear">
+      {({ locked, values }) => (
+        <>
+          <label htmlFor="name">Navn</label>
+          <input id="name" name="name" readOnly={locked} defaultValue={values?.name ?? ''} />
+          <label htmlFor="message">Melding</label>
+          <textarea
+            id="message"
+            name="message"
+            readOnly={locked}
+            defaultValue={values?.message ?? ''}
+          />
+          <input type="hidden" name="startedAt" defaultValue="1" />
+          <SubmissionIdField />
+          <ActionFormFooter
+            texts={{ ...TEXTS, submit: 'Send melding', sentPrefix: 'Melding sendt kl.' }}
+            contact={CONTACT}
+            buttonStyle="ghost"
+          />
+        </>
+      )}
+    </ActionForm>,
+  );
+}
+
+describe('ActionForm with afterSuccess="clear"', () => {
+  const messageField = () => screen.getByLabelText('Melding') as HTMLTextAreaElement;
+
+  it('shows the time under the button, empties the fields and leaves focus alone', async () => {
+    const { action, calls, answer } = controlledAction();
+    renderClearingForm(action);
+    fireEvent.change(nameField(), { target: { value: 'Ola' } });
+    fireEvent.change(messageField(), { target: { value: 'Hei' } });
+    messageField().focus();
+    const before = Date.now();
+
+    submit();
+    await answer({ ok: true, sentAt: '2026-12-11T13:32:00.000Z' });
+
+    await waitFor(() => expect(nameField().value).toBe(''));
+    expect(messageField().value).toBe('');
+    expect(messageField().readOnly).toBe(false);
+    expect(status().textContent).toBe('Melding sendt kl. 14:32.');
+    expect(document.activeElement).toBe(messageField());
+    expect(document.querySelector('[data-confirmation]')).toBeNull();
+    const button = screen.getByRole('button', { name: 'Send melding' });
+    expect(button.className).toContain('button-ghost');
+    expect(button.className).not.toContain('button-primary');
+    const startedAt = document.querySelector<HTMLInputElement>('input[name="startedAt"]')!;
+    expect(Number(startedAt.value)).toBeGreaterThanOrEqual(before);
+
+    // A new message can be sent, with a new id.
+    expect(submissionId()).not.toBe(calls[0].get('submissionId'));
+    submit();
+    await screen.findByRole('button', { name: 'Sender …' });
+    expect(calls[1].get('submissionId')).toMatch(/^[0-9a-f-]{36}$/);
+    expect(calls[1].get('submissionId')).not.toBe(calls[0].get('submissionId'));
+    await answer({ ok: false, error: 'SEND_FAILED' });
+  });
+
+  it('keeps what was typed and the id after an error, then empties after the retry', async () => {
+    const { action, calls, answer } = controlledAction();
+    renderClearingForm(action);
+    fireEvent.change(nameField(), { target: { value: 'Ola' } });
+    fireEvent.change(messageField(), { target: { value: 'Hei' } });
+
+    submit();
+    await answer({
+      ok: false,
+      error: 'SEND_FAILED',
+      values: { name: 'Ola', message: 'Hei', submissionId: SERVER_ID },
+    });
+    expect(nameField().value).toBe('Ola');
+    expect(messageField().value).toBe('Hei');
+
+    submit();
+    await screen.findByRole('button', { name: 'Sender …' });
+    expect(calls[1].get('submissionId')).toBe(SERVER_ID);
+    await answer({ ok: true, sentAt: '2026-12-11T13:32:00.000Z' });
+    // Also emptied when the values from the failed send were the fields' defaults.
+    await waitFor(() => expect(nameField().value).toBe(''));
+    expect(messageField().value).toBe('');
+  });
+});

@@ -69,10 +69,17 @@ export function createBookingSchema(now: () => Date = () => new Date()) {
 export const bookingSchema = createBookingSchema();
 export type BookingInput = z.infer<typeof bookingSchema>;
 
+/** Longest message in the contact form. The textarea has the same `maxlength`. */
+export const MESSAGE_MAX_LENGTH = 2000;
+
 export const contactMessageSchema = z.object({
   name: requiredText(messages.name, 100),
   email,
-  message: requiredText(messages.message, 2000),
+  // A textarea sends line breaks as CRLF, but its `maxlength` counts them as one.
+  message: z.preprocess(
+    (value) => (typeof value === 'string' ? value.replace(/\r\n/g, '\n') : value),
+    requiredText(messages.message, MESSAGE_MAX_LENGTH),
+  ),
   ...spamFields,
   submissionId,
 });

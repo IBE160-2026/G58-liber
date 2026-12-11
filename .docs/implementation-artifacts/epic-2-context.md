@@ -25,7 +25,7 @@ A customer can send a short question from the footer of any public page and see 
 - **Privacy (global):** public pages set no cookies and use no browser storage; no analytics, tracking, embedded maps or videos. Only exception is the admin session cookie.
 - **Text:** Norwegian bokmål, du-form, short and calm, no exclamation marks or emojis, no «vi» on public pages and forms. Never mention Andreas' certificate number, private address or other personal data.
 - **SEO:** each page has its own title and description.
-- **Definition of done:** all ACs, Vitest (and Playwright for user flows, with axe), CI green (ESLint, Prettier, `tsc`, Vitest, `next build`, Playwright), keyboard/screen reader checked, PR merged by ML, at most one migration per PR.
+- **Definition of done:** all ACs, Vitest (and Playwright for user flows, with axe), ESLint, Prettier, `tsc`, Vitest, `next build` and Playwright green, keyboard/screen reader checked, story committed on the epic branch `epic/2-kontakt`. One PR for the rest of the epic (AD-13, changed 2026-12-11), merged by ML, at most one migration per PR.
 
 ## Technical Decisions
 

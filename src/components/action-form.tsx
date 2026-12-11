@@ -28,7 +28,7 @@ export type FormAction = (
 export type ActionFormState = {
   /** The answer is on its way. */
   pending: boolean;
-  /** Sending, or sent: text fields are `readonly` and choices are locked. */
+  /** Sending, or sent (with `afterSuccess="lock"`): fields are `readonly`, choices locked. */
   locked: boolean;
   /** Sent successfully. */
   sent: boolean;
@@ -49,10 +49,10 @@ export type ActionFormTexts = {
   pending: string;
   /** «Bestilling sendt kl.», followed by HH:MM. */
   sentPrefix: string;
-  /** The line under the confirmation. */
-  sentNote: string;
-  /** «Ny bestilling»: unlocks and clears the form. */
-  startOver: string;
+  /** The line under the confirmation. Only used with `afterSuccess="lock"`. */
+  sentNote?: string;
+  /** «Ny bestilling»: unlocks and clears the form. Only used with `afterSuccess="lock"`. */
+  startOver?: string;
   /** Text in the alert region after `SEND_FAILED` or `SPAM` (never `VALIDATION`). */
   failed: string;
   /** «Ring», before the phone number in the `tel:` link. */
@@ -64,7 +64,17 @@ export type ActionFormTexts = {
 /** Andreas' phone and e-mail, from getPublicContact() in the page (AD-7). */
 export type PublicContact = { phone: string; email: string };
 
+/**
+ * What happens after a successful send:
+ * - `lock`: the confirmation takes the button's place and gets focus; the fields are
+ *   locked until «Ny bestilling» (the booking form).
+ * - `clear`: the fields are emptied for a new message, the time is shown below the
+ *   button and focus stays where it is (the contact form).
+ */
+export type AfterSuccess = 'lock' | 'clear';
+
 type Context = ActionFormState & {
+  afterSuccess: AfterSuccess;
   result: ActionResult | null;
   submissionId: string;
   confirmationRef: RefObject<HTMLDivElement | null>;
@@ -94,6 +104,13 @@ function firstField(form: HTMLFormElement): HTMLElement | null {
   );
 }
 
+/** Empties the fields and restarts the spam timer, so the form can be sent again. */
+function clearFields(form: HTMLFormElement) {
+  form.reset();
+  const startedAt = form.querySelector<HTMLInputElement>('input[name="startedAt"]');
+  if (startedAt) startedAt.value = String(Date.now());
+}
+
 /**
  * The first invalid field in form order: an element with `aria-invalid="true"`, or a
  * group marked `data-invalid` (radios cannot take aria-invalid), whose checked or
@@ -110,12 +127,13 @@ function firstInvalidField(form: HTMLFormElement): HTMLElement | null {
 }
 
 /**
- * The shared form (Story 1.4; the contact form in Epic 2 reuses it). Posts with
+ * The shared form (Story 1.4; the contact form from Story 2.2 reuses it). Posts with
  * `<form action>` through `useActionState`, so it also works without JavaScript
  * (the answer then comes with the reloaded page). With JavaScript:
  * - one send at a time: clicks and Enter while sending, and after success, are ignored;
  * - the fields keep what was typed when the answer is `ok: false`;
- * - after success the fields are locked until «Ny bestilling».
+ * - after success the fields are locked until «Ny bestilling», or emptied for a new
+ *   message (`afterSuccess`).
  *
  * - a request that fails (offline, server down) counts as `SEND_FAILED`;
  * - after `VALIDATION`, focus goes to the first invalid field, and a field's message
@@ -130,6 +148,8 @@ export function ActionForm({
   className,
   formRef: outerFormRef,
   initialSubmissionId = '',
+  afterSuccess = 'lock',
+  permalink,
   onStartOver,
   onResult,
   children,
@@ -142,21 +162,34 @@ export function ActionForm({
    * submit, a reload) carry the same id. Kept until «Ny bestilling».
    */
   initialSubmissionId?: string;
+  afterSuccess?: AfterSuccess;
+  /**
+   * Where a post without JavaScript goes, e.g. «/#kontaktskjema», so the reloaded page
+   * shows the answer instead of its top. Must be a page that renders this form.
+   */
+  permalink?: string;
   /** Called after «Ny bestilling» has cleared the fields. */
   onStartOver?: () => void;
   /** Called after each answer, e.g. to re-check radios from `values`. */
   onResult?: (result: ActionResult) => void;
   children: ReactNode | ((state: ActionFormState) => ReactNode);
 }) {
+  // From the server, or made in the browser at the first send if missing; a retry
+  // after an error reuses it. «Ny bestilling» (or a successful send with `clear`)
+  // makes a new one.
+  const [clientSubmissionId, setClientSubmissionId] = useState(initialSubmissionId);
   // The form's `action` attribute: used when JavaScript is off, and its state carries
   // the answer into the reloaded page.
-  const [serverState, formAction] = useActionState(action, null);
+  const [serverState, formAction] = useActionState(action, null, permalink);
   // With JavaScript: the same Server Function, but a failed request becomes an
   // ordinary answer instead of reaching the error boundary.
   const [clientState, dispatch, pending] = useActionState(
     async (previous: ActionResult | null, formData: FormData): Promise<ActionResult> => {
       try {
-        return await action(previous, formData);
+        const answer = await action(previous, formData);
+        // The next message is a new one and needs its own id.
+        if (answer.ok && afterSuccess === 'clear') setClientSubmissionId(newSubmissionId());
+        return answer;
       } catch {
         return { ok: false, error: 'SEND_FAILED' };
       }
@@ -169,9 +202,6 @@ export function ActionForm({
   const [startOverCount, setStartOverCount] = useState(0);
   const innerFormRef = useRef<HTMLFormElement>(null);
   const formRef = outerFormRef ?? innerFormRef;
-  // From the server, or made in the browser at the first send if missing; a retry
-  // after an error reuses it. «Ny bestilling» makes a new one.
-  const [clientSubmissionId, setClientSubmissionId] = useState(initialSubmissionId);
   const confirmationRef = useRef<HTMLDivElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
   // Blocks a second submit before React has rendered the pending state.
@@ -184,7 +214,7 @@ export function ActionForm({
 
   const result = state !== null && state === dismissed ? null : state;
   const sent = result?.ok === true;
-  const locked = pending || sent;
+  const locked = pending || (sent && afterSuccess === 'lock');
   const values = result && !result.ok ? result.values : undefined;
   const submissionId = values?.submissionId || clientSubmissionId;
   const fieldErrors = visibleFieldErrors(result, cleared.for === result ? cleared.names : []);
@@ -197,12 +227,15 @@ export function ActionForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
-  // After an answer: success -> the confirmation box (not a live region itself);
-  // field errors -> the first invalid field; other errors -> the send button.
+  // After an answer: success -> the confirmation box (not a live region itself), or
+  // with `clear` empty the fields and leave focus alone; field errors -> the first
+  // invalid field; other errors -> the send button.
   useEffect(() => {
     if (!result) return;
-    if (result.ok) confirmationRef.current?.focus();
-    else if (result.error === 'VALIDATION' && formRef.current) {
+    if (result.ok) {
+      if (afterSuccess === 'lock') confirmationRef.current?.focus();
+      else if (formRef.current) clearFields(formRef.current);
+    } else if (result.error === 'VALIDATION' && formRef.current) {
       firstInvalidField(formRef.current)?.focus();
     } else submitRef.current?.focus();
     // Only when a new answer has come.
@@ -214,9 +247,7 @@ export function ActionForm({
     if (startOverCount === 0) return;
     const form = formRef.current;
     if (!form) return;
-    form.reset();
-    const startedAt = form.querySelector<HTMLInputElement>('input[name="startedAt"]');
-    if (startedAt) startedAt.value = String(Date.now());
+    clearFields(form);
     onStartOver?.();
     firstField(form)?.focus();
     // Only when «Ny bestilling» was pressed.
@@ -268,7 +299,15 @@ export function ActionForm({
 
   return (
     <ActionFormContext.Provider
-      value={{ ...formState, result, submissionId, confirmationRef, submitRef, startOver }}
+      value={{
+        ...formState,
+        afterSuccess,
+        result,
+        submissionId,
+        confirmationRef,
+        submitRef,
+        startOver,
+      }}
     >
       <form
         ref={formRef}
@@ -324,6 +363,7 @@ function CheckIcon() {
  * Alert region, send button (or the confirmation in its place) and status region.
  * Both regions exist, empty, from page load; only their text changes (EXPERIENCE,
  * Statusmeldinger). `children` comes after the button, e.g. the privacy link.
+ * With `afterSuccess="clear"` the button stays, and the status region shows the time.
  *
  * After `SEND_FAILED` or `SPAM` the alert region shows `texts.failed` and links to
  * call or e-mail Andreas (the same text for both, so the spam check is never revealed).
@@ -335,20 +375,27 @@ export function ActionFormFooter({
   startOverHref,
   rowClassName,
   submitClassName,
+  buttonStyle = 'primary',
   children,
 }: {
   texts: ActionFormTexts;
   /** Andreas' phone and e-mail for the links after a send error. */
   contact: PublicContact;
   /** Where «Ny bestilling» goes without JavaScript: a fresh, empty form page. */
-  startOverHref: string;
+  startOverHref?: string;
   /** Layout of the row with the button and `children`. */
   rowClassName?: string;
   /** Size of the button; the confirmation pill gets the same. */
   submitClassName?: string;
+  /** `ghost` is the outlined button, so a page keeps only one filled button (FR-13). */
+  buttonStyle?: 'primary' | 'ghost';
   children?: ReactNode;
 }) {
-  const { pending, result, confirmationRef, submitRef, startOver } = useActionFormContext();
+  const { afterSuccess, pending, result, confirmationRef, submitRef, startOver } =
+    useActionFormContext();
+  const confirmed = result?.ok === true && afterSuccess === 'lock';
+  // With `clear` the status text is the confirmation, so it is shown.
+  const showStatus = !pending && result?.ok === true && afterSuccess === 'clear';
   const failed = !pending && result !== null && !result.ok && result.error !== 'VALIDATION';
   const tel = telHref(contact.phone);
   const sentTime = result?.ok ? formatOsloTime(result.sentAt) : '';
@@ -356,7 +403,7 @@ export function ActionFormFooter({
 
   let status = '';
   if (pending) status = texts.pending;
-  else if (result?.ok) status = `${sentLabel}. ${texts.sentNote}`;
+  else if (result?.ok) status = confirmed ? `${sentLabel}. ${texts.sentNote}` : `${sentLabel}.`;
 
   return (
     <div className={styles.footer}>
@@ -379,7 +426,7 @@ export function ActionFormFooter({
       </div>
 
       <div className={rowClassName}>
-        {result?.ok ? (
+        {confirmed ? (
           <div
             ref={confirmationRef}
             className={styles.confirmation}
@@ -393,7 +440,7 @@ export function ActionFormFooter({
             <p className={styles.note}>{texts.sentNote}</p>
             <Link
               className={styles.startOver}
-              href={startOverHref}
+              href={startOverHref ?? ''}
               onClick={(event) => {
                 // With JavaScript: reset here instead of loading the page again.
                 event.preventDefault();
@@ -406,7 +453,7 @@ export function ActionFormFooter({
         ) : (
           <button
             ref={submitRef}
-            className={`button-primary ${submitClassName ?? ''} ${pending ? styles.pending : ''}`}
+            className={`button-${buttonStyle} ${submitClassName ?? ''} ${pending ? styles.pending : ''}`}
             type="submit"
             aria-disabled={pending ? 'true' : undefined}
           >
@@ -416,7 +463,12 @@ export function ActionFormFooter({
         {children}
       </div>
 
-      <p className={styles.visuallyHidden} role="status" aria-live="polite" aria-atomic="true">
+      <p
+        className={showStatus ? styles.status : styles.visuallyHidden}
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         {status}
       </p>
     </div>

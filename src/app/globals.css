@@ -157,6 +157,31 @@ p {
   filter: brightness(1.06);
 }
 
+/* button-ghost: transparent with a 1.5 px light border, for every other action. */
+.button-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--space-button-height);
+  padding: 0 26px;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-button);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  line-height: var(--text-button-line-height);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-ghost:hover {
+  background: var(--color-line);
+}
+
 /* Text links that stand alone (not in running text) are at least 48 px tall. */
 .text-link {
   display: inline-flex;

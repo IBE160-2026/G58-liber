@@ -4,6 +4,7 @@ import { getService, type ServiceSlug } from '@/content';
 import { booking } from '@/server/db/schema';
 import type { Deps } from '@/server/deps';
 import { customerBookingEmail } from '@/server/messages';
+import { followUpId } from './follow-up-id';
 import { notifyOwner } from './notify';
 
 /** A validated booking, as the Server Function hands it over. No price: that comes from content. */
@@ -33,6 +34,9 @@ export type CreateBookingOutcome =
  * send e-mails the customer a confirmation. A repeated `submissionId` stores no new
  * row but retries the send for the stored one (updated with the new values while it
  * is `pending`/`failed`), so the customer gets at most one confirmation.
+ *
+ * If the stored row is already sent but the booking is now different, the new version
+ * is stored and sent as a booking of its own (see `followUpId`).
  */
 export async function createBooking(
   deps: Deps,
@@ -69,7 +73,26 @@ export async function createBooking(
   if (!row) throw new Error('Booking not found after insert');
 
   const outcome = await notifyOwner(deps, 'booking', row.id);
-  if (outcome === 'already-sent') return { status: 'sent', id: row.id, sentAt: now() };
+  if (outcome === 'already-sent') {
+    // What the customer typed. The price is not compared: it comes from content.json.
+    const unchanged =
+      row.serviceSlug === input.service &&
+      row.address === input.address &&
+      row.desiredDate === input.desiredDate &&
+      row.name === input.name &&
+      row.email === input.email &&
+      row.phone === input.phone;
+    if (unchanged) return { status: 'sent', id: row.id, sentAt: now() };
+    const submissionId = followUpId(input.submissionId, [
+      input.service,
+      input.address,
+      input.desiredDate,
+      input.name,
+      input.email,
+      input.phone,
+    ]);
+    return createBooking(deps, { ...input, submissionId }, now);
+  }
   if (outcome !== 'sent') return { status: outcome, id: row.id };
 
   const sentAt = now();

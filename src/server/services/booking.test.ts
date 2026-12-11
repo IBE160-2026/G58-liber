@@ -158,8 +158,31 @@ describe('createBooking', () => {
     const input = newBooking();
     await createBooking(deps, input, now);
     await createBooking(deps, { ...input, name: 'Endret Navn' }, now);
-    const [row] = await rows();
+    const [row] = await deps.db
+      .select()
+      .from(booking)
+      .where(eq(booking.submissionId, input.submissionId));
     expect(row.name).toBe('Kari Testesen');
+  });
+
+  it('sends a booking that was changed after the first version was sent, and only once', async () => {
+    const input = newBooking();
+    await createBooking(deps, input, now);
+    // The answer never reached the browser; the customer picks another date and tries again.
+    const changed = { ...input, desiredDate: '2030-06-08' };
+    const second = await createBooking(deps, changed, now);
+    const third = await createBooking(deps, changed, now);
+
+    expect(second.status).toBe('sent');
+    expect(third).toMatchObject({ status: 'sent', id: second.id });
+    expect((await rows()).map((row) => row.desiredDate).sort()).toEqual([
+      '2030-06-01',
+      '2030-06-08',
+    ]);
+    expect(toOwner()).toHaveLength(2);
+    expect(toOwner()[1].text).toContain('08.06.2030');
+    expect(toCustomer()).toHaveLength(2);
+    expect(toCustomer()[1].text).toContain('08.06.2030');
   });
 
   it('answers busy, changes nothing and sends nothing while the row is being sent', async () => {

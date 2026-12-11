@@ -10,6 +10,9 @@ type RawContent = {
   home: Record<string, unknown>;
   notFound: Record<string, unknown>;
   booking: Record<string, unknown>;
+  contactForm: Record<string, unknown>;
+  faq: { items: Array<Record<string, unknown>> };
+  contactPage: Record<string, unknown>;
   privacy: Record<string, unknown> & {
     sections: Array<{ heading: string; paragraphs: string[] }>;
   };
@@ -74,6 +77,84 @@ describe('booking texts (Story 1.3)', () => {
     const data = clone();
     (data.booking.summaryPoints as string[]).pop();
     expect(() => parseContent(data, 'content.json')).toThrow(/booking\.summaryPoints/);
+  });
+});
+
+describe('contact form texts (Story 2.2)', () => {
+  it('has the fixed texts from EXPERIENCE', () => {
+    const { contactForm } = content;
+    expect(contactForm.submitButton).toBe('Send melding');
+    expect(contactForm.sentPrefix).toBe('Melding sendt kl.');
+    expect(contactForm.sendFailed).toBe(
+      'Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.',
+    );
+  });
+
+  it('uses no «vi» and no exclamation marks', () => {
+    const texts = JSON.stringify(content.contactForm);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('stops the build when a text is missing', () => {
+    const data = clone();
+    delete data.contactForm.sendFailed;
+    expect(() => parseContent(data, 'content.json')).toThrow(/contactForm\.sendFailed/);
+  });
+});
+
+describe('FAQ (Story 2.3)', () => {
+  const answers = () => content.faq.items.map((item) => item.answer).join('\n');
+
+  it('answers delivery, price, bad weather, delivery time and cancellation', () => {
+    expect(content.faq.items.length).toBeGreaterThanOrEqual(4);
+    expect(answers()).toContain('e-post');
+    expect(content.faq.items.some((item) => item.servicesLink)).toBe(true);
+    expect(answers()).toContain('flyttes oppdraget til første egnede dag');
+    expect(answers()).toContain('1–3 dager etter at bildene er tatt');
+    expect(answers()).toContain('avbestille eller flytte datoen uten frist');
+  });
+
+  it('types no price, mentions no way of paying and uses no «vi»', () => {
+    const texts = JSON.stringify(content.faq);
+    expect(texts).not.toMatch(/\d\s*(kr|kroner|,-)/i);
+    expect(texts).not.toMatch(/betal|vipps|faktura|kontant|bankkort/i);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('is marked as a draft until Andreas has approved it', () => {
+    expect(content.faq.draft).toBe(true);
+  });
+
+  it('needs at least four questions', () => {
+    const data = clone();
+    data.faq.items = data.faq.items.slice(0, 3);
+    expect(() => parseContent(data, 'content.json')).toThrow(/faq\.items/);
+    data.faq.items = clone().faq.items.slice(0, 4);
+    expect(() => parseContent(data, 'content.json')).not.toThrow();
+  });
+});
+
+describe('contact page texts (Story 2.4)', () => {
+  it('says where Dimmen takes jobs and how fast the answer comes', () => {
+    expect(content.contactPage.area).toBe(
+      'Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
+    );
+    expect(content.contactPage.responseTime).toBe('Svar innen 24 timer');
+  });
+
+  it('holds no phone number or e-mail address, and uses no «vi»', () => {
+    const texts = JSON.stringify(content.contactPage);
+    expect(texts).not.toMatch(/@|\d{3}\s?\d{2}\s?\d{3}/);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('stops the build when a text is missing', () => {
+    const data = clone();
+    delete data.contactPage.area;
+    expect(() => parseContent(data, 'content.json')).toThrow(/contactPage\.area/);
   });
 });
 

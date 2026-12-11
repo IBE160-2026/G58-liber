@@ -97,6 +97,83 @@ export const bookingSchema = z.object({
 
 export type BookingTexts = z.infer<typeof bookingSchema>;
 
+/** Texts of the contact form in the footer (Story 2.2). */
+export const contactFormSchema = z.object({
+  heading: nonEmpty,
+  lead: nonEmpty,
+  requiredNote: nonEmpty,
+  labels: z.object({
+    name: nonEmpty,
+    email: nonEmpty,
+    message: nonEmpty,
+  }),
+  privacyLink: nonEmpty,
+  /** After `privacyLink`: the link opens in a new tab. */
+  newTabNote: nonEmpty,
+  /** The outlined button «Send melding». */
+  submitButton: nonEmpty,
+  submitPending: nonEmpty,
+  /** «Melding sendt kl.», followed by HH:MM. */
+  sentPrefix: nonEmpty,
+  /** In the alert region after `SEND_FAILED` or `SPAM`, followed by the two links. */
+  sendFailed: nonEmpty,
+  callLink: nonEmpty,
+  emailLink: nonEmpty,
+});
+
+export type ContactFormTexts = z.infer<typeof contactFormSchema>;
+
+/** Questions and answers in the footer (Story 2.3). */
+export const faqSchema = z.object({
+  heading: nonEmpty,
+  lead: nonEmpty,
+  /** True until Andreas has approved the questions and answers. Never shown on the page. */
+  draft: z.boolean(),
+  items: z
+    .array(
+      z.object({
+        question: nonEmpty,
+        answer: nonEmpty,
+        /** Text of a link to the prices under «Tjenester», so no price is typed here. */
+        servicesLink: nonEmpty.optional(),
+      }),
+    )
+    .min(4),
+});
+
+export type FaqTexts = z.infer<typeof faqSchema>;
+
+/** Texts of the services page. Names and prices come from `services`. */
+export const servicesPageSchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  lead: nonEmpty,
+  /** «Bestill», followed by the service name. */
+  orderLink: nonEmpty,
+});
+
+/**
+ * Texts of the contact page (Story 2.4). Phone and e-mail are not here: the page gets
+ * them from the environment (AD-7).
+ */
+export const contactPageSchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  lead: nonEmpty,
+  emailLabel: nonEmpty,
+  phoneLabel: nonEmpty,
+  areaLabel: nonEmpty,
+  /** Where Dimmen takes jobs. */
+  area: nonEmpty,
+  responseLabel: nonEmpty,
+  /** «Svar innen 24 timer». */
+  responseTime: nonEmpty,
+  /** The unfilled link to /bestill. */
+  orderLink: nonEmpty,
+});
+
 /**
  * Texts of the privacy page (Story 2.1). The contact e-mail is not here: the page gets it
  * from the environment (AD-7).
@@ -138,6 +215,10 @@ export const contentSchema = z.object({
     orderLink: nonEmpty,
   }),
   booking: bookingSchema,
+  contactForm: contactFormSchema,
+  faq: faqSchema,
+  contactPage: contactPageSchema,
+  servicesPage: servicesPageSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

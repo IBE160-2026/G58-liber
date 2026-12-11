@@ -33,3 +33,18 @@
 - source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
   summary: Add one automated check that the routes meant to be static are prerendered.
   evidence: `next build` succeeds also if a page becomes dynamic.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
+  summary: The booking form can lose a correction: if the answer to a sent booking never reaches the browser and the customer changes the date before trying again, the page says «Bestilling sendt» but Andreas only has the first version. The contact form is fixed (`followUpId` in `services/contact.ts`); decide how `services/booking.ts` should handle it.
+  evidence: Same upsert as the contact service had: `setWhere` skips a `sent` row, and `already-sent` is returned as success (from Story 1.4). Read from the code, not reproduced for bookings. Resolved 2026-12-11: reproduced with a test in `booking.test.ts`, then fixed the same way as the contact form (`services/follow-up-id.ts`).
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
+  summary: Without JavaScript, reloading the answer page or double-clicking sends the same contact message twice.
+  evidence: Prerendered pages give the footer no `submissionId`, so each first post gets a new one on the server. The AC on the same `submissionId` holds for retries.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
+  summary: Without JavaScript, sending a message from `/bestill?service=video` reloads `/bestill` with Boligfoto selected.
+  evidence: The form's `permalink` uses `usePathname()`, which has no query string.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
+  summary: `sentNote`, `startOver` and `startOverHref` are optional in `ActionForm`, so TypeScript no longer catches a locking form that lacks them.
+  evidence: Only the booking form locks today, and it passes all three.
+- source_spec: `.docs/planning-artifacts/epics.md` (Epic 2, 2026-12-11)
+  summary: `npm run test:e2e` right after an earlier run can stop with «Databasen er i bruk av en annen prosess».
+  evidence: Seen twice on Windows. The killed test server leaves `data/e2e.lock`, and the process id in it no longer existed when checked; running again worked. Cause not confirmed (possibly a reused process id).

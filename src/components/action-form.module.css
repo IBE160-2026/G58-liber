@@ -82,6 +82,13 @@
   text-underline-offset: 0.2em;
 }
 
+/* «Melding sendt kl. HH:MM.» under the button, when the form stays open. */
+.status {
+  margin-top: var(--space-2);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
 /* Read by screen readers, not shown. Not display: none, so the region exists from load. */
 .visuallyHidden {
   position: absolute;

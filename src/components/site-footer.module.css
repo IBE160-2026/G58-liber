@@ -12,10 +12,26 @@
   }
 }
 
-/* Two columns from 900 px: contact form and FAQ (filled by Epic 2). */
+/* Two columns from 900 px: contact form and FAQ. Below that the form comes first. */
 .slots {
   display: grid;
+  align-items: start;
   gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.slot {
+  min-width: 0;
+}
+
+.heading {
+  margin-bottom: var(--space-1);
+  font-size: 1.6rem;
+}
+
+.sub {
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
 }
 
 .slot:empty {

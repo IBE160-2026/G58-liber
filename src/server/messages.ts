@@ -1,7 +1,10 @@
 import 'server-only';
+import { formatPriceNok } from '@/content/format';
 
 // System texts in Norwegian (AD-6): field errors, e-mail templates and admin texts.
 // Page content (services, prices, page texts) lives in src/content/content.json.
+
+export { formatPriceNok };
 
 /** Field error messages. The five booking texts are fixed by EXPERIENCE.md. */
 export const fieldErrors = {
@@ -69,11 +72,6 @@ export function formatDesiredDate(isoDate: string): string {
   return `${day}.${month}.${year}`;
 }
 
-/** «2000» -> «2 000». */
-export function formatPriceNok(priceNok: number): string {
-  return String(priceNok).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-}
-
 export type OwnerBookingEmailInput = {
   serviceName: string;
   priceNok: number;
@@ -131,6 +129,25 @@ export function ownerContactEmail(input: OwnerContactEmailInput): {
       input.message,
       '',
       `Mottatt: ${formatOsloDateTime(input.createdAt)}`,
+    ].join('\n'),
+  };
+}
+
+/**
+ * Short receipt to the customer after the first successful send of a message (AD-4).
+ * It deliberately repeats nothing the sender typed, so the form cannot be used to send
+ * someone else's text to an address.
+ */
+export function customerContactEmail(): { subject: string; text: string } {
+  return {
+    subject: 'Meldingen din er mottatt',
+    text: [
+      'Takk for meldingen til Dimmen Dronefoto. Den er mottatt.',
+      '',
+      'Andreas svarer deg på e-post innen 24 timer.',
+      '',
+      'Hilsen Andreas',
+      'Dimmen Dronefoto',
     ].join('\n'),
   };
 }
