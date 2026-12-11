@@ -56,9 +56,9 @@ development_status:
   epic-2-retrospective: optional
 
   epic-3: in-progress
-  3-1-bilder-klare-for-nett-uten-gps-data: review
-  3-2-tjenester-med-pris-og-hva-som-er-inkludert: review
-  3-3-en-egen-side-for-hver-tjeneste: review
+  3-1-bilder-klare-for-nett-uten-gps-data: done
+  3-2-tjenester-med-pris-og-hva-som-er-inkludert: done
+  3-3-en-egen-side-for-hver-tjeneste: done
   3-4-hurtiglenker-til-tjenestene-ux-tillegg-kan-kuttes: backlog
   3-5-strukturert-data-for-tjenestene-og-prisene-should: backlog
   epic-3-retrospective: optional
