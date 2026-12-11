@@ -34,10 +34,19 @@ test('lenken i bunnseksjonen går til personvernerklæringen', async ({ page }) 
   await expectPrivacyPage(page);
 });
 
-test('lenken ved bestillingsskjemaet går til personvernerklæringen', async ({ page }) => {
+test('lenken ved bestillingsskjemaet åpner erklæringen i ny fane og beholder skjemaet', async ({
+  page,
+}) => {
   await page.goto('/bestill');
-  await page.getByRole('link', { name: 'Slik behandles opplysningene dine' }).click();
-  await expectPrivacyPage(page);
+  const name = page.getByLabel('Navn', { exact: true });
+  await name.fill('Kari Nordmann');
+  const popup = page.waitForEvent('popup');
+  await page
+    .getByRole('link', { name: 'Slik behandles opplysningene dine (åpnes i ny fane)' })
+    .click();
+  await expectPrivacyPage(await popup);
+  await expect(page).toHaveURL(/\/bestill$/);
+  await expect(name).toHaveValue('Kari Nordmann');
 });
 
 test('siden har seksjonene, lagringstiden og e-postlenken', async ({ page }) => {

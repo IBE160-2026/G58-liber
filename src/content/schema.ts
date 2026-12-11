@@ -76,6 +76,8 @@ export const bookingSchema = z.object({
   /** The four checked points on the desktop summary card (FR-4, FR-5). */
   summaryPoints: z.array(nonEmpty).length(4),
   privacyLink: nonEmpty,
+  /** After `privacyLink`: the link opens in a new tab. */
+  newTabNote: nonEmpty,
   submitButton: nonEmpty,
   /** «Sender …» while the booking is on its way (Story 1.4). */
   submitPending: nonEmpty,
