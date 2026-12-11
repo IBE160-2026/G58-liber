@@ -126,11 +126,12 @@ flowchart TD
 - **Prevents:** at logikken bare testes for hånd, og at ingen prøver hele løpet i en nettleser.
 - **Rule:** Vitest tester reglene i AD-4 (også e-postfeil og samtidig «send på nytt»), Zod-skjemaene, spamsjekken, dobbel innsending, innholdsfila, at bildene mangler GPS-data og at `requireAdmin` avviser. Testene bruker PGlite i minnet og falsk e-post, og `services` får database og e-post som parameter (`deps`), laget med `createTestDeps()`. Playwright kjører mot `next build` + `next start` og tester minst bestilling fra start til slutt, kontaktskjemaet, at adminsiden avviser den som ikke er innlogget, og at skjemaene kan brukes med tastatur. Ingen test bruker nettverk eller ekte kontoer. Testene ligger ved siden av koden (`*.test.ts`), og Playwright-testene ligger i `e2e/`.
 
-### AD-13 — Én gren og én PR per story, med automatisk kontroll [ADOPTED]
+### AD-13 — Én gren og én PR per epic, med automatisk kontroll [ADOPTED]
 
 - **Binds:** all bygging
 - **Prevents:** at endringer går rett i `main` uten kontroll, og at sporet fra oppgave til kode mangler.
-- **Rule:** Hver story har et GitHub-issue, en gren (`story/<nr>-<kort-navn>`) og en PR som viser til issuet. GitHub Actions kjører ESLint, Prettier-sjekk, `tsc --noEmit`, Vitest og `next build` på hver PR, og Playwright når det er satt opp. ML fletter selv når kontrollen er grønn. Ingen commits går rett i `main`.
+- **Rule:** Hver epic har et GitHub-issue, en gren (`epic/<nr>-<kort-navn>`) og en PR som viser til issuet. Hver story får minst én egen commit på grenen. GitHub Actions kjører ESLint, Prettier-sjekk, `tsc --noEmit`, Vitest og `next build` på hver PR, og Playwright når det er satt opp. ML fletter selv når kontrollen er grønn. Ingen commits går rett i `main`.
+- **Endret 2026-12-11:** Før var det ett issue, én gren og én PR per story. Epic 1 og Story 2.1 ble bygget slik. Fra Story 2.2 samles en epic i én PR, fordi fristen er knapp. Sporet fra oppgave til kode beholdes med egne commits per story.
 
 ### AD-14 — Offentlige sider lages ved bygging og virker uten JavaScript
 

@@ -20,7 +20,7 @@ inputDocuments:
 
 ## Oversikt
 
-Dokumentet deler kravene fra PRD-en, UX-spesifikasjonen (`DESIGN.md` og `EXPERIENCE.md`) og arkitekturen (`ARCHITECTURE-SPINE.md`) i epics og stories som kan bygges én om gangen. Hver story får ett GitHub-issue, én gren og én PR (AD-13). Middels og lave funn fra gjennomgangene av UX og arkitektur er tatt med som krav, merket med kilde, slik at de blir akseptansekriterier i storyene.
+Dokumentet deler kravene fra PRD-en, UX-spesifikasjonen (`DESIGN.md` og `EXPERIENCE.md`) og arkitekturen (`ARCHITECTURE-SPINE.md`) i epics og stories som kan bygges én om gangen. Hver epic får ett GitHub-issue, én gren og én PR, og hver story får egne commits (AD-13). Middels og lave funn fra gjennomgangene av UX og arkitektur er tatt med som krav, merket med kilde, slik at de blir akseptansekriterier i storyene.
 
 Rekkefølgen ved uenighet er den samme som i kildene: arkitekturen gjelder foran PRD-en i tekniske spørsmål, PRD-en gjelder foran UX, og `DESIGN.md` og `EXPERIENCE.md` gjelder foran skissene.
 
@@ -109,7 +109,7 @@ FR-19 og FR-26 er utgått i PRD-en og brukes ikke. Krav merket *(Should)* bygges
 
 - AR-1 (AD-17): Den første storyen setter opp prosjektet og prøver at PGlite virker i `next dev` og `next build` (`serverExternalPackages`), og at Better Auth kan logge inn mot PGlite. Utfallet føres i memloggen. Virker ikke Better Auth, brukes `iron-session`, og `requireAdmin()` beholder navn og oppførsel (AD-9). Den samme storyen lager alle delte filer: `db/schema.ts` med alle tabellene og første migrasjon, `config.ts`, `result.ts`, `schemas.ts`, `spam.ts` med `<SpamFields />`, `notify.ts`, `EmailSender`, `requireAdmin`, `content/schema.ts` og CI. Ingen andre stories starter før den er flettet.
 - AR-2 (AD-17): En PR har høyst én ny migrasjon. Har `main` fått en ny migrasjon i mellomtiden, slettes grenens migrasjon og lages på nytt etter rebase.
-- AR-3 (AD-13): Hver story har et GitHub-issue, en gren `story/<nr>-<kort-navn>` og en PR som viser til issuet. GitHub Actions kjører ESLint, Prettier-sjekk, `tsc --noEmit`, Vitest og `next build` på hver PR, og Playwright når det er satt opp. ML fletter når kontrollen er grønn. Ingen commits går rett i `main`. `design/forslag-b` flettes inn i `main` før byggingen starter (review-reconcile R-25).
+- AR-3 (AD-13): Hver epic har et GitHub-issue, en gren `epic/<nr>-<kort-navn>` og en PR som viser til issuet. Hver story får minst én egen commit. GitHub Actions kjører ESLint, Prettier-sjekk, `tsc --noEmit`, Vitest og `next build` på hver PR, og Playwright når det er satt opp. ML fletter når kontrollen er grønn. Ingen commits går rett i `main`. `design/forslag-b` flettes inn i `main` før byggingen starter (review-reconcile R-25).
 
 **Lag og kodestruktur**
 
@@ -338,18 +338,24 @@ Alle 36 FR-er er dekket.
 - Flett `design/forslag-b` inn i `main`, og push.
 - Kontroller at GitHub Actions kan kjøre på repoet.
 
-Ingen story kan starte før dette er gjort, fordi hver story trenger et issue og en PR (AD-13).
+Ingen story kan starte før dette er gjort, fordi arbeidet trenger et issue og en PR (AD-13).
 
-### Ferdig-definisjon (gjelder alle stories)
+### Ferdig-definisjon (gjelder alle stories og epics)
 
 En story er ferdig når:
 
 - alle akseptansekriteriene er oppfylt
 - logikken har automatiske tester (Vitest, og Playwright der storyen har et brukerløp)
-- CI er grønn (ESLint, Prettier, `tsc`, Vitest, `next build` og Playwright)
+- ESLint, Prettier, `tsc`, Vitest, `next build` og Playwright er grønne
 - tastatur og skjermleser er sjekket der storyen har noe å trykke på
+- storyen er committet på epicens gren
+
+En epic er ferdig når:
+
+- alle storyene i den er ferdige
+- CI er grønn på PR-en
 - PR-en er flettet av ML, og issuet er lukket
-- en eventuell ny migrasjon er den eneste i PR-en
+- PR-en har høyst én ny migrasjon
 
 ### Epic 1: Kunden kan bestille, og Andreas får bestillingen
 
