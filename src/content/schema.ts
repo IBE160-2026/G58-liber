@@ -144,6 +144,27 @@ export const faqSchema = z.object({
 export type FaqTexts = z.infer<typeof faqSchema>;
 
 /**
+ * Texts of the contact page (Story 2.4). Phone and e-mail are not here: the page gets
+ * them from the environment (AD-7).
+ */
+export const contactPageSchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  lead: nonEmpty,
+  emailLabel: nonEmpty,
+  phoneLabel: nonEmpty,
+  areaLabel: nonEmpty,
+  /** Where Dimmen takes jobs. */
+  area: nonEmpty,
+  responseLabel: nonEmpty,
+  /** «Svar innen 24 timer». */
+  responseTime: nonEmpty,
+  /** The unfilled link to /bestill. */
+  orderLink: nonEmpty,
+});
+
+/**
  * Texts of the privacy page (Story 2.1). The contact e-mail is not here: the page gets it
  * from the environment (AD-7).
  */
@@ -186,6 +207,7 @@ export const contentSchema = z.object({
   booking: bookingSchema,
   contactForm: contactFormSchema,
   faq: faqSchema,
+  contactPage: contactPageSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

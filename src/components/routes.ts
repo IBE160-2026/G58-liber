@@ -5,6 +5,7 @@ import type { NavigationKey } from '@/content/schema';
 export const ROUTES = {
   home: '/',
   order: '/bestill',
+  contact: '/kontakt',
   privacy: '/personvern',
 } as const;
 
@@ -14,7 +15,7 @@ export const NAV_ROUTES: ReadonlyArray<{ key: NavigationKey; href: string }> = [
   { key: 'services', href: '/tjenester' },
   { key: 'gallery', href: '/galleri' },
   { key: 'about', href: '/om-oss' },
-  { key: 'contact', href: '/kontakt' },
+  { key: 'contact', href: ROUTES.contact },
 ];
 
 export type NavItem = { href: string; label: string };

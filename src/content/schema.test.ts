@@ -12,6 +12,7 @@ type RawContent = {
   booking: Record<string, unknown>;
   contactForm: Record<string, unknown>;
   faq: { items: Array<Record<string, unknown>> };
+  contactPage: Record<string, unknown>;
   privacy: Record<string, unknown> & {
     sections: Array<{ heading: string; paragraphs: string[] }>;
   };
@@ -132,6 +133,28 @@ describe('FAQ (Story 2.3)', () => {
     expect(() => parseContent(data, 'content.json')).toThrow(/faq\.items/);
     data.faq.items = clone().faq.items.slice(0, 4);
     expect(() => parseContent(data, 'content.json')).not.toThrow();
+  });
+});
+
+describe('contact page texts (Story 2.4)', () => {
+  it('says where Dimmen takes jobs and how fast the answer comes', () => {
+    expect(content.contactPage.area).toBe(
+      'Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
+    );
+    expect(content.contactPage.responseTime).toBe('Svar innen 24 timer');
+  });
+
+  it('holds no phone number or e-mail address, and uses no «vi»', () => {
+    const texts = JSON.stringify(content.contactPage);
+    expect(texts).not.toMatch(/@|\d{3}\s?\d{2}\s?\d{3}/);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('stops the build when a text is missing', () => {
+    const data = clone();
+    delete data.contactPage.area;
+    expect(() => parseContent(data, 'content.json')).toThrow(/contactPage\.area/);
   });
 });
 
