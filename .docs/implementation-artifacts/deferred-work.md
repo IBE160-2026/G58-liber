@@ -29,7 +29,7 @@
   evidence: GDPR art. 13 normally expects these; the story's acceptance criteria do not ask for them.
 - source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
   summary: Keep the booking input when the customer opens the privacy link, for example by opening it in a new tab.
-  evidence: Confirmed 2026-12-11: after filling in name, following the link and going back, the field is empty. The link in `booking-form.tsx` is from Story 1.3; fix after Story 1.5 is merged.
+  evidence: Confirmed 2026-12-11: after filling in name, following the link and going back, the field is empty. The link in `booking-form.tsx` is from Story 1.3; fix after Story 1.5 is merged. Resolved 2026-12-11: the link next to the form opens in a new tab.
 - source_spec: `.docs/implementation-artifacts/spec-2-1-personvern.md`
   summary: Add one automated check that the routes meant to be static are prerendered.
   evidence: `next build` succeeds also if a page becomes dynamic.
