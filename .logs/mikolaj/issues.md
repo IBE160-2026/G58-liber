@@ -230,3 +230,4 @@
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Småfunn: gjøre `sentNote`, `startOver` og `startOverHref` påkrevd for skjemaer som låses
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — `npm run test:e2e` kan stoppe med «Databasen er i bruk» på grunn av en gammel `data/e2e.lock`; kjør på nytt
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Sjekke kontaktskjemaet og FAQ-en med skjermleser
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Story 3.2: `/tjenester` har bare navn og pris; beskrivelsen av hver tjeneste gjenstår
