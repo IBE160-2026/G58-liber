@@ -329,8 +329,10 @@ export function BookingForm({
                 rowClassName={styles.actions}
                 submitClassName={styles.submit}
               >
-                <Link className={styles.privacy} href={privacyHref}>
-                  {texts.privacyLink}
+                {/* New tab, so the filled-in form stays: leaving the page would empty it,
+                    and the fields may not be saved in the browser (AD-10). */}
+                <Link className={styles.privacy} href={privacyHref} target="_blank">
+                  {texts.privacyLink} {texts.newTabNote}
                 </Link>
               </ActionFormFooter>
 

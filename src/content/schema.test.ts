@@ -10,6 +10,9 @@ type RawContent = {
   home: Record<string, unknown>;
   notFound: Record<string, unknown>;
   booking: Record<string, unknown>;
+  privacy: Record<string, unknown> & {
+    sections: Array<{ heading: string; paragraphs: string[] }>;
+  };
 };
 const clone = () => structuredClone(rawContent) as RawContent;
 
@@ -71,6 +74,76 @@ describe('booking texts (Story 1.3)', () => {
     const data = clone();
     (data.booking.summaryPoints as string[]).pop();
     expect(() => parseContent(data, 'content.json')).toThrow(/booking\.summaryPoints/);
+  });
+});
+
+describe('privacy texts (Story 2.1)', () => {
+  /** Every text on the privacy page. */
+  const texts = () =>
+    Object.values(content.privacy).flatMap((value) => {
+      if (typeof value === 'string') return [value];
+      if (!Array.isArray(value)) return [];
+      return value.flatMap(({ heading, paragraphs }) => [heading, ...paragraphs]);
+    });
+
+  it('has the decided storage time, marked as not approved yet', () => {
+    expect(content.privacy.storageTime).toBe(
+      'Opplysningene slettes senest 12 måneder etter at oppdraget eller henvendelsen er avsluttet.',
+    );
+    expect(content.privacy.storageTimeDraft).toBe(true);
+  });
+
+  it('uses no «vi», «oss», «vår», «vårt» or «våre», and no exclamation marks', () => {
+    expect(texts()).toContain(content.privacy.sections[0].paragraphs[0]);
+    for (const text of texts()) {
+      expect(text).not.toMatch(/(?<!\p{L})(vi|oss|vår|vårt|våre)(?!\p{L})/iu);
+      expect(text).not.toContain('!');
+    }
+  });
+
+  it('has no e-mail address in the content (it comes from the environment)', () => {
+    expect(JSON.stringify(content.privacy)).not.toContain('@');
+  });
+
+  it.each([
+    'description',
+    'eyebrow',
+    'title',
+    'lead',
+    'sections',
+    'storageHeading',
+    'storageTime',
+    'storageTimeDraft',
+    'contactHeading',
+    'contactText',
+  ])('rejects content without privacy.%s', (key) => {
+    const data = clone();
+    delete data.privacy[key];
+    expect(() => parseContent(data, 'content.json')).toThrow(new RegExp(`privacy\\.${key}`));
+  });
+
+  it('rejects an empty storage time', () => {
+    const data = clone();
+    data.privacy.storageTime = ' ';
+    expect(() => parseContent(data, 'content.json')).toThrow(/privacy\.storageTime/);
+  });
+
+  it('rejects a page without sections', () => {
+    const data = clone();
+    data.privacy.sections = [];
+    expect(() => parseContent(data, 'content.json')).toThrow(/privacy\.sections/);
+  });
+
+  it('rejects a section without paragraphs', () => {
+    const data = clone();
+    data.privacy.sections[0].paragraphs = [];
+    expect(() => parseContent(data, 'content.json')).toThrow(/privacy\.sections\.0\.paragraphs/);
+  });
+
+  it('rejects an empty paragraph', () => {
+    const data = clone();
+    data.privacy.sections[1].paragraphs[0] = '';
+    expect(() => parseContent(data, 'content.json')).toThrow(/privacy\.sections\.1\.paragraphs\.0/);
   });
 });
 

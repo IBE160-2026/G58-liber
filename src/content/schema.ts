@@ -76,6 +76,8 @@ export const bookingSchema = z.object({
   /** The four checked points on the desktop summary card (FR-4, FR-5). */
   summaryPoints: z.array(nonEmpty).length(4),
   privacyLink: nonEmpty,
+  /** After `privacyLink`: the link opens in a new tab. */
+  newTabNote: nonEmpty,
   submitButton: nonEmpty,
   /** «Sender …» while the booking is on its way (Story 1.4). */
   submitPending: nonEmpty,
@@ -94,6 +96,28 @@ export const bookingSchema = z.object({
 });
 
 export type BookingTexts = z.infer<typeof bookingSchema>;
+
+/**
+ * Texts of the privacy page (Story 2.1). The contact e-mail is not here: the page gets it
+ * from the environment (AD-7).
+ */
+export const privacySchema = z.object({
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  title: nonEmpty,
+  lead: nonEmpty,
+  sections: z.array(z.object({ heading: nonEmpty, paragraphs: z.array(nonEmpty).min(1) })).min(1),
+  storageHeading: nonEmpty,
+  /** How long the data is kept. Its own field, so it can be approved on its own. */
+  storageTime: nonEmpty,
+  /** True until Andreas has approved `storageTime`. Never shown on the page. */
+  storageTimeDraft: z.boolean(),
+  contactHeading: nonEmpty,
+  /** Shown above the e-mail link. */
+  contactText: nonEmpty,
+});
+
+export type PrivacyTexts = z.infer<typeof privacySchema>;
 
 export const contentSchema = z.object({
   site: z.object({
@@ -114,6 +138,7 @@ export const contentSchema = z.object({
     orderLink: nonEmpty,
   }),
   booking: bookingSchema,
+  privacy: privacySchema,
   services: z
     .array(serviceSchema)
     .length(4)

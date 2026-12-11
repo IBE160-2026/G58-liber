@@ -1,0 +1,20 @@
+/* Same spacing as the head of /bestill. */
+.head {
+  padding: var(--space-5) 0 var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.title {
+  max-width: 20ch;
+  margin: var(--space-2) 0;
+}
+
+.lead {
+  max-width: 46ch;
+}
+
+@media (min-width: 900px) {
+  .head {
+    padding: var(--space-6) 0 var(--space-5);
+  }
+}
