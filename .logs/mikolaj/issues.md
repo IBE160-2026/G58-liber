@@ -263,3 +263,4 @@
 - [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Fokus havner på siden etter innlogging og utlogging med tastatur; flytt det til `h1` eller `main`
 - [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Sett 4.1, 4.2, 4.5 og `epic-4` til `done` i sprint-status, siden PR #27 er flettet
 - [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Story 5.2 og 5.3 gjenstår i Epic 5; én PR til slutt
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — ML skal ha egen admin-bruker ved lansering, i tillegg til Andreas: kjør `npm run create-admin` med ML sin `ADMIN_EMAIL` og et eget passord (hver e-post blir en egen admin). E-post og passord skal aldri inn i repoet (offentlig). Gjør det mot den ekte databasen, når vi vet hvor siden kjører
