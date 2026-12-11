@@ -29,6 +29,13 @@
       "when": 1797024206218,
       "tag": "0003_booking_confirmed",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797025005398,
+      "tag": "0004_case_status_and_note",
+      "breakpoints": true
     }
   ]
 }

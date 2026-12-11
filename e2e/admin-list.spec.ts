@@ -123,6 +123,8 @@ test('meldingen står i sin egen liste med «Melding», og raden åpnes med teks
 test('adminsiden har ingen alvorlige axe-brudd, og en rad kan åpnes med tastatur', async ({
   page,
 }) => {
+  // axe scans every row, and a full run has left many rows in the e2e database.
+  test.setTimeout(90_000);
   await sendBooking(page, uniqueName('Tastatur'));
   await signIn(page);
 

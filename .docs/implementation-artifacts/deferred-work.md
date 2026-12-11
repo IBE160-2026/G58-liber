@@ -72,3 +72,7 @@
 - source_spec: `.docs/implementation-artifacts/spec-5-2-se-bestillinger-og-meldinger.md`
   summary: `/admin` loads every booking and message, with no paging or limit.
   evidence: Fine for the expected few dozen rows. With hundreds the page gets long and the per-request query grows. A limit of the newest 100 per list, plus a note, would be the simple fix.
+
+## Deferred from: Story 5.7 (2026-12-11)
+
+- Every row on `/admin` renders its forms and buttons even when the row is closed, so the page gets heavier with many rows (axe took longer than 30 seconds in a full e2e run). Paging, or forms that are made only when a row is opened, can wait until the lists are long.

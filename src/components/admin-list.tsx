@@ -1,4 +1,5 @@
 import styles from './admin-list.module.css';
+import { CaseForm } from './case-form';
 import { ConfirmBookingButton } from './confirm-booking';
 import { MarkReadButton, ResendEmailButton } from './resend-email';
 
@@ -30,6 +31,10 @@ export type AdminRow = {
   confirmed?: string;
   /** Set on a booking that is not confirmed: the date field starts at `defaultDate`. */
   confirm?: { defaultDate: string; min: string };
+  /** The badge for the case status, e.g. «Avtalt». Left out while the status is «Ny». */
+  caseBadge?: string;
+  /** The form in the opened row. `status` and `options` only for a booking. */
+  caseForm: { status?: string; options?: { value: string; label: string }[]; note: string };
   /** «Svar»: a `mailto:` link to the customer with a ready-made subject. */
   reply?: { href: string; label: string };
   /** Set when the e-mail to Andreas is `failed` or `pending`: the row gets «Send e-post på nytt». */
@@ -86,6 +91,7 @@ export function AdminList({
   empty,
   unreadLabel,
   kind,
+  noteMaxLength,
   rows,
 }: {
   title: string;
@@ -94,6 +100,7 @@ export function AdminList({
   unreadLabel: string;
   /** What the rows are, for the read buttons. */
   kind: 'booking' | 'contact';
+  noteMaxLength: number;
   rows: AdminRow[];
 }) {
   const headingId = `admin-list-${title.toLowerCase()}`;
@@ -128,6 +135,9 @@ export function AdminList({
                       <StateIcon state={row.state} />
                       {row.status}
                     </span>
+                    {row.caseBadge && (
+                      <span className={`${styles.badge} ${styles.confirmed}`}>{row.caseBadge}</span>
+                    )}
                     {row.confirmed && (
                       <span className={`${styles.badge} ${styles.confirmed}`}>{row.confirmed}</span>
                     )}
@@ -152,6 +162,14 @@ export function AdminList({
                     </div>
                   ))}
                 </dl>
+                <CaseForm
+                  kind={kind}
+                  id={row.id}
+                  status={row.caseForm.status}
+                  options={row.caseForm.options}
+                  note={row.caseForm.note}
+                  noteMaxLength={noteMaxLength}
+                />
                 {row.reply && (
                   <p className={styles.reply}>
                     <a className={styles.replyLink} href={row.reply.href}>

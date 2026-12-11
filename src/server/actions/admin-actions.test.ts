@@ -3,7 +3,7 @@ import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { booking, contactMessage } from '@/server/db/schema';
 import { createTestDeps, type TestDeps } from '@/server/test-deps';
-import { confirmBookingAction, markRead, resendEmail } from './admin-actions';
+import { confirmBookingAction, markRead, resendEmail, saveCaseAction } from './admin-actions';
 
 // requireAdmin() is replaced by a stand-in that rejects like the real one (a redirect)
 // unless the test lets it through. getDeps() hands out the in-memory test dependencies.
@@ -243,5 +243,81 @@ describe('confirmBookingAction', () => {
       });
     }
     expect(deps.email.sent).toHaveLength(0);
+  });
+});
+
+describe('saveCaseAction', () => {
+  const bookingRowOf = async (id: string) =>
+    (await deps.db.select().from(booking).where(eq(booking.id, id)))[0];
+
+  it('turns a call without an admin session away: nothing is changed', async () => {
+    const id = await insertFailedBooking();
+
+    await expect(saveCaseAction('booking', id, 'agreed', 'notat')).rejects.toThrow('NEXT_REDIRECT');
+
+    const row = await bookingRowOf(id);
+    expect(row.caseStatus).toBe('new');
+    expect(row.internalNote).toBeNull();
+    expect(getDeps).not.toHaveBeenCalled();
+    expect(revalidatePath).not.toHaveBeenCalled();
+  });
+
+  it('saves status and note for an admin, and refreshes /admin', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+
+    await expect(
+      saveCaseAction('booking', id, 'agreed', 'Avtalt på telefon'),
+    ).resolves.toMatchObject({
+      ok: true,
+    });
+
+    const row = await bookingRowOf(id);
+    expect(row.caseStatus).toBe('agreed');
+    expect(row.internalNote).toBe('Avtalt på telefon');
+    expect(revalidatePath).toHaveBeenCalledWith('/admin');
+  });
+
+  it('saves only the note of a message', async () => {
+    auth.allowed = true;
+    const [message] = await deps.db
+      .insert(contactMessage)
+      .values({
+        submissionId: randomUUID(),
+        name: 'Ola',
+        email: 'ola@example.test',
+        message: 'Hei',
+      })
+      .returning({ id: contactMessage.id });
+
+    await expect(saveCaseAction('contact', message.id, '', 'Ring tilbake')).resolves.toMatchObject({
+      ok: true,
+    });
+
+    const [row] = await deps.db
+      .select()
+      .from(contactMessage)
+      .where(eq(contactMessage.id, message.id));
+    expect(row.internalNote).toBe('Ring tilbake');
+  });
+
+  it('refuses an unknown status, a note that is too long, a bad id and an id that does not exist', async () => {
+    auth.allowed = true;
+    const id = await insertFailedBooking();
+
+    for (const [kind, badId, status, note] of [
+      ['booking', id, 'ferdig', ''],
+      ['booking', id, 'new', 'x'.repeat(2001)],
+      ['booking', 'ikke-en-id', 'new', ''],
+      ['annet', id, 'new', ''],
+      ['booking', randomUUID(), 'new', ''],
+    ]) {
+      await expect(saveCaseAction(kind, badId, status, note)).resolves.toMatchObject({
+        ok: false,
+        error: 'VALIDATION',
+      });
+    }
+    expect((await bookingRowOf(id)).caseStatus).toBe('new');
+    expect(revalidatePath).not.toHaveBeenCalled();
   });
 });

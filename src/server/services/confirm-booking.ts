@@ -1,5 +1,5 @@
 import 'server-only';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, eq, inArray, isNull } from 'drizzle-orm';
 import { getService, type ServiceSlug } from '@/content';
 import { booking } from '@/server/db/schema';
 import type { Deps } from '@/server/deps';
@@ -47,7 +47,6 @@ export async function confirmBooking(
         date,
       }),
     });
-    return 'confirmed';
   } catch {
     console.error('BOOKING_CONFIRM_FAILED', id);
     await deps.db
@@ -56,4 +55,12 @@ export async function confirmBooking(
       .where(eq(booking.id, id));
     return 'send-failed';
   }
+
+  // The e-mail is sent, so this stays outside the `try`: a booking that is confirmed is
+  // «Avtalt», unless Andreas has already moved it on (or declined it).
+  await deps.db
+    .update(booking)
+    .set({ caseStatus: 'agreed' })
+    .where(and(eq(booking.id, id), inArray(booking.caseStatus, ['new', 'contacted'])));
+  return 'confirmed';
 }

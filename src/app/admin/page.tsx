@@ -3,12 +3,18 @@ import { AdminList, type AdminRow } from '@/components/admin-list';
 import { ResendProvider } from '@/components/resend-email';
 import { mailtoHref, telHref } from '@/components/contact-links';
 import { content } from '@/content';
-import { confirmBookingAction, markRead, resendEmail } from '@/server/actions/admin-actions';
+import {
+  confirmBookingAction,
+  markRead,
+  resendEmail,
+  saveCaseAction,
+} from '@/server/actions/admin-actions';
 import type { EmailStatus } from '@/server/db/schema';
 import { requireAdmin } from '@/server/auth';
 import {
   adminSummary,
   adminTexts,
+  NOTE_MAX_LENGTH,
   formatDesiredDate,
   formatOsloDateTime,
   formatPriceNok,
@@ -28,6 +34,11 @@ export const metadata: Metadata = {
 };
 
 const { fields, status } = adminTexts;
+
+const caseOptions = Object.entries(adminTexts.caseStatus).map(([value, label]) => ({
+  value,
+  label,
+}));
 
 /** Only `failed` and `pending` can be sent again; `sent` and `sending` have no button. */
 const resendFor = (kind: 'booking' | 'contact', id: string, emailStatus: EmailStatus) =>
@@ -54,6 +65,8 @@ function bookingRow(row: AdminBooking): AdminRow {
     },
     resend: resendFor('booking', row.id, row.emailStatus),
     confirmed: row.confirmedDate ? adminTexts.confirm.badge : undefined,
+    caseBadge: row.caseStatus === 'new' ? undefined : adminTexts.caseStatus[row.caseStatus],
+    caseForm: { status: row.caseStatus, options: caseOptions, note: row.internalNote },
     confirm: row.confirmedDate
       ? undefined
       : { defaultDate: row.desiredDate < today ? today : row.desiredDate, min: today },
@@ -86,6 +99,7 @@ function messageRow(row: AdminMessage): AdminRow {
       href: mailtoHref(row.email, adminTexts.reply.messageSubject),
       label: adminTexts.reply.label,
     },
+    caseForm: { note: row.internalNote },
     resend: resendFor('contact', row.id, row.emailStatus),
     fields: [
       { label: fields.name, value: row.name },
@@ -117,12 +131,15 @@ export default async function AdminPage() {
         readTexts={adminTexts.read}
         confirmAction={confirmBookingAction}
         confirmTexts={adminTexts.confirm}
+        saveAction={saveCaseAction}
+        saveTexts={adminTexts.case}
       >
         <AdminList
           title={adminTexts.bookings.title}
           empty={adminTexts.bookings.empty}
           unreadLabel={adminTexts.read.unreadBadge}
           kind="booking"
+          noteMaxLength={NOTE_MAX_LENGTH}
           rows={bookings.map(bookingRow)}
         />
         <AdminList
@@ -130,6 +147,7 @@ export default async function AdminPage() {
           empty={adminTexts.messages.empty}
           unreadLabel={adminTexts.read.unreadBadge}
           kind="contact"
+          noteMaxLength={NOTE_MAX_LENGTH}
           rows={messages.map(messageRow)}
         />
       </ResendProvider>

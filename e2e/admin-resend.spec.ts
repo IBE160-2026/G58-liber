@@ -139,6 +139,8 @@ test('«Sender …» med aria-disabled, og et nytt trykk gir ingen ny sending', 
 });
 
 test('bare rader med «Feilet» eller «Venter» har knappen', async ({ page }) => {
+  // axe scans every row, and a full run has left many rows in the e2e database.
+  test.setTimeout(90_000);
   // A booking that went through the first time is «Sendt» and has no button.
   const okName = `Kari Fungerer ${unique()}`;
   await page.goto('/bestill?service=video');

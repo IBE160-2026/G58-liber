@@ -56,6 +56,25 @@ describe('confirmBooking', () => {
     expect(row.confirmedAt).toBeInstanceOf(Date);
   });
 
+  it('sets a new booking to «Avtalt», and does not move one that is already completed', async () => {
+    const id = await insertBooking();
+    await confirmBooking(deps, id, '2026-12-22', NOW);
+    expect((await rowOf(id)).caseStatus).toBe('agreed');
+
+    const other = await insertBooking();
+    await deps.db.update(booking).set({ caseStatus: 'completed' }).where(eq(booking.id, other));
+    await confirmBooking(deps, other, '2026-12-22', NOW);
+    expect((await rowOf(other)).caseStatus).toBe('completed');
+  });
+
+  it('leaves the status alone when the e-mail fails', async () => {
+    const id = await insertBooking();
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    deps.email.fail = true;
+    await confirmBooking(deps, id, '2026-12-22', NOW);
+    expect((await rowOf(id)).caseStatus).toBe('new');
+  });
+
   it('accepts today as the date', async () => {
     const id = await insertBooking();
     await expect(confirmBooking(deps, id, '2026-12-10', NOW)).resolves.toBe('confirmed');

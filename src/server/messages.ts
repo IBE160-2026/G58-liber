@@ -62,6 +62,24 @@ export const adminTexts = {
     invalidDate: 'Velg en dato fra og med i dag.',
     badge: 'Bekreftet',
   },
+  /** Where a booking stands for Andreas. Not the e-mail status (Story 5.7). */
+  caseStatus: {
+    new: 'Ny',
+    contacted: 'Kontaktet',
+    agreed: 'Avtalt',
+    completed: 'Fullført',
+    declined: 'Avslått',
+  },
+  /** The form for case status and internal note in an opened row (Story 5.7). */
+  case: {
+    statusLabel: 'Saksstatus',
+    noteLabel: 'Internt notat',
+    noteHint: 'Kunden ser ikke dette.',
+    save: 'Lagre',
+    saving: 'Lagrer …',
+    saved: 'Lagret.',
+    failed: 'Kunne ikke lagre. Prøv igjen.',
+  },
   /** Marks a row whose e-mail to Andreas has not arrived. */
   unsent: 'Ikke sendt',
   /** The «Svar» link in an opened row, and the subject it fills in. */
@@ -93,6 +111,9 @@ export const adminTexts = {
     error: 'E-post eller passord stemmer ikke.',
   },
 } as const;
+
+/** The longest internal note Andreas can save (Story 5.7). */
+export const NOTE_MAX_LENGTH = 2000;
 
 /** One line above the lists: what needs attention, and how many rows there are. */
 export function adminSummary(

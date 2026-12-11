@@ -21,6 +21,17 @@ export const emailStatus = pgEnum('email_status', ['pending', 'sending', 'sent',
 
 export type EmailStatus = (typeof emailStatus.enumValues)[number];
 
+/** Where a booking stands for Andreas, apart from the e-mail status (Story 5.7). */
+export const caseStatus = pgEnum('case_status', [
+  'new',
+  'contacted',
+  'agreed',
+  'completed',
+  'declined',
+]);
+
+export type CaseStatus = (typeof caseStatus.enumValues)[number];
+
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
 
 /** When `notifyOwner` claimed the row (`sending`). A claim older than 10 minutes may be taken over. */
@@ -48,6 +59,9 @@ export const booking = pgTable(
     /** When Andreas confirmed the booking to the customer, and the date he agreed (Story 5.6). */
     confirmedAt: timestamp({ withTimezone: true }),
     confirmedDate: date({ mode: 'string' }),
+    caseStatus: caseStatus().notNull().default('new'),
+    /** Andreas' own note. The customer never sees it, and it is never logged (AD-10). */
+    internalNote: text(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('booking_submission_id_idx').on(table.submissionId)],
@@ -64,6 +78,7 @@ export const contactMessage = pgTable(
     emailStatus: emailStatus().notNull().default('pending'),
     sendingSince: sendingSince(),
     readAt: readAt(),
+    internalNote: text(),
     createdAt: createdAt(),
   },
   (table) => [uniqueIndex('contact_message_submission_id_idx').on(table.submissionId)],
