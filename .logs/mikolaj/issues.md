@@ -258,3 +258,8 @@
 - [x] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Story 4.5 er ikke kodegjennomgått (Blind Hunter ble ikke kjørt); spesifikasjonen står som `in-review` (løst 2026-12-11: gjennomgått, 3 av 12 funn rettet i `8a229c6`)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Avklare hva ML mente med «skal vi ikke merge mer»
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Én Vitest-kjøring feilet én gang under last, uten at vi vet hvilken test; finn den hvis det skjer igjen
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Ingen grense på innloggingsforsøk: Server Function hopper over Better Auths grense. Lav risiko med én admin og sterkt passord (se `deferred-work.md`)
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Bruker uten rollen `admin` får øktcookie før innloggingen avvises (`requireAdmin()` avviser den; slik bruker finnes ikke)
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Fokus havner på siden etter innlogging og utlogging med tastatur; flytt det til `h1` eller `main`
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Sett 4.1, 4.2, 4.5 og `epic-4` til `done` i sprint-status, siden PR #27 er flettet
+- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Story 5.2 og 5.3 gjenstår i Epic 5; én PR til slutt
