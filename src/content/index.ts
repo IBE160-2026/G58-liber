@@ -3,10 +3,13 @@ import { parseContent, SERVICE_SLUGS, type Service, type ServiceSlug } from './s
 
 export { SERVICE_SLUGS } from './schema';
 export type {
+  AboutTexts,
+  BigNumber,
   BookingTexts,
   ContactFormTexts,
   Content,
   ContentImage,
+  Examples,
   FaqTexts,
   PrivacyTexts,
   Service,

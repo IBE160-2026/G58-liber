@@ -1,0 +1,13 @@
+.section {
+  padding-block: var(--space-6);
+}
+
+.heading {
+  margin: var(--space-1) 0 var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+}

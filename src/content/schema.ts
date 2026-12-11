@@ -239,6 +239,25 @@ export const privacySchema = z.object({
 
 export type PrivacyTexts = z.infer<typeof privacySchema>;
 
+/** The four-picture mosaic with its heading, on the front page and on «Om oss» (Story 6.3, 4.5). */
+export const examplesSchema = z.object({
+  eyebrow: nonEmpty,
+  heading: nonEmpty,
+  text: nonEmpty,
+  galleryLink: nonEmpty,
+  items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).length(4),
+});
+
+export type Examples = z.infer<typeof examplesSchema>;
+
+/** Three big figures. Only what Andreas promises or has: no prices and no statistics (NFR-8). */
+export const numbersSchema = z.array(z.object({ value: nonEmpty, text: nonEmpty })).length(3);
+
+export type BigNumber = z.infer<typeof numbersSchema>[number];
+
+/** The band at the bottom of a page: a heading and one line of text over the page's link. */
+export const closingSchema = z.object({ heading: nonEmpty, text: nonEmpty });
+
 /** Texts and pictures of the front page (Epic 6). */
 export const homeSchema = z.object({
   /** True until Andreas has approved the front page texts. Never shown on the page. */
@@ -262,15 +281,9 @@ export const homeSchema = z.object({
     pricesLink: nonEmpty,
   }),
   /** The pictures in the mosaic, each with the service it is from (FR-2, Story 6.3). */
-  examples: z.object({
-    eyebrow: nonEmpty,
-    heading: nonEmpty,
-    text: nonEmpty,
-    galleryLink: nonEmpty,
-    items: z.array(z.object({ service: z.enum(SERVICE_SLUGS), image: imageSchema })).length(4),
-  }),
+  examples: examplesSchema,
   /** Three big figures. Only what Andreas promises: no prices and no statistics (NFR-8). */
-  numbers: z.array(z.object({ value: nonEmpty, text: nonEmpty })).length(3),
+  numbers: numbersSchema,
   /** «Slik bestiller du»: from the order to the finished pictures, in three steps. */
   steps: z.object({
     eyebrow: nonEmpty,
@@ -279,8 +292,39 @@ export const homeSchema = z.object({
     items: z.array(z.object({ title: nonEmpty, text: nonEmpty })).length(3),
   }),
   /** The band at the bottom of the page, over the last order button. */
-  closing: z.object({ heading: nonEmpty, text: nonEmpty }),
+  closing: closingSchema,
 });
+
+/**
+ * Texts and pictures of «Om oss» (Story 4.5, FR-20). No insurance, certificate number,
+ * personal data or QR code (NFR-7). Everything is a draft until Andreas approves it (Q-15).
+ */
+export const aboutSchema = z.object({
+  /** The page's only `h1`, and the title in the tab: «Om Andreas». */
+  title: nonEmpty,
+  description: nonEmpty,
+  /** True until Andreas has approved the texts. Never shown on the page. */
+  draft: z.boolean(),
+  profile: z.object({
+    /** Over the presentation. Not the name: the presentation says who Andreas is. */
+    heading: nonEmpty,
+    /** Shown in 4:5. Left out until a picture of Andreas exists: no picture, no placeholder. */
+    image: imageSchema.optional(),
+    /** In the first person. */
+    paragraphs: z.array(nonEmpty).min(1),
+  }),
+  numbers: numbersSchema,
+  examples: examplesSchema,
+  facts: z.object({
+    eyebrow: nonEmpty,
+    heading: nonEmpty,
+    items: z.array(z.object({ label: nonEmpty, text: nonEmpty })).min(1),
+  }),
+  /** The text link to /bestill is not filled, so «Bestill tjeneste» stays the only filled button. */
+  closing: closingSchema.extend({ link: nonEmpty }),
+});
+
+export type AboutTexts = z.infer<typeof aboutSchema>;
 
 /** Texts and pictures of the gallery (Story 4.1). */
 export const gallerySchema = z.object({
@@ -330,6 +374,7 @@ export const contentSchema = z.object({
   servicePage: servicePageSchema,
   videoSpecs: videoSpecsSchema,
   gallery: gallerySchema,
+  about: aboutSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

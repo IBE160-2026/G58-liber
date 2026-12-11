@@ -1,26 +1,32 @@
 import Link from 'next/link';
-import { content, getService } from '@/content';
+import { getService, type Examples } from '@/content';
 import { ROUTES } from './paths';
 import { Photo } from './photo';
 import { SectionHead } from './section-head';
 import styles from './photo-examples.module.css';
 
-const HEADING_ID = 'forside-bilder';
-
 /**
  * Four pictures on the front page, each with the service it is from (Story 6.2), laid out
  * as a mosaic (Story 6.3): one wide and two small on a phone, one big and three small
- * from 900 px.
+ * from 900 px. Also used on «Om oss» (Story 4.5), with other pictures.
  */
-export function PhotoExamples() {
-  const { examples } = content.home;
-
+export function PhotoExamples({
+  examples,
+  id,
+  number,
+}: {
+  examples: Examples;
+  /** The id of the heading, for the section's `aria-labelledby`. */
+  id: string;
+  /** The number in front of the eyebrow, e.g. «02». */
+  number: string;
+}) {
   return (
-    <section className={styles.section} aria-labelledby={HEADING_ID}>
+    <section className={styles.section} aria-labelledby={id}>
       <div className="wrap">
         <SectionHead
-          id={HEADING_ID}
-          number="02"
+          id={id}
+          number={number}
           eyebrow={examples.eyebrow}
           heading={examples.heading}
           text={examples.text}
