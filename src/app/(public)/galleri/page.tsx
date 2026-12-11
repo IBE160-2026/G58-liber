@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { GalleryGrid } from '@/components/gallery-grid';
 import { PageHeader } from '@/components/page-header';
-import { content } from '@/content';
+import { content, getService } from '@/content';
 
 export const metadata: Metadata = {
   title: content.gallery.title,
@@ -10,11 +10,23 @@ export const metadata: Metadata = {
 
 /** «Galleri» (Story 4.1, FR-16): the pictures in a grid, prerendered from content.json. */
 export default function GalleryPage() {
+  const { gallery } = content;
+  // The service name is looked up here, so the grid (a Client Component) does not need all of content.
+  const items = gallery.items.map((item) => ({
+    ...item,
+    serviceName: getService(item.service).name,
+  }));
+
   return (
     <>
-      <PageHeader title={content.gallery.title} />
+      <PageHeader title={gallery.title} />
       <div className="wrap">
-        <GalleryGrid items={content.gallery.items} credit={content.gallery.credit} />
+        <GalleryGrid
+          items={items}
+          credit={gallery.credit}
+          enlargeLabel={gallery.enlarge}
+          closeLabel={gallery.close}
+        />
       </div>
     </>
   );

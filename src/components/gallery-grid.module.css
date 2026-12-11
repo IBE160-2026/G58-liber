@@ -56,3 +56,92 @@
     grid-template-columns: repeat(auto-fill, minmax(calc((100% - 2 * var(--gap)) / 3 - 1px), 1fr));
   }
 }
+
+/*
+ * The lightbox (Story 4.2): a native dialog over the whole screen. It is empty and hidden
+ * until opened. Everything inside lets clicks through except the picture, the text and the
+ * button, so a tap on the dark background reaches the dialog and closes it.
+ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-overlay);
+  /* The overlay is 96 % opaque; the blur keeps the page behind from showing as ghosts. */
+  backdrop-filter: blur(14px);
+  color: var(--color-text);
+}
+
+.lightbox[open] {
+  display: block;
+}
+
+/* At least as tall as the screen. If picture and text need more (a phone on its side, large text), the dialog scrolls and «Lukk» stays in sight. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  min-height: 100%;
+  padding: var(--space-2) var(--space-margin);
+  pointer-events: none;
+}
+
+.close {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 1;
+  /* At least 44 px (here the 48 px of the tap token), with a light 1.5 px border (3:1 against the dark background). */
+  min-width: var(--space-tap-min);
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  background: var(--color-overlay);
+  color: var(--color-text);
+  font-family: var(--font-button);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.close:hover {
+  background: var(--color-line);
+}
+
+.large {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+.largeImage {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  /* Leaves room for the button above and the text below, but never smaller than 16rem. */
+  max-height: max(calc(100dvh - 12rem), 16rem);
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.largeCaption {
+  max-width: 60ch;
+  text-align: center;
+  pointer-events: auto;
+}

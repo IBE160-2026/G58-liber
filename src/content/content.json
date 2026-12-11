@@ -259,6 +259,8 @@
     "description": "Dronebilder av boliger, tomter og landskap, tatt av Dimmen Dronefoto.",
     "draft": true,
     "credit": "Foto: Dimmen Dronefoto",
+    "enlarge": "Forstørr bilde:",
+    "close": "Lukk",
     "items": [
       {
         "service": "boligfoto",

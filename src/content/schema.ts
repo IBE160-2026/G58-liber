@@ -290,6 +290,10 @@ export const gallerySchema = z.object({
   draft: z.boolean(),
   /** Under every picture (FR-28). */
   credit: nonEmpty,
+  /** «Forstørr bilde:», in front of the picture's alt text in the name of the button (Story 4.2). */
+  enlarge: nonEmpty,
+  /** The button that closes the lightbox. */
+  close: nonEmpty,
   items: z
     .array(
       z.object({
