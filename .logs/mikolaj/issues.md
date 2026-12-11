@@ -239,7 +239,9 @@
 - [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Småfunn i `npm run images`: æ, ø og å i filnavn fra Mac kan bli feil, og gjennomsiktig PNG får svart bakgrunn
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Prøve forsiden selv med `npm run dev`, også på telefon
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Andreas må godkjenne tekstene på forsiden og valget av bilder (merket som utkast)
-- [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Story 4.1: bygge `/galleri` (lenken på forsiden viser 404 til da), og ta med de tre eksempelbildene fra forsiden
+- [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Story 4.1: bygge `/galleri` (lenken på forsiden viser 404 til da), og ta med de fire bildene fra forsiden
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — `epics.md` (Story 6.1 og 6.3) nevner fortsatt kursiv serif; rette teksten så den stemmer med DESIGN.md
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — På svært små skjermer er hovedbildet høyere enn 88 % av skjermen, for at teksten skal få plass
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Sjekke forsiden med skjermleser
+- [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Story 6.3 er ikke kodegjennomgått
+- [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Vise «Slik bestiller du» til Andreas: PRD-en sier at siden Prosess ble tatt ut etter svar fra ham (Q-5)
