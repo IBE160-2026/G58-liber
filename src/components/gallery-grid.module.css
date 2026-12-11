@@ -87,15 +87,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--space-2);
+  gap: var(--space-1);
   min-height: 100%;
-  padding: var(--space-2) var(--space-margin);
+  padding: var(--space-1);
   pointer-events: none;
 }
 
 .close {
   position: sticky;
-  top: var(--space-2);
+  top: var(--space-1);
   z-index: 1;
   /* At least 44 px (here the 48 px of the tap token), with a light 1.5 px border (3:1 against the dark background). */
   min-width: var(--space-tap-min);
@@ -122,19 +122,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: var(--space-1);
   width: 100%;
   min-height: 0;
   margin: 0;
 }
 
+/*
+ * As wide as the screen allows, and no taller than the height left over by the button and the
+ * text (never under 16rem). The width follows from the height and the shape of the picture
+ * (--ratio), so a small file is stretched to fill the space instead of staying at its own size.
+ */
 .largeImage {
-  width: auto;
+  width: min(100%, calc(max(100dvh - 9rem, 16rem) * var(--ratio)));
   height: auto;
   min-height: 0;
-  max-width: 100%;
-  /* Leaves room for the button above and the text below, but never smaller than 16rem. */
-  max-height: max(calc(100dvh - 12rem), 16rem);
   border-radius: var(--radius-md);
   object-fit: contain;
   pointer-events: auto;

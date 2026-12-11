@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
@@ -157,7 +158,12 @@ export function GalleryGrid({
                 height={open.image.height}
                 sizes="100vw"
                 // Holds the shape before the picture has loaded, so nothing jumps.
-                style={{ aspectRatio: `${open.image.width} / ${open.image.height}` }}
+                style={
+                  {
+                    aspectRatio: `${open.image.width} / ${open.image.height}`,
+                    '--ratio': open.image.width / open.image.height,
+                  } as CSSProperties
+                }
               />
               <figcaption className={styles.largeCaption}>
                 <p id={captionId}>{open.text}</p>
