@@ -109,7 +109,7 @@ describe('FAQ (Story 2.3)', () => {
   it('answers delivery, price, bad weather, delivery time and cancellation', () => {
     expect(content.faq.items.length).toBeGreaterThanOrEqual(4);
     expect(answers()).toContain('e-post');
-    expect(content.faq.items.some((item) => item.showPrices)).toBe(true);
+    expect(content.faq.items.some((item) => item.servicesLink)).toBe(true);
     expect(answers()).toContain('flyttes oppdraget til første egnede dag');
     expect(answers()).toContain('1–3 dager etter at bildene er tatt');
     expect(answers()).toContain('avbestille eller flytte datoen uten frist');

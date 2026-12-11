@@ -97,8 +97,8 @@
       },
       {
         "question": "Hva koster det?",
-        "answer": "Prisen gjelder per oppdrag, og det kommer ingen mva. i tillegg.",
-        "showPrices": true
+        "answer": "Prisene finner du under Tjenester.",
+        "servicesLink": "Gå til Tjenester"
       },
       {
         "question": "Hva skjer ved dårlig vær?",
@@ -114,8 +114,15 @@
       }
     ]
   },
+  "servicesPage": {
+    "title": "Tjenester og priser",
+    "description": "Priser på boligfoto, video, tomt og næringsbygg og annet dronefoto fra Dimmen Dronefoto.",
+    "eyebrow": "Tjenester",
+    "lead": "Prisen gjelder per oppdrag, og det kommer ingen mva. i tillegg.",
+    "orderLink": "Bestill"
+  },
   "contactPage": {
-    "title": "Snakk med Andreas",
+    "title": "Kontakt Andreas",
     "description": "Ring eller send e-post til Dimmen Dronefoto. Oppdrag i Oslo, Asker, Drammen og Lillestrøm, og svar innen 24 timer.",
     "eyebrow": "Kontakt",
     "lead": "Ring eller send en e-post hvis du lurer på noe før du bestiller.",

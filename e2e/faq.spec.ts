@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import content from '../src/content/content.json';
 
-const { faq, services } = content;
+const { faq } = content;
 
 // Story 2.3: questions and answers in the footer.
 const section = (page: Page) => page.locator('#sporsmal-og-svar');
@@ -51,20 +51,19 @@ test('tastaturet åpner og lukker, og spørsmålet får den tofargede fokusringe
   await expect(question(page, 1)).not.toHaveCSS('box-shadow', 'none');
 });
 
-test('trykk åpner prissvaret med prisene fra tjenestene', async ({ page }) => {
+test('prissvaret har en lenke til prisene under Tjenester', async ({ page }) => {
   await page.goto('/');
-  const index = faq.items.findIndex((i) => i.showPrices);
+  const index = faq.items.findIndex((i) => i.servicesLink);
   await question(page, index).click();
-  await expect(item(page, index).getByRole('listitem')).toHaveText(
-    services.map(
-      (service) =>
-        new RegExp(
-          `^${service.name}\\s*${String(service.priceNok).replace(/(\d)(?=(\d{3})+$)/, '$1\\s')}\\skr$`,
-        ),
-    ),
-  );
+  await expect(answer(page, index)).toBeVisible();
   const results = await new AxeBuilder({ page }).include('#sporsmal-og-svar').analyze();
   expect(results.violations.map(({ id }) => id)).toEqual([]);
+
+  await item(page, index).getByRole('link', { name: faq.items[index].servicesLink }).click();
+  await expect(page).toHaveURL(/\/tjenester$/);
+  await expect(
+    page.getByRole('heading', { level: 1, name: content.servicesPage.title }),
+  ).toBeVisible();
 });
 
 test('«+» roteres til «×» når svaret er åpent', async ({ page }) => {

@@ -13,7 +13,7 @@ import styles from './site-footer.module.css';
  * `contact` comes from getPublicContact() in the page (components may not import config, AD-2).
  */
 export function SiteFooter({ contact }: { contact: PublicContact }) {
-  const { frame, contactForm, faq, services, booking } = content;
+  const { frame, contactForm, faq } = content;
   const { phone } = contact;
   const tel = telHref(phone);
 
@@ -32,7 +32,7 @@ export function SiteFooter({ contact }: { contact: PublicContact }) {
             {faq.heading}
           </h2>
           <p className={styles.sub}>{faq.lead}</p>
-          <Faq items={faq.items} services={services} currency={booking.currency} />
+          <Faq items={faq.items} />
         </section>
       </div>
       <nav className={`wrap ${styles.links}`} aria-label={frame.footerMenuLabel}>

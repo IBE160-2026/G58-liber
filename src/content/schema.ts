@@ -134,14 +134,24 @@ export const faqSchema = z.object({
       z.object({
         question: nonEmpty,
         answer: nonEmpty,
-        /** Lists the services with their prices under the answer, so no price is typed here. */
-        showPrices: z.boolean().optional(),
+        /** Text of a link to the prices under «Tjenester», so no price is typed here. */
+        servicesLink: nonEmpty.optional(),
       }),
     )
     .min(4),
 });
 
 export type FaqTexts = z.infer<typeof faqSchema>;
+
+/** Texts of the services page. Names and prices come from `services`. */
+export const servicesPageSchema = z.object({
+  title: nonEmpty,
+  description: nonEmpty,
+  eyebrow: nonEmpty,
+  lead: nonEmpty,
+  /** «Bestill», followed by the service name. */
+  orderLink: nonEmpty,
+});
 
 /**
  * Texts of the contact page (Story 2.4). Phone and e-mail are not here: the page gets
@@ -208,6 +218,7 @@ export const contentSchema = z.object({
   contactForm: contactFormSchema,
   faq: faqSchema,
   contactPage: contactPageSchema,
+  servicesPage: servicesPageSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)
