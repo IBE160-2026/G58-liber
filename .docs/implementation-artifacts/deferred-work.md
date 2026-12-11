@@ -54,3 +54,9 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 3.1, code review 2026-12-11)
   summary: A transparent PNG or WebP original gets a black background after `npm run images`.
   evidence: The output is JPEG and the image is not flattened first. Only matters for graphics, not photos.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 6.2, code review 2026-12-11)
+  summary: «Åpne galleriet» on the front page (and «Galleri» in the menu) shows the 404 page until Story 4.1 builds `/galleri`. Story 4.1 should also include the three pictures in `home.examples` in the gallery, and the e2e test should then check the page, not only the address.
+  evidence: No route exists. The link is required by Story 6.2, and Epic 4 is planned after it.
+- source_spec: `.docs/planning-artifacts/epics.md` (Story 6.1, code review 2026-12-11)
+  summary: On very small or low screens (320 px wide, or a phone on its side) the picture at the top is taller than 88 % of the screen.
+  evidence: The text needs the room; `min-height` lets the box grow so nothing is cut off. FR-1 on 390 × 844 holds.
