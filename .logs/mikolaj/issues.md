@@ -220,3 +220,4 @@
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Sjekke `/personvern` med skjermleser
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Personvernlenken i bunnseksjonen og menylenkene på `/bestill` tømmer fortsatt skjemaet
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Story 2.2: personvernlenken ved kontaktskjemaet bør også åpne i ny fane
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Flette PR #19 etter grønn CI, og sette Story 2.1 til `done` i sprint-status
