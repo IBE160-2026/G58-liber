@@ -11,6 +11,7 @@ type RawContent = {
   notFound: Record<string, unknown>;
   booking: Record<string, unknown>;
   contactForm: Record<string, unknown>;
+  faq: { items: Array<Record<string, unknown>> };
   privacy: Record<string, unknown> & {
     sections: Array<{ heading: string; paragraphs: string[] }>;
   };
@@ -98,6 +99,39 @@ describe('contact form texts (Story 2.2)', () => {
     const data = clone();
     delete data.contactForm.sendFailed;
     expect(() => parseContent(data, 'content.json')).toThrow(/contactForm\.sendFailed/);
+  });
+});
+
+describe('FAQ (Story 2.3)', () => {
+  const answers = () => content.faq.items.map((item) => item.answer).join('\n');
+
+  it('answers delivery, price, bad weather, delivery time and cancellation', () => {
+    expect(content.faq.items.length).toBeGreaterThanOrEqual(4);
+    expect(answers()).toContain('e-post');
+    expect(content.faq.items.some((item) => item.showPrices)).toBe(true);
+    expect(answers()).toContain('flyttes oppdraget til første egnede dag');
+    expect(answers()).toContain('1–3 dager etter at bildene er tatt');
+    expect(answers()).toContain('avbestille eller flytte datoen uten frist');
+  });
+
+  it('types no price, mentions no way of paying and uses no «vi»', () => {
+    const texts = JSON.stringify(content.faq);
+    expect(texts).not.toMatch(/\d\s*(kr|kroner|,-)/i);
+    expect(texts).not.toMatch(/betal|vipps|faktura|kontant|bankkort/i);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('is marked as a draft until Andreas has approved it', () => {
+    expect(content.faq.draft).toBe(true);
+  });
+
+  it('needs at least four questions', () => {
+    const data = clone();
+    data.faq.items = data.faq.items.slice(0, 3);
+    expect(() => parseContent(data, 'content.json')).toThrow(/faq\.items/);
+    data.faq.items = clone().faq.items.slice(0, 4);
+    expect(() => parseContent(data, 'content.json')).not.toThrow();
   });
 });
 

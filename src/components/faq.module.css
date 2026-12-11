@@ -1,0 +1,84 @@
+/* FAQ in the footer (Story 2.3): rows with dividers. Colours only via tokens. */
+
+.item {
+  border-top: 1px solid var(--color-line);
+}
+
+.item:last-of-type {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 60px;
+  padding-block: var(--space-1);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+.question:hover {
+  color: var(--color-accent);
+}
+
+.icon {
+  flex: none;
+  width: 1.5rem;
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.icon::after {
+  content: '+';
+}
+
+/* The plus turns 45 degrees into a cross. */
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transition: transform 0.3s ease;
+  }
+
+  .item[open] .icon {
+    transform: rotate(45deg);
+  }
+}
+
+/* Reduced motion: no rotation, the cross is shown right away. */
+@media (prefers-reduced-motion: reduce) {
+  .item[open] .icon::after {
+    content: '×';
+  }
+}
+
+.answer {
+  padding-bottom: var(--space-3);
+  color: var(--color-muted);
+}
+
+.prices {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.price {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: 4px;
+}
+
+.amount {
+  color: var(--color-accent);
+  font-weight: 600;
+  white-space: nowrap;
+}

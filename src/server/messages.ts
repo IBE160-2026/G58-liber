@@ -1,7 +1,10 @@
 import 'server-only';
+import { formatPriceNok } from '@/content/format';
 
 // System texts in Norwegian (AD-6): field errors, e-mail templates and admin texts.
 // Page content (services, prices, page texts) lives in src/content/content.json.
+
+export { formatPriceNok };
 
 /** Field error messages. The five booking texts are fixed by EXPERIENCE.md. */
 export const fieldErrors = {
@@ -67,11 +70,6 @@ export function formatOsloDateTime(date: Date): string {
 export function formatDesiredDate(isoDate: string): string {
   const [year, month, day] = isoDate.split('-');
   return `${day}.${month}.${year}`;
-}
-
-/** «2000» -> «2 000». */
-export function formatPriceNok(priceNok: number): string {
-  return String(priceNok).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
 
 export type OwnerBookingEmailInput = {

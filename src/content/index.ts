@@ -6,6 +6,7 @@ export type {
   BookingTexts,
   ContactFormTexts,
   Content,
+  FaqTexts,
   PrivacyTexts,
   Service,
   ServiceSlug,

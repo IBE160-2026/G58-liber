@@ -123,6 +123,26 @@ export const contactFormSchema = z.object({
 
 export type ContactFormTexts = z.infer<typeof contactFormSchema>;
 
+/** Questions and answers in the footer (Story 2.3). */
+export const faqSchema = z.object({
+  heading: nonEmpty,
+  lead: nonEmpty,
+  /** True until Andreas has approved the questions and answers. Never shown on the page. */
+  draft: z.boolean(),
+  items: z
+    .array(
+      z.object({
+        question: nonEmpty,
+        answer: nonEmpty,
+        /** Lists the services with their prices under the answer, so no price is typed here. */
+        showPrices: z.boolean().optional(),
+      }),
+    )
+    .min(4),
+});
+
+export type FaqTexts = z.infer<typeof faqSchema>;
+
 /**
  * Texts of the privacy page (Story 2.1). The contact e-mail is not here: the page gets it
  * from the environment (AD-7).
@@ -165,6 +185,7 @@ export const contentSchema = z.object({
   }),
   booking: bookingSchema,
   contactForm: contactFormSchema,
+  faq: faqSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

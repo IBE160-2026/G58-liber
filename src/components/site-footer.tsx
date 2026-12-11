@@ -3,16 +3,17 @@ import { content } from '@/content';
 import type { PublicContact } from './action-form';
 import { ContactForm } from './contact-form';
 import { telHref } from './contact-links';
+import { Faq } from './faq';
 import { getNavItems, ROUTES } from './routes';
 import styles from './site-footer.module.css';
 
 /**
- * The footer: the contact form (Story 2.2), reserved space for the FAQ, a link row to all
+ * The footer: the contact form (Story 2.2) and the FAQ (Story 2.3), a link row to all
  * pages, the phone link and © with a link to the privacy page.
  * `contact` comes from getPublicContact() in the page (components may not import config, AD-2).
  */
 export function SiteFooter({ contact }: { contact: PublicContact }) {
-  const { frame, contactForm } = content;
+  const { frame, contactForm, faq, services, booking } = content;
   const { phone } = contact;
   const tel = telHref(phone);
 
@@ -26,8 +27,13 @@ export function SiteFooter({ contact }: { contact: PublicContact }) {
           <p className={styles.sub}>{contactForm.lead}</p>
           <ContactForm texts={contactForm} contact={contact} privacyHref={ROUTES.privacy} />
         </section>
-        {/* Epic 2: questions and answers. */}
-        <div id="sporsmal-og-svar" className={styles.slot} />
+        <section id="sporsmal-og-svar" className={styles.slot} aria-labelledby="faq-tittel">
+          <h2 id="faq-tittel" className={styles.heading}>
+            {faq.heading}
+          </h2>
+          <p className={styles.sub}>{faq.lead}</p>
+          <Faq items={faq.items} services={services} currency={booking.currency} />
+        </section>
       </div>
       <nav className={`wrap ${styles.links}`} aria-label={frame.footerMenuLabel}>
         {getNavItems().map((item) => (
