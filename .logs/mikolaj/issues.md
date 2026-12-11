@@ -251,5 +251,10 @@
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Andreas må godkjenne bildetekstene og valget av bilder i galleriet, og eierne av boligene er ikke spurt (samtykkelista bygger på megleren og anonymitet, PRD Q-4)
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — De usladdede versjonene av `bilde-02` og `bilde-16` ligger fortsatt i Git-historikken i det offentlige repoet
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Måle LCP og CLS for `/galleri` og sjekke galleriet med skjermleser (Story 6.4)
-- [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Story 4.2 (lysboksen) og Story 4.5 (Om oss) gjenstår i Epic 4 (4.2 løst 2026-12-11, se [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md); 4.5 gjenstår)
+- [x] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Story 4.2 (lysboksen) og Story 4.5 (Om oss) gjenstår i Epic 4 (4.2 løst 2026-12-11, se [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md); 4.5 gjenstår; 4.5 løst 2026-12-11, se [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md))
 - [ ] 2026-12-11 [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md) — Se lysboksen selv, også på ekte telefon, og sjekke den med skjermleser (Story 6.4)
+- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Andreas må godkjenne teksten på Om-siden, de tre tallene og profilbildet (PRD Q-15)
+- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Se Om-siden selv, også på ekte telefon, og sjekke den med skjermleser (Story 6.4)
+- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Story 4.5 er ikke kodegjennomgått (Blind Hunter ble ikke kjørt); spesifikasjonen står som `in-review`
+- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Avklare hva ML mente med «skal vi ikke merge mer»
+- [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Én Vitest-kjøring feilet én gang under last, uten at vi vet hvilken test; finn den hvis det skjer igjen
