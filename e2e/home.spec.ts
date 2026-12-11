@@ -138,6 +138,36 @@ test.describe('uten JavaScript', () => {
     await expect(heroOrder(page)).toBeVisible();
     await expect(fixedOrder(page)).toBeVisible();
     await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1');
+    // Those two and no more: the open menu panel has no button of its own here.
+    await expect(
+      page.locator('a.button-primary:visible', { hasText: frame.orderButton }),
+    ).toHaveCount(2);
+  });
+});
+
+test.describe('når JavaScript-filene ikke lastes', () => {
+  test.use({ viewport: MOBILE });
+
+  test('den faste knappen kommer likevel etter noen sekunder (FR-13)', async ({ page }) => {
+    await page.route('**/_next/static/**/*.js', (route) => route.abort());
+    await page.goto('/');
+    await expect(heroOrder(page)).toHaveAttribute('data-pending', '');
+    await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1', { timeout: 8000 });
+  });
+});
+
+test.describe('bare en stripe av knappen i hovedbildet synes', () => {
+  test.use({ viewport: MOBILE });
+
+  test('da vises den faste knappen', async ({ page }) => {
+    await page.goto('/');
+    await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '0');
+    // Scroll until only 5 px of the button are left under the top bar.
+    await page.evaluate(() => {
+      const { bottom } = document.querySelector('[data-hero-order]')!.getBoundingClientRect();
+      window.scrollTo({ top: window.scrollY + bottom - 68 - 5, behavior: 'instant' });
+    });
+    await expect(fixedOrder(page).locator('..')).toHaveCSS('opacity', '1');
   });
 });
 

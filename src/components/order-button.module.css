@@ -25,9 +25,25 @@
  * visible, this one is hidden, so there is only one filled button (FR-13). Opacity, not
  * display: none, so «Hopp til bestilling» and Tab still reach it, and it shows on focus.
  */
-:global(body:has([data-hero-order][data-in-view])) .order:not(:focus-within) {
+:global(body:has([data-hero-order][data-in-view])) .order:not(:focus-within),
+:global(body:has([data-hero-order][data-pending])) .order:not(:focus-within) {
   opacity: 0;
   pointer-events: none;
+}
+
+/*
+ * Not measured yet. If the JavaScript is very slow or fails to load, nothing would ever
+ * show the button again, so CSS does it after four seconds (FR-13).
+ */
+:global(body:has([data-hero-order][data-pending])) .order {
+  animation: show-anyway 0s 4s forwards;
+}
+
+@keyframes show-anyway {
+  to {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 /* From 900 px: in the top bar, aligned with the right edge of the content. */

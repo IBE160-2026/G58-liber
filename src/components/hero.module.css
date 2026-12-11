@@ -1,4 +1,7 @@
-/* At most 88 % of the screen, so the next section shows that there is more below. */
+/*
+ * 88 % of the screen, so the next section shows that there is more below. On a very small
+ * or low screen it grows as tall as the text needs, so nothing is cut off.
+ */
 .hero {
   position: relative;
   isolation: isolate;

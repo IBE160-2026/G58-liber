@@ -21,9 +21,11 @@ const NO_JS_STYLES =
   ' [data-order-dock] { display: none !important; }' +
   ' }' +
   // The front page: nothing can hide the button after scrolling without JavaScript, so it
-  // is always shown there, together with the one in the picture (FR-13 goes first).
+  // is always shown there, together with the one in the picture (FR-13 goes first). Those
+  // two are enough, so the one in the open menu panel is left out.
   ' body:has([data-hero]) [data-order-dock]' +
-  ' { display: block !important; opacity: 1 !important; pointer-events: auto !important; }';
+  ' { display: block !important; opacity: 1 !important; pointer-events: auto !important; }' +
+  ' body:has([data-hero]) [data-mobile-panel] .button-primary { display: none !important; }';
 
 /**
  * The shared frame of every public page (Story 1.2): skip links first in the tab order,
