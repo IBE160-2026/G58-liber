@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
+import { Hero } from '@/components/hero';
 import { content } from '@/content';
-import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: { absolute: content.site.name },
@@ -8,17 +8,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Simple front page (FR-1, basic form). «Bestill tjeneste» comes from the frame: the
- * dock below 900 px and the top bar from 900 px, so only one filled button is visible.
- * Epic 6 replaces this with the hero, trust line and service rows.
+ * The front page (Epic 6). It has no prices and no presentation of Andreas (FR-2).
  */
 export default function HomePage() {
-  const { home } = content;
-  return (
-    <section className={`wrap ${styles.intro}`}>
-      <p className="eyebrow">{home.eyebrow}</p>
-      <h1 className={styles.title}>{home.title}</h1>
-      <p className="lead">{home.lead}</p>
-    </section>
-  );
+  return <Hero />;
 }

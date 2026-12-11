@@ -23,9 +23,22 @@
     "privacyLink": "Personvernerklæring"
   },
   "home": {
+    "draft": true,
     "eyebrow": "59°55′ N 10°45′ Ø · Oslo og omegn",
-    "title": "Dimmen Dronefoto",
-    "lead": "Dimmen tar bildene med egen drone og sender dem til deg på e-post."
+    "title": "Dronefoto og video til boligsalg, levert på 1–3 dager.",
+    "lead": "For eiendomsmeglere og boligselgere. Dimmen Dronefoto tar bilder og video av bolig, tomt og næringsbygg med egen drone, og sender dem på e-post.",
+    "servicesButton": "Se tjenestene",
+    "trust": [
+      "Oslo, Asker, Drammen og Lillestrøm",
+      "Svar innen 24 timer",
+      "Bilder 1–3 dager etter opptak"
+    ],
+    "image": {
+      "src": "/bilder/bilde-03.jpg",
+      "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+      "width": 1600,
+      "height": 900
+    }
   },
   "notFound": {
     "title": "Fant ikke siden",

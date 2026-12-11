@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { E2E_ADMIN } from './admin-user';
 
-// Story 1.2: page frame, logo and the simple front page.
+// Story 1.2: page frame and logo. The front page itself is tested in home.spec.ts.
 const MOBILE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
 const MISSING = '/finnes-ikke';
@@ -29,21 +29,6 @@ async function expectNoHorizontalScroll(page: Page) {
 
 test.describe('mobil 390 × 844', () => {
   test.use({ viewport: MOBILE });
-
-  test('FR-1: navn, setning og «Bestill tjeneste» synes uten å scrolle', async ({ page }) => {
-    await page.goto('/');
-    await expect(page).toHaveTitle(/Dimmen Dronefoto/);
-    await expect(page.getByRole('heading', { level: 1, name: 'Dimmen Dronefoto' })).toBeInViewport({
-      ratio: 1,
-    });
-    await expect(
-      page.getByText('Dimmen tar bildene med egen drone og sender dem til deg på e-post.'),
-    ).toBeInViewport({ ratio: 1 });
-    await expect(orderButton(page)).toBeInViewport({ ratio: 1 });
-    await expect(orderButton(page)).toHaveText('Bestill tjeneste');
-    await expect(orderButton(page)).toHaveAttribute('href', '/bestill');
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
-  });
 
   test('hopp-lenkene er først i tabulatorrekkefølgen', async ({ page }) => {
     await page.goto('/');
@@ -118,7 +103,8 @@ test.describe('mobil 390 × 844', () => {
   }) => {
     // No smooth scrolling, so the position can be measured right after scrolling.
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    // Not the front page, where the button is hidden at the top (home.spec.ts).
+    await page.goto('/tjenester');
     const dock = orderButton(page);
     await expect(dock).toBeVisible();
     const dockBox = await dock.boundingBox();
@@ -174,7 +160,7 @@ test.describe('uten JavaScript', () => {
   test.use({ viewport: MOBILE, javaScriptEnabled: false });
 
   test('mobilpanelet står åpent og alle lenkene kan nås', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/tjenester');
     const panel = page.getByRole('navigation', { name: 'Mobilmeny' });
     await expect(panel).toBeVisible();
     for (const label of ['Forside', 'Tjenester', 'Galleri', 'Om', 'Kontakt']) {
@@ -225,9 +211,9 @@ test.describe('PC fra 900 px', () => {
     );
     await expect(menuButton(page)).toBeHidden();
 
-    // The order button sits in the top bar and stays there when the page scrolls.
+    // The order button sits in the top bar and stays there when the page scrolls. On the
+    // front page it is hidden at the top (home.spec.ts), but it has its place.
     const button = orderButton(page);
-    await expect(button).toBeVisible();
     expect((await button.boundingBox())!.y + 48).toBeLessThanOrEqual(68);
     await page.mouse.wheel(0, 2000);
     await expect(button).toBeInViewport({ ratio: 1 });

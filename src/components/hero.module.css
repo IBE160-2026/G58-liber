@@ -1,0 +1,132 @@
+/* At most 88 % of the screen, so the next section shows that there is more below. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: min(88svh, 820px);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.image {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 45% 50%;
+}
+
+/* Two of the three tonings: from the left, and down into the page background. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--hero-scrim) 70%, transparent) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, transparent 55%, var(--color-background) 100%);
+}
+
+.copy {
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.block {
+  position: relative;
+  max-width: 40rem;
+}
+
+/*
+ * The third toning, right behind the whole text block, on every screen size. The solid
+ * part reaches well outside the text, also at the rounded corners, and the shadow around
+ * it fades out into the picture.
+ */
+.block::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-3));
+  z-index: -1;
+  border-radius: var(--space-4);
+  background: var(--hero-scrim);
+  box-shadow: 0 0 var(--space-6) var(--space-5) var(--hero-scrim);
+  pointer-events: none;
+}
+
+.title {
+  max-width: 20ch;
+  margin: var(--space-2) 0;
+  text-shadow: 0 2px 24px var(--hero-scrim);
+}
+
+/* Lighter than the usual lead, because it stands on a picture. */
+.lead {
+  max-width: 48ch;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.buttons > a {
+  flex: 1 1 auto;
+  padding: 0 20px;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small-size);
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.trust li::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* The open mobile menu has its own order button, so this one steps aside. */
+@media (max-width: 899.98px) {
+  :global(body:has([data-menu-open])) .order {
+    visibility: hidden;
+  }
+}
+
+@media (min-width: 900px) {
+  .copy {
+    padding: var(--space-7) 0 var(--space-6);
+  }
+
+  .title {
+    margin-bottom: var(--space-3);
+  }
+
+  .lead {
+    margin-bottom: var(--space-4);
+  }
+
+  .buttons > a {
+    flex: 0 0 auto;
+    padding: 0 26px;
+  }
+}

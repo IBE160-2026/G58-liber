@@ -20,6 +20,16 @@
   }
 }
 
+/*
+ * On the front page the picture at the top has its own order button. While that one is
+ * visible, this one is hidden, so there is only one filled button (FR-13). Opacity, not
+ * display: none, so «Hopp til bestilling» and Tab still reach it, and it shows on focus.
+ */
+:global(body:has([data-hero-order][data-in-view])) .order:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* From 900 px: in the top bar, aligned with the right edge of the content. */
 @media (min-width: 900px) {
   .order {

@@ -8,7 +8,7 @@ import styles from './public-frame.module.css';
 export const MAIN_ID = 'innhold';
 
 /**
- * Only without JavaScript (inside <noscript>), below 900 px: the mobile panel is shown
+ * Only without JavaScript (inside <noscript>). Below 900 px: the mobile panel is shown
  * and the «Meny» button hidden (it cannot work), the header scrolls with the page so the
  * open panel does not cover the screen, and the dock is hidden so only the panel's
  * order button shows. Data attributes, because CSS Module class names are hashed.
@@ -19,7 +19,11 @@ const NO_JS_STYLES =
   ' [data-menu-toggle] { display: none !important; }' +
   ' [data-site-header] { position: static !important; }' +
   ' [data-order-dock] { display: none !important; }' +
-  ' }';
+  ' }' +
+  // The front page: nothing can hide the button after scrolling without JavaScript, so it
+  // is always shown there, together with the one in the picture (FR-13 goes first).
+  ' body:has([data-hero]) [data-order-dock]' +
+  ' { display: block !important; opacity: 1 !important; pointer-events: auto !important; }';
 
 /**
  * The shared frame of every public page (Story 1.2): skip links first in the tab order,

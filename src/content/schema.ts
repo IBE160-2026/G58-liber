@@ -239,6 +239,23 @@ export const privacySchema = z.object({
 
 export type PrivacyTexts = z.infer<typeof privacySchema>;
 
+/** Texts and pictures of the front page (Epic 6). */
+export const homeSchema = z.object({
+  /** True until Andreas has approved the front page texts. Never shown on the page. */
+  draft: z.boolean(),
+  eyebrow: nonEmpty,
+  /** The page's only `h1`. */
+  title: nonEmpty,
+  /** The first mention of the full name on the page (FR-28). */
+  lead: nonEmpty,
+  /** The outlined button to /tjenester. */
+  servicesButton: nonEmpty,
+  /** The trust line (FR-3): area, response time and delivery time. */
+  trust: z.array(nonEmpty).length(3),
+  /** The picture behind the text at the top. */
+  image: imageSchema,
+});
+
 export const contentSchema = z.object({
   site: z.object({
     name: nonEmpty,
@@ -246,11 +263,7 @@ export const contentSchema = z.object({
   }),
   navigation: navigationSchema,
   frame: frameSchema,
-  home: z.object({
-    eyebrow: nonEmpty,
-    title: nonEmpty,
-    lead: nonEmpty,
-  }),
+  home: homeSchema,
   notFound: z.object({
     title: nonEmpty,
     text: nonEmpty,
