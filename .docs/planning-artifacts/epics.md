@@ -424,7 +424,7 @@ Kunden ser husfilmen på forsiden, flys mellom sidene av en drone, ser propellen
 
 **FR-er:** FR-32, FR-33, FR-34, FR-35, FR-37
 
-**Merknader:** Siden virker fullt ut uten denne epicen. Den bygges bare hvis Epic 1–6 er ferdige 11. desember om kvelden. *Kuttet 10. desember under sprint planning, se Milepæler.*
+**Merknader:** Siden virker fullt ut uten denne epicen. *Kuttet 10. desember under sprint planning. Tatt inn igjen 11. desember: Story 7.2, 7.4 og 7.1 bygges 14. desember, 7.3 og 7.5 bare hvis det er tid (se Milepæler).*
 
 ### Avhengigheter
 
@@ -436,30 +436,27 @@ Menyen og bunnseksjonen fra Story 1.2 lenker til sider som lages i senere epics.
 
 ### Kuttrekkefølge hvis tiden ikke strekker til
 
-1. Epic 7
-2. Galleri-tilleggene: filterknappene og forrige, neste og sveip i lysboksen
-3. Forside- og tjeneste-tilleggene: store tall, mosaikk, steg, avslutningsbånd og hurtiglenker
-4. FR-7, strukturert data
-5. FR-30, sosiale lenker
+1. Ekstraene: Story 7.5 (landingslys), 7.3 (drone i logoen) og 6.3 (forside-tilleggene)
+2. Story 7.1 (husfilm)
+3. Story 7.4 (myke scrolleffekter)
 
-### Milepæler (ny plan 10. desember)
+Droneovergangen (7.2) beholdes. Innleveringssjekken (6.4) og README-testen kuttes aldri.
 
-Den første planen hadde Epic 1–5 ferdige 10. desember. Byggingen var ikke startet da, så planen ble laget på nytt under sprint planning. Fristen er fortsatt 15. desember kl. 23:59 (SM-1), og vi jobber lange dager.
+### Milepæler (ny plan 11. desember)
 
-**Kuttet nå (nivå 1 i kuttrekkefølgen):** Epic 7 og alle stories merket *Should* eller *kan kuttes*: 2.5, 3.4, 3.5, 4.3, 4.4 og 6.3. Det er 11 stories, og de blir stående som `backlog` i `sprint-status.yaml`. Igjen er 21 stories, og alle er Must i PRD-en.
+Epic 1 og Story 2.1 ble ferdige natt til 11. desember, foran planen fra 10. desember. ML valgte derfor å ta inn igjen droneovergangen og mer av designet, fordi design er viktig i emnet. Fristen er fortsatt 15. desember kl. 23:59 (SM-1).
 
-| Dato | Stories | Kontrollpunkt om kvelden |
+| Dato | Stories | Innhold |
 |---|---|---|
-| 10. des. (kveld) | Forutsetningen, når sammenligningen av forslag B er ferdig. Start på 1.1 | – |
-| 11. des. | 1.1, 1.2, 1.3 | Virker PGlite og innloggingen? Hvis ikke: `bmad-correct-course` |
-| 12. des. | 1.4, 1.5, 2.1, 2.2, 2.3 | Epic 1 ferdig |
-| 13. des. | 2.4, 3.1, 3.2, 3.3, 5.1 | Epic 1–3 ferdige? Hvis ikke: ML velger kutt på nivå 2 |
-| 14. des. | 4.1, 4.2, 4.5, 5.2, 5.3 | Alle sidene finnes |
-| 15. des. | 6.1, 6.2, 6.4 og levering | – |
+| 11. des. | 2.2, 2.3, 2.4 | Kontaktskjema, FAQ og kontaktside |
+| 12. des. | 3.1, 3.2, 3.3, 6.1, 6.2 | Tjenestene og den ferdige forsiden |
+| 13. des. | 4.1, 4.2, 4.5, 5.1, 5.2, 5.3 | Galleri, Om og adminsiden |
+| 14. des. | 7.2, 7.4, 7.1 | Droneovergang, scrolleffekter og husfilm |
+| 15. des. | 6.4 og levering | Bare testing og README, ingen nye funksjoner |
 
-**Nivå 2 (forslag, ML avgjør 13. desember om kvelden):** forsiden fra Story 1.2 blir stående, og 6.1 og 6.2 slås sammen til én lettere story. Innleveringssjekken (6.4) og README-testen kuttes aldri.
+**Hvis det blir tid til overs:** 6.3, 7.3 og 7.5, i den rekkefølgen.
 
-**Mer kapasitet:** Epic 5 trenger bare Epic 1. Den kan bygges på en egen gren, parallelt med Epic 2 og 3, når Story 1.1 er flettet (AD-17).
+**Kuttet til etter innleveringen:** 2.5, 3.4, 3.5, 4.3 og 4.4. De blir stående som `backlog` i `sprint-status.yaml`.
 
 ## Epic 1: Kunden kan bestille, og Andreas får bestillingen
 
@@ -1641,7 +1638,7 @@ Dekker: NFR-1, NFR-2, NFR-3, NFR-7, NFR-9, AR-25, AR-27, SM-1, SM-4.
 
 ## Epic 7: Siden føles som å se boligen fra en drone *(Should)*
 
-Kunden ser husfilmen på forsiden, flys mellom sidene av en drone, ser propellene snurre i logoen og landingslys ved bestillingsknappen. Alt slås av med «reduser bevegelse». Siden virker fullt ut uten denne epicen, som bygges bare hvis Epic 1–6 er ferdige 11. desember om kvelden. Hver story står på egen fot og kan kuttes for seg.
+Kunden ser husfilmen på forsiden, flys mellom sidene av en drone, ser propellene snurre i logoen og landingslys ved bestillingsknappen. Alt slås av med «reduser bevegelse». Siden virker fullt ut uten denne epicen. Hver story står på egen fot og kan kuttes for seg (se Milepæler).
 
 ### Story 7.1: Husfilm i hovedbildet
 
