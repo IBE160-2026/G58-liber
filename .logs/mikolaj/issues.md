@@ -225,7 +225,7 @@
 - [ ] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Sette av tid hver dag til refleksjonsrapporten
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Prøve kontaktskjemaet, FAQ-en og `/kontakt` selv med `npm run dev`, også på telefon
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Andreas må godkjenne spørsmålene og svarene i FAQ-en og tekstene på kontaktsiden
-- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Bestillingsskjemaet kan miste en rettelse når svaret forsvinner etter sending (se deferred-work.md)
+- [x] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Bestillingsskjemaet kan miste en rettelse når svaret forsvinner etter sending (se deferred-work.md) (løst 2026-12-11: rettet i `90f2426`)
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Uten JavaScript: ny innlasting sender meldingen to ganger, og `/bestill?service=…` mister valget når en melding sendes
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Småfunn: gjøre `sentNote`, `startOver` og `startOverHref` påkrevd for skjemaer som låses
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — `npm run test:e2e` kan stoppe med «Databasen er i bruk» på grunn av en gammel `data/e2e.lock`; kjør på nytt
