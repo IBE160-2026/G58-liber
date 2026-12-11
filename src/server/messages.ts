@@ -20,6 +20,16 @@ export const fieldErrors = {
 export const adminTexts = {
   title: 'Admin',
   bookingCount: 'Antall bestillinger',
+  signOut: 'Logg ut',
+  login: {
+    title: 'Logg inn',
+    email: 'E-post',
+    password: 'Passord',
+    submit: 'Logg inn',
+    pending: 'Logger inn …',
+    // The same text for a wrong e-mail and a wrong password (Story 5.1).
+    error: 'E-post eller passord stemmer ikke.',
+  },
 } as const;
 
 /** Sender shown on e-mails written in test mode. */

@@ -60,3 +60,12 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 6.1, code review 2026-12-11)
   summary: On very small or low screens (320 px wide, or a phone on its side) the picture at the top is taller than 88 % of the screen.
   evidence: The text needs the room; `min-height` lets the box grow so nothing is cut off. FR-1 on 390 × 844 holds.
+- source_spec: `.docs/implementation-artifacts/spec-5-1-logge-inn-og-ut.md`
+  summary: Sign-in has no limit on attempts. It goes through a Server Function that calls `auth.api.signInEmail`, which skips Better Auth's built-in rate limit (that only runs on `/api/auth/*`), so a password can be guessed without a delay.
+  evidence: Read from Better Auth's design, not tested. A throttle per IP or per e-mail (or sending the form through `/api/auth` instead) would close it. Low risk while there is one admin with a strong password.
+- source_spec: `.docs/implementation-artifacts/spec-5-1-logge-inn-og-ut.md`
+  summary: A signed-in user without the `admin` role gets a session cookie before `signInAdmin` answers `false`.
+  evidence: `signInEmail` sets the cookie before the role is checked. `requireAdmin()` still rejects that session, and no such user can exist while sign-up is off and `create-admin` only makes admins.
+- source_spec: `.docs/implementation-artifacts/spec-5-1-logge-inn-og-ut.md`
+  summary: After signing in or out with the keyboard, focus is left on the page itself, so the first Tab may go to the browser's own controls.
+  evidence: Found in the Playwright keyboard test: after the redirect the removed button leaves focus on `body`. A fix would move focus to the `h1` or `main` of the new page.

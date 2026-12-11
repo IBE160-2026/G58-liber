@@ -1,0 +1,55 @@
+/* Sign-in form (Story 5.1). Fields as in the contact form; colours only via tokens. */
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.field {
+  min-width: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-label);
+  font-size: var(--text-label-size);
+  font-weight: var(--text-label-weight);
+}
+
+/* 52 px high, at least 16 px text. */
+.input {
+  display: block;
+  width: 100%;
+  height: var(--space-button-height);
+  padding: 0 14px;
+  border: 1.5px solid var(--color-field-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-alt);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+
+/* The message comes first, so it is read before the fields, and carries text, not colour alone. */
+.error {
+  margin: 0;
+  padding: var(--space-2);
+  border: 1.5px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  color: var(--color-error);
+}
+
+.error:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.pending {
+  cursor: progress;
+  opacity: 0.8;
+}
+
+.pending:hover {
+  filter: none;
+}

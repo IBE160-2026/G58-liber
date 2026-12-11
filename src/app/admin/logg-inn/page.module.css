@@ -1,0 +1,23 @@
+/* Sign-in page (Story 5.1): a narrow column, left-aligned like the rest of the site. */
+
+.main {
+  max-width: 28rem;
+}
+
+.title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--text-heading-size);
+  font-weight: var(--text-heading-weight);
+  line-height: var(--text-heading-line-height);
+  letter-spacing: var(--text-heading-letter-spacing);
+}
+
+/* The drone from the logo, large and quiet above the heading. */
+.drone {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-3);
+  color: var(--color-accent);
+}
