@@ -47,6 +47,11 @@ describe('«Om oss» texts', () => {
     expect((image?.width ?? 0) / (image?.height ?? 1)).toBeCloseTo(4 / 5);
   });
 
+  it('give the same video figures as the Video page, so they cannot drift apart', () => {
+    const video = about.facts.items.find((item) => item.label === 'Video');
+    expect(video?.text).toBe(content.videoSpecs.items.find((item) => item.label === 'Video')?.text);
+  });
+
   it('show four pictures that are in the gallery, and not those on the front page', () => {
     const gallery = content.gallery.items.map((item) => item.image.src);
     const front = content.home.examples.items.map((item) => item.image.src);
@@ -58,7 +63,7 @@ describe('«Om oss» texts', () => {
 });
 
 describe('«Om oss» content in content.json', () => {
-  it.each(['title', 'profile', 'numbers', 'examples', 'facts', 'closing'])(
+  it.each(['title', 'description', 'draft', 'profile', 'numbers', 'examples', 'facts', 'closing'])(
     'stops the build without about.%s',
     (field) => {
       const data = clone();

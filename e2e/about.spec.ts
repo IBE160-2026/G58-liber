@@ -44,7 +44,7 @@ test('profilen har navnet, sertifikatene, erfaringen og et bilde i 4:5', async (
   const image = profile.getByRole('img', { name: about.profile.image.alt });
   await expect(image).toBeVisible();
   const box = (await image.boundingBox())!;
-  expect(box.width / box.height).toBeCloseTo(4 / 5, 1);
+  expect(box.width / box.height).toBeCloseTo(4 / 5, 2);
 });
 
 test('profilen har bilde og tekst side om side fra 900 px, og under hverandre på mobil', async ({
