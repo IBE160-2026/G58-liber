@@ -35,7 +35,7 @@
   evidence: `next build` succeeds also if a page becomes dynamic.
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
   summary: The booking form can lose a correction: if the answer to a sent booking never reaches the browser and the customer changes the date before trying again, the page says «Bestilling sendt» but Andreas only has the first version. The contact form is fixed (`followUpId` in `services/contact.ts`); decide how `services/booking.ts` should handle it.
-  evidence: Same upsert as the contact service had: `setWhere` skips a `sent` row, and `already-sent` is returned as success (from Story 1.4). Read from the code, not reproduced for bookings.
+  evidence: Same upsert as the contact service had: `setWhere` skips a `sent` row, and `already-sent` is returned as success (from Story 1.4). Read from the code, not reproduced for bookings. Resolved 2026-12-11: reproduced with a test in `booking.test.ts`, then fixed the same way as the contact form (`services/follow-up-id.ts`).
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 2.2, code review 2026-12-11)
   summary: Without JavaScript, reloading the answer page or double-clicking sends the same contact message twice.
   evidence: Prerendered pages give the footer no `submissionId`, so each first post gets a new one on the server. The AC on the same `submissionId` holds for retries.
