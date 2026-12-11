@@ -219,7 +219,14 @@
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake (løst 2026-12-11: lenken ved skjemaet åpner i ny fane)
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Sjekke `/personvern` med skjermleser
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Personvernlenken i bunnseksjonen og menylenkene på `/bestill` tømmer fortsatt skjemaet
-- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Story 2.2: personvernlenken ved kontaktskjemaet bør også åpne i ny fane
+- [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Story 2.2: personvernlenken ved kontaktskjemaet bør også åpne i ny fane (løst 2026-12-11: gjort i Story 2.2)
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Flette PR #19 etter grønn CI, og sette Story 2.1 til `done` i sprint-status (løst 2026-12-11: flettet, og Story 2.1 er `done`)
 - [ ] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Hvis byggingen havner bakpå: kutt 6.3, 7.3 og 7.5 først, så husfilmen (7.1), så scrolleffektene (7.4)
 - [ ] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Sette av tid hver dag til refleksjonsrapporten
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Prøve kontaktskjemaet, FAQ-en og `/kontakt` selv med `npm run dev`, også på telefon
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Andreas må godkjenne spørsmålene og svarene i FAQ-en og tekstene på kontaktsiden
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Bestillingsskjemaet kan miste en rettelse når svaret forsvinner etter sending (se deferred-work.md)
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Uten JavaScript: ny innlasting sender meldingen to ganger, og `/bestill?service=…` mister valget når en melding sendes
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Småfunn: gjøre `sentNote`, `startOver` og `startOverHref` påkrevd for skjemaer som låses
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — `npm run test:e2e` kan stoppe med «Databasen er i bruk» på grunn av en gammel `data/e2e.lock`; kjør på nytt
+- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Sjekke kontaktskjemaet og FAQ-en med skjermleser
