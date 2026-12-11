@@ -45,9 +45,22 @@ curl -b cookies.txt http://localhost:3000/admin
 | `npm run db:generate` | Lager en ny migrasjon fra `src/server/db/schema.ts` |
 | `npm run db:migrate` | Kjører migrasjonene |
 | `npm run create-admin` | Lager admin-brukeren fra `.env` |
+| `npm run images` | Gjør originalbildene klare for nett, uten GPS-data (se under) |
 | `npm run unsent` | Viser bestillinger og meldinger der e-posten til Andreas ikke er sendt |
 
 Stopp `npm run dev` før du kjører `setup`, `db:migrate`, `create-admin` eller `unsent`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
+
+### Bilder
+
+Originalbildene legges i mappen `bilder-original/` i prosjektroten. Den står i `.gitignore`, så originalene havner aldri i repoet. Kjør så:
+
+```bash
+npm run images
+```
+
+Skriptet skalerer hvert bilde til høyst 2000 px på den lengste siden, snur det riktig vei, fjerner alle metadata (også GPS-posisjonen) og legger det i `public/bilder/`. Filnavnet gjøres om til små bokstaver uten mellomrom og æ, ø og å. Hvilke bilder som vises hvor, og den alternative teksten, står i `src/content/content.json`. `npm test` feiler hvis en fil i `public/bilder/` har GPS-data eller andre metadata, eller er for stor.
+
+Du trenger ikke kjøre dette for å starte appen: bildene i `public/bilder/` ligger i repoet.
 
 ### Bestillinger som ikke ble sendt
 
