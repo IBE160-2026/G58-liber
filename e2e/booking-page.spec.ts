@@ -115,7 +115,7 @@ test.describe('mobil 390 × 844', () => {
       ['Telefon', 'phone', 'tel', 'tel'],
     ] as const;
     for (const [label, name, type, autocomplete] of fields) {
-      const input = page.getByLabel(label, { exact: true });
+      const input = page.locator('main').getByLabel(label, { exact: true });
       await expect(input).toBeVisible();
       await expect(input).toHaveAttribute('name', name);
       await expect(input).toHaveAttribute('type', type);
@@ -128,10 +128,12 @@ test.describe('mobil 390 × 844', () => {
       const fontSize = await input.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
       expect(fontSize).toBeGreaterThanOrEqual(16);
     }
-    await expect(page.getByLabel('Adresse for oppdraget')).toHaveAccessibleDescription(
+    await expect(
+      page.locator('main').getByLabel('Adresse for oppdraget'),
+    ).toHaveAccessibleDescription(
       'Adressen der bildene skal tas. Dimmen tar oppdrag i Oslo, Asker, Drammen og Lillestrøm.',
     );
-    const date = page.getByLabel('Ønsket dato');
+    const date = page.locator('main').getByLabel('Ønsket dato');
     await expect(date).toHaveAttribute('min', todayInOslo());
     expect(await date.evaluate((el) => getComputedStyle(el).colorScheme)).toBe('dark');
 
@@ -140,7 +142,7 @@ test.describe('mobil 390 × 844', () => {
       await expect(radio(page, service.slug)).toHaveAttribute('required', '');
     }
     await expect(
-      page.getByRole('link', { name: 'Slik behandles opplysningene dine' }),
+      page.locator('main').getByRole('link', { name: 'Slik behandles opplysningene dine' }),
     ).toHaveAttribute('href', '/personvern');
   });
 
@@ -161,9 +163,10 @@ test.describe('mobil 390 × 844', () => {
     await button.click();
     await expect(page).toHaveURL(/\/bestill\?service=video$/);
     // The browser's own required-check stops the send at the first empty field.
-    await expect(page.getByLabel('Adresse for oppdraget')).toBeFocused();
+    await expect(page.locator('main').getByLabel('Adresse for oppdraget')).toBeFocused();
     expect(
       await page
+        .locator('main')
         .getByLabel('Adresse for oppdraget')
         .evaluate((el) => (el as HTMLInputElement).validity.valueMissing),
     ).toBe(true);
@@ -171,15 +174,15 @@ test.describe('mobil 390 × 844', () => {
 
   test('et sendt skjema legger ikke data i adressen', async ({ page }) => {
     await page.goto('/bestill');
-    await page.getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
-    await page.getByLabel('Ønsket dato').fill(todayInOslo());
-    await page.getByLabel('Navn').fill('Kari Testesen');
-    await page.getByLabel('E-post').fill('kari@example.test');
-    await page.getByLabel('Telefon').fill('400 00 001');
+    await page.locator('main').getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
+    await page.locator('main').getByLabel('Ønsket dato').fill(todayInOslo());
+    await page.locator('main').getByLabel('Navn').fill('Kari Testesen');
+    await page.locator('main').getByLabel('E-post').fill('kari@example.test');
+    await page.locator('main').getByLabel('Telefon').fill('400 00 001');
     await page.getByRole('button', { name: 'Send bestilling' }).click();
     await expect(page.locator('[data-confirmation]')).toBeVisible();
     await expect(page).toHaveURL(/\/bestill$/);
-    await expect(page.getByLabel('Navn')).toHaveValue('Kari Testesen');
+    await expect(page.locator('main').getByLabel('Navn')).toHaveValue('Kari Testesen');
   });
 
   test('axe finner ingen alvorlige brudd', async ({ page }) => {
@@ -204,7 +207,7 @@ test.describe('PC 1440 × 900', () => {
       'Svar fra Andreas innen 24 timer',
       'Bildene på e-post 1–3 dager etter',
     ]);
-    const form = await page.getByLabel('Adresse for oppdraget').boundingBox();
+    const form = await page.locator('main').getByLabel('Adresse for oppdraget').boundingBox();
     const cardBox = await card.boundingBox();
     expect(cardBox!.x).toBeGreaterThan(form!.x + form!.width);
 
@@ -257,11 +260,11 @@ test.describe('uten JavaScript', () => {
 
   test('et utfylt skjema legger ikke personopplysninger i adressen', async ({ page }) => {
     await page.goto('/bestill');
-    await page.getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
-    await page.getByLabel('Ønsket dato').fill(todayInOslo());
-    await page.getByLabel('Navn').fill('Kari Testesen');
-    await page.getByLabel('E-post').fill('kari@example.test');
-    await page.getByLabel('Telefon').fill('400 00 001');
+    await page.locator('main').getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
+    await page.locator('main').getByLabel('Ønsket dato').fill(todayInOslo());
+    await page.locator('main').getByLabel('Navn').fill('Kari Testesen');
+    await page.locator('main').getByLabel('E-post').fill('kari@example.test');
+    await page.locator('main').getByLabel('Telefon').fill('400 00 001');
     await page.getByRole('button', { name: 'Send bestilling' }).click();
     await page.waitForLoadState('load');
     const url = new URL(page.url());

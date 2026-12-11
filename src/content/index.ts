@@ -2,7 +2,14 @@ import rawContent from './content.json';
 import { parseContent, SERVICE_SLUGS, type Service, type ServiceSlug } from './schema';
 
 export { SERVICE_SLUGS } from './schema';
-export type { BookingTexts, Content, PrivacyTexts, Service, ServiceSlug } from './schema';
+export type {
+  BookingTexts,
+  ContactFormTexts,
+  Content,
+  PrivacyTexts,
+  Service,
+  ServiceSlug,
+} from './schema';
 
 /** The site content, validated when the module loads (AD-6). Read content only from here. */
 export const content = parseContent(rawContent, 'src/content/content.json');

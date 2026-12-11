@@ -97,6 +97,32 @@ export const bookingSchema = z.object({
 
 export type BookingTexts = z.infer<typeof bookingSchema>;
 
+/** Texts of the contact form in the footer (Story 2.2). */
+export const contactFormSchema = z.object({
+  heading: nonEmpty,
+  lead: nonEmpty,
+  requiredNote: nonEmpty,
+  labels: z.object({
+    name: nonEmpty,
+    email: nonEmpty,
+    message: nonEmpty,
+  }),
+  privacyLink: nonEmpty,
+  /** After `privacyLink`: the link opens in a new tab. */
+  newTabNote: nonEmpty,
+  /** The outlined button «Send melding». */
+  submitButton: nonEmpty,
+  submitPending: nonEmpty,
+  /** «Melding sendt kl.», followed by HH:MM. */
+  sentPrefix: nonEmpty,
+  /** In the alert region after `SEND_FAILED` or `SPAM`, followed by the two links. */
+  sendFailed: nonEmpty,
+  callLink: nonEmpty,
+  emailLink: nonEmpty,
+});
+
+export type ContactFormTexts = z.infer<typeof contactFormSchema>;
+
 /**
  * Texts of the privacy page (Story 2.1). The contact e-mail is not here: the page gets it
  * from the environment (AD-7).
@@ -138,6 +164,7 @@ export const contentSchema = z.object({
     orderLink: nonEmpty,
   }),
   booking: bookingSchema,
+  contactForm: contactFormSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

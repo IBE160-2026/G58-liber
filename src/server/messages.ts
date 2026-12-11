@@ -135,6 +135,25 @@ export function ownerContactEmail(input: OwnerContactEmailInput): {
   };
 }
 
+/**
+ * Short receipt to the customer after the first successful send of a message (AD-4).
+ * It deliberately repeats nothing the sender typed, so the form cannot be used to send
+ * someone else's text to an address.
+ */
+export function customerContactEmail(): { subject: string; text: string } {
+  return {
+    subject: 'Meldingen din er mottatt',
+    text: [
+      'Takk for meldingen til Dimmen Dronefoto. Den er mottatt.',
+      '',
+      'Andreas svarer deg på e-post innen 24 timer.',
+      '',
+      'Hilsen Andreas',
+      'Dimmen Dronefoto',
+    ].join('\n'),
+  };
+}
+
 export type CustomerBookingEmailInput = {
   serviceName: string;
   priceNok: number;

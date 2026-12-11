@@ -24,8 +24,9 @@ const todayInOslo = () =>
 const uniqueEmail = () =>
   `kari.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@example.test`;
 
-const field = (page: Page, label: string) => page.getByLabel(label, { exact: true });
-const alertRegion = (page: Page) => page.locator('form [role="alert"]');
+const field = (page: Page, label: string) =>
+  page.locator('main').getByLabel(label, { exact: true });
+const alertRegion = (page: Page) => page.locator('main form [role="alert"]');
 
 async function fillBooking(page: Page, overrides: Partial<Record<string, string>> = {}) {
   const values: Record<string, string> = {
@@ -108,7 +109,7 @@ test.describe('feil i bestillingen', () => {
   }) => {
     await page.goto('/bestill');
     // Bypass the browser's own check, so the server decides.
-    await page.locator('form').evaluate((form: HTMLFormElement) => (form.noValidate = true));
+    await page.locator('main form').evaluate((form: HTMLFormElement) => (form.noValidate = true));
     await fillBooking(page, { Navn: '', 'E-post': 'kari@' });
     await page.getByRole('button', { name: 'Send bestilling' }).click();
 
@@ -128,7 +129,7 @@ test.describe('feil i bestillingen', () => {
     await page.goto('/bestill');
     const values = await fillBooking(page);
     await page
-      .locator('input[name="website"]')
+      .locator('main input[name="website"]')
       .evaluate((input: HTMLInputElement) => (input.value = 'https://spam.example'));
     await page.getByRole('button', { name: 'Send bestilling' }).click();
 

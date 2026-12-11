@@ -7,9 +7,8 @@ import { getPublicContact } from '@/server/config';
  * <html> and <body> come from the root layout.
  */
 export default function OrderLayout({ children }: { children: React.ReactNode }) {
-  const { phone } = getPublicContact();
   return (
-    <PublicFrame phone={phone} showOrderButton={false}>
+    <PublicFrame contact={getPublicContact()} showOrderButton={false}>
       {children}
     </PublicFrame>
   );

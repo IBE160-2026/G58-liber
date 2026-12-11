@@ -13,10 +13,9 @@ export const metadata: Metadata = {
 /** 404 (UX-DR31): the same frame as the other pages, a short message and two links. */
 export default function NotFound() {
   const { notFound } = content;
-  const { phone } = getPublicContact();
 
   return (
-    <PublicFrame phone={phone}>
+    <PublicFrame contact={getPublicContact()}>
       <section className={`wrap ${styles.notFound}`}>
         <h1>{notFound.title}</h1>
         <p className="lead">{notFound.text}</p>

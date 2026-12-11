@@ -1,4 +1,5 @@
 import { content } from '@/content';
+import type { PublicContact } from './action-form';
 import { ORDER_BUTTON_ID, OrderButton } from './order-button';
 import { SiteFooter } from './site-footer';
 import { SiteHeader } from './site-header';
@@ -27,11 +28,12 @@ const NO_JS_STYLES =
  */
 export function PublicFrame({
   children,
-  phone,
+  contact,
   showOrderButton = true,
 }: {
   children: React.ReactNode;
-  phone: string;
+  /** From getPublicContact() in the layout or page (AD-7). */
+  contact: PublicContact;
   showOrderButton?: boolean;
 }) {
   const { frame } = content;
@@ -54,7 +56,7 @@ export function PublicFrame({
         {children}
       </main>
       {showOrderButton && <OrderButton />}
-      <SiteFooter phone={phone} />
+      <SiteFooter contact={contact} />
     </>
   );
 }

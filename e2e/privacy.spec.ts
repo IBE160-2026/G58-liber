@@ -38,10 +38,11 @@ test('lenken ved bestillingsskjemaet åpner erklæringen i ny fane og beholder s
   page,
 }) => {
   await page.goto('/bestill');
-  const name = page.getByLabel('Navn', { exact: true });
+  const name = page.locator('main').getByLabel('Navn', { exact: true });
   await name.fill('Kari Nordmann');
   const popup = page.waitForEvent('popup');
   await page
+    .locator('main')
     .getByRole('link', { name: 'Slik behandles opplysningene dine (åpnes i ny fane)' })
     .click();
   await expectPrivacyPage(await popup);

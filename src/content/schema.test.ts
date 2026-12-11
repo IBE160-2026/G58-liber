@@ -10,6 +10,7 @@ type RawContent = {
   home: Record<string, unknown>;
   notFound: Record<string, unknown>;
   booking: Record<string, unknown>;
+  contactForm: Record<string, unknown>;
   privacy: Record<string, unknown> & {
     sections: Array<{ heading: string; paragraphs: string[] }>;
   };
@@ -74,6 +75,29 @@ describe('booking texts (Story 1.3)', () => {
     const data = clone();
     (data.booking.summaryPoints as string[]).pop();
     expect(() => parseContent(data, 'content.json')).toThrow(/booking\.summaryPoints/);
+  });
+});
+
+describe('contact form texts (Story 2.2)', () => {
+  it('has the fixed texts from EXPERIENCE', () => {
+    const { contactForm } = content;
+    expect(contactForm.submitButton).toBe('Send melding');
+    expect(contactForm.sentPrefix).toBe('Melding sendt kl.');
+    expect(contactForm.sendFailed).toBe(
+      'Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.',
+    );
+  });
+
+  it('uses no «vi» and no exclamation marks', () => {
+    const texts = JSON.stringify(content.contactForm);
+    expect(texts).not.toMatch(/\b(vi|oss|vår|vårt|våre)\b/i);
+    expect(texts).not.toContain('!');
+  });
+
+  it('stops the build when a text is missing', () => {
+    const data = clone();
+    delete data.contactForm.sendFailed;
+    expect(() => parseContent(data, 'content.json')).toThrow(/contactForm\.sendFailed/);
   });
 });
 

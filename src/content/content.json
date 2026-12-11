@@ -68,6 +68,24 @@
     "callLink": "Ring",
     "emailLink": "Send e-post til"
   },
+  "contactForm": {
+    "heading": "Kontakt",
+    "lead": "Spørsmål før du bestiller? Send en melding, så svarer Andreas på e-post.",
+    "requiredNote": "Alle felt må fylles ut.",
+    "labels": {
+      "name": "Navn",
+      "email": "E-post",
+      "message": "Melding"
+    },
+    "privacyLink": "Slik behandles opplysningene dine",
+    "newTabNote": "(åpnes i ny fane)",
+    "submitButton": "Send melding",
+    "submitPending": "Sender …",
+    "sentPrefix": "Melding sendt kl.",
+    "sendFailed": "Meldingen ble ikke sendt. Det du har skrevet er beholdt. Prøv igjen, eller send e-post direkte.",
+    "callLink": "Ring",
+    "emailLink": "Send e-post til"
+  },
   "privacy": {
     "description": "Hva som skjer med opplysningene du sender til Dimmen Dronefoto: hva som samles inn, hvem som ser det og hvor lenge det lagres.",
     "eyebrow": "Personvern",

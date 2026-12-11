@@ -22,11 +22,11 @@ const uniqueEmail = () =>
   `kari.${Date.now()}.${Math.random().toString(36).slice(2, 8)}@example.test`;
 
 async function fillBooking(page: Page, email: string) {
-  await page.getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
-  await page.getByLabel('Ønsket dato').fill(todayInOslo());
-  await page.getByLabel('Navn').fill('Kari Testesen');
-  await page.getByLabel('E-post').fill(email);
-  await page.getByLabel('Telefon').fill('400 00 001');
+  await page.locator('main').getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
+  await page.locator('main').getByLabel('Ønsket dato').fill(todayInOslo());
+  await page.locator('main').getByLabel('Navn').fill('Kari Testesen');
+  await page.locator('main').getByLabel('E-post').fill(email);
+  await page.locator('main').getByLabel('Telefon').fill('400 00 001');
 }
 
 /** The .eml files that mention `text`. */
@@ -62,7 +62,10 @@ const FIELD_LABELS = ['Adresse for oppdraget', 'Ønsket dato', 'Navn', 'E-post',
 /** Locked: the five text fields are read-only and every service radio is disabled. */
 async function expectLocked(page: Page) {
   for (const label of FIELD_LABELS) {
-    await expect(page.getByLabel(label, { exact: true })).toHaveAttribute('readonly', '');
+    await expect(page.locator('main').getByLabel(label, { exact: true })).toHaveAttribute(
+      'readonly',
+      '',
+    );
   }
   const radios = page.locator('input[name="service"]');
   await expect(radios).toHaveCount(4);
@@ -78,8 +81,8 @@ test.describe('sende bestillingen', () => {
     const email = uniqueEmail();
     const posts = await slowPosts(page, 800);
     await page.goto('/bestill?service=video');
-    await expect(page.locator('form [role="status"]')).toHaveText('');
-    await expect(page.locator('form [role="alert"]')).toHaveText('');
+    await expect(page.locator('main form [role="status"]')).toHaveText('');
+    await expect(page.locator('main form [role="alert"]')).toHaveText('');
     await fillBooking(page, email);
 
     const send = page.getByRole('button', { name: 'Send bestilling' });
@@ -90,7 +93,7 @@ test.describe('sende bestillingen', () => {
     await expect(pending).toHaveAttribute('aria-disabled', 'true');
     await expectLocked(page);
     await pending.click({ force: true });
-    await page.getByLabel('Telefon').press('Enter');
+    await page.locator('main').getByLabel('Telefon').press('Enter');
 
     const confirmation = page.locator('[data-confirmation]');
     await expect(confirmation).toContainText(/Bestilling sendt kl\. \d{2}:\d{2}/);
@@ -99,10 +102,10 @@ test.describe('sende bestillingen', () => {
     );
     await expect(confirmation).toBeFocused();
     await expect(confirmation).toHaveAttribute('tabindex', '-1');
-    await expect(page.locator('form [role="status"]')).toContainText('Bestilling sendt kl.');
+    await expect(page.locator('main form [role="status"]')).toContainText('Bestilling sendt kl.');
     await expect(page.getByRole('button', { name: 'Send bestilling' })).toHaveCount(0);
     await expectLocked(page);
-    await expect(page.getByLabel('Navn')).toHaveValue('Kari Testesen');
+    await expect(page.locator('main').getByLabel('Navn')).toHaveValue('Kari Testesen');
     expect(posts).toHaveLength(1);
 
     // One e-mail to Andreas with the service and all five fields, one to the customer.
@@ -151,14 +154,16 @@ test.describe('sende bestillingen', () => {
     // Reset in place with JavaScript, not a page load.
     await expect(page).toHaveURL(/\/bestill\?service=video$/);
     for (const label of FIELD_LABELS) {
-      await expect(page.getByLabel(label, { exact: true })).toHaveValue('');
-      await expect(page.getByLabel(label, { exact: true })).not.toHaveAttribute('readonly');
+      await expect(page.locator('main').getByLabel(label, { exact: true })).toHaveValue('');
+      await expect(page.locator('main').getByLabel(label, { exact: true })).not.toHaveAttribute(
+        'readonly',
+      );
     }
     await expect(page.locator('input[name="service"][value="video"]')).toBeChecked();
     await expect(page.locator('input[name="service"][value="video"]')).toBeFocused();
     await expect(page.locator('input[name="service"][value="video"]')).toBeEnabled();
     await expect(page.locator('[data-summary-line]')).toContainText('Video');
     await expect(page.locator('[data-summary-line]')).not.toContainText('Annet dronefoto');
-    await expect(page.locator('form [role="status"]')).toHaveText('');
+    await expect(page.locator('main form [role="status"]')).toHaveText('');
   });
 });
