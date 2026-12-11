@@ -219,10 +219,10 @@ test('minst tre bilder med tjenestenavn, lastet sent', async ({ page }) => {
 });
 
 test('lenken til Galleriet går til /galleri', async ({ page }) => {
-  // The page itself is built in Story 4.1; until then the address shows the 404 page.
   await page.goto('/');
   await examples(page).getByRole('link', { name: home.examples.galleryLink }).click();
   await expect(page).toHaveURL(/\/galleri$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(content.gallery.title);
 });
 
 for (const { width, thumb, columns } of [

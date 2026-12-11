@@ -1,0 +1,149 @@
+/*
+ * `auto-fill` keeps the columns also when there are only one or two pictures, so they are
+ * never stretched over the whole width. The 1px less leaves room for rounding.
+ */
+.grid {
+  --gap: var(--space-3);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+  gap: var(--space-4) var(--gap);
+  margin: 0;
+  padding: var(--space-4) 0 var(--space-6);
+  list-style: none;
+}
+
+.figure {
+  margin: 0;
+}
+
+.picture {
+  display: block;
+  border-radius: var(--radius-lg);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: var(--space-1);
+}
+
+.credit {
+  color: var(--color-muted);
+  font-size: var(--text-small-size);
+}
+
+/* The picture grows 4 % under the pointer, inside its frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .picture img {
+    transition: transform 0.3s ease;
+  }
+
+  .picture:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc((100% - var(--gap)) / 2 - 1px), 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc((100% - 2 * var(--gap)) / 3 - 1px), 1fr));
+  }
+}
+
+/*
+ * The lightbox (Story 4.2): a native dialog over the whole screen. It is empty and hidden
+ * until opened. Everything inside lets clicks through except the picture, the text and the
+ * button, so a tap on the dark background reaches the dialog and closes it.
+ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-overlay);
+  /* The overlay is 96 % opaque; the blur keeps the page behind from showing as ghosts. */
+  backdrop-filter: blur(14px);
+  color: var(--color-text);
+}
+
+.lightbox[open] {
+  display: block;
+}
+
+/* At least as tall as the screen. If picture and text need more (a phone on its side, large text), the dialog scrolls and «Lukk» stays in sight. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  min-height: 100%;
+  padding: var(--space-1);
+  pointer-events: none;
+}
+
+.close {
+  position: sticky;
+  top: var(--space-1);
+  z-index: 1;
+  /* At least 44 px (here the 48 px of the tap token), with a light 1.5 px border (3:1 against the dark background). */
+  min-width: var(--space-tap-min);
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  background: var(--color-overlay);
+  color: var(--color-text);
+  font-family: var(--font-button);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.close:hover {
+  background: var(--color-line);
+}
+
+.large {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+}
+
+/*
+ * As wide as the screen allows, and no taller than the height left over by the button and the
+ * text (never under 16rem). The width follows from the height and the shape of the picture
+ * (--ratio), so a small file is stretched to fill the space instead of staying at its own size.
+ */
+.largeImage {
+  width: min(100%, calc(max(100dvh - 9rem, 16rem) * var(--ratio)));
+  height: auto;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+.largeCaption {
+  max-width: 60ch;
+  text-align: center;
+  pointer-events: auto;
+}

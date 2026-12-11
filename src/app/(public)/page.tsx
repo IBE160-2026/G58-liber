@@ -3,6 +3,7 @@ import { BigNumbers } from '@/components/big-numbers';
 import { ClosingBand } from '@/components/closing-band';
 import { Hero } from '@/components/hero';
 import { OrderSteps } from '@/components/order-steps';
+import { PageOrderButton } from '@/components/page-order-button';
 import { PhotoExamples } from '@/components/photo-examples';
 import { ServiceRows } from '@/components/service-rows';
 import { content } from '@/content';
@@ -19,14 +20,18 @@ export const metadata: Metadata = {
  * content.json and are drafts until Andreas has approved them (`home.draft`).
  */
 export default function HomePage() {
+  const { home, frame } = content;
+
   return (
     <>
       <Hero />
       <ServiceRows />
-      <BigNumbers />
-      <PhotoExamples />
+      <BigNumbers items={home.numbers} />
+      <PhotoExamples examples={home.examples} id="forside-bilder" number="02" />
       <OrderSteps />
-      <ClosingBand />
+      <ClosingBand id="forside-avslutning" heading={home.closing.heading} text={home.closing.text}>
+        <PageOrderButton label={frame.orderButton} />
+      </ClosingBand>
     </>
   );
 }

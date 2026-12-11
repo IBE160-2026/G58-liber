@@ -109,6 +109,16 @@ p {
   box-shadow: none;
 }
 
+/* The page behind a lightbox does not scroll (Story 4.2). */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Keeps the room of the scrollbar, so the page does not jump sideways when it is locked. */
+html:has(dialog[open]) {
+  scrollbar-gutter: stable;
+}
+
 .wrap {
   width: min(100% - 2 * var(--space-margin), var(--space-content-max));
   margin-inline: auto;

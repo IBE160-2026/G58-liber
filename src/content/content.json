@@ -254,6 +254,203 @@
     "responseTime": "Svar innen 24 timer",
     "orderLink": "Gå til bestillingen"
   },
+  "gallery": {
+    "title": "Galleri",
+    "description": "Dronebilder av boliger, tomter og landskap, tatt av Dimmen Dronefoto.",
+    "draft": true,
+    "credit": "Foto: Dimmen Dronefoto",
+    "enlarge": "Forstørr bilde:",
+    "close": "Lukk",
+    "items": [
+      {
+        "service": "boligfoto",
+        "text": "Enebolig med hage og store trær",
+        "image": {
+          "src": "/bilder/bilde-24.jpg",
+          "alt": "Bolig i to etasjer med hage og store trær, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "tomt-naeringsbygg",
+        "text": "Hele tomten rett ovenfra",
+        "image": {
+          "src": "/bilder/bilde-04.jpg",
+          "alt": "Eiendom med hus, garasje og hage, sett rett ovenfra",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Huset og plenen på nært hold",
+        "image": {
+          "src": "/bilder/bilde-03.jpg",
+          "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "tomt-naeringsbygg",
+        "text": "Tomten og nabolaget rundt",
+        "image": {
+          "src": "/bilder/bilde-02.jpg",
+          "alt": "Boligområde med veier og hager, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Uteplassen og hagen",
+        "image": {
+          "src": "/bilder/bilde-23.jpg",
+          "alt": "Bolig med terrasse og klippet hekk, sett på skrå ovenfra",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "annet-dronefoto",
+        "text": "Utsikt mot vann og åser",
+        "image": {
+          "src": "/bilder/bilde-11.jpg",
+          "alt": "Utsikt over skog, vann og bebyggelse under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "boligfoto",
+        "text": "Boligen med skogen bak",
+        "image": {
+          "src": "/bilder/bilde-16.jpg",
+          "alt": "Hus med skifertak i et villaområde med skog bak, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      },
+      {
+        "service": "annet-dronefoto",
+        "text": "Landskap og regnskyer",
+        "image": {
+          "src": "/bilder/bilde-10.jpg",
+          "alt": "Utsikt over bebyggelse, skog og åser under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        }
+      }
+    ]
+  },
+  "about": {
+    "title": "Om Andreas",
+    "description": "Andreas driver Dimmen Dronefoto. Over fire år som droneoperatør, A1/A3 og DJI Mini 4 Pro.",
+    "draft": true,
+    "profile": {
+      "heading": "Jeg flyr dronen selv",
+      "image": {
+        "src": "/bilder/andreas-drone.jpg",
+        "alt": "Andreas strekker hånden mot dronen i et åpent landskap",
+        "width": 1000,
+        "height": 1250
+      },
+      "paragraphs": [
+        "Jeg er Andreas, og jeg driver Dimmen Dronefoto. Jeg har vært droneoperatør i over fire år, og jeg tar bildene selv.",
+        "Jeg har sertifikat for A1/A3 og flyr med en DJI Mini 4 Pro. Du bestiller, jeg avtaler tidspunktet med deg, og bildene kommer på e-post."
+      ]
+    },
+    "numbers": [
+      {
+        "value": "4+ år",
+        "text": "Som droneoperatør."
+      },
+      {
+        "value": "A1/A3",
+        "text": "Sertifikat for å fly drone."
+      },
+      {
+        "value": "4K",
+        "text": "Video i opptil 4K-oppløsning."
+      }
+    ],
+    "examples": {
+      "eyebrow": "Bilder fra luften",
+      "heading": "Slik ser det ut",
+      "text": "Et lite utvalg av bildene mine.",
+      "galleryLink": "Åpne galleriet",
+      "items": [
+        {
+          "service": "boligfoto",
+          "image": {
+            "src": "/bilder/bilde-24.jpg",
+            "alt": "Bolig i to etasjer med hage og store trær, sett fra luften",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "boligfoto",
+          "image": {
+            "src": "/bilder/bilde-03.jpg",
+            "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "boligfoto",
+          "image": {
+            "src": "/bilder/bilde-16.jpg",
+            "alt": "Hus med skifertak i et villaområde med skog bak, sett fra luften",
+            "width": 1600,
+            "height": 900
+          }
+        },
+        {
+          "service": "annet-dronefoto",
+          "image": {
+            "src": "/bilder/bilde-11.jpg",
+            "alt": "Utsikt over skog, vann og bebyggelse under en skyet himmel",
+            "width": 1600,
+            "height": 900
+          }
+        }
+      ]
+    },
+    "facts": {
+      "eyebrow": "Fakta",
+      "heading": "Erfaring og utstyr",
+      "items": [
+        {
+          "label": "Erfaring",
+          "text": "Over fire år som droneoperatør"
+        },
+        {
+          "label": "Sertifikat",
+          "text": "A1/A3"
+        },
+        {
+          "label": "Drone",
+          "text": "DJI Mini 4 Pro"
+        },
+        {
+          "label": "Video",
+          "text": "Opptil 4K i 60 bilder per sekund, med HDR"
+        },
+        {
+          "label": "Område",
+          "text": "Oslo, Asker, Drammen og Lillestrøm"
+        }
+      ]
+    },
+    "closing": {
+      "heading": "Har du en bolig å vise frem?",
+      "text": "Bestill, så svarer jeg innen 24 timer.",
+      "link": "Gå til bestillingen"
+    }
+  },
   "privacy": {
     "description": "Hva som skjer med opplysningene du sender til Dimmen Dronefoto: hva som samles inn, hvem som ser det og hvor lenge det lagres.",
     "eyebrow": "Personvern",
