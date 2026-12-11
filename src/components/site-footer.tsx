@@ -4,6 +4,7 @@ import type { PublicContact } from './action-form';
 import { ContactForm } from './contact-form';
 import { telHref } from './contact-links';
 import { Faq } from './faq';
+import { OrderLink } from './order-link';
 import { getNavItems, ROUTES } from './routes';
 import styles from './site-footer.module.css';
 
@@ -41,9 +42,7 @@ export function SiteFooter({ contact }: { contact: PublicContact }) {
             {item.label}
           </Link>
         ))}
-        <Link href={ROUTES.order} className={styles.link}>
-          {frame.orderButton}
-        </Link>
+        <OrderLink className={styles.link}>{frame.orderButton}</OrderLink>
       </nav>
       {tel && (
         <p className={`wrap ${styles.call}`}>

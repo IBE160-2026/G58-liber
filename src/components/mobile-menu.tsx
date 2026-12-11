@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import { NavLinks } from './nav-links';
+import { OrderLink } from './order-link';
 import type { NavItem } from './routes';
 import styles from './site-header.module.css';
 
@@ -19,14 +19,12 @@ export function MobileMenu({
   menuLabel,
   panelLabel,
   orderLabel,
-  orderHref,
 }: {
   items: ReadonlyArray<NavItem>;
   menuLabel: string;
   panelLabel: string;
   /** Leave out on pages without the order button (/bestill). */
   orderLabel?: string;
-  orderHref: string;
 }) {
   const panelId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -95,9 +93,9 @@ export function MobileMenu({
       >
         <NavLinks items={items} linkClassName={styles.panelLink} withArrow onLinkClick={close} />
         {orderLabel && (
-          <Link href={orderHref} className={`button-primary ${styles.panelOrder}`} onClick={close}>
+          <OrderLink className={`button-primary ${styles.panelOrder}`} onClick={close}>
             {orderLabel}
-          </Link>
+          </OrderLink>
         )}
       </nav>
     </>

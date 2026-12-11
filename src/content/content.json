@@ -119,7 +119,39 @@
     "description": "Priser på boligfoto, video, tomt og næringsbygg og annet dronefoto fra Dimmen Dronefoto.",
     "eyebrow": "Tjenester",
     "lead": "Prisen gjelder per oppdrag, og det kommer ingen mva. i tillegg.",
-    "orderLink": "Bestill"
+    "orderLink": "Bestill",
+    "priceNote": "per oppdrag. Ingen mva. i tillegg."
+  },
+  "facts": {
+    "eyebrow": "Praktisk",
+    "heading": "Greit å vite før du bestiller",
+    "priceLabel": "Pris",
+    "priceText": "Alt er med i prisen",
+    "amountLabel": "Dette får du",
+    "deliveryLabel": "Leveringstid",
+    "delivery": "1–3 dager etter at bildene er tatt",
+    "rightsLabel": "Bruksrett",
+    "rights": "Du kan bruke bildene så lenge du vil, til det du ønsker.",
+    "areaLabel": "Dekning",
+    "area": "Oslo, Asker, Drammen og Lillestrøm",
+    "airspaceLabel": "Luftrom",
+    "airspace": "Adresser nær flyplasser eller i restriksjonsområder kan kreve tillatelse og ta lengre tid."
+  },
+  "servicePage": {
+    "readMore": "Les mer",
+    "readMoreAbout": "om",
+    "moreImages": "Flere bilder",
+    "otherServices": "Andre tjenester",
+    "backLink": "Tilbake til Tjenester"
+  },
+  "videoSpecs": {
+    "heading": "Teknisk om videoen",
+    "items": [
+      { "label": "Drone", "text": "DJI Mini 4 Pro" },
+      { "label": "Video", "text": "Opptil 4K i 60 bilder per sekund, med HDR" },
+      { "label": "Sakte film", "text": "4K i 100 og Full HD i 200 bilder per sekund" },
+      { "label": "Datahastighet", "text": "Opptil 150 Mbps" }
+    ]
   },
   "contactPage": {
     "title": "Kontakt Andreas",
@@ -173,9 +205,89 @@
     "contactText": "Andreas driver Dimmen Dronefoto og har ansvaret for opplysningene dine. Send ham en e-post hvis du vil se, rette eller slette dem."
   },
   "services": [
-    { "slug": "boligfoto", "name": "Boligfoto", "priceNok": 2000 },
-    { "slug": "video", "name": "Video", "priceNok": 3000 },
-    { "slug": "tomt-naeringsbygg", "name": "Tomt/næringsbygg", "priceNok": 2000 },
-    { "slug": "annet-dronefoto", "name": "Annet dronefoto", "priceNok": 2000 }
+    {
+      "slug": "boligfoto",
+      "name": "Boligfoto",
+      "priceNok": 2000,
+      "lead": "Oversiktsbilder av boligen og tomten fra luften, til salgsoppgaven eller annonsen.",
+      "amount": "Eks. 10–20 bilder",
+      "images": [
+        {
+          "src": "/bilder/bilde-24.jpg",
+          "alt": "Bolig i to etasjer med hage og store trær, sett fra luften",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-23.jpg",
+          "alt": "Bolig med terrasse og klippet hekk, sett på skrå ovenfra",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-03.jpg",
+          "alt": "Hvit enebolig med skifertak og stor plen, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "slug": "video",
+      "name": "Video",
+      "priceNok": 3000,
+      "lead": "Film fra luften av bolig, næringsbygg eller andre motiver.",
+      "amount": "Innholdet avtales på forhånd med Andreas",
+      "images": [
+        {
+          "src": "/bilder/bilde-16.jpg",
+          "alt": "Hus med skifertak i et villaområde med skog bak, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "slug": "tomt-naeringsbygg",
+      "name": "Tomt/næringsbygg",
+      "priceNok": 2000,
+      "lead": "Oversikt over tomt eller større bygg, med omgivelsene rundt.",
+      "amount": "Bildene som trengs for et godt resultat",
+      "images": [
+        {
+          "src": "/bilder/bilde-04.jpg",
+          "alt": "Eiendom med hus, garasje og hage, sett rett ovenfra",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-02.jpg",
+          "alt": "Boligområde med veier og hager, sett fra luften",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
+    {
+      "slug": "annet-dronefoto",
+      "name": "Annet dronefoto",
+      "priceNok": 2000,
+      "lead": "Andre fotooppdrag fra luften. Samme vilkår som boligfoto.",
+      "amount": "Bildene som trengs for et godt resultat",
+      "images": [
+        {
+          "src": "/bilder/bilde-11.jpg",
+          "alt": "Utsikt over skog, vann og bebyggelse under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-10.jpg",
+          "alt": "Utsikt over bebyggelse, skog og åser under en skyet himmel",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    }
   ]
 }

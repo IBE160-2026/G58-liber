@@ -102,7 +102,7 @@
 - [x] 2026-11-29 [svar-fra-andreas](987-2026-11-29-17-33-30-svar-fra-andreas.md) — Få svar fra Andreas på mva (Q-1), videoinnhold og spørsmål 11–14 (offentlige bilder, tydeligere portrett, omtale, farger og logo) (løst: besvart; omtale er fortsatt ubesvart og dekkes av punktet om megleren, 2026-12-01)
 - [ ] 2026-11-29 [svar-fra-andreas](987-2026-11-29-17-33-30-svar-fra-andreas.md) — Avgjøre om tillatelser må avklares skriftlig med Luftfartstilsynet (Q-13), og bekrefte at ansvarsforsikring dekker betalte oppdrag før den nevnes på siden (delvis 2026-12-01: siden nevner verken tillatelser eller forsikring; ikke bekreftet skriftlig)
 - [x] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Bekrefte at «Bestill foto» kan være skjult helt nederst når «Send melding» vises der (ellers gjennomsiktig «Send melding») (løst 2026-11-29: «Send melding» er gjennomsiktig igjen)
-- [ ] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Velge mellom tjenesterader (spesifikasjonen) og kort (skissene) på Tjenester
+- [x] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Velge mellom tjenesterader (spesifikasjonen) og kort (skissene) på Tjenester (løst 2026-12-11: bygget som tjenesteseksjoner med prisboks, slik DESIGN.md sier)
 - [ ] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Avgjøre om kart, kopier-knapper, tillitsblokk, skjema i hoveddelen og takkeanimasjon i Kontakt-skissen skal med
 - [x] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Teste at de to send-knappene ikke kan vises samtidig på `/bestill` (løst 2026-11-29: ikke lenger aktuelt, bare bestillingens send-knapp er gul)
 - [ ] 2026-11-29 [ferdigstill-ux](986-2026-11-29-18-21-00-ferdigstill-ux.md) — Ta med middels og lave reviewfunn som akseptansekriterier i arkitektur og oppgaver
@@ -169,7 +169,7 @@
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Teste de fem forslagene (meny, lysboks, skjema) på ekte telefon
 - [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Velge designforslag og oppdatere PRD/DESIGN.md ved avvik (løst 2026-12-01)
 - [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Droneovergangen må bygges uten sessionStorage (eller vurderes mot ekomloven § 3-15) (løst 2026-12-06: AD-10 og AD-16)
-- [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Egne tjenestesider (FR-31), Kontakt, Personvern og 404 er ikke tegnet i design-1; bygges ut fra EXPERIENCE.md
+- [x] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Egne tjenestesider (FR-31), Kontakt, Personvern og 404 er ikke tegnet i design-1; bygges ut fra EXPERIENCE.md (løst 2026-12-11: alle sidene er bygget, tjenestesidene i Story 3.3)
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — fylle inn plassholderne (telefon, personvernlenker, *-tekster på om-oss)
 - [ ] 2026-12-01 [design-1-rettelser](978-2026-12-01-23-29-08-design-1-rettelser.md) — konvertere video-kyst.mov til .mp4 (H.264)
 - [ ] 2026-12-01 [fem-designforslag](978-2026-12-01-22-54-08-fem-designforslag.md) — Måle kontrast for teksten i hovedbildet mot det lyseste husfilmbildet
@@ -230,4 +230,10 @@
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Småfunn: gjøre `sentNote`, `startOver` og `startOverHref` påkrevd for skjemaer som låses
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — `npm run test:e2e` kan stoppe med «Databasen er i bruk» på grunn av en gammel `data/e2e.lock`; kjør på nytt
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Sjekke kontaktskjemaet og FAQ-en med skjermleser
-- [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Story 3.2: `/tjenester` har bare navn og pris; beskrivelsen av hver tjeneste gjenstår
+- [x] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Story 3.2: `/tjenester` har bare navn og pris; beskrivelsen av hver tjeneste gjenstår (løst 2026-12-11: Story 3.2 bygget)
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Prøve `/tjenester` og de fire tjenestesidene selv med `npm run dev`, også på telefon
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Andreas må godkjenne beskrivelsene av tjenestene, bildetekstene og setningen om luftrom
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Andreas må bekrefte de tekniske tallene på Video-siden og dronemodellen (Mini 4 Pro, PRD Q-15)
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Bytte til originalbilder i full oppløsning når Andreas sender dem: legg dem i `bilder-original/` med samme filnavn og kjør `npm run images`
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Sjekke Tjenester og en tjenesteside med skjermleser
+- [ ] 2026-12-11 [story-3-1-til-3-3-tjenester](964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) — Småfunn i `npm run images`: æ, ø og å i filnavn fra Mac kan bli feil, og gjennomsiktig PNG får svart bakgrunn

@@ -1,20 +1,16 @@
 import { z } from 'zod';
+import { SERVICE_SLUGS } from './slugs';
 
-/** Fixed service keys (AD-6, AD-15). Used in URLs, forms and the database. */
-export const SERVICE_SLUGS = [
-  'boligfoto',
-  'video',
-  'tomt-naeringsbygg',
-  'annet-dronefoto',
-] as const;
-
-export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
+export { SERVICE_SLUGS, type ServiceSlug } from './slugs';
 
 const nonEmpty = z.string().trim().min(1);
 
-/** Every image needs alt text (AR-12). Later stories add image lists that use this. */
+/** Every image needs alt text and fixed dimensions (AR-12, AR-23). */
 export const imageSchema = z.object({
-  src: nonEmpty,
+  /** A file in public/bilder/, made by `npm run images`. */
+  src: z.string().regex(/^\/bilder\/[a-z0-9-]+\.jpg$/, {
+    error: 'Must be a file in /bilder/, e.g. /bilder/hus.jpg',
+  }),
   alt: nonEmpty,
   width: z.number().int().positive(),
   height: z.number().int().positive(),
@@ -25,7 +21,15 @@ export const serviceSchema = z.object({
   name: nonEmpty,
   /** Whole kroner per job, e.g. 2000. */
   priceNok: z.number().int().positive(),
+  /** What the service is, in one or two sentences. */
+  lead: nonEmpty,
+  /** How much the customer gets, e.g. «Eks. 10–20 bilder» (FR-5). */
+  amount: nonEmpty,
+  /** The first is the main picture. A service without pictures has an empty list. */
+  images: z.array(imageSchema),
 });
+
+export type ContentImage = z.infer<typeof imageSchema>;
 
 /** Labels for the five menu items. The routes are fixed in code (src/components/routes.ts). */
 export const navigationSchema = z.object({
@@ -151,6 +155,45 @@ export const servicesPageSchema = z.object({
   lead: nonEmpty,
   /** «Bestill», followed by the service name. */
   orderLink: nonEmpty,
+  /** Under the price. Never «inkl. mva.» or «eks. mva.» (FR-4). */
+  priceNote: nonEmpty,
+});
+
+/** The fact list under the services (FR-5). Every text is required. */
+export const factsSchema = z.object({
+  eyebrow: nonEmpty,
+  heading: nonEmpty,
+  priceLabel: nonEmpty,
+  /** «Alt er med i prisen», also in each service's checked list. */
+  priceText: nonEmpty,
+  /** The text itself is `services[].amount`. */
+  amountLabel: nonEmpty,
+  deliveryLabel: nonEmpty,
+  delivery: nonEmpty,
+  rightsLabel: nonEmpty,
+  rights: nonEmpty,
+  areaLabel: nonEmpty,
+  area: nonEmpty,
+  airspaceLabel: nonEmpty,
+  /** The reservation about airports and restricted airspace. */
+  airspace: nonEmpty,
+});
+
+/** Texts of the page of one service (Story 3.3). */
+export const servicePageSchema = z.object({
+  /** «Les mer», followed for screen readers by `readMoreAbout` and the service name. */
+  readMore: nonEmpty,
+  readMoreAbout: nonEmpty,
+  moreImages: nonEmpty,
+  /** Heading above the links to the three other services. */
+  otherServices: nonEmpty,
+  backLink: nonEmpty,
+});
+
+/** Technical figures about the drone. Shown only on the Video page (FR-20, NFR-8). */
+export const videoSpecsSchema = z.object({
+  heading: nonEmpty,
+  items: z.array(z.object({ label: nonEmpty, text: nonEmpty })).min(1),
 });
 
 /**
@@ -219,6 +262,9 @@ export const contentSchema = z.object({
   faq: faqSchema,
   contactPage: contactPageSchema,
   servicesPage: servicesPageSchema,
+  facts: factsSchema,
+  servicePage: servicePageSchema,
+  videoSpecs: videoSpecsSchema,
   privacy: privacySchema,
   services: z
     .array(serviceSchema)

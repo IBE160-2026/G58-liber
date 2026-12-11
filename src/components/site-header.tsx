@@ -31,7 +31,6 @@ export function SiteHeader({ withOrderButton }: { withOrderButton: boolean }) {
           menuLabel={frame.menuButton}
           panelLabel={frame.mobileMenuLabel}
           orderLabel={withOrderButton ? frame.orderButton : undefined}
-          orderHref={ROUTES.order}
         />
       </div>
     </header>
