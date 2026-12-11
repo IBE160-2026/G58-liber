@@ -45,6 +45,12 @@ export const adminTexts = {
   },
   /** Marks a row whose e-mail to Andreas has not arrived. */
   unsent: 'Ikke sendt',
+  /** The «Svar» link in an opened row, and the subject it fills in. */
+  reply: {
+    label: 'Svar',
+    bookingSubject: 'Din bestilling hos Dimmen Dronefoto',
+    messageSubject: 'Din melding til Dimmen Dronefoto',
+  },
   fields: {
     service: 'Tjeneste',
     price: 'Pris',
@@ -67,6 +73,14 @@ export const adminTexts = {
     error: 'E-post eller passord stemmer ikke.',
   },
 } as const;
+
+/** One line above the lists: what needs attention, and how many there are. */
+export function adminSummary(unsent: number, bookings: number, messages: number): string {
+  const lead = unsent === 0 ? 'Alt er sendt' : `${unsent} ikke sendt`;
+  const bookingText = `${bookings} ${bookings === 1 ? 'bestilling' : 'bestillinger'}`;
+  const messageText = `${messages} ${messages === 1 ? 'melding' : 'meldinger'}`;
+  return `${lead} · ${bookingText} · ${messageText}`;
+}
 
 /** Sender shown on e-mails written in test mode. */
 export const EMAIL_FROM = 'Dimmen Dronefoto <ikke-svar@dimmen-dronefoto.invalid>';

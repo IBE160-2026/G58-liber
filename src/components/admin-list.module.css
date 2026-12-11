@@ -24,6 +24,20 @@
   border-top: 1px solid var(--color-line);
 }
 
+.item {
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--edge, var(--color-line));
+}
+
+/* The coloured edge repeats what the status text says; it never carries it alone. */
+.item[data-tone='ok'] {
+  --edge: var(--color-accent);
+}
+
+.item[data-tone='bad'] {
+  --edge: var(--color-error);
+}
+
 .row {
   border-bottom: 1px solid var(--color-line);
 }
@@ -73,6 +87,9 @@
 }
 
 .badge {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
   padding: 2px 10px;
   border: 1.5px solid var(--color-field-border);
   border-radius: var(--radius-full);
@@ -84,6 +101,30 @@
 .unsent {
   border-color: var(--color-error);
   color: var(--color-error);
+}
+
+.icon {
+  flex: none;
+}
+
+.reply {
+  margin: 0;
+  padding: 0 0 var(--space-2);
+}
+
+.replyLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.replyLink:hover {
+  background: var(--color-surface-hover);
 }
 
 .fields {

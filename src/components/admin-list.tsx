@@ -18,12 +18,56 @@ export type AdminRow = {
   name: string;
   /** «Venter», «Sendes», «Sendt» or «Feilet». */
   status: string;
+  /** Picks the icon in front of the status text; the text still says it all. */
+  state: 'pending' | 'sending' | 'sent' | 'failed';
   /** «Ikke sendt», or undefined when the e-mail needs no attention. */
   unsent?: string;
   fields: AdminField[];
+  /** «Svar»: a `mailto:` link to the customer with a ready-made subject. */
+  reply?: { href: string; label: string };
   /** Set when the e-mail to Andreas is `failed` or `pending`: the row gets «Send e-post på nytt». */
   resend?: { kind: 'booking' | 'contact'; id: string };
 };
+
+/** A small icon for the e-mail state. Decoration only: the status text is next to it. */
+function StateIcon({ state }: { state: AdminRow['state'] }) {
+  return (
+    <svg
+      className={styles.icon}
+      viewBox="0 0 16 16"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {state === 'sent' && <path d="M3 8.5l3.2 3L13 4.5" />}
+      {state === 'failed' && (
+        <>
+          <path d="M8 3v6" />
+          <circle cx="8" cy="12.2" r="0.6" />
+        </>
+      )}
+      {state === 'pending' && (
+        <>
+          <circle cx="8" cy="8" r="5.6" />
+          <path d="M8 5v3.2l2 1.3" />
+        </>
+      )}
+      {state === 'sending' && (
+        <>
+          <circle cx="3.5" cy="8" r="0.6" />
+          <circle cx="8" cy="8" r="0.6" />
+          <circle cx="12.5" cy="8" r="0.6" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 /**
  * One of the two admin lists (Story 5.2): a heading and a row per booking or message,
@@ -50,14 +94,22 @@ export function AdminList({
       ) : (
         <ul className={styles.list}>
           {rows.map((row) => (
-            <li key={row.id} data-row="">
+            <li
+              key={row.id}
+              className={styles.item}
+              data-row=""
+              data-tone={row.unsent ? 'bad' : row.state === 'sent' ? 'ok' : 'wait'}
+            >
               <details className={styles.row}>
                 <summary className={styles.summary}>
                   <span className={styles.time}>{row.time}</span>
                   <span className={styles.title}>{row.title}</span>
                   <span className={styles.name}>{row.name}</span>
                   <span className={styles.status}>
-                    <span className={styles.badge}>{row.status}</span>
+                    <span className={styles.badge}>
+                      <StateIcon state={row.state} />
+                      {row.status}
+                    </span>
                     {row.unsent && (
                       <span className={`${styles.badge} ${styles.unsent}`}>{row.unsent}</span>
                     )}
@@ -79,6 +131,13 @@ export function AdminList({
                     </div>
                   ))}
                 </dl>
+                {row.reply && (
+                  <p className={styles.reply}>
+                    <a className={styles.replyLink} href={row.reply.href}>
+                      {row.reply.label}
+                    </a>
+                  </p>
+                )}
               </details>
               {row.resend && (
                 <div className={styles.actions}>

@@ -34,7 +34,12 @@ export type AdminMessage = {
   unsent: boolean;
 };
 
-/** Bookings, newest first. */
+/** Rows whose e-mail has not been sent first; each group keeps its order (newest first). */
+function unsentFirst<T extends { unsent: boolean }>(rows: T[]): T[] {
+  return [...rows.filter((row) => row.unsent), ...rows.filter((row) => !row.unsent)];
+}
+
+/** Bookings: not sent first, then newest first. */
 export async function listBookings(
   deps: Pick<Deps, 'db'>,
   now: Date = new Date(),
@@ -43,7 +48,7 @@ export async function listBookings(
     .select()
     .from(booking)
     .orderBy(desc(booking.createdAt), desc(booking.id));
-  return rows.map((row) => ({
+  const list = rows.map((row) => ({
     id: row.id,
     createdAt: row.createdAt,
     serviceSlug: row.serviceSlug,
@@ -56,9 +61,10 @@ export async function listBookings(
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
   }));
+  return unsentFirst(list);
 }
 
-/** Contact messages, newest first. */
+/** Contact messages: not sent first, then newest first. */
 export async function listMessages(
   deps: Pick<Deps, 'db'>,
   now: Date = new Date(),
@@ -67,7 +73,7 @@ export async function listMessages(
     .select()
     .from(contactMessage)
     .orderBy(desc(contactMessage.createdAt), desc(contactMessage.id));
-  return rows.map((row) => ({
+  const list = rows.map((row) => ({
     id: row.id,
     createdAt: row.createdAt,
     name: row.name,
@@ -76,15 +82,16 @@ export async function listMessages(
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
   }));
+  return unsentFirst(list);
 }
 
-/** All bookings, newest first. Only for a signed-in admin. */
+/** All bookings, not sent first, then newest first. Only for a signed-in admin. */
 export async function getBookings(): Promise<AdminBooking[]> {
   await requireAdmin();
   return listBookings(getDeps());
 }
 
-/** All contact messages, newest first. Only for a signed-in admin. */
+/** All contact messages, not sent first, then newest first. Only for a signed-in admin. */
 export async function getMessages(): Promise<AdminMessage[]> {
   await requireAdmin();
   return listMessages(getDeps());

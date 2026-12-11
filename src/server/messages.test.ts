@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  adminSummary,
   customerBookingEmail,
   formatDesiredDate,
   formatOsloDateTime,
@@ -14,6 +15,17 @@ describe('formatOsloDateTime', () => {
 
   it('uses UTC+2 in summer', () => {
     expect(formatOsloDateTime(new Date('2026-07-01T22:05:00Z'))).toBe('02.07.2026 kl. 00:05');
+  });
+});
+
+describe('adminSummary', () => {
+  it('says what is not sent, then counts the rows', () => {
+    expect(adminSummary(2, 4, 2)).toBe('2 ikke sendt · 4 bestillinger · 2 meldinger');
+  });
+
+  it('says everything is sent when nothing waits, and uses the singular for one', () => {
+    expect(adminSummary(0, 1, 1)).toBe('Alt er sendt · 1 bestilling · 1 melding');
+    expect(adminSummary(0, 0, 0)).toBe('Alt er sendt · 0 bestillinger · 0 meldinger');
   });
 });
 

@@ -7,6 +7,7 @@ import { resendEmail } from '@/server/actions/admin-actions';
 import type { EmailStatus } from '@/server/db/schema';
 import { requireAdmin } from '@/server/auth';
 import {
+  adminSummary,
   adminTexts,
   formatDesiredDate,
   formatOsloDateTime,
@@ -42,7 +43,12 @@ function bookingRow(row: AdminBooking): AdminRow {
     title: serviceName(row.serviceSlug),
     name: row.name,
     status: status[row.emailStatus],
+    state: row.emailStatus,
     unsent: row.unsent ? adminTexts.unsent : undefined,
+    reply: {
+      href: mailtoHref(row.email, adminTexts.reply.bookingSubject),
+      label: adminTexts.reply.label,
+    },
     resend: resendFor('booking', row.id, row.emailStatus),
     fields: [
       { label: fields.service, value: serviceName(row.serviceSlug) },
@@ -63,7 +69,12 @@ function messageRow(row: AdminMessage): AdminRow {
     title: adminTexts.messages.kind,
     name: row.name,
     status: status[row.emailStatus],
+    state: row.emailStatus,
     unsent: row.unsent ? adminTexts.unsent : undefined,
+    reply: {
+      href: mailtoHref(row.email, adminTexts.reply.messageSubject),
+      label: adminTexts.reply.label,
+    },
     resend: resendFor('contact', row.id, row.emailStatus),
     fields: [
       { label: fields.name, value: row.name },
@@ -78,9 +89,14 @@ export default async function AdminPage() {
   await requireAdmin();
   const [bookings, messages] = await Promise.all([getBookings(), getMessages()]);
 
+  const unsentCount = [...bookings, ...messages].filter((row) => row.unsent).length;
+
   return (
     <main>
       <h1 className={styles.title}>{adminTexts.title}</h1>
+      <p className={styles.summary} data-summary="">
+        {adminSummary(unsentCount, bookings.length, messages.length)}
+      </p>
       <ResendProvider action={resendEmail} texts={adminTexts.resend}>
         <AdminList
           title={adminTexts.bookings.title}

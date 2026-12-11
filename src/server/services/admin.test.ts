@@ -116,6 +116,26 @@ describe('listBookings and listMessages', () => {
     ]);
   });
 
+  it('put rows that are not sent first, and keep newest first inside each group', async () => {
+    await addBooking('Sendt ny', minutesBefore(1));
+    await addBooking('Feilet gammel', minutesBefore(40), 'failed');
+    await addBooking('Sendt gammel', minutesBefore(30));
+    await addBooking('Venter ny', minutesBefore(2), 'pending');
+    await addMessage('Sendt ny', minutesBefore(1));
+    await addMessage('Feilet gammel', minutesBefore(40), 'failed');
+
+    expect((await listBookings(deps, NOW)).map((row) => row.name)).toEqual([
+      'Venter ny',
+      'Feilet gammel',
+      'Sendt ny',
+      'Sendt gammel',
+    ]);
+    expect((await listMessages(deps, NOW)).map((row) => row.name)).toEqual([
+      'Feilet gammel',
+      'Sendt ny',
+    ]);
+  });
+
   it('give a booking every field Andreas needs, and keep bookings and messages apart', async () => {
     await addBooking('Kari', minutesBefore(5));
     await addMessage('Ola', minutesBefore(5));

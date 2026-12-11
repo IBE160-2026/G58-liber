@@ -17,7 +17,7 @@ const todayInOslo = () =>
 const uniqueName = (prefix: string) =>
   `${prefix} ${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
-async function sendBooking(page: Page, name: string) {
+async function sendBooking(page: Page, name: string, failsToSend = false) {
   await page.goto('/bestill?service=video');
   const main = page.locator('main');
   await main.getByLabel('Adresse for oppdraget').fill('Testveien 1, 0150 Oslo');
@@ -26,6 +26,10 @@ async function sendBooking(page: Page, name: string) {
   await main.getByLabel('E-post').fill('kari@example.test');
   await main.getByLabel('Telefon').fill('400 00 001');
   await page.getByRole('button', { name: 'Send bestilling' }).click();
+  if (failsToSend) {
+    await expect(page.locator('main form [role="alert"]')).not.toHaveText('');
+    return;
+  }
   await expect(page.locator('[data-confirmation]')).toContainText('Bestilling sendt kl.');
 }
 
@@ -132,4 +136,41 @@ test('adminsiden har ingen alvorlige axe-brudd, og en rad kan åpnes med tastatu
   await expect(summary).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(summary.locator('xpath=..')).toHaveJSProperty('open', true);
+});
+
+test('sammendraget øverst teller radene, og «Svar» åpner en e-post med emnet utfylt', async ({
+  page,
+}) => {
+  const name = uniqueName('Svar');
+  await sendBooking(page, name);
+  await signIn(page);
+
+  await expect(page.locator('main [data-summary]')).toHaveText(
+    /^(Alt er sendt|\d+ ikke sendt) · \d+ bestilling(er)? · \d+ melding(er)?$/,
+  );
+
+  const row = rowWith(page, 'Bestillinger', name);
+  await row.locator('summary').click();
+  await expect(row.getByRole('link', { name: 'Svar' })).toHaveAttribute(
+    'href',
+    `mailto:kari@example.test?subject=${encodeURIComponent('Din bestilling hos Dimmen Dronefoto')}`,
+  );
+});
+
+test('en rad som ikke er sendt står over de sendte, selv om den er eldre', async ({ page }) => {
+  // «FEIL-EN-GANG» in the name makes the first e-mail fail (EMAIL_FAIL_ONCE, Playwright only).
+  const failed = uniqueName('Eldre FEIL-EN-GANG');
+  const sent = uniqueName('Nyere');
+  await sendBooking(page, failed, true);
+  await sendBooking(page, sent);
+  await signIn(page);
+
+  const texts = await section(page, 'Bestillinger')
+    .locator('[data-row]')
+    .evaluateAll((elements) => elements.map((element) => element.textContent ?? ''));
+  const failedIndex = texts.findIndex((text) => text.includes(failed));
+  const sentIndex = texts.findIndex((text) => text.includes(sent));
+  expect(failedIndex).toBeGreaterThanOrEqual(0);
+  expect(failedIndex).toBeLessThan(sentIndex);
+  await expect(rowWith(page, 'Bestillinger', failed)).toContainText('Ikke sendt');
 });
