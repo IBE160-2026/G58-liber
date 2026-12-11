@@ -296,7 +296,8 @@ test.describe('bare tastatur', () => {
 test.describe('uten JavaScript', () => {
   test.use({ viewport: MOBILE, javaScriptEnabled: false });
 
-  for (const url of ['/', '/personvern', '/bestill']) {
+  // '/finnes-ikke' is the 404 page, which has the same footer.
+  for (const url of ['/', '/personvern', '/bestill', '/finnes-ikke']) {
     test(`meldingen sendes fra ${url}, og svaret vises etter ny lasting`, async ({ page }) => {
       const email = uniqueEmail();
       await page.goto(url);
@@ -306,6 +307,7 @@ test.describe('uten JavaScript', () => {
       await expect(status(page)).toHaveText(SENT);
       // The reloaded page is at the form, not at the top.
       await expect(page).toHaveURL(/#kontaktskjema$/);
+      expect(page.url()).not.toContain('_not-found');
       await expect(status(page)).toBeInViewport();
       await expectEmpty(page);
       await expectTwoMails(email);

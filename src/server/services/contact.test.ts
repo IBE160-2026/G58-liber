@@ -79,16 +79,33 @@ describe('createContactMessage', () => {
 
     deps.email.fail = false;
     const second = await createContactMessage(deps, { ...input, message: 'Rettet tekst' }, now);
-    const third = await createContactMessage(deps, input, now);
+    const third = await createContactMessage(deps, { ...input, message: 'Rettet tekst' }, now);
 
     expect(second.status).toBe('sent');
     expect(third.status).toBe('sent');
     const stored = await rows();
     expect(stored).toHaveLength(1);
-    // Corrected while it was still unsent; left alone after it was sent.
+    // Corrected while it was still unsent.
     expect(stored[0].message).toBe('Rettet tekst');
     expect(toOwner()).toHaveLength(1);
     expect(toCustomer()).toHaveLength(1);
+  });
+
+  it('sends a text that was changed after the first version was sent, and only once', async () => {
+    const input = newMessage();
+    await createContactMessage(deps, input, now);
+    // The answer never reached the browser; the customer adds something and tries again.
+    const changed = { ...input, message: 'Tar du oppdrag i Asker? Ring meg på fredag.' };
+    const second = await createContactMessage(deps, changed, now);
+    const third = await createContactMessage(deps, changed, now);
+
+    expect(second.status).toBe('sent');
+    expect(third).toMatchObject({ status: 'sent', id: second.id });
+    expect((await rows()).map((row) => row.message).sort()).toEqual(
+      [input.message, changed.message].sort(),
+    );
+    expect(toOwner()).toHaveLength(2);
+    expect(toOwner()[1].text).toContain('Ring meg på fredag.');
   });
 
   it('is still sent when only the receipt fails, and logs a code and the id', async () => {

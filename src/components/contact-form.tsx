@@ -7,6 +7,7 @@ import { submitContactMessage } from '@/server/actions/contact-actions';
 import type { FieldErrors } from '@/server/actions/result';
 import { ActionForm, ActionFormFooter, SubmissionIdField, type PublicContact } from './action-form';
 import styles from './contact-form.module.css';
+import { ROUTES } from './routes';
 import { SpamFields } from './spam-fields';
 
 /** The form's place in the footer; a post without JavaScript comes back to it. */
@@ -50,13 +51,16 @@ export function ContactForm({
   privacyHref: string;
 }) {
   const pathname = usePathname();
+  // The 404 page is prerendered as «/_not-found», which is not an address to send
+  // anyone to: its answer is shown on the contact page, which has the same form.
+  const answerPage = pathname === '/_not-found' ? ROUTES.contact : pathname;
 
   return (
     <ActionForm
       action={submitContactMessage}
       className={styles.form}
       afterSuccess="clear"
-      permalink={`${pathname}#${CONTACT_FORM_ANCHOR}`}
+      permalink={`${answerPage}#${CONTACT_FORM_ANCHOR}`}
     >
       {({ locked, values, fieldErrors: errors }) => {
         /** `aria-invalid`, `aria-describedby` and the error look of a field. */

@@ -29,7 +29,8 @@ export function SpamFields() {
           defaultValue=""
         />
       </div>
-      <input ref={startedAtRef} type="hidden" name="startedAt" defaultValue="" />
+      {/* No defaultValue: React would write it back on every re-render and wipe the time. */}
+      <input ref={startedAtRef} type="hidden" name="startedAt" />
     </>
   );
 }
