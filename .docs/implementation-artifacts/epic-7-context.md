@@ -34,6 +34,7 @@ The public site should feel like looking at a home from a drone: a house film on
 
 - Page transition: the screen fades to the background colour, a 120 px line-drawn drone with spinning propellers flies in, the page changes, and the drone flies out. The veil is decorative and never gets focus.
 - No scroll-jacking; all content is visible without effects.
+- Scrolling: the top picture of the front page moves a little slower than the page (`transform` only); sections further down slide 18 px up and fade in the first time they are seen, only with JavaScript; focus inside a hidden section shows it at once; older browsers get a fallback or no effect.
 - Motion is calm; nothing blinks.
 
 ## Cross-Story Dependencies
