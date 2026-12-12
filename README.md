@@ -21,16 +21,30 @@ npm run dev
 - `npm run setup` lager en tilfeldig `BETTER_AUTH_SECRET` i `.env`, kjører migrasjonene, lager admin-brukeren og installerer nettleseren til Playwright. Du kan kjøre den flere ganger.
 - `.env.example` har bare testverdier. Kontaktopplysningene er ikke ekte.
 
+## Prøv siden
+
+Start appen som over, og gå gjennom stegene:
+
+1. **Se siden** på <http://localhost:3000>: forsiden, Tjenester, Galleri, Om og Kontakt. Nederst på hver side ligger et kontaktskjema og ofte stilte spørsmål.
+2. **Send en bestilling** med «Bestill tjeneste»: velg tjeneste, fyll ut de fem feltene og trykk «Send bestilling». Du får en bekreftelse på siden. Adminsiden er tom til du har sendt noe.
+3. **Se e-postene** i mappen `mail-out/`. En bestilling gir to `.eml`-filer, én til Andreas og én til kunden. De kan åpnes i et e-postprogram eller et tekstredigeringsprogram. Ingen e-post blir sendt ut på nettet.
+4. **Logg inn** på <http://localhost:3000/admin> med testadminen `admin@example.test` / `endre-dette-passordet`. Bestillingen din står øverst under «Bestillinger».
+5. **Sjekk at ingen e-post venter:** stopp `npm run dev` (Ctrl+C) og kjør `npm run unsent`.
+
 ### Adminsiden
 
-Admin-brukeren har e-posten og passordet som står i `ADMIN_EMAIL` og `ADMIN_PASSWORD` i `.env` (testverdier: `admin@example.test` / `endre-dette-passordet`). Admin lages bare første gang, så det hjelper ikke å endre `ADMIN_PASSWORD` senere: vil du bytte passord, sletter du `data/pglite` og kjører `npm run setup` på nytt. Adminsiden `/admin` viser foreløpig bare antall bestillinger, så **send en bestilling før adminsiden viser noe** (bestillingsskjemaet kommer i Story 1.3 og 1.4). Uten innlogging sendes du til `/admin/logg-inn`, som lages i Epic 5. Til da kan du logge inn med curl mens `npm run dev` kjører:
+Adminsiden har to lister, **Bestillinger** og **Meldinger**, og «Logg ut» øverst. Rett under hver rad ligger knappene:
 
-```bash
-curl -c cookies.txt -H "Content-Type: application/json" \
-  -d '{"email":"admin@example.test","password":"endre-dette-passordet"}' \
-  http://localhost:3000/api/auth/sign-in/email
-curl -b cookies.txt http://localhost:3000/admin
-```
+- **Merk som lest.**
+- **Bekreft bestilling:** velge avtalt dato. Kunden får en e-post, som i testmodus havner i `mail-out/`.
+- **Send e-post på nytt**, hvis sendingen til Andreas feilet eller ikke ble startet.
+
+Trykk på en rad for å åpne den. Der ser Andreas alle opplysningene og kan:
+
+- **Svar:** åpne e-postprogrammet med kundens adresse.
+- Sette **saksstatus** (Ny, Kontaktet, Avtalt, Fullført, Avslått) og skrive et **internt notat** som kunden ikke ser. Meldinger fra kontaktskjemaet har bare notatet.
+
+Admin-brukeren har e-posten og passordet som står i `ADMIN_EMAIL` og `ADMIN_PASSWORD` i `.env`. Admin lages bare første gang, så det hjelper ikke å endre `ADMIN_PASSWORD` senere: vil du bytte passordet til testadminen, sletter du `data/pglite` og kjører `npm run setup` på nytt. Sletting fjerner også bestillingene. Det går ikke an å registrere seg på siden.
 
 ### Andre kommandoer
 
@@ -42,13 +56,14 @@ curl -b cookies.txt http://localhost:3000/admin
 | `npm test` | Vitest (database i minnet og falsk e-post, ingen nettverk) |
 | `npm run build` og `npm start` | Bygger og starter produksjonsutgaven |
 | `npm run test:e2e` | Playwright mot `next build` + `next start` på port 3100, med egen database i `data/e2e`. Kjør `npm run build` først |
+| `npm run test:browsers` | Røyktesten og bestillingen i Chromium, Firefox og WebKit (se under) |
 | `npm run db:generate` | Lager en ny migrasjon fra `src/server/db/schema.ts` |
 | `npm run db:migrate` | Kjører migrasjonene |
 | `npm run create-admin` | Lager admin-brukeren fra `.env` |
 | `npm run images` | Gjør originalbildene klare for nett, uten GPS-data (se under) |
 | `npm run unsent` | Viser bestillinger og meldinger der e-posten til Andreas ikke er sendt |
 
-Stopp `npm run dev` før du kjører `setup`, `db:migrate`, `create-admin` eller `unsent`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
+Stopp `npm run dev` før du kjører `build`, `setup`, `db:migrate`, `create-admin` eller `unsent`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
 
 ### Bilder
 
@@ -64,9 +79,63 @@ Du trenger ikke kjøre dette for å starte appen: bildene i `public/bilder/` lig
 
 ### Bestillinger som ikke ble sendt
 
-En bestilling lagres alltid før e-posten til Andreas sendes. Feiler sendingen, står bestillingen med e-poststatus `failed`, og kunden kan prøve igjen. `npm run unsent` viser alt som venter: status `pending` eller `failed`, og `sending` som er eldre enn 10 minutter (for eksempel hvis serveren stoppet midt i sendingen). For hver rad vises type (bestilling eller melding), id, når den kom inn (norsk tid), tjeneste (`-` for meldinger) og status, eldste først. Navn, e-post, telefon og adresse vises aldri. Er alt sendt, skriver skriptet «Ingen bestillinger eller meldinger venter. Alle e-poster til Andreas er sendt.» Selve bestillingen leser Andreas på adminsiden (Epic 5).
+En bestilling lagres alltid før e-posten til Andreas sendes. Feiler sendingen, står bestillingen med e-poststatus `failed`, og kunden kan prøve igjen. `npm run unsent` viser alt som venter: status `pending` eller `failed`, og `sending` som er eldre enn 10 minutter (for eksempel hvis serveren stoppet midt i sendingen). For hver rad vises type (bestilling eller melding), id, når den kom inn (norsk tid), tjeneste (`-` for meldinger) og status, eldste først. Navn, e-post, telefon og adresse vises aldri. Er alt sendt, skriver skriptet «Ingen bestillinger eller meldinger venter. Alle e-poster til Andreas er sendt.» Selve bestillingen leser Andreas på adminsiden.
 
-GitHub Actions kjører ESLint, Prettier-sjekk, `tsc`, Vitest, `next build` og Playwright på hver pull request til `main`.
+## Testing og kvalitet
+
+GitHub Actions kjører ESLint, Prettier-sjekk, `tsc`, Vitest, `next build` og Playwright på hver pull request til `main`, og på `main` etter fletting.
+
+Playwright sjekker blant annet at ingen offentlig side, 404-siden eller innloggingen har alvorlige tilgjengelighetsbrudd (axe), at hver offentlig side har egen tittel og beskrivelse, og at høyst én fylt knapp synes øverst og nederst på siden (`e2e/submission.spec.ts`).
+
+```bash
+npm run build
+npm run test:e2e
+```
+
+### Nettlesere
+
+`npm run test:e2e` bruker bare Chromium, som `npm run setup` installerer. De to andre motorene installeres for seg:
+
+```bash
+npx playwright install firefox webkit
+npm run build
+npm run test:browsers
+```
+
+På Linux bruker du `npx playwright install --with-deps chromium firefox webkit` som første kommando.
+
+| Nettleser | Hvordan sjekket | Resultat |
+|---|---|---|
+| Chromium, Firefox, WebKit (motoren i Safari) | `npm run test:browsers`, Windows 11, 12. desember 2026 | Røyktesten og bestillingen virker i alle tre |
+| Edge og Opera | For hånd | Ikke sjekket ennå |
+| Telefon | For hånd | Ikke sjekket ennå |
+
+Playwright sin Firefox krasjer når axe kjøres på bekreftelsen etter en bestilling. Siden virker ellers som den skal der, så akkurat den axe-sjekken hoppes over i Firefox og kjøres i Chromium og WebKit.
+
+### Ytelse (Lighthouse)
+
+Kravet på mobil er LCP (tiden til det største innholdet vises) høyst 2,5 s og CLS (hvor mye siden hopper) høyst 0,1. Slik måles det:
+
+1. Stopp `npm run dev`, og kjør `npm run build` og så `npm start`.
+2. Åpne <http://localhost:3000> i et privat vindu i Chrome (da forstyrrer ikke utvidelser).
+3. Trykk F12, velg fanen **Lighthouse**, velg **Mobile** og **Performance**, og trykk **Analyze page load**.
+4. Gjør det samme på <http://localhost:3000/galleri>.
+
+| Side | LCP | CLS |
+|---|---|---|
+| Forsiden | Ikke målt ennå | Ikke målt ennå |
+| Galleri | Ikke målt ennå | Ikke målt ennå |
+
+## Kjente mangler
+
+- **Ingenting slettes automatisk.** Personvernerklæringen lover sletting innen 12 måneder, men det finnes verken kode eller kommando som sletter. Det må gjøres for hånd, i databasen og i e-posten, og det er ikke laget noen framgangsmåte for det ennå. Det må på plass før ekte opplysninger samles inn.
+- **Siden er ikke publisert.** E-post skrives bare til filer. E-posttjeneste, vert og database i drift velges før lansering.
+- **Innloggingen har ingen grense for antall forsøk.**
+- **Adminsiden viser alle rader på én side.** Med mange bestillinger blir den treg.
+- **Eiendomsbildene er nedskalerte kopier** (1600 × 900), ikke originaler i full oppløsning.
+- **Flere tekster er utkast** som Andreas ikke har godkjent. Se [det som venter på Andreas](.docs/venter-pa-andreas.md).
+
+Tekniske notater fra utviklingen står i [deferred-work.md](.docs/implementation-artifacts/deferred-work.md). Noen av punktene der er løst senere.
 
 ## Planlegging
 
@@ -90,6 +159,9 @@ Arbeidsøktene er logget i [`.logs/mikolaj/`](.logs/mikolaj/), og åpne punkter 
 
 | Mappe | Innhold |
 |---|---|
+| `src/` | Koden: sider (`app/`), komponenter, innhold (`content/`) og serverkode (`server/`) |
+| `e2e/` | Playwright-testene |
+| `scripts/` | Oppsett, admin-bruker, bilder og `unsent` |
 | `.docs/` | Planleggingsdokumenter for Dimmen Dronefoto |
 | `.logs/` | Sesjonslogger |
 | `_bmad/` og `.claude/` | BMAD-rammeverket og verktøyene KI-assistenten bruker |
