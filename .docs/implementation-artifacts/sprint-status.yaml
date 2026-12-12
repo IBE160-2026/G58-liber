@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-10-2026 16:45
-last_updated: 12-12-2026 21:14
+last_updated: 12-12-2026 22:24
 project: Dimmen Dronefoto
 project_key: NOKEY
 tracking_system: file-system
@@ -81,11 +81,11 @@ development_status:
   5-7-saksstatus-og-internt-notat: done
   epic-5-retrospective: optional
 
-  epic-6: in-progress
+  epic-6: done
   6-1-hovedbilde-og-tillitslinje: done
   6-2-tjenesterader-og-bildeeksempler-på-forsiden: done
   6-3-store-tall-mosaikk-steg-og-avslutningsbånd-kan-kuttes: done
-  6-4-innleveringssjekk: review
+  6-4-innleveringssjekk: done
   epic-6-retrospective: optional
 
   epic-7: in-progress
