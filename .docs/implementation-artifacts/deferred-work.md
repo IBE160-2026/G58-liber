@@ -76,3 +76,7 @@
 ## Deferred from: Story 5.7 (2026-12-11)
 
 - Every row on `/admin` renders its forms and buttons even when the row is closed, so the page gets heavier with many rows (axe took longer than 30 seconds in a full e2e run). Paging, or forms that are made only when a row is opened, can wait until the lists are long.
+
+- source_spec: `spec-7-2-droneovergang-mellom-sidene.md`
+  summary: Admin e2e tests (`admin-login`, `admin-list`, `admin-case`) sometimes fail locally when `data/e2e` has many rows.
+  evidence: Reproduced on 2026-12-12 with the drone transition disconnected (2 failures in 9 runs of the two tests), so it is not caused by Story 7.2. With a fresh `data/e2e` folder all 217 tests passed, as in CI. The likely cause is that `/admin` renders every row (no paging).

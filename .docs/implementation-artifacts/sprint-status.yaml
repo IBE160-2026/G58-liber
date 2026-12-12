@@ -88,9 +88,9 @@ development_status:
   6-4-innleveringssjekk: backlog
   epic-6-retrospective: optional
 
-  epic-7: backlog
+  epic-7: in-progress
   7-1-husfilm-i-hovedbildet: backlog
-  7-2-droneovergang-mellom-sidene: backlog
+  7-2-droneovergang-mellom-sidene: review
   7-3-drone-i-logoen-og-menyen: backlog
   7-4-myke-scrolleffekter: backlog
   7-5-landingslys-ved-bestillingsknappen: backlog

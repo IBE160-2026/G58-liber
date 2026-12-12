@@ -404,7 +404,7 @@ Når kunden går til en annen side på nettstedet, toner skjermen over, og en dr
 - Overgangen forsvinner av seg selv, også hvis siden eller bildene lastes tregt.
 - Med `prefers-reduced-motion` byttes siden uten animasjon og uten ekstra ventetid.
 - Lenker som åpnes i ny fane, og lenker ut av nettstedet, virker som vanlig.
-- Sidebyttet starter ca. 0,4 sekunder etter trykket (ML 2026-11-30, Q-22).
+- Sidebyttet starter ca. 0,2 sekunder etter trykket (ML 2026-12-12, Q-22).
 
 #### FR-34: Drone i logo og meny *(Should)*
 
@@ -569,7 +569,7 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 - **Q-20 Når e-posten feiler** (ML 2026-12-01): bekreftelsen vises bare når bestillingen er lagret og e-posten til Andreas er sendt. Meldinger fra kontaktskjemaet lagres på samme måte (FR-10, FR-22, FR-36).
 - **Q-21 Video i galleriet** (ML 2026-12-01): ingen video i versjon 1.
 - **Hvem oppdager at e-posten feilet** (ML 2026-12-06): hver bestilling og melding har en e-poststatus. Adminsiden og kommandoen `npm run unsent` viser dem som ikke er sendt (FR-36, FR-38).
-- **Q-22 Ventetid ved sidebytte** (2026-11-30): ML satte ventetiden før sidebyttet til ca. 0,4 sekunder (FR-33). Opplevelsen skal kontrolleres på en ekte telefon.
+- **Q-22 Ventetid ved sidebytte** (2026-11-30): ML satte ventetiden før sidebyttet til ca. 0,4 sekunder (FR-33). Endret til ca. 0,2 sekunder 2026-12-12, etter at ML prøvde den bygde overgangen. Opplevelsen skal kontrolleres på en ekte telefon.
 
 ## 9. Assumptions Index
 
