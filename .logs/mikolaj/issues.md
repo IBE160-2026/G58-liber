@@ -221,7 +221,7 @@
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Personvernlenken i bunnseksjonen og menylenkene på `/bestill` tømmer fortsatt skjemaet
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Story 2.2: personvernlenken ved kontaktskjemaet bør også åpne i ny fane (løst 2026-12-11: gjort i Story 2.2)
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Flette PR #19 etter grønn CI, og sette Story 2.1 til `done` i sprint-status (løst 2026-12-11: flettet, og Story 2.1 er `done`)
-- [ ] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Hvis byggingen havner bakpå: kutt 6.3, 7.3 og 7.5 først, så husfilmen (7.1), så scrolleffektene (7.4)
+- [x] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Hvis byggingen havner bakpå: kutt 6.3, 7.3 og 7.5 først, så husfilmen (7.1), så scrolleffektene (7.4) (løst 2026-12-12: 6.3, 7.4 og 7.1 er bygd)
 - [ ] 2026-12-11 [ny-plan-mot-innlevering](966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) — Sette av tid hver dag til refleksjonsrapporten
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Prøve kontaktskjemaet, FAQ-en og `/kontakt` selv med `npm run dev`, også på telefon
 - [ ] 2026-12-11 [story-2-2-til-2-4-kontakt](965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md) — Andreas må godkjenne spørsmålene og svarene i FAQ-en og tekstene på kontaktsiden
@@ -247,7 +247,7 @@
 - [ ] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Vise «Slik bestiller du» til Andreas: PRD-en sier at siden Prosess ble tatt ut etter svar fra ham (Q-5)
 - [x] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Området er ulikt på nettsiden: kontaktsiden sier «Oslo, Akershus, Drammen, Lillestrøm og omegn», mens forsiden, bestillingsskjemaet, tjenestene og beskrivelsen for søkemotorer sier «Oslo, Asker, Drammen og Lillestrøm» (løst 2026-12-11: ML valgte å beholde det slik)
 - [x] 2026-12-11 [story-6-1-og-6-2-forsiden](963-2026-12-11-16-50-30-story-6-1-og-6-2-forsiden.md) — Flette PR #25 etter grønn CI, og sette Story 6.1–6.3 til `done` i sprint-status (løst 2026-12-11: flettet, og storyene er `done`)
-- [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Videoeffekt på Video-tjenestens bilde (sakte zoom og panorering): ta med i Story 7.4/7.1 den 14. desember, eller før hvis ML sier det. Ekte video trenger en fil fra Andreas
+- [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Videoeffekt på Video-tjenestens bilde (sakte zoom og panorering): ta med i Story 7.4/7.1 den 14. desember, eller før hvis ML sier det. Ekte video trenger en fil fra Andreas (2026-12-12: ikke med i 7.1; egen liten endring etterpå hvis det er tid)
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Andreas må godkjenne bildetekstene og valget av bilder i galleriet, og eierne av boligene er ikke spurt (samtykkelista bygger på megleren og anonymitet, PRD Q-4)
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — De usladdede versjonene av `bilde-02` og `bilde-16` ligger fortsatt i Git-historikken i det offentlige repoet
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Måle LCP og CLS for `/galleri` og sjekke galleriet med skjermleser (Story 6.4)
@@ -277,3 +277,5 @@
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Måle Lighthouse på mobil for forsiden (LCP høyst 2,5 s, CLS høyst 0,1) etter scrolleffektene (Story 6.4)
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Avgjøre om siden skal rulle mykt etter «tilbake», eller hoppe rett til forrige plass (`scroll-behavior: smooth`)
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Prøve scrolleffektene på en ekte telefon
+- [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Avgjøre om husfilmen skal huske pause når kunden går til en annen side og tilbake
+- [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Prøve husfilmen på en ekte telefon

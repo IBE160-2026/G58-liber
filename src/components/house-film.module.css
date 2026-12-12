@@ -1,0 +1,104 @@
+/* The house film (Story 7.1): the pictures behind the text at the top of the front page. */
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+/* The pictures lag a little behind the page when scrolling (scroll-effects.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .media {
+    transform: translate3d(0, var(--scroll-lag, 0px), 0);
+  }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+/* The one before stays whole underneath, so no background shows during the fade. */
+.slide[data-state='under'] {
+  z-index: 1;
+  opacity: 1;
+}
+
+.slide[data-state='current'] {
+  z-index: 2;
+  opacity: 1;
+}
+
+.image {
+  object-fit: cover;
+  object-position: 45% 50%;
+}
+
+/*
+ * The house stands low and to the left in pictures 2 to 4, behind the text. Each is enlarged
+ * and moved so it shows: `translate` may be at most half of what `scale` adds, or a gap
+ * opens at an edge. `object-position` keeps it in view when the sides are cut.
+ */
+.slide:nth-child(2) .image {
+  object-position: 43% 50%;
+  transform: translate(8%, -10%) scale(1.24);
+}
+
+.slide:nth-child(3) .image {
+  object-position: 41% 50%;
+  transform: translate(8%, -10%) scale(1.24);
+}
+
+.slide:nth-child(4) .image {
+  object-position: 37% 50%;
+  transform: translate(6%, -5%) scale(1.14);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide[data-fade] {
+    animation: film-fade 1.2s ease both;
+  }
+
+  /* `scale`, not `transform`, so it does not collide with the scroll lag. More than twice
+     as long as a picture is shown: after a pause the 6 s start again, and it is still moving
+     when the next one fades in. */
+  .media[data-on] .slide[data-state] .image {
+    animation: film-zoom 14s linear forwards;
+  }
+
+  .media[data-still] .slide[data-state] .image {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes film-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes film-zoom {
+  to {
+    scale: 1.175;
+  }
+}
+
+/* Dark and with a clear edge, so it is seen on the lightest sky too. */
+.pause {
+  position: absolute;
+  top: var(--space-2);
+  right: max(var(--space-margin), (100% - var(--space-content-max)) / 2);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--space-tap-min);
+  height: var(--space-tap-min);
+  padding: 0;
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-full);
+  background: var(--color-top-bar);
+  color: var(--color-text);
+  fill: currentColor;
+  cursor: pointer;
+}

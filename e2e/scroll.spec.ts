@@ -5,7 +5,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 const waiting = (page: Page) => page.locator('main > [data-reveal="waiting"]');
 const lastSection = (page: Page) => page.locator('main > section').last();
-const picture = (page: Page) => page.locator('[data-hero] img');
+const picture = (page: Page) => page.locator('[data-hero] [data-film]');
 
 const scrollTo = (page: Page, top: number) =>
   page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), top);
@@ -61,9 +61,9 @@ test('toppbildet henger litt etter siden', async ({ page }) => {
   await scrollTo(page, 400);
   await expect(picture(page)).not.toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, 0)');
   // A fifth of what has left the screen: slower than the page, and no gap above.
-  const [lag, passed] = await picture(page).evaluate((img) => [
-    new DOMMatrix(getComputedStyle(img).transform).m42,
-    -img.parentElement!.getBoundingClientRect().top,
+  const [lag, passed] = await picture(page).evaluate((film) => [
+    new DOMMatrix(getComputedStyle(film).transform).m42,
+    -film.parentElement!.getBoundingClientRect().top,
   ]);
   expect(passed).toBeGreaterThan(0);
   expect(lag).toBeCloseTo(passed * 0.2, 0);

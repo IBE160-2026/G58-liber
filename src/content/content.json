@@ -38,6 +38,29 @@
       "width": 1600,
       "height": 900
     },
+    "film": {
+      "pauseLabel": "Pause bildeserien",
+      "images": [
+        {
+          "src": "/bilder/bilde-16.jpg",
+          "alt": "Det samme huset med skogen og åsene bak",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-04.jpg",
+          "alt": "Det samme huset med garasje og hage, sett rett ovenfra",
+          "width": 1600,
+          "height": 900
+        },
+        {
+          "src": "/bilder/bilde-02.jpg",
+          "alt": "Det samme huset med nabolaget rundt",
+          "width": 1600,
+          "height": 900
+        }
+      ]
+    },
     "services": {
       "eyebrow": "Tjenester",
       "heading": "Fire tjenester fra luften",

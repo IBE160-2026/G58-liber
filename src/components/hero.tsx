@@ -1,29 +1,19 @@
-import Image from 'next/image';
 import { content } from '@/content';
+import { HouseFilm } from './house-film';
 import { PageOrderButton } from './page-order-button';
 import styles from './hero.module.css';
 
 /**
- * The top of the front page (Story 6.1): one picture of a house, loaded first, with the
- * heading, lead, order button and the trust line over it. Epic 7 turns the picture into
- * the house film; the page works fully without it.
+ * The top of the front page (Story 6.1): a picture of a house, loaded first, with the
+ * heading, lead, order button and the trust line over it. After loading, the picture turns
+ * into the house film (Story 7.1); the page works fully without it.
  */
 export function Hero() {
   const { home, frame } = content;
 
   return (
     <section className={styles.hero} data-hero="">
-      <Image
-        className={styles.image}
-        src={home.image.src}
-        alt={home.image.alt}
-        fill
-        // Below 900 px the box is taller than the picture's 16:9, so the sides are cut off
-        // and the picture is shown wider than the screen.
-        sizes="(max-width: 899px) 250vw, 100vw"
-        loading="eager"
-        fetchPriority="high"
-      />
+      <HouseFilm first={home.image} rest={home.film.images} pauseLabel={home.film.pauseLabel} />
       <div className={`wrap ${styles.copy}`}>
         <div className={styles.block}>
           <p className="eyebrow">{home.eyebrow}</p>
