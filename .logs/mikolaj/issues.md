@@ -281,3 +281,6 @@
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Prøve husfilmen på en ekte telefon
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Bygge Story 6.4 etter godkjent spesifikasjon («fortsett med story 6.4» i en ny økt)
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — ML: måle Lighthouse, se på siden i Edge, Opera og på telefon, og følge README én gang
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Stoppe den midlertidige visningen (tunnel og server på port 3200) når kunden har sett siden
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Samle tilbakemeldingene fra kunden før innleveringen 15. desember
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Visningen viser testverdier for e-post og telefon fra `.env`
