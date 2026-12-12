@@ -110,7 +110,7 @@
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Finne den leverte proposalen, bekrefte om den er godkjent, og beskrive og begrunne avvik (teknologi, database, Prosess-siden) (delvis 2026-11-29: product briefen for Dimmen ligger på GitHub; ingen tilbakemelding mottatt, og det er ikke bekreftet at den gjelder som proposal)
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk») etter arkitekturvalgene (delvis 2026-11-30: NFR-5 i PRD er oppdatert; Foundation i EXPERIENCE gjenstår) (løst 2026-12-06)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lage begrunnelsesdokumentet for sensor, med MLs egne forklaringer
-- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt
+- [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt (løst 2026-12-12: alt står i README)
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Avgjøre om vi bruker en gren og PR per oppgave under byggingen (løst 2026-12-06: ja, AD-13)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen
@@ -279,8 +279,13 @@
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Prøve scrolleffektene på en ekte telefon
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Avgjøre om husfilmen skal huske pause når kunden går til en annen side og tilbake
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Prøve husfilmen på en ekte telefon
-- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Bygge Story 6.4 etter godkjent spesifikasjon («fortsett med story 6.4» i en ny økt)
+- [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Bygge Story 6.4 etter godkjent spesifikasjon («fortsett med story 6.4» i en ny økt) (løst 2026-12-12)
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — ML: måle Lighthouse, se på siden i Edge, Opera og på telefon, og følge README én gang
 - [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Stoppe den midlertidige visningen (tunnel og server på port 3200) når kunden har sett siden
 - [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Samle tilbakemeldingene fra kunden før innleveringen 15. desember
 - [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Visningen viser testverdier for e-post og telefon fra `.env`
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Vise lista til Andreas (`.docs/venter-pa-andreas.md`)
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Føre Lighthouse-tallene inn i README (tabellen står som «Ikke målt ennå»)
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — En rad som henger i `sending`, har ingen knapp på adminsiden for å sende på nytt
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød

@@ -29,3 +29,37 @@ ML godtok spesifikasjonen uten endringer og valgte å bygge i en ny økt.
 ### Åpne punkter
 - Bygge Story 6.4 etter spesifikasjonen. Start en ny økt og skriv «fortsett med story 6.4».
 - Etter byggingen må ML selv: måle Lighthouse, se på siden i Edge, Opera og på telefon, og følge README én gang.
+
+## 2026-12-12 kl. 21:14 — Mikolaj
+
+### Oppgave
+Bygge Story 6.4 etter den godkjente spesifikasjonen: sjekke at sensor kan starte og vurdere siden ut fra README.
+
+### Plan
+- `bmad-build` fra [spesifikasjonen](../../.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md): bygge uten underagenter, så én kodegjennomgang.
+
+### Resultat
+- Ny samlet sidetest (`e2e/submission.spec.ts`), `npm run test:browsers` for Chromium, Firefox og WebKit, og CI også på `main`.
+- README har fått gjennomgang for sensor, adminsiden, nettlesere, Lighthouse-oppskrift og kjente mangler. Ny liste: [venter-pa-andreas.md](../../.docs/venter-pa-andreas.md).
+- Generalprøve i en fersk klone, bare etter README: oppsett, bestilling, e-postfiler, innlogging og `npm run unsent` virket.
+- Gitleaks over hele historikken: fire treff, alle testverdier eller en sjekksum. Ingen `.env`, database eller originalbilder.
+- Verifisert: lint, formatering, `tsc`, 495 Vitest-tester, 265 Playwright-tester og 15 i de tre nettlesermotorene.
+- Kodegjennomgangen (én underagent) fant blant annet feil i README og lista til Andreas og to tjenestesider uten axe-sjekk. Det er rettet; vurderingen av hvert funn står i spesifikasjonen.
+- Playwright sin Firefox krasjer når axe kjøres på bekreftelsen. Den ene sjekken hoppes over i Firefox.
+- `npm run build` under en kjørende visning for kunden (annen økt) kunne ødelegge skjemaene der. Den andre økta fikk beskjed og startet serveren på nytt.
+- Commits på `epic/6-innlevering`: `d072651` (tester og CI) og `cd34a36` (dokumenter). Ikke pushet.
+- Spesifikasjonen står som `in-review` og storyen som `review` til de manuelle sjekkene er gjort.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «start med story 6.4»
+
+ML ga ingen andre instrukser underveis. Resultatet er ikke sett eller godkjent av ML ennå.
+
+### Åpne punkter
+- ML: måle Lighthouse (forsiden og galleriet) og få tallene inn i README. Stopp `npm run dev` først, og si fra til økta med visningen, siden målingen krever nytt bygg.
+- ML: se på siden i Edge, Opera og på telefon, og følge README én gang.
+- Vise lista til Andreas.
+- Sjekke at CI er grønn på `main` etter flettingen.
+- En rad som henger i `sending`, har ingen knapp for å sende på nytt.
+- Én Vitest-test feilet én gang av ni kjøringer; navnet ble ikke fanget.
