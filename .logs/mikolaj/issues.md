@@ -274,3 +274,6 @@
 - [ ] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Ikke bygd fra ønskeliste A: feilmelding og antall forsøk ved «Feilet», og arkivering (venter på lagringstid, Q-10)
 - [x] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Flette PR #31 (Story 5.7), og sette 5.1 til 5.7 til `done` i `sprint-status.yaml` (løst 2026-12-12: PR #31 flettet, sprint-status oppdatert)
 - [ ] 2026-12-12 [story-7-2-droneovergang](957-2026-12-12-18-18-00-story-7-2-droneovergang.md) — Admintestene kan feile lokalt når `data/e2e` er stor; `/admin` viser alle rader uten paging
+- [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Måle Lighthouse på mobil for forsiden (LCP høyst 2,5 s, CLS høyst 0,1) etter scrolleffektene (Story 6.4)
+- [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Avgjøre om siden skal rulle mykt etter «tilbake», eller hoppe rett til forrige plass (`scroll-behavior: smooth`)
+- [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Prøve scrolleffektene på en ekte telefon
