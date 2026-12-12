@@ -286,7 +286,7 @@
 - [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Visningen viser testverdier for e-post og telefon fra `.env`
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Vise lista til Andreas (`.docs/venter-pa-andreas.md`)
 - [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Føre Lighthouse-tallene inn i README (tabellen står som «Ikke målt ennå») (løst 2026-12-12)
-- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet
+- [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet (løst 2026-12-12)
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — En rad som henger i `sending`, har ingen knapp på adminsiden for å sende på nytt
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Forsiden har LCP 3,0 s på mobil i Lighthouse; kravet er 2,5 s (står i README som kjent mangel)

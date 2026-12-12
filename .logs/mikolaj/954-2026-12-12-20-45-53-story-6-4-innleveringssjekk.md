@@ -136,3 +136,22 @@ ML valgte bort sjekken på telefon.
 
 ### Åpne punkter
 Ingen nye. Sjekk i Opera og på telefon står fortsatt.
+
+## 2026-12-12 kl. 22:24 — Mikolaj
+
+### Oppgave
+Avslutte Story 6.4 etter at ML flettet PR #35.
+
+### Plan
+- Sjekke flettingen og CI på `main`, og merke storyen som ferdig.
+
+### Resultat
+- PR #35 er flettet til `main`. CI på `main` er grønn, alle seks sjekkene.
+- Story 6.4 og Epic 6 er satt til `done` på grenen `epic/6-etter-innlevering`. Ikke pushet.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «jeg har flettet»
+
+### Åpne punkter
+Ingen nye.
