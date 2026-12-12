@@ -10,6 +10,7 @@ type RawHome = {
   home: {
     trust: string[];
     image: Record<string, unknown>;
+    film: { images: Array<Record<string, unknown>> };
     examples: { items: Array<Record<string, unknown>> };
   };
   services: Array<Record<string, unknown>>;
@@ -91,6 +92,16 @@ describe('front page content in content.json', () => {
     expect(() => parseContent(data, 'content.json')).toThrow(/home\.image\.alt/);
   });
 
+  it('needs three more pictures for the house film', () => {
+    const data = clone();
+    data.home.film.images.pop();
+    expect(() => parseContent(data, 'content.json')).toThrow(/home\.film\.images/);
+  });
+
+  it('never calls the house film a video', () => {
+    expect(JSON.stringify([content.home.image, content.home.film])).not.toMatch(/video/i);
+  });
+
   it('needs three promises in the trust line', () => {
     const data = clone();
     data.home.trust.pop();
@@ -103,11 +114,12 @@ describe('front page content in content.json', () => {
     expect(() => parseContent(data, 'content.json')).toThrow(/services\.2\.summary/);
   });
 
-  it.each([content.home.image, ...content.home.examples.items.map((item) => item.image)])(
-    '$src exists with the dimensions given',
-    async (image) => {
-      const metadata = await sharp(path.join(process.cwd(), 'public', image.src)).metadata();
-      expect([metadata.width, metadata.height]).toEqual([image.width, image.height]);
-    },
-  );
+  it.each([
+    content.home.image,
+    ...content.home.film.images,
+    ...content.home.examples.items.map((item) => item.image),
+  ])('$src exists with the dimensions given', async (image) => {
+    const metadata = await sharp(path.join(process.cwd(), 'public', image.src)).metadata();
+    expect([metadata.width, metadata.height]).toEqual([image.width, image.height]);
+  });
 });

@@ -376,6 +376,7 @@ for (const viewport of [
       .poll(() =>
         hero(page)
           .locator('img')
+          .first()
           .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
       )
       .toBe(true);

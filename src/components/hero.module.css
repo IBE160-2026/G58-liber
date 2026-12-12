@@ -13,18 +13,7 @@
   background: var(--color-surface);
 }
 
-.image {
-  z-index: -2;
-  object-fit: cover;
-  object-position: 45% 50%;
-}
-
-/* The picture lags a little behind the page when scrolling (scroll-effects.tsx). */
-@media (prefers-reduced-motion: no-preference) {
-  .image {
-    transform: translate3d(0, var(--scroll-lag, 0px), 0);
-  }
-}
+/* The pictures are behind, at z-index -2 (house-film.module.css). */
 
 /* Two of the three tonings: from the left, and down into the page background. */
 .hero::after {

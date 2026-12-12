@@ -269,8 +269,17 @@ export const homeSchema = z.object({
   lead: nonEmpty,
   /** The trust line (FR-3): area, response time and delivery time. */
   trust: z.array(nonEmpty).length(3),
-  /** The picture behind the text at the top. */
+  /** The picture behind the text at the top, and the first one in the house film. */
   image: imageSchema,
+  /**
+   * The house film (Story 7.1): three more pictures of the same house, and the button.
+   * Each picture is framed by its place in the list (house-film.module.css), so check the
+   * framing when one is swapped. Their `alt` is not shown: `image.alt` describes the house.
+   */
+  film: z.object({
+    pauseLabel: nonEmpty,
+    images: z.array(imageSchema).length(3),
+  }),
   /** The heading over the four service rows, and the short description of the company. */
   services: z.object({
     eyebrow: nonEmpty,

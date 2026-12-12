@@ -21,7 +21,7 @@ if (typeof window !== 'undefined') {
  * first time it is seen.
  *
  * It only sets a CSS variable and `data-reveal` on its siblings. The CSS that moves and
- * hides them (globals.css, hero.module.css) applies only without «reduce motion». Without
+ * hides them (globals.css, house-film.module.css) applies only without «reduce motion». Without
  * JavaScript nothing is set, so everything is visible.
  */
 export function ScrollEffects() {
@@ -32,16 +32,16 @@ export function ScrollEffects() {
       (part): part is HTMLElement => part instanceof HTMLElement && part !== ref.current,
     );
     const hero = parts.find((part) => part.hasAttribute('data-hero'));
-    const picture = hero?.querySelector('img');
+    const pictures = hero?.querySelector<HTMLElement>('[data-film]');
 
     let frame = 0;
     const move = () => {
       frame = 0;
-      if (!hero || !picture) return;
+      if (!hero || !pictures) return;
       // Counted from when the top of the hero leaves the screen, so no gap ever shows
-      // above the picture.
+      // above the pictures.
       const passed = Math.min(Math.max(-hero.getBoundingClientRect().top, 0), hero.offsetHeight);
-      picture.style.setProperty('--scroll-lag', `${passed * LAG}px`);
+      pictures.style.setProperty('--scroll-lag', `${passed * LAG}px`);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(move);
@@ -89,7 +89,7 @@ export function ScrollEffects() {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       observer?.disconnect();
-      picture?.style.removeProperty('--scroll-lag');
+      pictures?.style.removeProperty('--scroll-lag');
       for (const part of sections) {
         part.removeAttribute('data-reveal');
         part.removeEventListener('focusin', onFocus);
