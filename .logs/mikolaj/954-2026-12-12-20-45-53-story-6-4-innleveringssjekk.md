@@ -63,3 +63,28 @@ ML ga ingen andre instrukser underveis. Resultatet er ikke sett eller godkjent a
 - Sjekke at CI er grønn på `main` etter flettingen.
 - En rad som henger i `sending`, har ingen knapp for å sende på nytt.
 - Én Vitest-test feilet én gang av ni kjøringer; navnet ble ikke fanget.
+
+## 2026-12-12 kl. 21:42 — Mikolaj
+
+### Oppgave
+Pushe Story 6.4 og lage pull request.
+
+### Plan
+- Sjekke at utgående commits ikke har lenken til visningen, passord eller hemmeligheter.
+- Pushe `epic/6-innlevering`, lage PR og følge CI.
+
+### Resultat
+- PR #35 mot `main`: alle seks CI-sjekkene er grønne (første gang de nye testene går på Linux). Ikke flettet.
+- Ingen `Closes`-linje, siden issuet for Epic 6 allerede er lukket.
+- Svarte på hvordan Lighthouse måles, og om lenken til visningen kan vises til kunden.
+
+### Prompter og styring
+Prompter ordrett, der kundens navn er byttet ut med «[kunden]»:
+- «ja» (til å pushe og lage pull request)
+- «hvordan funker lighthouse i opera»
+- «kan jeg for resten vise lenken til [kunden]»
+
+ML godtok forslaget om push og pull request. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+Ingen nye. De manuelle sjekkene fra forrige seksjon står fortsatt.
