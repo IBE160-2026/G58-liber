@@ -92,3 +92,13 @@
 - source_spec: `.docs/implementation-artifacts/spec-7-1-husfilm-i-hovedbildet.md`
   summary: Slow zoom and pan on the picture of the Video service.
   evidence: Asked for on 11 Dec; separate from the house film, to be built as its own small change after 7.1 if there is time.
+
+- source_spec: `.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md`
+  summary: A row stuck in `sending` for more than 10 minutes is marked «Ikke sendt» on `/admin` but has no button to send again.
+  evidence: `resendFor` in `src/app/admin/page.tsx` covers only `failed` and `pending`. `npm run unsent` shows the row.
+- source_spec: `.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md`
+  summary: One Vitest test failed once (1 of 495) and could make CI red at random (unverified, medium).
+  evidence: Seen in one local run on 12 Dec, name not captured; 8 later runs passed. Settle by catching the name in a failing run.
+- source_spec: `.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md`
+  summary: The front page has LCP 3.0 s on mobile in Lighthouse; NFR-1 asks for at most 2.5 s.
+  evidence: Measured 12 Dec after AVIF. In a local copy a smaller hero picture or not loading the lower pictures early gave only 0.1 to 0.3 s each; the rest is mostly framework JavaScript sharing the simulated slow network.

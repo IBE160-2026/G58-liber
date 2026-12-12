@@ -1,8 +1,11 @@
-# Automatic checks on every pull request to main (AD-13). ML merges when all six are green.
+# Automatic checks on every pull request to main (AD-13) and on main after the merge.
+# ML merges when all six are green.
 name: CI
 
 on:
   pull_request:
+    branches: [main]
+  push:
     branches: [main]
 
 permissions:
@@ -10,7 +13,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Not on main: every commit there gets its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   eslint:

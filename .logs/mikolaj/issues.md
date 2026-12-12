@@ -110,7 +110,7 @@
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Finne den leverte proposalen, bekrefte om den er godkjent, og beskrive og begrunne avvik (teknologi, database, Prosess-siden) (delvis 2026-11-29: product briefen for Dimmen ligger på GitHub; ingen tilbakemelding mottatt, og det er ikke bekreftet at den gjelder som proposal)
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Oppdatere NFR-5 i PRD («statisk») og Foundation i EXPERIENCE («uten rammeverk») etter arkitekturvalgene (delvis 2026-11-30: NFR-5 i PRD er oppdatert; Foundation i EXPERIENCE gjenstår) (løst 2026-12-06)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lage begrunnelsesdokumentet for sensor, med MLs egne forklaringer
-- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt
+- [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt (løst 2026-12-12: alt står i README)
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Avgjøre om vi bruker en gren og PR per oppgave under byggingen (løst 2026-12-06: ja, AD-13)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen
@@ -213,7 +213,7 @@
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Avgjøre: meldingen om feil telefonnummer forsvinner etter første tastetrykk (`pattern` med nettleserens egen boble, eller la det være)
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Låsen tas først når dev-serveren bruker databasen; før det kan `npm run unsent` kjøre (ufarlig)
 - [x] 2026-12-11 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Flette PR #17 etter grønn CI, og sette Story 1.5 til `done` i sprint-status (løst 2026-12-11: PR #17 er flettet, og Story 1.5 står som done)
-- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten (delvis 2026-12-12: løftet blir stående, og mangelen skrives i README og lista til Andreas i Story 6.4; selve slettingen er ikke bygd)
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Før lansering: trenger personvernsiden behandlingsgrunnlag, klagerett til Datatilsynet, databehandlere og dato?
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Andreas må godkjenne personvernteksten og lagringstiden
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake (løst 2026-12-11: lenken ved skjemaet åpner i ny fane)
@@ -250,7 +250,7 @@
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Videoeffekt på Video-tjenestens bilde (sakte zoom og panorering): ta med i Story 7.4/7.1 den 14. desember, eller før hvis ML sier det. Ekte video trenger en fil fra Andreas (2026-12-12: ikke med i 7.1; egen liten endring etterpå hvis det er tid)
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Andreas må godkjenne bildetekstene og valget av bilder i galleriet, og eierne av boligene er ikke spurt (samtykkelista bygger på megleren og anonymitet, PRD Q-4)
 - [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — De usladdede versjonene av `bilde-02` og `bilde-16` ligger fortsatt i Git-historikken i det offentlige repoet
-- [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Måle LCP og CLS for `/galleri` og sjekke galleriet med skjermleser (Story 6.4)
+- [ ] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Måle LCP og CLS for `/galleri` og sjekke galleriet med skjermleser (Story 6.4) (delvis 2026-12-12: målt, 2,4 s og 0,00; skjermleser gjenstår)
 - [x] 2026-12-11 [story-4-1-galleriet](962-2026-12-11-18-39-23-story-4-1-galleriet.md) — Story 4.2 (lysboksen) og Story 4.5 (Om oss) gjenstår i Epic 4 (4.2 løst 2026-12-11, se [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md); 4.5 gjenstår; 4.5 løst 2026-12-11, se [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md))
 - [ ] 2026-12-11 [story-4-2-lysboksen](961-2026-12-11-19-40-00-story-4-2-lysboksen.md) — Se lysboksen selv, også på ekte telefon, og sjekke den med skjermleser (Story 6.4)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Andreas må godkjenne teksten på Om-siden, de tre tallene og profilbildet (PRD Q-15)
@@ -274,8 +274,19 @@
 - [ ] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Ikke bygd fra ønskeliste A: feilmelding og antall forsøk ved «Feilet», og arkivering (venter på lagringstid, Q-10)
 - [x] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Flette PR #31 (Story 5.7), og sette 5.1 til 5.7 til `done` i `sprint-status.yaml` (løst 2026-12-12: PR #31 flettet, sprint-status oppdatert)
 - [ ] 2026-12-12 [story-7-2-droneovergang](957-2026-12-12-18-18-00-story-7-2-droneovergang.md) — Admintestene kan feile lokalt når `data/e2e` er stor; `/admin` viser alle rader uten paging
-- [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Måle Lighthouse på mobil for forsiden (LCP høyst 2,5 s, CLS høyst 0,1) etter scrolleffektene (Story 6.4)
+- [x] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Måle Lighthouse på mobil for forsiden (LCP høyst 2,5 s, CLS høyst 0,1) etter scrolleffektene (Story 6.4) (løst 2026-12-12: målt til 3,0 s, se eget punkt)
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Avgjøre om siden skal rulle mykt etter «tilbake», eller hoppe rett til forrige plass (`scroll-behavior: smooth`)
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Prøve scrolleffektene på en ekte telefon
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Avgjøre om husfilmen skal huske pause når kunden går til en annen side og tilbake
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Prøve husfilmen på en ekte telefon
+- [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Bygge Story 6.4 etter godkjent spesifikasjon («fortsett med story 6.4» i en ny økt) (løst 2026-12-12)
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — ML: måle Lighthouse, se på siden i Edge, Opera og på telefon, og følge README én gang (delvis 2026-12-12: Lighthouse er målt, og Edge er sjekket)
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Stoppe den midlertidige visningen (tunnel og server på port 3200) når kunden har sett siden
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Samle tilbakemeldingene fra kunden før innleveringen 15. desember
+- [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Visningen viser testverdier for e-post og telefon fra `.env`
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Vise lista til Andreas (`.docs/venter-pa-andreas.md`)
+- [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Føre Lighthouse-tallene inn i README (tabellen står som «Ikke målt ennå») (løst 2026-12-12)
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — En rad som henger i `sending`, har ingen knapp på adminsiden for å sende på nytt
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Forsiden har LCP 3,0 s på mobil i Lighthouse; kravet er 2,5 s (står i README som kjent mangel)

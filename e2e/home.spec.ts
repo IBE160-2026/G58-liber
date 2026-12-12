@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import sharp from 'sharp';
 import content from '../src/content/content.json';
+import { filledButtonsOnScreen } from './filled-buttons';
 
 // Epic 6: the front page.
 const { home, frame, services } = content;
@@ -11,24 +12,6 @@ const DESKTOP = { width: 1440, height: 900 };
 const hero = (page: Page) => page.locator('[data-hero]');
 const heroOrder = (page: Page) => page.locator('[data-hero-order]');
 const fixedOrder = (page: Page) => page.locator('#bestill-tjeneste');
-
-/**
- * How many filled order buttons the customer can see on the screen right now. Opacity
- * counts: Playwright's own «visible» does not look at it.
- */
-const filledButtonsOnScreen = (page: Page) =>
-  page.evaluate(
-    () =>
-      [...document.querySelectorAll('.button-primary')].filter((button) => {
-        if (!button.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
-          return false;
-        }
-        const box = button.getBoundingClientRect();
-        // The top bar is 68 px: a button in the page that has scrolled under it is not seen.
-        const top = button.closest('[data-order-dock]') ? 0 : 68;
-        return box.bottom > top && box.top < window.innerHeight;
-      }).length,
-  );
 
 /** Scrolls until the whole picture at the top is out of view. */
 const scrollPastHero = (page: Page) =>
