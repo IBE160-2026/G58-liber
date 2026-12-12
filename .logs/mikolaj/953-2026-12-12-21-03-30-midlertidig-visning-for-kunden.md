@@ -17,6 +17,7 @@ ML ville sende en lenke til netsiden til kunden, slik at kunden kan se gjennom d
 - `/`, `/galleri`, `/tjenester`, `/bestill`, `/kontakt` og `/om-oss` svarte 200 på den offentlige adressen. Adminpålogging og bestilling gjennom tunnelen er ikke prøvd.
 - Adressen og passordet står ikke i loggen, siden repoet er offentlig.
 - Ingen kode ble endret.
+- Senere samme kveld bygde en annen økt (Story 6.4) på nytt i samme mappe. Serveren på port 3200 ble startet på nytt med samme adresse. Etterpå svarte sidene, admininnloggingen og `/admin` 200. Bestilling er fortsatt ikke prøvd.
 
 ### Prompter og styring
 Ordrett, der kundens navn er byttet ut med «[kunden]»:
