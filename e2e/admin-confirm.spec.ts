@@ -82,6 +82,8 @@ test('Andreas bekrefter bestillingen med en dato, og kunden får én e-post med 
     'Bekreftelsen er sendt til kunden.',
   );
   await expect(row.locator('summary')).toContainText('Bekreftet');
+  // Confirming also moves the case status to «Avtalt».
+  await expect(row.locator('summary')).toContainText('Avtalt');
   await expect(row.getByRole('button', { name: 'Bekreft bestilling' })).toHaveCount(0);
 
   await row.locator('summary').click();

@@ -6,7 +6,10 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getAuth, LOGIN_PATH, requireAdmin } from '@/server/auth';
 import { signInAdmin } from '@/server/auth/sign-in';
+import { caseStatus } from '@/server/db/schema';
 import { getDeps } from '@/server/deps';
+import { NOTE_MAX_LENGTH } from '@/server/messages';
+import { saveCase } from '@/server/services/case-state';
 import { confirmBooking } from '@/server/services/confirm-booking';
 import { markReadState } from '@/server/services/read-state';
 import { resendOwnerEmail } from '@/server/services/resend';
@@ -118,4 +121,40 @@ export async function confirmBookingAction(id: string, date: string): Promise<Ac
     return { ok: true, sentAt: new Date().toISOString() };
   if (outcome === 'send-failed') return { ok: false, error: 'SEND_FAILED' };
   return { ok: false, error: 'VALIDATION' };
+}
+
+const caseSchema = z.discriminatedUnion('kind', [
+  z.object({
+    kind: z.literal('booking'),
+    id: z.uuid(),
+    status: z.enum(caseStatus.enumValues),
+    note: z.string().max(NOTE_MAX_LENGTH),
+  }),
+  z.object({
+    kind: z.literal('contact'),
+    id: z.uuid(),
+    note: z.string().max(NOTE_MAX_LENGTH),
+  }),
+]);
+
+/**
+ * Andreas saves the case status (bookings only) and his own note (Story 5.7).
+ * `requireAdmin()` comes first and outside any `try` (AR-17), so a call without an admin
+ * session changes nothing. The note is personal data and is never logged (AD-10).
+ */
+export async function saveCaseAction(
+  kind: string,
+  id: string,
+  status: string,
+  note: string,
+): Promise<ActionResult> {
+  await requireAdmin();
+
+  const input = caseSchema.safeParse({ kind, id, status, note });
+  if (!input.success) return { ok: false, error: 'VALIDATION' };
+
+  const found = await saveCase(getDeps(), input.data);
+  if (!found) return { ok: false, error: 'VALIDATION' };
+  revalidatePath(ADMIN_PATH);
+  return { ok: true, sentAt: new Date().toISOString() };
 }

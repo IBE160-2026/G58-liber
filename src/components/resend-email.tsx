@@ -36,7 +36,26 @@ export type ConfirmTexts = {
   badge: string;
 };
 
+export type SaveCaseAction = (
+  kind: string,
+  id: string,
+  status: string,
+  note: string,
+) => Promise<ActionResult>;
+
+export type SaveCaseTexts = {
+  statusLabel: string;
+  noteLabel: string;
+  noteHint: string;
+  save: string;
+  saving: string;
+  saved: string;
+  failed: string;
+};
+
 type ResendContext = {
+  saveAction: SaveCaseAction;
+  saveTexts: SaveCaseTexts;
   confirmAction: ConfirmAction;
   confirmTexts: ConfirmTexts;
   action: ResendAction;
@@ -62,6 +81,8 @@ export function ResendProvider({
   readTexts,
   confirmAction,
   confirmTexts,
+  saveAction,
+  saveTexts,
   children,
 }: {
   action: ResendAction;
@@ -70,12 +91,24 @@ export function ResendProvider({
   readTexts: ReadTexts;
   confirmAction: ConfirmAction;
   confirmTexts: ConfirmTexts;
+  saveAction: SaveCaseAction;
+  saveTexts: SaveCaseTexts;
   children: ReactNode;
 }) {
   const [message, setMessage] = useState('');
   return (
     <Context.Provider
-      value={{ action, texts, readAction, readTexts, confirmAction, confirmTexts, setMessage }}
+      value={{
+        action,
+        texts,
+        readAction,
+        readTexts,
+        confirmAction,
+        confirmTexts,
+        saveAction,
+        saveTexts,
+        setMessage,
+      }}
     >
       <p className={styles.status} role="status" aria-live="polite" aria-atomic="true">
         {message}

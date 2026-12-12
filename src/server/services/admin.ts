@@ -1,7 +1,7 @@
 import 'server-only';
 import { desc } from 'drizzle-orm';
 import { requireAdmin } from '@/server/auth';
-import { booking, contactMessage, type EmailStatus } from '@/server/db/schema';
+import { booking, contactMessage, type CaseStatus, type EmailStatus } from '@/server/db/schema';
 import { getDeps, type Deps } from '@/server/deps';
 import { isUnsent } from './unsent';
 
@@ -26,6 +26,10 @@ export type AdminBooking = {
   read: boolean;
   /** The date Andreas agreed with the customer (YYYY-MM-DD), or null if not confirmed (Story 5.6). */
   confirmedDate: string | null;
+  /** Where the booking stands for Andreas (Story 5.7). */
+  caseStatus: CaseStatus;
+  /** Andreas' own note, or an empty string. */
+  internalNote: string;
 };
 
 export type AdminMessage = {
@@ -37,6 +41,7 @@ export type AdminMessage = {
   emailStatus: EmailStatus;
   unsent: boolean;
   read: boolean;
+  internalNote: string;
 };
 
 /** Rows whose e-mail has not been sent first; each group keeps its order (newest first). */
@@ -67,6 +72,8 @@ export async function listBookings(
     unsent: isUnsent(row, now),
     read: row.readAt !== null,
     confirmedDate: row.confirmedAt ? row.confirmedDate : null,
+    caseStatus: row.caseStatus,
+    internalNote: row.internalNote ?? '',
   }));
   return unsentFirst(list);
 }
@@ -89,6 +96,7 @@ export async function listMessages(
     emailStatus: row.emailStatus,
     unsent: isUnsent(row, now),
     read: row.readAt !== null,
+    internalNote: row.internalNote ?? '',
   }));
   return unsentFirst(list);
 }

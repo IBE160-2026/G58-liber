@@ -142,6 +142,11 @@ describe('listBookings and listMessages', () => {
 
     expect((await listBookings(deps, NOW))[0].read).toBe(false);
     expect((await listBookings(deps, NOW))[0].confirmedDate).toBeNull();
+    expect((await listBookings(deps, NOW))[0]).toMatchObject({
+      caseStatus: 'new',
+      internalNote: '',
+    });
+    expect((await listMessages(deps, NOW))[0].internalNote).toBe('');
     expect((await listMessages(deps, NOW))[0].read).toBe(false);
   });
 
