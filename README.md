@@ -121,13 +121,20 @@ Kravet på mobil er LCP (tiden til det største innholdet vises) høyst 2,5 s og
 3. Trykk F12, velg fanen **Lighthouse**, velg **Mobile** og **Performance**, og trykk **Analyze page load**.
 4. Gjør det samme på <http://localhost:3000/galleri>.
 
-| Side | LCP | CLS |
-|---|---|---|
-| Forsiden | Ikke målt ennå | Ikke målt ennå |
-| Galleri | Ikke målt ennå | Ikke målt ennå |
+Serveren lager de nedskalerte bildene første gang de vises, så last siden én gang før du måler.
+
+Målt for hånd 12. desember 2026, mot bygget kjørt lokalt:
+
+| Side | LCP | CLS | Kravet |
+|---|---|---|---|
+| Forsiden | 3,0 s | 0,00 | LCP er ikke nådd |
+| Galleri | 2,4 s | 0,00 | Nådd |
+
+Forsiden målte 3,5 s før bildene ble levert som AVIF.
 
 ## Kjente mangler
 
+- **Forsiden er for treg på mobil i Lighthouse:** LCP er 3,0 s, kravet er 2,5 s. På det simulerte mobilnettet deler hovedbildet båndbredden med JavaScript og bilder lenger ned.
 - **Ingenting slettes automatisk.** Personvernerklæringen lover sletting innen 12 måneder, men det finnes verken kode eller kommando som sletter. Det må gjøres for hånd, i databasen og i e-posten, og det er ikke laget noen framgangsmåte for det ennå. Det må på plass før ekte opplysninger samles inn.
 - **Siden er ikke publisert.** E-post skrives bare til filer. E-posttjeneste, vert og database i drift velges før lansering.
 - **Innloggingen har ingen grense for antall forsøk.**

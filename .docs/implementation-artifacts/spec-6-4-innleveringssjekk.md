@@ -72,6 +72,8 @@ context:
 - One Vitest test failed once in the first run (1 of 495, name not captured); the next 8 runs passed.
 - Open until the user has done it: Lighthouse numbers (AC 4), Edge, Opera and phone, CI on `main` after the merge.
 
+- Lighthouse run by the user 12 Dec: front page LCP 3.47 s with WebP, 3.02 s after adding AVIF in `next.config.ts`; gallery 2.41 s; CLS 0.00 on both. AC 4 is not met for the front page.
+
 ## Spec Change Log
 
 ## Review Triage Log

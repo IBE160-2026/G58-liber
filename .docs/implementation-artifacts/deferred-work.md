@@ -99,3 +99,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md`
   summary: One Vitest test failed once (1 of 495) and could make CI red at random (unverified, medium).
   evidence: Seen in one local run on 12 Dec, name not captured; 8 later runs passed. Settle by catching the name in a failing run.
+- source_spec: `.docs/implementation-artifacts/spec-6-4-innleveringssjekk.md`
+  summary: The front page has LCP 3.0 s on mobile in Lighthouse; NFR-1 asks for at most 2.5 s.
+  evidence: Measured 12 Dec after AVIF. In a local copy a smaller hero picture or not loading the lower pictures early gave only 0.1 to 0.3 s each; the rest is mostly framework JavaScript sharing the simulated slow network.
