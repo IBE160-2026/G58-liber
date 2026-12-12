@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 12-10-2026 16:45
-last_updated: 12-11-2026 22:50
+last_updated: 12-12-2026 19:00
 project: Dimmen Dronefoto
 project_key: NOKEY
 tracking_system: file-system
@@ -71,14 +71,14 @@ development_status:
   4-5-om-oss: done
   epic-4-retrospective: optional
 
-  epic-5: in-progress
-  5-1-logge-inn-og-ut: review
-  5-2-se-bestillinger-og-meldinger: review
-  5-3-sende-e-posten-på-nytt: review
-  5-4-oversikt-og-svar-på-adminsiden: review
-  5-5-lest-og-ulest: review
-  5-6-bekrefte-bestilling-med-dato: review
-  5-7-saksstatus-og-internt-notat: review
+  epic-5: done
+  5-1-logge-inn-og-ut: done
+  5-2-se-bestillinger-og-meldinger: done
+  5-3-sende-e-posten-på-nytt: done
+  5-4-oversikt-og-svar-på-adminsiden: done
+  5-5-lest-og-ulest: done
+  5-6-bekrefte-bestilling-med-dato: done
+  5-7-saksstatus-og-internt-notat: done
   epic-5-retrospective: optional
 
   epic-6: in-progress
@@ -88,10 +88,10 @@ development_status:
   6-4-innleveringssjekk: backlog
   epic-6-retrospective: optional
 
-  epic-7: backlog
+  epic-7: in-progress
   7-1-husfilm-i-hovedbildet: backlog
-  7-2-droneovergang-mellom-sidene: backlog
+  7-2-droneovergang-mellom-sidene: review
   7-3-drone-i-logoen-og-menyen: backlog
-  7-4-myke-scrolleffekter: backlog
+  7-4-myke-scrolleffekter: review
   7-5-landingslys-ved-bestillingsknappen: backlog
   epic-7-retrospective: optional

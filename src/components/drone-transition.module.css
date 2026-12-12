@@ -1,0 +1,80 @@
+/* The page transition (DESIGN.md, page-transition; keyframes from design proposal 1). */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.drone {
+  width: 120px;
+  height: 120px;
+  overflow: visible;
+}
+
+.blade {
+  opacity: 0.65;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin 0.3s linear infinite;
+}
+
+.veil[data-drone-veil='leave'] {
+  animation: veil-in 0.15s ease both;
+}
+
+.veil[data-drone-veil='leave'] .drone {
+  animation: fly-in 0.2s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+/* Fading out: the page under it can already be used. */
+.veil[data-drone-veil='arrive'] {
+  pointer-events: none;
+  animation: veil-out 0.2s ease 0.2s both;
+}
+
+.veil[data-drone-veil='arrive'] .drone {
+  animation: fly-out 0.35s cubic-bezier(0.5, 0, 0.8, 0.5) both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes veil-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fly-in {
+  from {
+    transform: translate(-42vw, 28vh) rotate(14deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes fly-out {
+  to {
+    transform: translate(48vw, -42vh) rotate(16deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veil {
+    display: none;
+  }
+}

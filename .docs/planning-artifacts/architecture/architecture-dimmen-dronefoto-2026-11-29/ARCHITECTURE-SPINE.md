@@ -149,7 +149,7 @@ flowchart TD
 
 - **Binds:** FR-33, FR-37, NFR-1, NFR-3
 - **Prevents:** at overgangen dekker første innlasting, blir hengende eller bryter vanlige lenker.
-- **Rule:** Én komponent i rot-layouten fanger klikk på interne lenker, viser overgangen og bytter side med ruteren etter 400 ms. Den nye siden vises under overgangen, som alltid er borte senest 4 s etter klikket. Overgangen vises aldri ved første innlasting, og ikke ved klikk med Ctrl, Cmd, Shift eller midtknapp, ved `target="_blank"`, nedlasting, anker eller eksterne lenker. Den brukes heller ikke under `/admin`. Ved tilbake og frem vises bare slutten av animasjonen, uten ventetid. Med `prefers-reduced-motion` byttes siden med en gang. Overgangen bruker ingen lagring (AD-10) og har `aria-hidden`. Landingslysene (FR-37) forlenger ikke ventetiden.
+- **Rule:** Én komponent i rot-layouten fanger klikk på interne lenker, viser overgangen og bytter side med ruteren etter 200 ms (ML 2026-12-12, før 0,4 s). Den nye siden vises under overgangen, som alltid er borte senest 4 s etter klikket. Overgangen vises aldri ved første innlasting, og ikke ved klikk med Ctrl, Cmd, Shift eller midtknapp, ved `target="_blank"`, nedlasting, anker eller eksterne lenker. Den brukes heller ikke under `/admin`. Ved tilbake og frem vises bare slutten av animasjonen, uten ventetid. Med `prefers-reduced-motion` byttes siden med en gang. Overgangen bruker ingen lagring (AD-10) og har `aria-hidden`. Landingslysene (FR-37) forlenger ikke ventetiden.
 
 ### AD-17 — Fundament-story først, deretter én migrasjon per PR
 

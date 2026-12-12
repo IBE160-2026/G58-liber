@@ -19,6 +19,13 @@
   object-position: 45% 50%;
 }
 
+/* The picture lags a little behind the page when scrolling (scroll-effects.tsx). */
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transform: translate3d(0, var(--scroll-lag, 0px), 0);
+  }
+}
+
 /* Two of the three tonings: from the left, and down into the page background. */
 .hero::after {
   content: '';
