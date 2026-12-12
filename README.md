@@ -107,8 +107,8 @@ På Linux bruker du `npx playwright install --with-deps chromium firefox webkit`
 | Nettleser | Hvordan sjekket | Resultat |
 |---|---|---|
 | Chromium, Firefox, WebKit (motoren i Safari) | `npm run test:browsers`, Windows 11, 12. desember 2026 | Røyktesten og bestillingen virker i alle tre |
-| Edge og Opera | For hånd | Ikke sjekket ennå |
-| Telefon | For hånd | Ikke sjekket ennå |
+| Edge | For hånd, 12. desember 2026 | Siden virker som den skal |
+| Opera og telefon | For hånd | Ikke sjekket. De automatiske testene kjører også i mobilbredde |
 
 Playwright sin Firefox krasjer når axe kjøres på bekreftelsen etter en bestilling. Siden virker ellers som den skal der, så akkurat den axe-sjekken hoppes over i Firefox og kjøres i Chromium og WebKit.
 
