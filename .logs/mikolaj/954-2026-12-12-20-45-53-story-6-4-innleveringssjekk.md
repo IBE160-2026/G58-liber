@@ -88,3 +88,30 @@ ML godtok forslaget om push og pull request. Ingenting ble endret eller avvist.
 
 ### Åpne punkter
 Ingen nye. De manuelle sjekkene fra forrige seksjon står fortsatt.
+
+## 2026-12-12 kl. 22:13 — Mikolaj
+
+### Oppgave
+Måle Lighthouse (siste automatiske krav i Story 6.4) og rette det som ikke holder.
+
+### Plan
+- ML måler i nettleseren. Forsøk i en egen kopi, så visningen for kunden blir stående.
+
+### Resultat
+- Første måling på forsiden: LCP 3,5 s, over kravet på 2,5 s.
+- Bildet lastet raskt, men ble tegnet sent: på det simulerte mobilnettet delte det båndbredden med JavaScript og bilder lenger ned. Husfilmen var ikke årsaken.
+- Slått på AVIF i `next.config.ts` (hovedbildet 297 → 153 kB, samme oppløsning). ML målte forsiden til 3,0 s og galleriet til 2,4 s, CLS 0,00 på begge.
+- Kravet er nådd for galleriet, ikke for forsiden. Det står i README under kjente mangler.
+- Verifisert: lint, typer, 495 Vitest, 265 Playwright og 15 i de tre nettlesermotorene. CI på PR #35 er grønn.
+- Commits `d635e53` og `326937e`, pushet. PR-teksten er oppdatert. Ikke flettet.
+
+### Prompter og styring
+Prompter ordrett. Innlimte måltall fra Lighthouse er utelatt her (tallene står over):
+- «forside» (med tallene, to ganger, den andre gangen også «galleri»)
+- «ja gjør det» (commit og push)
+
+ML godtok anbefalingen om å stoppe på 3,0 s i stedet for å gjøre hovedbildet mindre. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+- Forsiden har LCP 3,0 s på mobil; kravet er 2,5 s.
+- ML: se på siden i Edge, Opera og på telefon, og følge README én gang (fra første seksjon).
