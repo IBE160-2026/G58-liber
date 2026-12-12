@@ -15,6 +15,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:browsers": "playwright test --config playwright.browsers.config.ts",
     "setup": "tsx --conditions=react-server scripts/setup.ts",
     "create-admin": "tsx --conditions=react-server scripts/create-admin.ts",
     "db:generate": "drizzle-kit generate",
