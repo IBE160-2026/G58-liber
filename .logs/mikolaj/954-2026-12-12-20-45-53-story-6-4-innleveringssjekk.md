@@ -115,3 +115,24 @@ ML godtok anbefalingen om å stoppe på 3,0 s i stedet for å gjøre hovedbildet
 ### Åpne punkter
 - Forsiden har LCP 3,0 s på mobil; kravet er 2,5 s.
 - ML: se på siden i Edge, Opera og på telefon, og følge README én gang (fra første seksjon).
+
+## 2026-12-12 kl. 22:16 — Mikolaj
+
+### Oppgave
+Føre inn den manuelle nettlesersjekken og skrive en melding til kunden om visningen.
+
+### Plan
+- Oppdatere nettlesertabellen i README med det ML faktisk har sjekket.
+
+### Resultat
+- README: Edge er sjekket av ML og virker. Opera og telefon står som ikke sjekket.
+- Utkast til melding til kunden gitt i chatten (ikke lagret i repoet).
+
+### Prompter og styring
+Prompter ordrett, der kundens navn er byttet ut med «[kunden]»:
+- «trenger ikke å sjekke telefon nå det viktigste er at applikasjonen kjører på nettleser på en maskin og den kjører bra på edge, hva skal jeg skrive og sende tril [kunden]»
+
+ML valgte bort sjekken på telefon.
+
+### Åpne punkter
+Ingen nye. Sjekk i Opera og på telefon står fortsatt.
