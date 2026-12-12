@@ -88,3 +88,7 @@
 - source_spec: `.docs/implementation-artifacts/spec-7-4-myke-scrolleffekter.md`
   summary: After «back», the browser scrolls softly from the top to the old position instead of jumping there, on every page.
   evidence: Seen in a trace of the built site; comes from `scroll-behavior: smooth` in globals.css (older than Story 7.4). Decide whether this is wanted.
+
+- source_spec: `.docs/implementation-artifacts/spec-7-1-husfilm-i-hovedbildet.md`
+  summary: Slow zoom and pan on the picture of the Video service.
+  evidence: Asked for on 11 Dec; separate from the house film, to be built as its own small change after 7.1 if there is time.
