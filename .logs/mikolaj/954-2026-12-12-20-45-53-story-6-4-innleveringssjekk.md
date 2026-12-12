@@ -136,3 +136,46 @@ ML valgte bort sjekken på telefon.
 
 ### Åpne punkter
 Ingen nye. Sjekk i Opera og på telefon står fortsatt.
+
+## 2026-12-12 kl. 22:24 — Mikolaj
+
+### Oppgave
+Avslutte Story 6.4 etter at ML flettet PR #35.
+
+### Plan
+- Sjekke flettingen og CI på `main`, og merke storyen som ferdig.
+
+### Resultat
+- PR #35 er flettet til `main`. CI på `main` er grønn, alle seks sjekkene.
+- Story 6.4 og Epic 6 er satt til `done` på grenen `epic/6-etter-innlevering`. Ikke pushet.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «jeg har flettet»
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-12 kl. 23:33 — Mikolaj
+
+### Oppgave
+Finne ut hva som gjenstår før innlevering, og rydde det som kan ryddes i repoet.
+
+### Plan
+- Gå gjennom åpne punkter, utgående commits og GitHub-issuene.
+- Pushe grenen, lage pull request og lukke de gamle issuene med en statuskommentar.
+
+### Resultat
+- `epic/6-etter-innlevering` er pushet, og PR #36 mot `main` er laget. Bare dokumenter og logger er endret.
+- GitHub-issue 1–7 er lukket med en kommentar om status på hver. Nr. 2 (registrering og forsikring) og nr. 3 (domene) er lukket som «ikke planlagt» og hører til en lansering.
+- Lukket i `issues.md`: punktet om opprydding før levering (`arkiv/` var alt fjernet, hemmelighetsskanningen ble gjort i Story 6.4, og GitHub-oppgavene er nå ryddet).
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «hva står igjen for å fullføre prosjektet»
+- «ja, push, lag PR og lukk issuene»
+
+ML godtok forslaget. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+Ingen nye.

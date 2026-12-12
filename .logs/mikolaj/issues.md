@@ -112,7 +112,7 @@
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lage begrunnelsesdokumentet for sensor, med MLs egne forklaringer
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — README: kjøreoppskrift, `.env.example`, testkommandoer og mappeoversikt (løst 2026-12-12: alt står i README)
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Avgjøre om vi bruker en gren og PR per oppgave under byggingen (løst 2026-12-06: ja, AD-13)
-- [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter
+- [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Rydde før levering: `arkiv/`, GitHub-oppgavene, og skanning av innhold og historikk for hemmeligheter (løst 2026-12-12)
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Lese veiledningen for del 2 (refleksjonsrapporten) og den overordnede sensorveiledningen
 - [ ] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Si fra til faglærer om prosjektbyttet, og spørre om product briefen for Dimmen gjelder som proposal og må godkjennes
 - [x] 2026-11-29 [arkitektur-hovedvalg](985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) — Velge om `arkiv/` skal fjernes fra `main`, og pushe når README er godkjent (løst 2026-11-29: `arkiv/` fjernet og pushet)
@@ -286,7 +286,7 @@
 - [ ] 2026-12-12 [midlertidig-visning-for-kunden](953-2026-12-12-21-03-30-midlertidig-visning-for-kunden.md) — Visningen viser testverdier for e-post og telefon fra `.env`
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Vise lista til Andreas (`.docs/venter-pa-andreas.md`)
 - [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Føre Lighthouse-tallene inn i README (tabellen står som «Ikke målt ennå») (løst 2026-12-12)
-- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet
+- [x] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Sjekke at CI er grønn på `main` etter at `epic/6-innlevering` er flettet (løst 2026-12-12)
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — En rad som henger i `sending`, har ingen knapp på adminsiden for å sende på nytt
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Forsiden har LCP 3,0 s på mobil i Lighthouse; kravet er 2,5 s (står i README som kjent mangel)

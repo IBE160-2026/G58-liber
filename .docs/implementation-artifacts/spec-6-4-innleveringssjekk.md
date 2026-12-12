@@ -2,7 +2,7 @@
 title: 'Story 6.4: Innleveringssjekk'
 type: 'chore'
 created: '2026-12-12'
-status: 'in-review'
+status: 'done'
 baseline_commit: '53126cdfb8d5ce627d75f8ae36b10f0b203c58ee'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -73,6 +73,8 @@ context:
 - Open until the user has done it: Lighthouse numbers (AC 4), Edge, Opera and phone, CI on `main` after the merge.
 
 - Lighthouse run by the user 12 Dec: front page LCP 3.47 s with WebP, 3.02 s after adding AVIF in `next.config.ts`; gallery 2.41 s; CLS 0.00 on both. AC 4 is not met for the front page.
+
+- Merged as PR #35 by the user; CI on `main` is green. Accepted with two gaps: front page LCP 3.0 s, and Opera and phone not checked by hand.
 
 ## Spec Change Log
 

@@ -45,3 +45,24 @@ ML avviste ingenting i denne økten.
 
 ### Åpne punkter
 - Skriv ned erfaringer fra byggingen underveis. De trengs til «Fase 2: Utvikling» og «Tekniske utfordringer» i refleksjonsrapporten.
+
+## 2026-12-12 kl. 23:30 — Mikolaj
+
+### Oppgave
+Lage et faktagrunnlag om byggefasen til refleksjonsrapporten, hentet fra loggene. ML skriver rapporten selv.
+
+### Plan
+- Lese loggene fra byggingen, `issues.md`, git-historikken og `sprint-status.yaml`.
+- Skrive stikkord og spørsmål, ikke ferdige avsnitt.
+
+### Resultat
+- Stikkordfil lagret hos ML utenfor repoet. Innholdet legges ikke her.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «gjør det» (svar på forslaget om å lage lista)
+
+ML godtok forslaget. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+Ingen nye. Rapporten skal leveres innen 15. desember.
