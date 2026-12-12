@@ -109,6 +109,8 @@ test.describe('mobil 390 × 844', () => {
   });
 
   test('axe finner ingen alvorlige brudd på forsiden', async ({ page }) => {
+    // Sections that have not faded in yet are not measured by axe (Story 7.4).
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const results = await new AxeBuilder({ page }).analyze();
     expect(
@@ -283,6 +285,7 @@ for (const { motion, lift } of [
 
 test('axe finner ingen alvorlige brudd på forsiden på PC', async ({ page }) => {
   await page.setViewportSize(DESKTOP);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const results = await new AxeBuilder({ page }).analyze();
   expect(

@@ -5,6 +5,7 @@ import { Hero } from '@/components/hero';
 import { OrderSteps } from '@/components/order-steps';
 import { PageOrderButton } from '@/components/page-order-button';
 import { PhotoExamples } from '@/components/photo-examples';
+import { ScrollEffects } from '@/components/scroll-effects';
 import { ServiceRows } from '@/components/service-rows';
 import { content } from '@/content';
 
@@ -32,6 +33,7 @@ export default function HomePage() {
       <ClosingBand id="forside-avslutning" heading={home.closing.heading} text={home.closing.text}>
         <PageOrderButton label={frame.orderButton} />
       </ClosingBand>
+      <ScrollEffects />
     </>
   );
 }

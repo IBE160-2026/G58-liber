@@ -11,6 +11,8 @@ const orderButton = (page: Page) => page.locator('#bestill-tjeneste');
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Meny' });
 
 async function expectNoSeriousAxeViolations(page: Page) {
+  // Sections that have not faded in yet are not measured by axe (Story 7.4).
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter(
     (violation) => violation.impact === 'serious' || violation.impact === 'critical',
