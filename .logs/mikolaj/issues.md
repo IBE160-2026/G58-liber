@@ -272,4 +272,4 @@
 - [ ] 2026-12-11 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — En bekreftet bestilling kan ikke få endret dato fra panelet; vurder «Endre dato» senere
 - [ ] 2026-12-11 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Kjør `npm run db:migrate` mot den ekte databasen ved lansering (`0002_read_at`, `0003_booking_confirmed`, `0004_case_status_and_note`); alle eksisterende rader blir «Ulest»
 - [ ] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Ikke bygd fra ønskeliste A: feilmelding og antall forsøk ved «Feilet», og arkivering (venter på lagringstid, Q-10)
-- [ ] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Flette PR #31 (Story 5.7), og sette 5.1 til 5.7 til `done` i `sprint-status.yaml`
+- [x] 2026-12-12 [story-5-2-til-5-6-adminsiden](958-2026-12-11-22-31-33-story-5-2-til-5-6-adminsiden.md) — Flette PR #31 (Story 5.7), og sette 5.1 til 5.7 til `done` i `sprint-status.yaml` (løst 2026-12-12: PR #31 flettet, sprint-status oppdatert)
