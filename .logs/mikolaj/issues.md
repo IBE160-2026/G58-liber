@@ -213,7 +213,7 @@
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Avgjøre: meldingen om feil telefonnummer forsvinner etter første tastetrykk (`pattern` med nettleserens egen boble, eller la det være)
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Låsen tas først når dev-serveren bruker databasen; før det kan `npm run unsent` kjøre (ufarlig)
 - [x] 2026-12-11 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Flette PR #17 etter grønn CI, og sette Story 1.5 til `done` i sprint-status (løst 2026-12-11: PR #17 er flettet, og Story 1.5 står som done)
-- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten
+- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten (delvis 2026-12-12: løftet blir stående, og mangelen skrives i README og lista til Andreas i Story 6.4; selve slettingen er ikke bygd)
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Før lansering: trenger personvernsiden behandlingsgrunnlag, klagerett til Datatilsynet, databehandlere og dato?
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Andreas må godkjenne personvernteksten og lagringstiden
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake (løst 2026-12-11: lenken ved skjemaet åpner i ny fane)
@@ -279,3 +279,5 @@
 - [ ] 2026-12-12 [story-7-4-scrolleffekter](956-2026-12-12-19-41-25-story-7-4-scrolleffekter.md) — Prøve scrolleffektene på en ekte telefon
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Avgjøre om husfilmen skal huske pause når kunden går til en annen side og tilbake
 - [ ] 2026-12-12 [story-7-1-husfilm](955-2026-12-12-20-11-46-story-7-1-husfilm.md) — Prøve husfilmen på en ekte telefon
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Bygge Story 6.4 etter godkjent spesifikasjon («fortsett med story 6.4» i en ny økt)
+- [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — ML: måle Lighthouse, se på siden i Edge, Opera og på telefon, og følge README én gang
