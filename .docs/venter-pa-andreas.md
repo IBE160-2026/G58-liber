@@ -6,7 +6,7 @@ Status 12. desember 2026. Listen må gås gjennom før siden lanseres for ekte k
 
 | Hva | Spørsmål til Andreas |
 |---|---|
-| **Lagringstid og sletting** | Personvernerklæringen sier at opplysningene slettes senest 12 måneder etter at oppdraget eller henvendelsen er avsluttet. **Ingenting slettes automatisk**, så det må gjøres for hånd, i databasen og i e-posten. Det er ikke laget noen framgangsmåte for det ennå. Er 12 måneder riktig, og hvem gjør det? |
+| **Lagringstid og sletting** | Personvernerklæringen sier at opplysningene slettes senest 12 måneder etter at oppdraget eller henvendelsen er avsluttet. Kommandoen `npm run delete-old:confirm` sletter i databasen og må kjøres minst én gang i måneden. E-postene må slettes for hånd. Er 12 måneder riktig, og hvem gjør det? |
 | **Personvernteksten** | Godkjenner du hele teksten på `/personvern`? Den mangler behandlingsgrunnlag og retten til å klage til Datatilsynet. Det må vurderes før ekte opplysninger samles inn. |
 | **Kontaktopplysninger** | Hvilken e-post og telefon skal stå på siden? Nå vises testverdier. |
 | **Publisering og e-post** | Hvilken vert og e-posttjeneste skal brukes? |

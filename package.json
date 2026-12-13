@@ -21,6 +21,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --conditions=react-server scripts/migrate.ts",
     "unsent": "tsx --conditions=react-server scripts/unsent.ts",
+    "delete-old": "tsx --conditions=react-server scripts/delete-old.ts",
+    "delete-old:confirm": "tsx --conditions=react-server scripts/delete-old.ts --confirm",
     "images": "tsx scripts/images.ts"
   },
   "dependencies": {
