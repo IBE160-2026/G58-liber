@@ -202,7 +202,6 @@ test.describe('PC 1440 × 900', () => {
     await expect(card).toContainText('Video');
     await expect(card).toContainText('3 000 kr');
     await expect(card.getByRole('listitem')).toHaveText([
-      'Per oppdrag. Ingen mva. i tillegg.',
       'Alt er med i prisen',
       'Svar fra Andreas innen 24 timer',
       'Bildene på e-post 1–3 dager etter',

@@ -321,7 +321,7 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Sidetopp (undersider).** Eyebrow, h1 på én linje og ingress, med skillelinje under.
 
-**Tjenesteseksjon (`service-section`).** Bilde (eller video for Video) og tekst. På PC står bilde og tekst i to kolonner, og bildet bytter side annenhver gang. Teksten har navn, ingress, liste med haker og prisboks (`price-box`). Prisboksen har prisen stort, «per oppdrag. Ingen mva. i tillegg.» under, og «Bestill …» til høyre.
+**Tjenesteseksjon (`service-section`).** Bilde (eller video for Video) og tekst. På PC står bilde og tekst i to kolonner, og bildet bytter side annenhver gang. Teksten har navn, ingress, liste med haker og prisboks (`price-box`). Prisboksen har prisen stort, «per oppdrag» under, og «Bestill …» til høyre.
 
 **Hurtiglenker (Tjenester).** En rad med piller som kan skrolles sidelengs. Hver har tjenestenavn og pris i `{colors.accent}`.
 
@@ -337,7 +337,7 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Tjenestevalg (`choice-card`).** Fire kort med navn og pris. Kortene står i to kolonner fra 600 px. Det valgte har `{colors.surface}` og dobbel kant i `{colors.accent}`.
 
-**Oppsummering (`order-summary`).** «Du bestiller», tjenestenavn, pris i `{typography.fact}` og fire punkter med haker. På PC står kortet til høyre for skjemaet og følger med når man blar. På mobil er det en linje over send-knappen («Du bestiller Video · 3 000 kr per oppdrag»).
+**Oppsummering (`order-summary`).** «Du bestiller», tjenestenavn, pris i `{typography.fact}` og tre punkter med haker. På PC står kortet til høyre for skjemaet og følger med når man blar. På mobil er det en linje over send-knappen («Du bestiller Video · 3 000 kr per oppdrag»).
 
 **Bunnseksjon (`footer`).** `{colors.footer}`. To kolonner fra 900 px: kontaktskjema (med «Send melding» som strekknapp) og spørsmål og svar. Svarene åpnes med et «+» som roteres til «×». Nederst står en lenkerad til alle sider og © med lenke til personvernerklæringen.
 

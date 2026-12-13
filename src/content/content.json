@@ -165,7 +165,6 @@
     "summaryPrefix": "Du bestiller",
     "summarySuffix": "per oppdrag",
     "summaryPoints": [
-      "Per oppdrag. Ingen mva. i tillegg.",
       "Alt er med i prisen",
       "Svar fra Andreas innen 24 timer",
       "Bildene på e-post 1–3 dager etter"
@@ -231,9 +230,9 @@
     "title": "Tjenester og priser",
     "description": "Priser på boligfoto, video, tomt og næringsbygg og annet dronefoto fra Dimmen Dronefoto.",
     "eyebrow": "Tjenester",
-    "lead": "Prisen gjelder per oppdrag, og det kommer ingen mva. i tillegg.",
+    "lead": "Prisen gjelder per oppdrag.",
     "orderLink": "Bestill",
-    "priceNote": "per oppdrag. Ingen mva. i tillegg."
+    "priceNote": "per oppdrag"
   },
   "facts": {
     "eyebrow": "Praktisk",
@@ -550,7 +549,7 @@
       "priceNok": 3000,
       "summary": "Film av bolig, næringsbygg og andre motiver.",
       "lead": "Film fra luften av bolig, næringsbygg eller andre motiver.",
-      "amount": "Innholdet avtales på forhånd med Andreas",
+      "amount": "Innholdet avtales på forhånd",
       "images": [
         {
           "src": "/bilder/bilde-16.jpg",

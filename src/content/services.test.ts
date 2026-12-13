@@ -17,7 +17,7 @@ describe('service texts', () => {
   it('say how much the customer gets for each service (FR-5)', () => {
     expect(content.services.map((service) => service.amount)).toEqual([
       'Eks. 10–20 bilder',
-      'Innholdet avtales på forhånd med Andreas',
+      'Innholdet avtales på forhånd',
       'Bildene som trengs for et godt resultat',
       'Bildene som trengs for et godt resultat',
     ]);
@@ -25,7 +25,7 @@ describe('service texts', () => {
 
   it('have the fixed facts', () => {
     const { facts, servicesPage } = content;
-    expect(servicesPage.priceNote).toBe('per oppdrag. Ingen mva. i tillegg.');
+    expect(servicesPage.priceNote).toBe('per oppdrag');
     expect(facts.priceText).toBe('Alt er med i prisen');
     expect(facts.delivery).toBe('1–3 dager etter at bildene er tatt');
     expect(facts.rights).toBe('Du kan bruke bildene så lenge du vil, til det du ønsker.');
@@ -33,9 +33,9 @@ describe('service texts', () => {
     expect(facts.airspace).toMatch(/flyplasser.*restriksjonsområder/);
   });
 
-  it('never say «inkl. mva.», use «vi» or mention what Andreas has not agreed to', () => {
+  it('never mention VAT, use «vi» or mention what Andreas has not agreed to', () => {
     const texts = JSON.stringify([content.services, content.servicesPage, content.facts]);
-    expect(texts).not.toMatch(/(inkl|eks)\. ?mva/i);
+    expect(texts).not.toMatch(/mva/i);
     expect(texts).not.toMatch(/\b[Vv]i\b/);
     expect(texts).not.toMatch(/reisetillegg|rediger|forsikr|operatør/i);
     expect(texts).not.toContain('!');
