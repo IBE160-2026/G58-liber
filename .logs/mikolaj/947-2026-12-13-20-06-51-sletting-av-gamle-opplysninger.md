@@ -26,3 +26,25 @@ ML valgte punkt 2 (sletting) blant forslagene. Dette endrer valget fra Story 6.4
 
 ### Åpne punkter
 - Sette opp automatisk kjøring av slettingen når vert er valgt.
+
+## 2026-12-13 kl. 20:13 — Mikolaj
+
+### Oppgave
+Pushe slettingen etter at PR #43 var flettet.
+
+### Plan
+- Flette `main` inn i grenen, løse konflikten i `issues.md`, kjøre sjekkene, pushe og lage PR.
+
+### Resultat
+- Konflikten er løst med begge sidene beholdt. Punktene som nå er løst, er lukket.
+- Etter flettingen: lint, formatering, `tsc`, 500 Vitest, `next build` og 282 Playwright går uten feil.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «ja» (til å pushe og lage pull request etter at #43 var flettet)
+- «ferdig, vi kan ta nr 4 også» (flettet #43, og ba om grense på innloggingsforsøk)
+
+ML godtok forslaget om push og pull request.
+
+### Åpne punkter
+Ingen nye.
