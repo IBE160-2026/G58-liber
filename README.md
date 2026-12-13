@@ -166,7 +166,7 @@ Forsiden målte 3,5 s før bildene ble levert som AVIF.
 - **Grensen for innloggingsforsøk er enkel.** Den ligger i minnet og gjelder hele innloggingen, så andre kan stenge Andreas ute i 15 minutter.
 - **Adminsiden viser alle rader på én side.** Med mange bestillinger blir den treg.
 - **Eiendomsbildene er nedskalerte kopier** (1600 × 900), ikke originaler i full oppløsning.
-- **Flere tekster er utkast** som Andreas ikke har godkjent. Se [det som venter på Andreas](.docs/venter-pa-andreas.md).
+- **Noe må avklares før lansering:** boligeierne har ikke gitt skriftlig samtykke til bildene, og personvernteksten mangler behandlingsgrunnlag og retten til å klage til Datatilsynet. Andreas godkjente tekstene, bildene og bevegelsene 13. desember. Se [det som venter på Andreas](.docs/venter-pa-andreas.md).
 
 Tekniske notater fra utviklingen står i [deferred-work.md](.docs/implementation-artifacts/deferred-work.md). Noen av punktene der er løst senere.
 
