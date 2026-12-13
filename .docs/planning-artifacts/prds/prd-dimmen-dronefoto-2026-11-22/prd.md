@@ -136,7 +136,7 @@ Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto med navn,
 **Consequences (testable):**
 - Alle fire tjenester står med pris per oppdrag. Foto koster 2 000 kr (Boligfoto, Tomt/næringsbygg og Annet dronefoto), og film koster 3 000 kr (Video). Prisene er låst av ML 2026-11-29.
 - All film bestilles som Video, uansett motiv. Annet dronefoto har samme vilkår som Boligfoto.
-- Prisen er det kunden betaler. Andreas tar ikke mva. i denne tidlige fasen (svar 2026-12-01). Siden sier «Ingen mva. i tillegg» og bruker ikke «inkl. mva» eller «eks. mva» `[ASSUMPTION: ordlyden er foreslått av Claude, og «ikke noe mva» er tolket som at Andreas ikke er mva-registrert]`. Blir Andreas mva-registrert, må prisene og teksten oppdateres før det gjelder.
+- Prisen er det kunden betaler. Siden nevner ikke mva. i det hele tatt (Andreas 2026-12-13; erstatter «Ingen mva. i tillegg»). Andreas er ikke mva-registrert i denne tidlige fasen (svar 2026-12-01). Blir Andreas mva-registrert, må prisene og teksten oppdateres før det gjelder.
 - Prisene hentes fra Innholdsfilen, ikke skrevet inn flere steder.
 
 #### FR-5: Hva som er inkludert, leveringstid, bruksrett, dekning og trygghet
@@ -542,13 +542,13 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 
 - **Q-4 Samtykke fra boligeierne:** Eierne er ikke spurt (Andreas 2026-12-01). Andreas kjenner den ene og tror det går bra. Ifølge Andreas har en megler, som har brukt bildene i annonser, sagt ja til bruken og til at de publiseres. Det foreligger ikke skriftlig, og det er ikke samtykke fra eierne. Andreas har godtatt at dronebildene og profilbildet ligger i det offentlige repoet, men det dekker ikke eierne. Bildene ligger der allerede. Husfilmen (FR-32) viser én bolig stort på forsiden, så samtykket må dekke det, og Andreas bekrefter at bildene viser samme hus. Avklar også om Datatilsynets veiledning om filming gjelder stillbilder. (Standard: før lansering har hvert publiserte bilde skriftlig samtykke, eller det anonymiseres eller byttes, FR-18.) *Avklart 2026-12-10 (ML):* Megleren som brukte bildene, sier at Andreas kan bruke dem. Bildene viser ingen adresse og ingen synlige kjennetegn på hvem som bor der, og regnes derfor som anonyme etter FR-18. Begrunnelsen føres per bilde i samtykkelisten (Story 4.1). Andreas har godkjent at opplysninger om ham, også profilbildet, ligger i databasen og i det offentlige repoet.
 - **Q-7 Publisering (ML og Andreas):** *Delvis avklart 2026-12-01:* leveransen i IBE160 kjører lokalt. Gjenstår: hvilken vert brukes ved lansering? Den må kunne kjøre en Node-server og tillate kommersiell bruk (Vercel Hobby er ikke tillatt).
-- **Q-10 E-post, lagring og personvern (ML):** *Delvis avklart 2026-12-06 i arkitekturen:* e-post går i testmodus lokalt, og bestillinger lagres i PGlite lokalt og i PostgreSQL hos Supabase (EU) ved lansering. Admin henter dem ut på adminsiden (FR-38). Gjenstår før lansering: e-posttjeneste, lagringstid og sletting, og hva personvernerklæringen skal si om dem.
+- **Q-10 E-post, lagring og personvern (ML):** *Delvis avklart 2026-12-06 i arkitekturen:* e-post går i testmodus lokalt, og bestillinger lagres i PGlite lokalt og i PostgreSQL hos Supabase (EU) ved lansering. Admin henter dem ut på adminsiden (FR-38). Gjenstår før lansering: e-posttjeneste, lagringstid og sletting, og hva personvernerklæringen skal si om dem. *2026-12-13:* Andreas godtar at opplysninger slettes innen 12 måneder. Sletting er ikke bygd og må gjøres for hånd.
 
 ### Kan bygges med standardtekst, bekreftes før lansering (B)
 
 - **Q-6 Dekning** *(reisetillegg besvart 2026-11-29: nevnes ikke):* Hvordan håndteres adresser utenfor dekning eller i luftromsrestriksjon? (Standard: luftromsforbehold som i FR-5.)
 - **Q-14 Tekster:** Kontaktskjemaets felt og FAQ-innhold. (Standard: feltene i FR-22 og FAQ som i FR-23.)
-- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). Dronebildet er profilbilde. Andreas har ikke noe tydeligere dronebilde (2026-12-01). Mangler: godkjenning av teksten på Om oss, inkludert omtalen av A1/A3-beviset (FR-20), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.)
+- **Q-15 Om oss:** Erfaring, kurs og utstyr er mottatt fra Andreas (FR-20). Dronebildet er profilbilde. Andreas har ikke noe tydeligere dronebilde (2026-12-01). Mangler: godkjenning av teksten på Om oss, inkludert omtalen av A1/A3-beviset (FR-20), forsidetekst, om det finnes flere sertifikater enn A1/A3 som skal listes, og modellnavnet på dronen (Mini 4 Pro). (Standard: opplysningene i FR-20.) *2026-12-13:* Andreas har godkjent tekstene på forsiden og «Om», og bildene.
 - **Q-16 Godkjenning** *(fargene og logoen besvart 2026-12-01: ML sendte skjermbilde av den mørke retningen, og Andreas liker dem. Skjermbildet ligger ikke i repoet. Grafitt ble godkjent av Andreas ifølge ML 2026-12-01):* Ifølge ML har Andreas sagt ja til å gå bort fra lysshowet (FR-26, 2026-12-01). Det er ikke bekreftet at Andreas har sett og godkjent bevegelsene (FR-32 til FR-35 og FR-37). Layout bør sjekkes visuelt mot konkurrentene. (Gjelder: designforslag 1 med grafitt.)
 
 ### Kan vente til etter lansering (C)
@@ -559,7 +559,7 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 
 ### Avklart
 
-- **Q-1 Pris og mva** (2026-12-01): foto 2 000 kr og film 3 000 kr, uten mva. i denne tidlige fasen (FR-4). Boligfoto kan beskrives med «Eks. 10–20 bilder». Video avtales på forhånd. Siden skriver ikke om redigering (FR-5). Ses på igjen hvis Andreas blir mva-registrert.
+- **Q-1 Pris og mva** (2026-12-01): foto 2 000 kr og film 3 000 kr, uten mva. i denne tidlige fasen (FR-4). Boligfoto kan beskrives med «Eks. 10–20 bilder». Video avtales på forhånd. Siden skriver ikke om redigering (FR-5). Ses på igjen hvis Andreas blir mva-registrert. *2026-12-13:* Andreas vil ikke at mva. nevnes på siden.
 - **Q-2 Leveringstid** (2026-11-29): 1–3 dager etter at bildene er tatt (FR-5).
 - **Q-3 Bruksrett** (2026-12-01): Andreas har godkjent ordlyden i FR-5.
 - **Q-5 Prosess** (2026-11-29): Andreas svarte at siden kanskje kan fjernes. ML godkjente å fjerne den (§4.5).
@@ -575,7 +575,7 @@ Ingen av spørsmålene stopper UX, arkitektur eller utvikling. Standardtekst vis
 
 ## 9. Assumptions Index
 
-- FR-4 — «ikke noe mva» betyr at Andreas ikke er mva-registrert, og siden kan si «Ingen mva. i tillegg».
+- FR-4 — «ikke noe mva» betyr at Andreas ikke er mva-registrert (siden nevner ikke mva., se FR-4).
 - FR-5 — siden sier «dager»; det er ikke avklart om Andreas mener arbeidsdager.
 - Q-8 — Andreas blir eier av domenet og betaler det.
 - FR-12 — Andreas bekrefter tidspunktet manuelt, og den automatiske e-posten lover ikke mer.

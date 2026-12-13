@@ -79,8 +79,8 @@ export const bookingSchema = z.object({
   /** «Du bestiller <tjeneste> · <pris> <currency> <summarySuffix>». */
   summaryPrefix: nonEmpty,
   summarySuffix: nonEmpty,
-  /** The four checked points on the desktop summary card (FR-4, FR-5). */
-  summaryPoints: z.array(nonEmpty).length(4),
+  /** The three checked points on the desktop summary card (FR-4, FR-5). */
+  summaryPoints: z.array(nonEmpty).length(3),
   privacyLink: nonEmpty,
   /** After `privacyLink`: the link opens in a new tab. */
   newTabNote: nonEmpty,
@@ -157,7 +157,7 @@ export const servicesPageSchema = z.object({
   lead: nonEmpty,
   /** «Bestill», followed by the service name. */
   orderLink: nonEmpty,
-  /** Under the price. Never «inkl. mva.» or «eks. mva.» (FR-4). */
+  /** Under the price. VAT is not mentioned at all (FR-4). */
   priceNote: nonEmpty,
 });
 

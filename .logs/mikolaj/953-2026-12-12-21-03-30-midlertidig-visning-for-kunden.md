@@ -32,3 +32,29 @@ ML godtok forslaget om midlertidig tunnel. Ingenting ble endret eller avvist.
 - Stoppe den midlertidige visningen (tunnel og server på port 3200) når kunden har sett siden.
 - Samle tilbakemeldingene fra kunden før innleveringen 15. desember.
 - Visningen viser testverdier for e-post og telefon fra `.env`.
+
+## 2026-12-13 kl. 19:32 — Mikolaj
+
+### Oppgave
+ML ba om en ny lenke til kunden.
+
+### Plan
+- Sette opp visningen på samme måte som sist: egen database i `data/visning`, eget adminpassord, server bare lokalt og en Cloudflare-tunnel til den.
+
+### Resultat
+- Kjørte migrasjonene på `data/visning` og `npm run build` fra `innlevering/logger` (samme kode som `main`).
+- Startet `next start` på port 3200 og en ny tunnel. MLs server på port 3000 ble ikke rørt.
+- Forsiden, galleri, tjenester, bestill, kontakt, om oss og admininnlogging svarte 200 på den offentlige adressen. Bestilling er ikke prøvd.
+- Adressen og passordet står ikke i loggen, siden repoet er offentlig.
+- Serveren og tunnelen kjører som bakgrunnsjobber i Claude Code-økten, og stopper hvis økten lukkes.
+
+### Prompter og styring
+Ordrett, der kundens navn er byttet ut med «[kunden]»:
+
+1. «kan du lage ny lenke til [kunden]»
+
+ML har ikke svart på resultatet ennå.
+
+### Åpne punkter
+- Stoppe visningen når kunden har sett siden, og samle tilbakemeldingene (står allerede i `issues.md`).
+

@@ -38,7 +38,7 @@ test('«Tjenester» i menyen viser de fire tjenestene med pris og innhold', asyn
     await expect(section.getByText(servicesPage.priceNote)).toBeVisible();
     await expect(section.getByRole('img', { name: service.images[0].alt })).toBeVisible();
   }
-  await expect(page.locator('main')).not.toContainText(/(inkl|eks)\. mva/i);
+  await expect(page.locator('main')).not.toContainText(/mva/i);
 });
 
 test('faktalisten har alt det kunden må vite', async ({ page }) => {

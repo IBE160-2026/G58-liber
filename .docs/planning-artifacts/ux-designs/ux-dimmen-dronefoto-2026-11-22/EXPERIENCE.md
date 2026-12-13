@@ -113,7 +113,7 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | **Send-knapp** (`button-send`) | Bestillingsvisningen | Sender skjemaet. Under sending «Sender …», med `aria-disabled="true"` (ikke `disabled`, som kan ta fokus fra knappen). Nye trykk og Enter ignoreres i koden, mot dobbeltsending. Ved suksess byttes den ut med **bekreftelsen** på samme sted (FR-10). Ved feil beholdes alt innhold, knappen blir aktiv igjen og en melding vises over den. |
 | **Bekreftelse** (`confirmation`) | Bestillingsvisningen | «Bestilling sendt kl. HH:MM» med hake. Vises bare etter at sendingen har lyktet. Klokkeslettet er sendetidspunkt i 24-timersformat med kolon, satt av nettleseren (ikke `toLocaleTimeString`, som kan gi punktum). Blir stående til kunden forlater siden. Feltene låses. [ASSUMPTION: en tekstlenke «Ny bestilling» låser opp og tømmer skjemaet.] |
 | **Tjenesterad** (`service-row`) | Forside | Hele raden er en lenke til tjenestesiden (FR-2, FR-31). Viser bilde, navn og kort beskrivelse, **ingen pris** (FR-2). |
-| **Tjenesteseksjon og prisboks** (`service-section`, `price-box`) | Tjenester, tjenestesidene | Pris med «per oppdrag. Ingen mva. i tillegg.» (FR-4), hentet fra Innholdsfilen (FR-29). «Bestill <tjeneste>» åpner `/bestill?service=…` (FR-6). «Les mer» går til tjenestesiden (FR-31). |
+| **Tjenesteseksjon og prisboks** (`service-section`, `price-box`) | Tjenester, tjenestesidene | Pris med «per oppdrag» (FR-4), hentet fra Innholdsfilen (FR-29). «Bestill <tjeneste>» åpner `/bestill?service=…` (FR-6). «Les mer» går til tjenestesiden (FR-31). |
 | **Hurtiglenker** | Tjenester | Én pille per tjeneste med navn og pris, som anker til seksjonen. Raden kan skrolles sidelengs på mobil. |
 | **Filterknapper** (`filter-chip`) | Galleri | Se Galleri-rutenett. Minst 48 px høye. |
 | **Husfilm og pauseknapp** | Forside | Se Interaction Primitives. |
@@ -128,7 +128,7 @@ Oppførsel. Utseende står i `DESIGN.md.Components`.
 | **Galleri-rutenett og -bilde** (`gallery-grid`, `gallery-tile`) | Galleri, delvis Forside | Trykk på bildet åpner lightbox, aldri bestilling (FR-17). Under bildet: beskrivelse, tjenestenavn som lenke til Tjenester (FR-16), kreditering. Ingen pris. Bildene lastes sent (`loading="lazy"`), unntatt hovedbildet på Forside (NFR-1). Filterknapper over rutenettet: Alle, Boligfoto, Tomt og næringsbygg, Annet dronefoto (`aria-pressed`). Filtrene skjuler bilder uten å laste siden på nytt, og antallet («Viser 5 bilder») leses opp i en statusregion. `?kategori=` velger filter på forhånd. |
 | **Lightbox** (`lightbox`) | Galleri | Åpnes fra bildet. Lukkes med Esc, med «Lukk»-knappen og med trykk på mørk bakgrunn (FR-15). Fokus flyttes til «Lukk» ved åpning og tilbake til bildet som åpnet den. Viser bilde og kreditering. Forrige og neste med knapper, piltaster og sveip. De blar bare blant bildene som vises med gjeldende filter. Telleren («3 av 8») leses opp. |
 | **Kreditering** (`credit`) | Galleri-bilder og lightbox | Ren tekst «Foto: Dimmen Dronefoto» (FR-28). [ASSUMPTION: bare på Galleri og i lightbox, ikke på Forside og Tjenester, der bildene er illustrasjon.] |
-| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle fire tjenestene, så lenge Innholdsfilen ikke skiller dem.] Inkludert: «Alt er med i prisen». Boligfoto: «Eks. 10–20 bilder». Video: «Innholdet avtales på forhånd med Andreas». Tomt og næringsbygg og Annet dronefoto: «Bildene som trengs for et godt resultat». Leveringstid: 1–3 dager etter at bildene er tatt. Reisetillegg nevnes ikke. Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Pris: «Ingen mva. i tillegg» (Q-1 avklart). |
+| **Faktaliste** | Tjenester | Etikett og tekst for inkludert, leveringstid, bruksrett, dekningsområde og trygghet (FR-5). [ASSUMPTION: én felles liste som gjelder alle fire tjenestene, så lenge Innholdsfilen ikke skiller dem.] Inkludert: «Alt er med i prisen». Boligfoto: «Eks. 10–20 bilder». Video: «Innholdet avtales på forhånd». Tomt og næringsbygg og Annet dronefoto: «Bildene som trengs for et godt resultat». Leveringstid: 1–3 dager etter at bildene er tatt. Reisetillegg nevnes ikke. Bruksrett: «Du kan bruke bildene så lenge du vil, til det du ønsker.» (ordlyden godkjennes av Andreas, Q-3). Pris: «per oppdrag» (Q-1 avklart, mva. nevnes ikke). |
 | **Veileder «Finn riktig tjeneste»** *(Could)* | Tjenester | Bygges bare hvis det blir tid. To spørsmål (motiv og foto/video/begge). Video gir Video; foto gir Boligfoto, Tomt/næringsbygg eller Annet dronefoto etter motiv; begge gir begge. Lukkbar. Resultatet leses opp i en polite-region. Uten JavaScript vises den ikke, og tjenestelisten virker som før. |
 | **Profilkort** | Om oss | Bilde (hvis det finnes), navn, kort presentasjon og liste over sertifikater og erfaring (FR-20). |
 
@@ -219,7 +219,7 @@ Feilvei: mister dekning ved sending. Meldingen «Bestillingen ble ikke sendt …
 
 1. Ola kommer fra Google til Forside og leser forklaringen. Siden viser ingen pris her (FR-2).
 2. Han åpner Tjenester i menyen.
-3. **Klimaks:** fire tjenester med pris («Ingen mva. i tillegg») og, rett under, hva som er inkludert, leveringstid, bruksrett, dekningsområde og trygghet. Han trenger ikke spørre (FR-4, FR-5).
+3. **Klimaks:** fire tjenester med pris («per oppdrag») og, rett under, hva som er inkludert, leveringstid, bruksrett, dekningsområde og trygghet. Han trenger ikke spørre (FR-4, FR-5).
 4. Han trykker raden Boligfoto, og bestillingsvisningen åpnes med tjenesten valgt. Eller: han scroller til bunnseksjonen, leser FAQ og sender et spørsmål. Skjemaet svarer «Melding sendt kl. HH:MM» (FR-22, FR-23). Eller: han går til Kontakt og ringer (FR-21).
 
 Feilvei (utenfor dekning): adressen hans er i en kommune som ikke står i listen. Dekningsområdet står i tillitslinjen, i faktalisten og under adressefeltet. Han ser det før han bestiller og forlater siden uten å sende en bestilling som ikke kan tas (SM-C1).
@@ -252,7 +252,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 **Lånt fra oslodroneogfoto.no, tilpasset**
 
 - **Tillitslinje under hovedbildet.** Hos dem: svartid og «Uforpliktende». Hos Dimmen: bare det Andreas kan love (dekning, svartid og leveringstid), ingen stjerner, ingen «uforpliktende».
-- **Pris med og uten mva.** Hos dem totalpris først og eks. mva. under. Hos Dimmen er Q-1 avklart: prisen er endelig, med «Ingen mva. i tillegg» (FR-4).
+- **Pris med og uten mva.** Hos dem totalpris først og eks. mva. under. Hos Dimmen er Q-1 avklart: prisen er endelig, og mva. nevnes ikke (FR-4).
 - **Bestilling med tjenesten forhåndsvalgt.** Hos dem `?service=`. Samme mekanisme hos Dimmen, og kunden kan bytte tjeneste på stedet.
 - **Portefølje delt etter tjeneste, med kategori under bildet.** Hos Dimmen er tjenestenavnet en lenke til Tjenester.
 - **Rolig, redaksjonell tekststil** med små etiketter og tynne skillelinjer.
@@ -284,7 +284,7 @@ Kilde: brainstorming §7 og addendum §5 (oslodroneogfoto.no lest som tekst, ikk
 - **Loopet bakgrunnsvideo i hero** (Foss) og animert Lottie-logo (Kvadratfoto): ikke i v1, kan skade LCP.
 - **Karuseller** (Kvadratfoto): rutenett og lightbox i stedet.
 - **Rotete skriftblanding** (Foss): én skriftfamilie, med monospace bare i småoverskriftene.
-- **Umerket pris eller «fra»-pris uten innhold**: pris står med «Ingen mva. i tillegg» og hva som er inkludert.
+- **Umerket pris eller «fra»-pris uten innhold**: pris står med «per oppdrag» og hva som er inkludert.
 - **Selvrapporterte stjerner og tall uten kilde:** ikke brukt.
 - **Ingen leveringstid og bruksrett** (de fleste): synlig på Tjenester.
 
@@ -308,7 +308,7 @@ Ingen av disse stopper arbeidet med arkitekturen. De fleste må avklares før la
 
 1. **Bevegelse som kan slås av.** `prefers-reduced-motion` slår av husfilm, droneovergang og innglidning. Husfilmen har i tillegg en synlig pauseknapp. Ingen egen bryter for hele siden i v1.
 2. **Pronomen.** «Vi» (prototypen) eller «Dimmen»/«jeg» (forslaget). Andreas bestemmer sammen med tekstene (FR-2, FR-20).
-3. **Pris og mva-visning.** Avklart (Q-1): «Ingen mva. i tillegg». Prisen vises ikke på Forside (FR-2).
+3. **Pris og mva-visning.** Avklart (Q-1): mva. nevnes ikke (Andreas 2026-12-13). Prisen vises ikke på Forside (FR-2).
 4. **Farger og logo.** Avklart: grafitt og dronesymbolet er godkjent av Andreas (Q-16). Feilfargen er `{colors.error}`, og feil vises alltid også med tekst.
 5. **Tjenestesidene (FR-31) er ikke tegnet** i designforslag 1. De bygges med sidetoppen og tjenesteseksjonen fra Tjenester, utvidet med flere bilder.
 6. **Tidsjekk mot spam og autofyll.** Avklart i arkitekturen (AD-8): minstetiden er 3 sekunder og kontrolleres på serveren. En stoppet innsending får en vanlig feilmelding med telefon og e-post, ikke en falsk bekreftelse. Terskelen prøves med autofyll på ekte telefon.
