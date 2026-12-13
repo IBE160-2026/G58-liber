@@ -213,7 +213,7 @@
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Avgjøre: meldingen om feil telefonnummer forsvinner etter første tastetrykk (`pattern` med nettleserens egen boble, eller la det være)
 - [ ] 2026-12-10 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Låsen tas først når dev-serveren bruker databasen; før det kan `npm run unsent` kjøre (ufarlig)
 - [x] 2026-12-11 [story-1-5-nar-noe-gar-galt](968-2026-12-10-23-58-54-story-1-5-nar-noe-gar-galt.md) — Flette PR #17 etter grønn CI, og sette Story 1.5 til `done` i sprint-status (løst 2026-12-11: PR #17 er flettet, og Story 1.5 står som done)
-- [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten (delvis 2026-12-12: løftet blir stående, og mangelen skrives i README og lista til Andreas i Story 6.4; selve slettingen er ikke bygd)
+- [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Bestemme hvordan opplysninger slettes innen 12 måneder (database og e-post), eller endre teksten (delvis 2026-12-12: løftet blir stående, og mangelen skrives i README og lista til Andreas i Story 6.4; selve slettingen er ikke bygd) (løst 2026-12-13 med `npm run delete-old`; e-post slettes for hånd)
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Før lansering: trenger personvernsiden behandlingsgrunnlag, klagerett til Datatilsynet, databehandlere og dato?
 - [ ] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Andreas må godkjenne personvernteksten og lagringstiden
 - [x] 2026-12-11 [story-2-1-personvern](967-2026-12-11-00-05-53-story-2-1-personvern.md) — Etter Story 1.5: bestillingsskjemaet tømmes når man åpner personvernlenken og går tilbake (løst 2026-12-11: lenken ved skjemaet åpner i ny fane)
@@ -297,3 +297,4 @@
 - [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Story 4.4 er ikke kodegjennomgått
 - [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Prøve sveip i lysboksen på en ekte telefon
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og det nye lyset ved trykk på bestillingsknappen på en ekte telefon
+- [ ] 2026-12-13 [sletting-av-gamle-opplysninger](947-2026-12-13-20-06-51-sletting-av-gamle-opplysninger.md) — kjøre slettingen automatisk når vert er valgt (nå: `delete-old:confirm` for hånd hver måned)
