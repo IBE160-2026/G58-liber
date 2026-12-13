@@ -73,9 +73,10 @@ Admin-brukeren har e-posten og passordet som står i `ADMIN_EMAIL` og `ADMIN_PAS
 | `npm run db:migrate` | Kjører migrasjonene |
 | `npm run create-admin` | Lager admin-brukeren fra `.env` |
 | `npm run images` | Gjør originalbildene klare for nett, uten GPS-data (se under) |
+| `npm run delete-old` | Viser bestillinger og meldinger som er gamle nok til å slettes. `delete-old:confirm` sletter dem |
 | `npm run unsent` | Viser bestillinger og meldinger der e-posten til Andreas ikke er sendt |
 
-Stopp `npm run dev` før du kjører `build`, `setup`, `db:migrate`, `create-admin` eller `unsent`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
+Stopp `npm run dev` før du kjører `build`, `setup`, `db:migrate`, `create-admin`, `unsent`, `delete-old` eller `delete-old:confirm`. Databasen kan bare brukes av én prosess om gangen. Den som åpner databasen, lager låsefila `data/pglite.lock` (mappa i `DATA_DIR` med `.lock` bak) med prosess-id-en sin. Kjører `npm run dev` allerede, stopper skriptet med meldingen «Databasen er i bruk av en annen prosess …». Låsefila fjernes når prosessen avslutter på vanlig måte. Blir prosessen drept eller terminalvinduet lukket, kan fila bli liggende. Som regel tar neste prosess den over av seg selv. Windows kan likevel gi prosess-id-en til et annet program, og da ser låsen ut som den er i bruk. Kommer meldingen selv om `npm run dev` ikke kjører, sletter du låsefila som meldingen sier.
 
 ### Bilder
 
@@ -92,6 +93,17 @@ Du trenger ikke kjøre dette for å starte appen: bildene i `public/bilder/` lig
 ### Bestillinger som ikke ble sendt
 
 En bestilling lagres alltid før e-posten til Andreas sendes. Feiler sendingen, står bestillingen med e-poststatus `failed`, og kunden kan prøve igjen. `npm run unsent` viser alt som venter: status `pending` eller `failed`, og `sending` som er eldre enn 10 minutter (for eksempel hvis serveren stoppet midt i sendingen). For hver rad vises type (bestilling eller melding), id, når den kom inn (norsk tid), tjeneste (`-` for meldinger) og status, eldste først. Navn, e-post, telefon og adresse vises aldri. Er alt sendt, skriver skriptet «Ingen bestillinger eller meldinger venter. Alle e-poster til Andreas er sendt.» Selve bestillingen leser Andreas på adminsiden.
+
+### Slette gamle opplysninger
+
+Personvernerklæringen lover at opplysningene slettes senest 12 måneder etter at oppdraget eller henvendelsen er avsluttet. Stopp `npm run dev`, og kjør:
+
+```bash
+npm run delete-old
+npm run delete-old:confirm
+```
+
+Den første viser bare hva som kan slettes (type, id og tidspunkt, aldri personopplysninger). Den andre sletter radene for godt. Grensen er 11 måneder, så løftet holdes når kommandoen kjøres minst én gang i måneden. Siden databasen ikke lagrer når noe ble avsluttet, regnes tiden fra da henvendelsen kom inn, eller fra bekreftet oppdragsdato hvis den er senere. E-postene Andreas har fått, må slettes i e-postprogrammet, og filene i `mail-out/` (testmodus) slettes for hånd.
 
 ## Testing og kvalitet
 
@@ -147,7 +159,7 @@ Forsiden målte 3,5 s før bildene ble levert som AVIF.
 ## Kjente mangler
 
 - **Forsiden er for treg på mobil i Lighthouse:** LCP er 3,0 s, kravet er 2,5 s. På det simulerte mobilnettet deler hovedbildet båndbredden med JavaScript og bilder lenger ned.
-- **Ingenting slettes automatisk.** Personvernerklæringen lover sletting innen 12 måneder, men det finnes verken kode eller kommando som sletter. Det må gjøres for hånd, i databasen og i e-posten, og det er ikke laget noen framgangsmåte for det ennå. Det må på plass før ekte opplysninger samles inn.
+- **Sletting skjer ikke av seg selv.** `npm run delete-old:confirm` må kjøres minst én gang i måneden (se [Slette gamle opplysninger](#slette-gamle-opplysninger)), og e-postene må slettes for hånd.
 - **Siden er ikke publisert.** E-post skrives bare til filer. E-posttjeneste, vert og database i drift velges før lansering.
 - **Innloggingen har ingen grense for antall forsøk.**
 - **Adminsiden viser alle rader på én side.** Med mange bestillinger blir den treg.
