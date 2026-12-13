@@ -293,4 +293,4 @@
 - [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — 7.3 og 7.5 kommer ikke med i innleveringen før PR #38 er flettet til `main` (frist 15. des.) (løst 2026-12-13: flettet)
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og landingslysene på en ekte telefon
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Avgjøre om et langt trykk på logoen skal gjøre ingenting også med «reduser bevegelse»
-- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Skjermbildene av forsiden og galleriet i PR #37 viser den gamle menyen med strek; ta dem på nytt, helst før PR-en flettes
+- [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Skjermbildene av forsiden og galleriet i PR #37 viser den gamle menyen med strek; ta dem på nytt, helst før PR-en flettes (løst 2026-12-13: tatt på nytt)
