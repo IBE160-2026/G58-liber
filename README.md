@@ -4,6 +4,18 @@ Nettside for Dimmen Dronefoto, et nytt, lite firma for dronefoto og -video, før
 
 Prosjektet er laget i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten 2026 (15 studiepoeng). Gruppe G58 består av Mikolaj Liber.
 
+## Skjermbilder
+
+Tatt 13. desember 2026 av appen på `main`, med testdata.
+
+| Forsiden | Galleri |
+|---|---|
+| ![Forsiden med overskrift og knappen «Bestill tjeneste»](.docs/skjermbilder/forside.jpg) | ![Galleriet med eiendomsbilder](.docs/skjermbilder/galleri.jpg) |
+
+| Bestilling | Adminsiden |
+|---|---|
+| ![Bestillingsskjemaet ferdig utfylt](.docs/skjermbilder/bestilling.jpg) | ![Adminsiden med én testbestilling](.docs/skjermbilder/admin.jpg) |
+
 ## Kjøre appen
 
 Du trenger **Node.js 24.15 eller nyere** (prosjektet bruker 24.19.0, se `.nvmrc`). Du trenger ikke Docker, kontoer eller nøkler. Databasen (PGlite) ligger i `data/`, og e-post skrives som filer til `mail-out/`.
@@ -144,13 +156,27 @@ Forsiden målte 3,5 s før bildene ble levert som AVIF.
 
 Tekniske notater fra utviklingen står i [deferred-work.md](.docs/implementation-artifacts/deferred-work.md). Noen av punktene der er løst senere.
 
+## Endringer fra product brief
+
+[Product briefen](.docs/planning-artifacts/briefs/brief-dimmen-dronefoto-2026-11-21/brief.md) ble skrevet 21. november. Dette er de største endringene siden da. Detaljene står i [PRD-en](.docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md) og [tillegget](.docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/addendum.md).
+
+| Briefen | Levert | Hvorfor |
+|---|---|---|
+| Ren HTML, CSS og JavaScript | Next.js, TypeScript og database (PGlite) | Emnet krever både backend og frontend. Next.js ble valgt framfor Astro for å lære mest mulig |
+| Ingen innlogging eller adminpanel | Adminside med innlogging | Bestillinger og meldinger lagres, så de ikke går tapt hvis e-posten feiler, og Andreas må kunne se dem (FR-38) |
+| Sidene Om, Tjenester, Prosess, Galleri og Kontakt | Forside, Tjenester, Galleri, Om og Kontakt, i tillegg til tjenestesider, bestilling og personvern | Prosess-siden ble tatt ut etter svar fra Andreas (Q-5). Veien videre står i bekreftelsen og i FAQ-en |
+| Animert «lysshow» | Mørk stil med husfilm, droneovergang og scrolleffekter | Den lyse retningen som lysshowet forutsatte, ble forkastet. Andreas sa det var greit å gå bort fra lysshowet |
+| Boligfoto til fast pris, andre oppdrag «etter avtale» | Fire tjenester med fast pris: foto 2 000 kr, video 3 000 kr | Avgjort 29. november |
+| Levering innen 2–3 dager | 1–3 dager etter at bildene er tatt | Svar fra Andreas (Q-2) |
+| Vercel som utgangspunkt | Kjører lokalt, ikke publisert | Vert velges før lansering. Vercel Hobby tillater ikke kommersiell bruk (Q-7) |
+
 ## Planlegging
 
 Arbeidet følger BMAD-metoden. Les dokumentene i denne rekkefølgen:
 
 | Dokument | Innhold |
 |---|---|
-| [Product brief](.docs/planning-artifacts/briefs/brief-dimmen-dronefoto-2026-11-21/brief.md) | Utgangspunktet for prosjektet (merket som utkast). Planen er endret siden, se PRD-en |
+| [Product brief](.docs/planning-artifacts/briefs/brief-dimmen-dronefoto-2026-11-21/brief.md) | Utgangspunktet for prosjektet (merket som utkast). Se [endringer fra product brief](#endringer-fra-product-brief) |
 | [Brainstorming](.docs/brainstorming/brainstorm-dimmen-dronefoto-nettside-2026-11-21/brainstorm-intent.md) | Idéer og retning |
 | [Research](.docs/planning-artifacts/research/) | Konkurrenter, regelverk, teknikk og brukerstemmer |
 | [PRD](.docs/planning-artifacts/prds/prd-dimmen-dronefoto-2026-11-22/prd.md) | Kravene til nettsiden |
