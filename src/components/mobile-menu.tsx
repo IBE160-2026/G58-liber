@@ -95,7 +95,6 @@ export function MobileMenu({
         {orderLabel && (
           <OrderLink
             className={`button-primary ${styles.panelOrder}`}
-            data-order-button=""
             onClick={close}
           >
             {orderLabel}

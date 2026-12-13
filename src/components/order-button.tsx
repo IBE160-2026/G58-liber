@@ -15,7 +15,6 @@ export function OrderButton() {
       <OrderLink
         id={ORDER_BUTTON_ID}
         className={`button-primary ${styles.link}`}
-        data-order-button=""
       >
         {content.frame.orderButton}
       </OrderLink>
