@@ -26,6 +26,8 @@ export default defineConfig({
       DATA_DIR: 'data/e2e',
       MAIL_OUT_DIR: 'mail-out/e2e',
       SPAM_MIN_MS: '0',
+      // All tests share one server, and several of them sign in with a wrong password.
+      LOGIN_MAX_ATTEMPTS: '1000',
       // Story 5.3: the first send of an e-mail containing this text fails once.
       EMAIL_FAIL_ONCE: 'FEIL-EN-GANG',
       ADMIN_EMAIL: E2E_ADMIN.email,

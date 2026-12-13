@@ -12,6 +12,7 @@ export type AdminLoginTexts = {
   submit: string;
   pending: string;
   error: string;
+  tooMany: string;
 };
 
 const ERROR_ID = 'login-error';
@@ -46,7 +47,7 @@ export function AdminLoginForm({
     <form className={styles.form} action={formAction}>
       {failed && (
         <p ref={errorRef} className={styles.error} id={ERROR_ID} role="alert" tabIndex={-1}>
-          {texts.error}
+          {result.error === 'TOO_MANY' ? texts.tooMany : texts.error}
         </p>
       )}
 

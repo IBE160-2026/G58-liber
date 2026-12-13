@@ -30,12 +30,15 @@ export async function signIn(
 ): Promise<ActionResult> {
   const email = formData.get('email');
   const password = formData.get('password');
-  const signedIn = await signInAdmin(getAuth(), email, password, await headers());
+  let blocked = false;
+  const signedIn = await signInAdmin(getAuth(), email, password, await headers(), () => {
+    blocked = true;
+  });
   // Outside any try: redirect() works by throwing (AR-17).
   if (signedIn) redirect(ADMIN_PATH);
   return {
     ok: false,
-    error: 'UNAUTHORIZED',
+    error: blocked ? 'TOO_MANY' : 'UNAUTHORIZED',
     values: typeof email === 'string' ? { email: email.slice(0, 254) } : undefined,
   };
 }

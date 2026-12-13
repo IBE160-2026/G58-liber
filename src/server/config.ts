@@ -15,6 +15,8 @@ const envSchema = z.object({
   // e-mail whose text contains this marker fails once (see email/fail-once.ts).
   EMAIL_FAIL_ONCE: z.preprocess(emptyAsUndefined, z.string().min(1).optional()),
   SPAM_MIN_MS: z.preprocess(emptyAsUndefined, z.coerce.number().int().min(0).default(3000)),
+  // Sign-in attempts allowed in 15 minutes.
+  LOGIN_MAX_ATTEMPTS: z.preprocess(emptyAsUndefined, z.coerce.number().int().min(1).default(5)),
   CONTACT_EMAIL: z.email(),
   CONTACT_PHONE: z.string().trim().min(1),
   // Only needed by `npm run create-admin` / `npm run setup`.

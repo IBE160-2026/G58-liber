@@ -109,6 +109,7 @@ export const adminTexts = {
     pending: 'Logger inn …',
     // The same text for a wrong e-mail and a wrong password (Story 5.1).
     error: 'E-post eller passord stemmer ikke.',
+    tooMany: 'For mange forsøk. Vent 15 minutter og prøv igjen.',
   },
 } as const;
 
