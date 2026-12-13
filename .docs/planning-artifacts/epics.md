@@ -567,7 +567,7 @@ Dekker: FR-1 (grunnform), FR-13, FR-25, FR-27, UX-DR1 til UX-DR12, UX-DR31 (404)
 **Når** siden vises
 **Så** viser toppfeltet logoen, menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste»
 **Og** toppfeltet er fast øverst og 68 px høyt
-**Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent`
+**Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent` (streken er byttet ut med en drone i Story 7.3, ML 2026-12-13)
 
 **Gitt** et vindu under 900 px
 **Når** kunden trykker «Meny» (48 × 48 px, `aria-expanded`)
