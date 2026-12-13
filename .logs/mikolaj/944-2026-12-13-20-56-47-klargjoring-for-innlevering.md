@@ -25,3 +25,24 @@ Claude valgte selv hva som skulle rettes og hvilke eksempler README viser. ML ha
 
 ### Åpne punkter
 - ML leser eksemplene i README og sjekker at de stemmer og kan forklares for sensor.
+
+## 2026-12-13 kl. 21:27 — Mikolaj
+
+### Oppgave
+Føre inn at sosiale medier tas etter innleveringen.
+
+### Plan
+- Oppdatere PRD (FR-30) og raden i README.
+
+### Resultat
+- FR-30 er merket som utsatt, og README sier at lenkene legges til etter innleveringen.
+- Kunden har gått gjennom siden og godkjent den. Godkjenningen sto allerede i README og `venter-pa-andreas.md`.
+
+### Prompter og styring
+Ordrett, der kundens navn er byttet ut med «[kunden]»:
+- «sosiale medier tar vi etterpå kan oppdateres i prd, [kunden] gikk gjhennom siden godkjente og elsket den»
+
+ML bestemte at sosiale medier tas etter innleveringen.
+
+### Åpne punkter
+- Story 2.5 (lenker til sosiale medier) etter innleveringen.
