@@ -183,6 +183,14 @@ Tekniske notater fra utviklingen står i [deferred-work.md](.docs/implementation
 | Boligfoto til fast pris, andre oppdrag «etter avtale» | Fire tjenester med fast pris: foto 2 000 kr, video 3 000 kr | Avgjort 29. november |
 | Levering innen 2–3 dager | 1–3 dager etter at bildene er tatt | Svar fra Andreas (Q-2) |
 | Vercel som utgangspunkt | Kjører lokalt, ikke publisert | Vert velges før lansering. Vercel Hobby tillater ikke kommersiell bruk (Q-7) |
+| Klargjort for Instagram, Facebook og YouTube | Ikke bygd | Kontoene finnes ikke ennå (Story 2.5) |
+
+32 av 36 stories er bygd. Disse fire ble utsatt til etter innleveringen på grunn av fristen:
+
+- **2.5** plass til lenker til sosiale medier
+- **3.4** hurtiglenker til tjenestene
+- **3.5** strukturerte data om tjenestene og prisene for søkemotorer
+- **4.3** filtrering av galleriet etter tjeneste
 
 ## Planlegging
 
@@ -200,7 +208,32 @@ Arbeidet følger BMAD-metoden. Les dokumentene i denne rekkefølgen:
 
 ## Prosess og bruk av KI
 
-Arbeidsøktene er logget i [`.logs/mikolaj/`](.logs/mikolaj/), og åpne punkter er samlet i [`issues.md`](.logs/mikolaj/issues.md).
+Koden og dokumentene er laget med Claude Code. ML bestemte hva som skulle bygges, prøvde siden og flettet pull requestene. Arbeidet gikk slik:
+
+1. Planlegging med BMAD: brief, research, PRD, UX, arkitektur, epics og stories.
+2. For de fleste storyene en spesifikasjon før koden, i [implementation-artifacts](.docs/implementation-artifacts/). Noen ble bygd rett fra `epics.md`.
+3. Koding på egen gren, med en pull request til `main` per story eller epic.
+4. Lint, formatering, typesjekk, tester og bygg i GitHub Actions.
+5. Kodegjennomgang med en egen underagent for mange av storyene, men ikke alle.
+
+Arbeidsøktene er logget i [`.logs/mikolaj/`](.logs/mikolaj/), de nyere med promptene ordrett. Åpne punkter er samlet i [`issues.md`](.logs/mikolaj/issues.md). Lista er ført fortløpende, så noen punkter som står åpne der, kan være løst senere.
+
+### Eksempler på styring av KI
+
+| Hva KI-en foreslo eller laget | Hva ML gjorde | Spor |
+|---|---|---|
+| Astro, fordi det var enklere | Valgte Next.js for å lære mer | [Logg](.logs/mikolaj/985-2026-11-29-18-48-00-arkitektur-hovedvalg.md) |
+| Gul «Send melding»-knapp | Godtok den først, og omgjorde da den viste seg å skjule bestillingsknappen | [Logg](.logs/mikolaj/986-2026-11-29-18-21-00-ferdigstill-ux.md) |
+| Å kutte flere stories og droneeffektene | Avviste, fordi design er viktig i prosjektet | [Logg](.logs/mikolaj/966-2026-12-11-15-19-56-ny-plan-mot-innlevering.md) |
+| Både drone og strek under menyvalget, og landingslys ved bestillingsknappen | Beholdt bare dronen, og fikk lysene byttet ut med et svakt lys på knappen | [Logg](.logs/mikolaj/952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md), [PR #40](https://github.com/IBE160-2026/G58-liber/pull/40) |
+
+### Eksempler på feil i KI-generert kode
+
+| Feil | Hvordan den ble funnet og rettet | Spor |
+|---|---|---|
+| En bestilling eller melding som ble endret etter at svaret forsvant, ble ikke sendt, selv om siden sa «sendt» | Kodegjennomgang, så en test som feilet, så rettelsen | [Logg](.logs/mikolaj/965-2026-12-11-15-42-58-story-2-2-til-2-4-kontakt.md), `1aba462`, `90f2426` |
+| Grønne tester som ikke testet noe: en pristest ville godtatt «12 000 kr» der det skulle stå 2 000 kr | Kodegjennomgang av testene | [Logg](.logs/mikolaj/964-2026-12-11-16-20-53-story-3-1-til-3-3-tjenester.md) |
+| Ingen virksom grense på innloggingsforsøk, selv om arkitekturen regnet med det | En test viste at riktig passord ble godtatt etter fem feil | [Logg](.logs/mikolaj/946-2026-12-13-20-18-37-grense-paa-innloggingsforsok.md), [PR #45](https://github.com/IBE160-2026/G58-liber/pull/45) |
 
 ## Mappestruktur
 
