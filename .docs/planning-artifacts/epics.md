@@ -172,7 +172,7 @@ Kilden står i parentes. «A11y» er `review-accessibility.md`, «UX-rubrikk» e
 
 **Sideramme**
 
-- UX-DR7: Toppfeltet ligger fast, er halvgjennomsiktig med uskarp bakgrunn og er 68 px høyt. Det har logoen (dronesymbol på 34 px, DIMMEN over «Dronefoto» i små versaler på minst 12 px) og, fra 900 px, menyen med Forside, Tjenester, Galleri, Om oss og Kontakt og «Bestill tjeneste». Gjeldende side har `aria-current="page"` og en strek på 2 px i `accent` (DESIGN Toppfelt; A11y lav).
+- UX-DR7: Toppfeltet ligger fast, er halvgjennomsiktig med uskarp bakgrunn og er 68 px høyt. Det har logoen (dronesymbol på 34 px, DIMMEN over «Dronefoto» i små versaler på minst 12 px) og, fra 900 px, menyen med Forside, Tjenester, Galleri, Om oss og Kontakt og «Bestill tjeneste». Gjeldende side har `aria-current="page"`, lysere tekst og en drone på 14 px foran (DESIGN Toppfelt; A11y lav; streken på 2 px er tatt bort, ML 2026-12-13).
 - UX-DR8: Under 900 px finnes en menyknapp på 48 × 48 px med etiketten «Meny» og `aria-expanded`. Den åpner et panel som skyver innholdet ned, med rader på 56 px og «Bestill tjeneste» i full bredde nederst. Esc eller nytt trykk lukker panelet og setter fokus tilbake på knappen. Uten JavaScript står panelet åpent, fordi det skjules med JavaScript og ikke med `hidden` i HTML-en (EXPERIENCE Navigasjon; A11y høy).
 - UX-DR9: Bestillingsknappen er en lenke til `/bestill` med utseende som `button-primary` og etiketten «Bestill tjeneste». Fra 900 px står den i toppfeltet, og under 900 px står den fast nederst i full bredde (`order-dock`). Den står i DOM-en mellom `</main>` og `<footer>`. Den vises ikke på `/bestill` eller `/admin`. På forsiden skjules den faste knappen og knappen i toppfeltet så lenge knappen i hovedbildet er synlig, slik at bare én fylt hovedknapp synes (EXPERIENCE Bestillingsknapp; UX-PRD middels; A11y middels og lav).
 - UX-DR10: Hopp-lenkene «Hopp til innhold» og «Hopp til bestilling» står først i tabulatorrekkefølgen. «Hopp til bestilling» utelates på `/bestill` (EXPERIENCE Tastatur; A11y lav).
@@ -245,7 +245,7 @@ Kilden står i parentes. «A11y» er `review-accessibility.md`, «UX-rubrikk» e
 
   Filmen stopper når fanen ikke er synlig (`visibilitychange`) og når innstillingen for redusert bevegelse endres mens siden er åpen. Med `prefers-reduced-motion` vises bare det første bildet, uten pauseknapp (EXPERIENCE Husfilm; A11y middels og høy).
 - UX-DR36: Droneovergangen dekker skjermen med `background` og en drone på 120 px med propeller som spinner. Mens sløret ligger, er `main` `inert`. Sløret fjernes straks ved første tastetrykk eller fokusflytting, og dronen flyr ut når bildene øverst er klare, senest etter 0,6 s (DESIGN `page-transition`; EXPERIENCE Droneovergang; A11y høy og middels).
-- UX-DR37: Logoen og menyen har droner. Propellene i logoen snurrer ved hover og når kunden holder fingeren på logoen. Et kort trykk går til Forside, mens et trykk over ca. 0,5 s bare snurrer. En drone på 14 px står foran gjeldende menyside, i tillegg til streken og `aria-current` (EXPERIENCE; DESIGN).
+- UX-DR37: Logoen og menyen har droner. Propellene i logoen snurrer ved hover og når kunden holder fingeren på logoen. Et kort trykk går til Forside, mens et trykk over ca. 0,5 s bare snurrer. En drone på 14 px står foran gjeldende menyside, i stedet for streken, sammen med `aria-current` (EXPERIENCE; DESIGN).
 - UX-DR38: Ved scrolling flytter toppbildet seg litt saktere enn siden, bare med `transform`. Seksjonene glir 18 px opp og tones inn første gang de synes, men bare når JavaScript kjører. `focusin` på en skjult seksjon viser den straks. Med `prefers-reduced-motion` er det ingen innglidning, ingen hover-løft og ingen myk scrolling. Eldre nettlesere får en reserve med `@supports` (EXPERIENCE Scroll og Innglidning; A11y middels).
 - UX-DR39: Landingslysene er små lys i `accent` rundt «Bestill tjeneste» som tennes ved trykk, uten å blinke, og er tent før siden byttes. De har `aria-hidden` og dekker ikke tekst. De er slukket når kunden går tilbake, også fra nettleserens hurtigbuffer (`pageshow`). Med `prefers-reduced-motion` tennes de uten overgang (EXPERIENCE Landingslys; DESIGN `landing-lights`).
 - UX-DR40: Siden har ikke karuseller, popup-vinduer, chat, cookie-banner, nedtellinger, presspråk, scroll-kapring, rulletekst, korn, automatisk avspilling eller lyd (EXPERIENCE «Forbudt»).
@@ -567,7 +567,7 @@ Dekker: FR-1 (grunnform), FR-13, FR-25, FR-27, UX-DR1 til UX-DR12, UX-DR31 (404)
 **Når** siden vises
 **Så** viser toppfeltet logoen, menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste»
 **Og** toppfeltet er fast øverst og 68 px høyt
-**Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent`
+**Og** gjeldende side har `aria-current="page"` og en strek på 2 px i `accent` (streken er byttet ut med en drone i Story 7.3, ML 2026-12-13)
 
 **Gitt** et vindu under 900 px
 **Når** kunden trykker «Meny» (48 × 48 px, `aria-expanded`)
@@ -1738,12 +1738,12 @@ Dekker: FR-34, NFR-3, UX-DR37.
 
 **Gitt** menyen
 **Når** en side er gjeldende
-**Så** står en drone på 14 px foran menypunktet, i tillegg til streken og `aria-current="page"`
+**Så** står en drone på 14 px foran menypunktet, uten strek, og lenken har `aria-current="page"`
 **Og** dronen har `aria-hidden`, så skjermlesere bare leser `aria-current`
 
 **Gitt** `prefers-reduced-motion`
 **Når** kunden holder pekeren over logoen
-**Så** snurrer ikke propellene, og gjeldende side er fortsatt markert med strek og `aria-current`
+**Så** snurrer ikke propellene, og gjeldende side er fortsatt markert med drone, lysere tekst og `aria-current`
 
 ### Story 7.4: Myke scrolleffekter
 

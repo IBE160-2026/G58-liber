@@ -1,6 +1,6 @@
-import Link from 'next/link';
 import { content } from '@/content';
 import { Logo } from './logo';
+import { LogoLink } from './logo-link';
 import { MobileMenu } from './mobile-menu';
 import { NavLinks } from './nav-links';
 import { getNavItems, ROUTES } from './routes';
@@ -20,9 +20,9 @@ export function SiteHeader({ withOrderButton }: { withOrderButton: boolean }) {
       data-site-header=""
     >
       <div className={`wrap ${styles.bar}`}>
-        <Link href={ROUTES.home} className={styles.brand}>
+        <LogoLink href={ROUTES.home} className={styles.brand}>
           <Logo />
-        </Link>
+        </LogoLink>
         <nav className={styles.menu} aria-label={frame.mainMenuLabel}>
           <NavLinks items={items} linkClassName={styles.menuLink} />
         </nav>

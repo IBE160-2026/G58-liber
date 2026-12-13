@@ -291,3 +291,6 @@
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Forsiden har LCP 3,0 s på mobil i Lighthouse; kravet er 2,5 s (står i README som kjent mangel)
 - [ ] 2026-12-13 [readme-avvik-og-skjermbilder](952-2026-12-13-16-56-57-readme-avvik-og-skjermbilder.md) — lese gjennom «Endringer fra product brief» i README og få endringen inn på `main` før 15. desember
+- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — 7.3 og 7.5 kommer ikke med i innleveringen før PR #38 er flettet til `main` (frist 15. des.)
+- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og landingslysene på en ekte telefon
+- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Avgjøre om et langt trykk på logoen skal gjøre ingenting også med «reduser bevegelse»

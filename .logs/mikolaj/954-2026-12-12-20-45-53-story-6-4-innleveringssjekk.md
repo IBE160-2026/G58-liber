@@ -179,3 +179,24 @@ ML godtok forslaget. Ingenting ble endret eller avvist.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 02:05 — Mikolaj
+
+### Oppgave
+Sjekke flettingen av PR #36, og lagre det som gjenstår til neste økt.
+
+### Plan
+- Sjekke CI på `main`.
+- Skrive en huskeliste utenfor repoet, og samle det gjenstående her.
+
+### Resultat
+- PR #36 er flettet, og CI på `main` er grønn, alle seks sjekkene. Alt arbeid ligger i `main`.
+- Huskelisten er lagret hos ML utenfor repoet.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «jeg har flettet»
+- «lagre alt vi skal fortsette imorgemn»
+
+### Åpne punkter
+Ingen nye. Disse står i `issues.md` fra før og tas først: spørre faglærer om product briefen gjelder som proposal, lese veiledningen for del 2, samle tilbakemeldingene fra kunden og stoppe visningen. Refleksjonsrapporten leveres innen 15. desember.

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { DroneSymbol } from './drone-symbol';
 import type { NavItem } from './routes';
 
 /**
@@ -36,6 +37,7 @@ export function NavLinks({
         aria-current={current}
         onClick={onLinkClick}
       >
+        {current && <DroneSymbol />}
         {item.label}
         {withArrow && <span aria-hidden="true">→</span>}
       </Link>

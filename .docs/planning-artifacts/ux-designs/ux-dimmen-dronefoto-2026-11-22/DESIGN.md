@@ -299,7 +299,7 @@ Ikoner er enkle streker uten fyll. Logoen er en drone sett ovenfra (fire propell
 
 Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
-**Toppfelt (`top-bar`).** Logo til venstre: dronesymbol 34 px og DIMMEN med bred bokstavavstand over «Dronefoto» i små versaler. Til høyre: menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste» (`button-primary`). Gjeldende side har en strek på 2 px i `{colors.accent}` under lenken. På mobil erstattes meny og knapp av en menyknapp på 48 × 48 px.
+**Toppfelt (`top-bar`).** Logo til venstre: dronesymbol 34 px og DIMMEN med bred bokstavavstand over «Dronefoto» i små versaler. Til høyre: menyen (Forside, Tjenester, Galleri, Om, Kontakt) og «Bestill tjeneste» (`button-primary`). Gjeldende side har en drone på 14 px foran menypunktet og teksten i `{colors.text}`, uten strek (ML 2026-12-13). På mobil erstattes meny og knapp av en menyknapp på 48 × 48 px.
 
 **Mobilmeny.** Panel under toppfeltet. Hver lenke er en rad på 56 px med pil til høyre og skillelinje. Nederst står «Bestill tjeneste» i full bredde.
 
@@ -353,7 +353,7 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Landingslys (`landing-lights`, FR-37).** Små lys i `{colors.accent}` rundt «Bestill tjeneste» når den trykkes. Ikke tegnet i skissen.
 
-**Drone i logo og meny (FR-34).** Propellringene i logoen snurrer ved langt trykk. En liten drone (14 px) står foran gjeldende menyside, i tillegg til streken. Ikke tegnet i skissen.
+**Drone i logo og meny (FR-34).** Propellringene i logoen snurrer ved langt trykk. En liten drone (14 px) står foran gjeldende menyside. Den erstatter streken: ML likte ikke begge sammen (2026-12-13). Ikke tegnet i skissen.
 
 **Droneovergang (`page-transition`).** Flaten er `{colors.background}`, og dronen (120 px, linjetegning med propeller som spinner) står i midten.
 

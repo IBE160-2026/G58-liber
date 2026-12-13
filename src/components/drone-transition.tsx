@@ -63,7 +63,8 @@ export function DroneTransition() {
     const onClick = (event: MouseEvent) => {
       if (!(event.target instanceof Element) || calm()) return;
       const anchor = event.target.closest('a');
-      if (!anchor) return;
+      // A long press on the logo only spins it (logo-link.tsx).
+      if (!anchor || anchor.hasAttribute('data-held')) return;
       const href = transitionHref(
         event,
         {
