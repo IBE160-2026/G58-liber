@@ -31,7 +31,7 @@ Status 12. desember 2026. Listen må gås gjennom før siden lanseres for ekte k
 
 ## Bevegelsene på siden
 
-Det er ikke bekreftet at du har sett og godkjent bevegelsene:
+Godkjent 13. desember 2026. Dette ble det spurt om:
 
 - bildene av huset som tones over i hverandre øverst på forsiden
 - dronen som flyr over skjermen mellom sidene
@@ -49,13 +49,15 @@ De slås av for dem som har valgt «reduser bevegelse».
 
 Eierne av eiendommene er ikke spurt. Ifølge Andreas har en megler, som har brukt bildene, sagt at de kan brukes. Det foreligger ikke skriftlig. Bildene regnes som anonyme fordi de ikke viser adresse eller synlige kjennetegn på hvem som bor der. Begrunnelsen per bilde står i [samtykkelisten](samtykke-galleri.md).
 
+Andreas godkjente bildene samlet 13. desember 2026. Det er ikke samtykke fra eierne.
+
 | Bilde | Vurdering | Godkjent av Andreas |
 |---|---|---|
-| `bilde-02.jpg` | anonymt (to personer sladdet) | ☐ |
-| `bilde-03.jpg` | anonymt | ☐ |
-| `bilde-04.jpg` | anonymt | ☐ |
-| `bilde-10.jpg` | anonymt | ☐ |
-| `bilde-11.jpg` | anonymt | ☐ |
-| `bilde-16.jpg` | anonymt (husnummer sladdet) | ☐ |
-| `bilde-23.jpg` | anonymt | ☐ |
-| `bilde-24.jpg` | anonymt | ☐ |
+| `bilde-02.jpg` | anonymt (to personer sladdet) | ☑ |
+| `bilde-03.jpg` | anonymt | ☑ |
+| `bilde-04.jpg` | anonymt | ☑ |
+| `bilde-10.jpg` | anonymt | ☑ |
+| `bilde-11.jpg` | anonymt | ☑ |
+| `bilde-16.jpg` | anonymt (husnummer sladdet) | ☑ |
+| `bilde-23.jpg` | anonymt | ☑ |
+| `bilde-24.jpg` | anonymt | ☑ |

@@ -302,3 +302,5 @@
 - [x] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Kunden har godtatt sletting innen 12 måneder, men ingenting i appen sletter: gjøre det for hånd eller bygge det (løst 2026-12-13: bygget som `npm run delete-old`)
 - [ ] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Flette PR-en fra `fix/tilbakemelding-kunden`, og bygge visningen på nytt hvis kunden skal se rettelsene (PR #43 flettet 2026-12-13; visningen gjenstår hvis kunden skal se rettelsene)
 - [ ] 2026-12-13 [grense-paa-innloggingsforsok](946-2026-12-13-20-18-37-grense-paa-innloggingsforsok.md) — før lansering: telleren ligger i minnet og er felles; flytt til databasen og vurder grense per IP
+- [ ] 2026-12-13 [klargjoring-for-innlevering](944-2026-12-13-20-56-47-klargjoring-for-innlevering.md) — ML leser eksemplene i README og sjekker at de stemmer og kan forklares for sensor
+- [ ] 2026-12-13 [klargjoring-for-innlevering](944-2026-12-13-20-56-47-klargjoring-for-innlevering.md) — Story 2.5 (lenker til sosiale medier, FR-30) etter innleveringen
