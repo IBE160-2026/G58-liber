@@ -45,6 +45,8 @@ Start appen som over, og gå gjennom stegene:
 
 ### Adminsiden
 
+Etter 5 innloggingsforsøk uten å lykkes innen 15 minutter sperres innloggingen, også for riktig passord. Vent 15 minutter, eller start `npm run dev` på nytt. Antallet settes med `LOGIN_MAX_ATTEMPTS` i `.env`.
+
 Adminsiden har to lister, **Bestillinger** og **Meldinger**, og «Logg ut» øverst. Rett under hver rad ligger knappene:
 
 - **Merk som lest.**
@@ -161,7 +163,7 @@ Forsiden målte 3,5 s før bildene ble levert som AVIF.
 - **Forsiden er for treg på mobil i Lighthouse:** LCP er 3,0 s, kravet er 2,5 s. På det simulerte mobilnettet deler hovedbildet båndbredden med JavaScript og bilder lenger ned.
 - **Sletting skjer ikke av seg selv.** `npm run delete-old:confirm` må kjøres minst én gang i måneden (se [Slette gamle opplysninger](#slette-gamle-opplysninger)), og e-postene må slettes for hånd.
 - **Siden er ikke publisert.** E-post skrives bare til filer. E-posttjeneste, vert og database i drift velges før lansering.
-- **Innloggingen har ingen grense for antall forsøk.**
+- **Grensen for innloggingsforsøk er enkel.** Den ligger i minnet og gjelder hele innloggingen, så andre kan stenge Andreas ute i 15 minutter.
 - **Adminsiden viser alle rader på én side.** Med mange bestillinger blir den treg.
 - **Eiendomsbildene er nedskalerte kopier** (1600 × 900), ikke originaler i full oppløsning.
 - **Flere tekster er utkast** som Andreas ikke har godkjent. Se [det som venter på Andreas](.docs/venter-pa-andreas.md).

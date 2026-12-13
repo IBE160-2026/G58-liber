@@ -10,6 +10,8 @@ const MAX_PASSWORD_LENGTH = 200;
  * `false`, so the caller shows one message for all of them (Story 5.1). No session
  * cookie is made on `false` for a wrong e-mail or password.
  *
+ * `onBlocked` is called when there have been too many attempts.
+ *
  * Uses no Next.js functions: the cookie is set by the `nextCookies()` plugin, which
  * works inside a Server Function. Pass the request headers there.
  */
@@ -18,6 +20,7 @@ export async function signInAdmin(
   email: unknown,
   password: unknown,
   headers?: Headers,
+  onBlocked?: () => void,
 ): Promise<boolean> {
   if (typeof email !== 'string' || typeof password !== 'string') return false;
   if (email.trim() === '' || password === '' || password.length > MAX_PASSWORD_LENGTH) {
@@ -34,6 +37,7 @@ export async function signInAdmin(
     // without personal data (AR-18).
     const isRejection = error instanceof Error && error.name === 'APIError';
     if (!isRejection) console.error('ADMIN_SIGNIN_FAILED');
+    else if ((error as { status?: unknown }).status === 'TOO_MANY_REQUESTS') onBlocked?.();
     return false;
   }
 }

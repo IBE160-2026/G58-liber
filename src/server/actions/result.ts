@@ -15,7 +15,7 @@ export type FieldName =
   | 'startedAt'
   | 'submissionId';
 
-export type ActionError = 'VALIDATION' | 'SPAM' | 'SEND_FAILED' | 'UNAUTHORIZED';
+export type ActionError = 'VALIDATION' | 'SPAM' | 'SEND_FAILED' | 'UNAUTHORIZED' | 'TOO_MANY';
 
 /** One Norwegian message per invalid field. */
 export type FieldErrors = Partial<Record<FieldName, string>>;

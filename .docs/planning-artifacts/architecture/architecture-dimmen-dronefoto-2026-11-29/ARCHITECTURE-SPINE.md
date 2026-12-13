@@ -301,5 +301,5 @@ flowchart LR
 | Samtykke for boligbildene (Q-4) | Påvirker innholdet, ikke koden. Bildene i repoet er skalerte kopier uten GPS-data (kontrollert 2026-12-06). | Før lansering |
 | Andreas redigerer innholdet selv (Q-9) | ML redigerer `content.json` i versjon 1. | Etter prosjektet |
 | Strukturert data (FR-7, Should) | `content.json` har dataene. Markeringen kan legges til uten nye regler. | Hvis det er tid |
-| Begrensning av innloggingsforsøk ut over Better Auths standard | Standarden holder lokalt. | Før lansering |
+| Felles teller for innloggingsforsøk på tvers av servere og per IP | Standarden i Better Auth gjelder ikke Server Function-veien (funnet i Story 5.1). Egen grense i minnet siden 2026-12-13. | Før lansering |
 | Ekte video i hero | Husfilmen er stillbilder i CSS. | Hvis Andreas leverer et klipp |

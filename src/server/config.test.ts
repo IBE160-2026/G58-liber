@@ -11,6 +11,7 @@ describe('parseConfig', () => {
       EMAIL_MODE: 'file',
       MAIL_OUT_DIR: 'mail-out',
       SPAM_MIN_MS: 3000,
+      LOGIN_MAX_ATTEMPTS: 5,
       ADMIN_EMAIL: undefined,
       ADMIN_PASSWORD: undefined,
     });
