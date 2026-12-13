@@ -298,3 +298,5 @@
 - [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Prøve sveip i lysboksen på en ekte telefon
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og det nye lyset ved trykk på bestillingsknappen på en ekte telefon
 - [ ] 2026-12-13 [rydding-av-repoet](949-2026-12-13-19-16-16-rydding-av-repoet.md) — PR-en fra `innlevering/logger` må flettes før fristen
+- [ ] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Kunden har godtatt sletting innen 12 måneder, men ingenting i appen sletter: gjøre det for hånd eller bygge det
+- [ ] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Se over rettelsene på `fix/tilbakemelding-kunden`, commit, PR, og bygge visningen på nytt hvis kunden skal se dem
