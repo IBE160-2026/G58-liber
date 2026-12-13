@@ -456,7 +456,7 @@ Epic 1 og Story 2.1 ble ferdige natt til 11. desember, foran planen fra 10. dese
 
 **Hvis det blir tid til overs:** 6.3, 7.3 og 7.5, i den rekkefølgen.
 
-**Kuttet til etter innleveringen:** 2.5, 3.4, 3.5, 4.3 og 4.4. De blir stående som `backlog` i `sprint-status.yaml`.
+**Kuttet til etter innleveringen:** 2.5, 3.4, 3.5, 4.3 og 4.4. De blir stående som `backlog` i `sprint-status.yaml`. *Story 4.4 ble tatt inn igjen og bygd 13. desember.*
 
 ## Epic 1: Kunden kan bestille, og Andreas får bestillingen
 

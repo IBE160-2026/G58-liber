@@ -286,6 +286,129 @@ test.describe('lysboksen', () => {
   });
 });
 
+// Story 4.4: paging in the lightbox.
+const { previous, next, of } = gallery;
+const count = gallery.items.length;
+const counter = (index: number) => `${index + 1} ${of} ${count}`;
+
+async function expectShown(page: Page, index: number) {
+  const item = gallery.items[index];
+  const dialog = lightbox(page);
+  await expect(dialog.getByText(counter(index), { exact: true })).toBeVisible();
+  await expect(dialog).toHaveAccessibleName(item.text);
+  await expect(dialog.getByRole('img', { name: item.image.alt })).toBeVisible();
+}
+
+/** A finger dragged from the middle of the picture, `dx` and `dy` pixels away. */
+async function swipe(page: Page, dx: number, dy = 0) {
+  const box = (await lightbox(page).getByRole('img').boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const client = await page.context().newCDPSession(page);
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', points: object[]) =>
+    client.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: points as { x: number; y: number }[],
+    });
+  await touch('touchStart', [{ x, y }]);
+  await touch('touchMove', [{ x: x + dx / 2, y: y + dy / 2 }]);
+  await touch('touchMove', [{ x: x + dx, y: y + dy }]);
+  await touch('touchEnd', []);
+  await client.detach();
+}
+
+test.describe('blaing i lysboksen', () => {
+  const live = (page: Page) => lightbox(page).locator('[aria-live="polite"]');
+
+  test('forrige og neste går rundt, leses opp og beholder fokus', async ({ page }) => {
+    await page.goto('/galleri');
+    await opener(page).click();
+    await expectShown(page, 0);
+    // Nothing is read on opening: the dialog has its own name.
+    await expect(live(page)).toBeEmpty();
+
+    const back = lightbox(page).getByRole('button', { name: previous });
+    await back.click();
+    await expectShown(page, count - 1);
+    await expect(live(page)).toHaveText(`${counter(count - 1)}: ${gallery.items[count - 1].text}`);
+    await expect(back).toBeFocused();
+
+    const forward = lightbox(page).getByRole('button', { name: next });
+    await forward.click();
+    await forward.click();
+    await expectShown(page, 1);
+    await expect(live(page)).toHaveText(`${counter(1)}: ${gallery.items[1].text}`);
+    await expect(forward).toBeFocused();
+
+    // Focus still goes back to the picture that opened the lightbox.
+    await page.keyboard.press('Escape');
+    await expect(opener(page)).toBeFocused();
+  });
+
+  test('piltastene blar, men ikke sammen med Alt', async ({ page }) => {
+    await page.goto('/galleri');
+    await opener(page, 2).click();
+    await page.keyboard.press('ArrowRight');
+    await expectShown(page, 3);
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('ArrowLeft');
+    await expectShown(page, 1);
+    await page.keyboard.press('Alt+ArrowRight');
+    await expectShown(page, 1);
+    await expect(lightbox(page).getByRole('button', { name: close })).toBeFocused();
+  });
+
+  test.describe('med fingeren', () => {
+    test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+    test('et sveip til venstre gir neste bilde, til høyre forrige', async ({ page }) => {
+      await page.goto('/galleri');
+      await opener(page).click();
+      await swipe(page, -120);
+      await expectShown(page, 1);
+      await swipe(page, 120);
+      await swipe(page, 120);
+      await expectShown(page, count - 1);
+      // Too short, and mostly downwards: neither pages.
+      await swipe(page, -30);
+      await swipe(page, -60, 140);
+      await expectShown(page, count - 1);
+    });
+  });
+
+  for (const [width, height] of [
+    [320, 700],
+    [1440, 900],
+  ]) {
+    test(`knappene får plass på hver side av teksten ved ${width} × ${height} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto('/galleri');
+      await opener(page).click();
+      const dialog = lightbox(page);
+      const boxes = [];
+      for (const locator of [
+        dialog.getByRole('button', { name: previous }),
+        dialog.getByText(gallery.credit),
+        dialog.getByRole('button', { name: next }),
+      ]) {
+        boxes.push((await locator.boundingBox())!);
+      }
+      const [back, credit, forward] = boxes;
+      for (const box of [back, forward]) {
+        expect(box.width).toBeGreaterThanOrEqual(48);
+        expect(box.height).toBeGreaterThanOrEqual(48);
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.y + box.height).toBeLessThanOrEqual(height);
+      }
+      expect(back.x + back.width).toBeLessThanOrEqual(credit.x);
+      expect(forward.x).toBeGreaterThanOrEqual(credit.x + credit.width);
+    });
+  }
+});
+
 /** Contrast ratio of two `rgb(...)`/`rgba(...)` colours (WCAG). */
 function contrast(a: string, b: string): number {
   const luminance = (color: string) => {

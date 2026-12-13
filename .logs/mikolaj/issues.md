@@ -294,3 +294,5 @@
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og landingslysene på en ekte telefon
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Avgjøre om et langt trykk på logoen skal gjøre ingenting også med «reduser bevegelse»
 - [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Skjermbildene av forsiden og galleriet i PR #37 viser den gamle menyen med strek; ta dem på nytt, helst før PR-en flettes (løst 2026-12-13: tatt på nytt)
+- [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Story 4.4 er ikke kodegjennomgått
+- [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Prøve sveip i lysboksen på en ekte telefon

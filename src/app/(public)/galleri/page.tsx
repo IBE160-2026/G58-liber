@@ -26,6 +26,9 @@ export default function GalleryPage() {
           credit={gallery.credit}
           enlargeLabel={gallery.enlarge}
           closeLabel={gallery.close}
+          previousLabel={gallery.previous}
+          nextLabel={gallery.next}
+          ofWord={gallery.of}
         />
       </div>
     </>
