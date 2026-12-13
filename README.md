@@ -183,7 +183,7 @@ Tekniske notater fra utviklingen står i [deferred-work.md](.docs/implementation
 | Boligfoto til fast pris, andre oppdrag «etter avtale» | Fire tjenester med fast pris: foto 2 000 kr, video 3 000 kr | Avgjort 29. november |
 | Levering innen 2–3 dager | 1–3 dager etter at bildene er tatt | Svar fra Andreas (Q-2) |
 | Vercel som utgangspunkt | Kjører lokalt, ikke publisert | Vert velges før lansering. Vercel Hobby tillater ikke kommersiell bruk (Q-7) |
-| Klargjort for Instagram, Facebook og YouTube | Ikke bygd | Kontoene finnes ikke ennå (Story 2.5) |
+| Klargjort for Instagram, Facebook og YouTube | Ikke bygd | Legges til etter innleveringen. Kontoene finnes ikke ennå (Story 2.5, FR-30) |
 
 32 av 36 stories er bygd. Disse fire ble utsatt til etter innleveringen på grunn av fristen:
 

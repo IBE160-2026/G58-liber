@@ -2,7 +2,7 @@
 title: "PRD: Dimmen Dronefoto – nettside"
 status: final
 created: 2026-11-22
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 # PRD: Dimmen Dronefoto – nettside
@@ -465,6 +465,8 @@ Tekst, priser og bildelister ligger i én Innholdsfil som kan endres uten kodeen
 - ML kan endre innholdet i versjon 1. Andreas' egen redigering avtales etter prosjektet (Q-9).
 
 #### FR-30: Klar for sosiale medier *(Should)*
+
+*Utsatt 13. desember 2026 (ML): tas etter innleveringen (Story 2.5). Innholdsfilen tar allerede imot lenker (`social`), men siden viser dem ikke ennå.*
 
 Siden kan få lenker til Instagram, Facebook og YouTube senere uten omstrukturering, og kontoene trenger ikke å finnes ved lansering.
 
