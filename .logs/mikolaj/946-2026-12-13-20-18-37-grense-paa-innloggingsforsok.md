@@ -24,3 +24,24 @@ ML valgte punktet. Claude valgte grensen (5 på 15 minutter), én felles teller 
 
 ### Åpne punkter
 - Flytte telleren til databasen og vurdere grense per IP når vert er valgt.
+
+## 2026-12-13 kl. 20:24 — Mikolaj
+
+### Oppgave
+Pushe grensen på innloggingsforsøk og lage pull request.
+
+### Plan
+- Flette `main` inn i grenen, kjøre sjekkene, pushe og lage PR.
+
+### Resultat
+- PR #44 var flettet, og `main` gikk inn uten konflikter.
+- Etter flettingen: lint, formatering, `tsc`, 506 Vitest, `next build` og 282 Playwright går uten feil.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «ja, push og lag PR»
+
+ML godtok forslaget. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+Ingen nye.
