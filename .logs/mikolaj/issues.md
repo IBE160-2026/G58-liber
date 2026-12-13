@@ -291,8 +291,9 @@
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Én Vitest-test feilet én gang av ni kjøringer (navnet ikke fanget); fang navnet hvis CI blir rød
 - [ ] 2026-12-12 [story-6-4-innleveringssjekk](954-2026-12-12-20-45-53-story-6-4-innleveringssjekk.md) — Forsiden har LCP 3,0 s på mobil i Lighthouse; kravet er 2,5 s (står i README som kjent mangel)
 - [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — 7.3 og 7.5 kommer ikke med i innleveringen før PR #38 er flettet til `main` (frist 15. des.) (løst 2026-12-13: flettet)
-- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og landingslysene på en ekte telefon
+- [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og landingslysene på en ekte telefon (løst 2026-12-13: lysene er byttet ut, se nytt punkt)
 - [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Avgjøre om et langt trykk på logoen skal gjøre ingenting også med «reduser bevegelse»
 - [x] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Skjermbildene av forsiden og galleriet i PR #37 viser den gamle menyen med strek; ta dem på nytt, helst før PR-en flettes (løst 2026-12-13: tatt på nytt)
 - [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Story 4.4 er ikke kodegjennomgått
 - [ ] 2026-12-13 [story-4-4-bla-i-lysboksen](951-2026-12-13-17-48-19-story-4-4-bla-i-lysboksen.md) — Prøve sveip i lysboksen på en ekte telefon
+- [ ] 2026-12-13 [story-7-3-og-7-5-drone-og-landingslys](952-2026-12-13-17-07-33-story-7-3-og-7-5-drone-og-landingslys.md) — Prøve propellene (finger) og det nye lyset ved trykk på bestillingsknappen på en ekte telefon

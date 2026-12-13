@@ -423,7 +423,9 @@ Når kunden scroller, beveger toppbildet på forsiden seg litt saktere enn siden
 - Alt innhold er synlig selv om effektene ikke kjører.
 - FR-32 til FR-35 og FR-37 forverrer ikke ytelsesmålene i NFR-1.
 
-#### FR-37: Landingslys på bestillingsknappen *(Should)*
+#### FR-37: Landingslys på bestillingsknappen *(Should, endret)*
+
+*Endret 13. desember 2026 (ML): de små lysene ble for mye og ble hengende igjen etter knappen. I stedet har den fylte knappen et svakt lys rundt seg når pekeren er over den eller den trykkes. Teksten under viser det opprinnelige kravet.*
 
 I det kunden trykker på bestillingsknappen, tennes små, diskrete lys rundt den, som på en landingsplass for dronen (ML 2026-11-30). Realizes UJ-1.
 

@@ -1775,6 +1775,8 @@ Dekker: FR-35, NFR-1, NFR-3, UX-DR38.
 
 ### Story 7.5: Landingslys ved bestillingsknappen
 
+*Endret 13. desember 2026 (ML): de små lysene ble for mye og ble hengende igjen etter knappen. I stedet har den fylte knappen et svakt lys rundt seg når pekeren er over den eller den trykkes.*
+
 Som kunde som trykker «Bestill tjeneste»,
 vil jeg se små lys tennes rundt knappen,
 slik at jeg ser at trykket ble registrert.

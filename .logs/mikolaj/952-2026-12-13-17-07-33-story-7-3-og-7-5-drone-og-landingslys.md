@@ -55,3 +55,38 @@ galleriet i PR-en viste fortsatt strek under menyvalget, fra før 7.3. ML ba om 
 - Prøve propellene (finger) og landingslysene på en ekte telefon.
 - Med «reduser bevegelse» skjer det ingenting ved et langt trykk på logoen (slik storyen er
   skrevet). Avgjøre om det skal være slik.
+
+## 2026-12-13 kl. 18:13 — Mikolaj
+
+### Oppgave
+ML likte ikke lysene ved «Bestill tjeneste» (FR-37): de ble for mye og hang etter. De skulle
+endres eller fjernes.
+
+### Plan
+- Finne lysene, fjerne dem på en egen gren fra `main` og vise siden i nettleseren før commit.
+- Etter MLs ønske: prøve et delikat lys i stedet, lagt på selve knappen så det ikke kan henge etter.
+
+### Resultat
+- De små lysene er fjernet (komponent, stil, e2e-testene og `data-order-button`).
+- Den fylte knappen har et svakt lys ved peker over, litt sterkere ved trykk (ren CSS i
+  `globals.css`). Det gjelder også «Send bestilling». Ved tastaturfokus vises fokusringen som før.
+- Årsaken til etterslepet: lysene var et eget lag tegnet der knappen sto ved trykket, og ble
+  stående etter at siden hadde byttet.
+- PRD, DESIGN, EXPERIENCE, epics og sprint-status sier at FR-37 / Story 7.5 er endret, og hvorfor.
+- Verifisert: lint, bygg og 282 nettlesertester grønne. Typesjekk og 495 enhetstester ble kjørt
+  etter fjerningen, før CSS-en kom. Lyset har ingen egen test; det er sett i skjermbilde og av ML.
+- Commit e9d0b54 på `fix/fjern-landingslys`, pushet, PR #40 mot `main`.
+- CI på PR-en feilet først på Prettier i to filer (ikke kjørt lokalt); formatert og pushet på nytt.
+- Loggen ligger denne gangen på PR-grenen, ikke på `innlevering/status`.
+
+### Prompter og styring
+Ordrett fra ML (ingenting fjernet):
+- «Jeg likte ikke lysarbeidet der man trykker bestill, blir for mye også henger den langt etter, den må endres/fjernes»
+- «vi kan prøve med en delikatt lysefekkt»
+- «jeg likte det, comit push og lag pr»
+
+Claude valgte først å fjerne lysene helt. ML ville prøve en delikat lyseffekt i stedet, godtok
+det nye lyset etter å ha sett det, og ba om commit, push og PR.
+
+### Åpne punkter
+- Prøve lyset ved trykk på knappen på en ekte telefon (erstatter punktet om landingslysene).

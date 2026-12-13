@@ -187,6 +187,24 @@ html:has(dialog[open]) {
   filter: brightness(1.06);
 }
 
+/*
+ * A soft light around the filled button (FR-37). It is part of the button, so it cannot lag
+ * behind. Not on keyboard focus, where the shadow is the dark halo of the focus ring.
+ */
+.button-primary:hover:not(:focus-visible) {
+  box-shadow: 0 0 16px 0 color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.button-primary:active:not(:focus-visible) {
+  box-shadow: 0 0 22px 2px color-mix(in srgb, var(--color-accent) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button-primary {
+    transition: box-shadow 0.2s ease;
+  }
+}
+
 /* button-ghost: transparent with a 1.5 px light border, for every other action. */
 .button-ghost {
   display: inline-flex;

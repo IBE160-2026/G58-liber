@@ -351,7 +351,7 @@ Visuelle spesifikasjoner. Oppførsel står i EXPERIENCE.md.
 
 **Kreditering (`credit`).** «Foto: Dimmen Dronefoto» i `{typography.small}` og `{colors.muted}`, under galleribilder og i lysboksen.
 
-**Landingslys (`landing-lights`, FR-37).** Små lys i `{colors.accent}` rundt «Bestill tjeneste» når den trykkes. Ikke tegnet i skissen.
+**Landingslys (`landing-lights`, FR-37).** *Endret 13. desember 2026 (ML): de små lysene ble for mye og ble hengende igjen etter knappen. I stedet har den fylte knappen et svakt lys rundt seg når pekeren er over den eller den trykkes.* Små lys i `{colors.accent}` rundt «Bestill tjeneste» når den trykkes. Ikke tegnet i skissen.
 
 **Drone i logo og meny (FR-34).** Propellringene i logoen snurrer ved langt trykk. En liten drone (14 px) står foran gjeldende menyside. Den erstatter streken: ML likte ikke begge sammen (2026-12-13). Ikke tegnet i skissen.
 

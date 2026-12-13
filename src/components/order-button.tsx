@@ -12,11 +12,7 @@ export const ORDER_BUTTON_ID = 'bestill-tjeneste';
 export function OrderButton() {
   return (
     <div className={styles.order} data-order-dock="">
-      <OrderLink
-        id={ORDER_BUTTON_ID}
-        className={`button-primary ${styles.link}`}
-        data-order-button=""
-      >
+      <OrderLink id={ORDER_BUTTON_ID} className={`button-primary ${styles.link}`}>
         {content.frame.orderButton}
       </OrderLink>
     </div>

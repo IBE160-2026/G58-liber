@@ -93,5 +93,6 @@ development_status:
   7-2-droneovergang-mellom-sidene: done
   7-3-drone-i-logoen-og-menyen: done
   7-4-myke-scrolleffekter: done
+  # 7.5 endret 13. desember: de små lysene er byttet ut med et svakt lys på selve knappen (ML).
   7-5-landingslys-ved-bestillingsknappen: done
   epic-7-retrospective: optional
