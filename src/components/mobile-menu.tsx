@@ -93,10 +93,7 @@ export function MobileMenu({
       >
         <NavLinks items={items} linkClassName={styles.panelLink} withArrow onLinkClick={close} />
         {orderLabel && (
-          <OrderLink
-            className={`button-primary ${styles.panelOrder}`}
-            onClick={close}
-          >
+          <OrderLink className={`button-primary ${styles.panelOrder}`} onClick={close}>
             {orderLabel}
           </OrderLink>
         )}
