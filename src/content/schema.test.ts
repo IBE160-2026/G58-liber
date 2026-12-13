@@ -60,7 +60,6 @@ describe('booking texts (Story 1.3)', () => {
     expect(booking.summarySuffix).toBe('per oppdrag');
     expect(booking.submitButton).toBe('Send bestilling');
     expect(booking.summaryPoints).toEqual([
-      'Per oppdrag. Ingen mva. i tillegg.',
       'Alt er med i prisen',
       'Svar fra Andreas innen 24 timer',
       'Bildene på e-post 1–3 dager etter',
