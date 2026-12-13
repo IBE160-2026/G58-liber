@@ -4,14 +4,14 @@
 
 ## Goal
 
-A customer who is judging whether Dimmen is good enough can see real pictures Andreas has taken, enlarge them, follow the service name to the service page, and read about Andreas on «Om». This is how the site builds trust, since there are no reviews. The grid and a lightbox that opens and closes come first; filtering and paging inside the lightbox are separate stories that are cut until after submission. Final deadline 15 Dec 23:59.
+A customer who is judging whether Dimmen is good enough can see real pictures Andreas has taken, enlarge them, follow the service name to the service page, and read about Andreas on «Om». This is how the site builds trust, since there are no reviews. The grid and a lightbox that opens and closes come first; filtering and paging inside the lightbox are separate stories. Filtering is cut until after submission; paging was taken back in on 13 Dec. Final deadline 15 Dec 23:59.
 
 ## Stories
 
 - Story 4.1: Galleriet med bildetekst og kreditering
 - Story 4.2: Forstørre et bilde
 - Story 4.3: Filtrere Galleriet etter tjeneste (cut)
-- Story 4.4: Bla mellom bildene i lysboksen (cut)
+- Story 4.4: Bla mellom bildene i lysboksen
 - Story 4.5: Om oss
 
 ## Requirements & Constraints
@@ -39,6 +39,7 @@ A customer who is judging whether Dimmen is good enough can see real pictures An
 - Grid: `auto-fill`; one column below 600 px, two from 600 px, three from 1000 px; content at most 1180 px. One or two pictures are never stretched; no placeholders or «more coming».
 - Tile: picture in 4:3 with the `surface` colour behind so nothing jumps while loading, rounded `lg`; a failed picture keeps the surface and alt text. Hover zooms 4 %, not under `prefers-reduced-motion`. Pictures below the first screen load lazily.
 - Without JavaScript each picture is a plain link to the image file. With JavaScript (4.2) it behaves as a button that opens a native `<dialog>` with `showModal()` on an `overlay` background; Esc, «Lukk» and a tap on the backdrop close it; focus goes to «Lukk» and back to the picture.
+- Paging (4.4): counter and «Lukk» at the top, picture in the middle, previous and next beside the caption at the bottom; buttons, arrow keys and swipe; wraps round; one polite region reads «3 av 8: <caption>»; focus stays on the pressed button.
 - Tap targets ≥ 48 px (lightbox close ≥ 44 px). Visible two-tone focus ring everywhere.
 - «Bestill tjeneste» stays the only filled button.
 
