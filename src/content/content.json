@@ -284,6 +284,9 @@
     "credit": "Foto: Dimmen Dronefoto",
     "enlarge": "Forstørr bilde:",
     "close": "Lukk",
+    "previous": "Forrige bilde",
+    "next": "Neste bilde",
+    "of": "av",
     "items": [
       {
         "service": "boligfoto",

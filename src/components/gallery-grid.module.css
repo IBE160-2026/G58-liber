@@ -86,34 +86,64 @@
 .frame {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   gap: var(--space-1);
   min-height: 100%;
   padding: var(--space-1);
   pointer-events: none;
 }
 
-.close {
+/* The counter to the left, «Lukk» to the right. The row stays at the top when the dialog scrolls. */
+.top {
   position: sticky;
   top: var(--space-1);
   z-index: 1;
-  /* At least 44 px (here the 48 px of the tap token), with a light 1.5 px border (3:1 against the dark background). */
-  min-width: var(--space-tap-min);
-  min-height: var(--space-tap-min);
-  padding: 0 var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.counter {
+  padding: 0 var(--space-1);
+  pointer-events: auto;
+}
+
+.close,
+.previous,
+.next {
   border: 1.5px solid var(--color-text);
   border-radius: var(--radius-full);
   background: var(--color-overlay);
   color: var(--color-text);
-  font-family: var(--font-button);
-  font-size: var(--text-button-size);
-  font-weight: var(--text-button-weight);
   cursor: pointer;
   pointer-events: auto;
 }
 
-.close:hover {
+.close:hover,
+.previous:hover,
+.next:hover {
   background: var(--color-line);
+}
+
+.previous,
+.next {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-tap-min);
+  height: var(--space-tap-min);
+}
+
+.close {
+  margin-left: auto;
+  /* At least 44 px (here the 48 px of the tap token), with a light 1.5 px border (3:1 against the dark background). */
+  min-width: var(--space-tap-min);
+  min-height: var(--space-tap-min);
+  padding: 0 var(--space-3);
+  font-family: var(--font-button);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
 }
 
 .large {
@@ -142,8 +172,28 @@
   pointer-events: auto;
 }
 
+/* Previous to the left of the text, next to the right of it. */
+.below {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
 .largeCaption {
-  max-width: 60ch;
+  flex: 0 1 60ch;
+  min-width: 0;
   text-align: center;
   pointer-events: auto;
+}
+
+/* Only for screen readers. */
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

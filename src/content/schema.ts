@@ -347,6 +347,11 @@ export const gallerySchema = z.object({
   enlarge: nonEmpty,
   /** The button that closes the lightbox. */
   close: nonEmpty,
+  /** The names of the arrow buttons in the lightbox (Story 4.4). */
+  previous: nonEmpty,
+  next: nonEmpty,
+  /** The word in the counter: «3 av 8». */
+  of: nonEmpty,
   items: z
     .array(
       z.object({
