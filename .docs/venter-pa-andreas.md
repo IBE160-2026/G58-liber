@@ -2,6 +2,8 @@
 
 Status 12. desember 2026. Listen må gås gjennom før siden lanseres for ekte kunder. Tekstene på siden ligger i `src/content/content.json`, og e-postene til kundene i `src/server/messages.ts`.
 
+> **Oppdatert 13. desember 2026:** Andreas har sett siden og godkjent tekstene, bildene, bevegelsene, fargene, fonten og sletting innen 12 måneder. Omtalen av mva er fjernet. Listen under viser hva det ble spurt om 12. desember. Skriftlig samtykke fra boligeierne, mangelene i personvernteksten og valg av vert og e-posttjeneste står fortsatt åpne.
+
 ## Må avklares før lansering
 
 | Hva | Spørsmål til Andreas |
