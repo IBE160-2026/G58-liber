@@ -42,6 +42,7 @@ export function PageOrderButton({ label, atTop = false }: { label: string; atTop
       ref={ref}
       className={`button-primary ${styles.inPage}`}
       href={ROUTES.order}
+      data-order-button=""
       data-page-order=""
       data-hero-order={atTop ? '' : undefined}
       data-pending={inView === null ? '' : undefined}

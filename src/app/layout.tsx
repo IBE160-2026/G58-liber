@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { DroneTransition } from '@/components/drone-transition';
+import { LandingLights } from '@/components/landing-lights';
 import { content } from '@/content';
 import './globals.css';
 
@@ -12,9 +13,9 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-// Root layout: <html lang="nb">, the global styles and the page transition (it skips
-// /admin itself). The public frame (header, menu, order button, footer) is in
-// (public)/layout.tsx, so /admin does not get it.
+// Root layout: <html lang="nb">, the global styles, the page transition (it skips /admin
+// itself) and the landing lights, which must outlive a change of frame. The public frame
+// (header, menu, order button, footer) is in (public)/layout.tsx, so /admin does not get it.
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     // data-scroll-behavior: Next jumps to the top on a page change instead of scrolling.
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       <body>
         {children}
         <DroneTransition />
+        <LandingLights />
       </body>
     </html>
   );

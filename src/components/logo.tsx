@@ -11,7 +11,7 @@ export function Logo() {
   const [first, ...rest] = content.site.name.split(' ');
   return (
     <span className={styles.logo}>
-      <DroneSymbol className={styles.symbol} />
+      <DroneSymbol className={styles.symbol} bladeClassName={styles.blade} />
       <span className={styles.words}>
         <span className={styles.name}>{first}</span>{' '}
         <span className={styles.sub}>{rest.join(' ')}</span>
