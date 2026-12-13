@@ -76,7 +76,8 @@ endres eller fjernes.
 - Verifisert: lint, bygg og 282 nettlesertester grønne. Typesjekk og 495 enhetstester ble kjørt
   etter fjerningen, før CSS-en kom. Lyset har ingen egen test; det er sett i skjermbilde og av ML.
 - Commit e9d0b54 på `fix/fjern-landingslys`, pushet, PR #40 mot `main`.
-- Loggen ligger denne gangen på samme gren, bare committet lokalt.
+- CI på PR-en feilet først på Prettier i to filer (ikke kjørt lokalt); formatert og pushet på nytt.
+- Loggen ligger denne gangen på PR-grenen, ikke på `innlevering/status`.
 
 ### Prompter og styring
 Ordrett fra ML (ingenting fjernet):
