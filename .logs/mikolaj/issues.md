@@ -258,7 +258,7 @@
 - [x] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Story 4.5 er ikke kodegjennomgått (Blind Hunter ble ikke kjørt); spesifikasjonen står som `in-review` (løst 2026-12-11: gjennomgått, 3 av 12 funn rettet i `8a229c6`)
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Avklare hva ML mente med «skal vi ikke merge mer»
 - [ ] 2026-12-11 [story-4-5-om-oss](960-2026-12-11-19-45-00-story-4-5-om-oss.md) — Én Vitest-kjøring feilet én gang under last, uten at vi vet hvilken test; finn den hvis det skjer igjen
-- [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Ingen grense på innloggingsforsøk: Server Function hopper over Better Auths grense. Lav risiko med én admin og sterkt passord (se `deferred-work.md`)
+- [x] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Ingen grense på innloggingsforsøk: Server Function hopper over Better Auths grense. Lav risiko med én admin og sterkt passord (se `deferred-work.md`) (løst 2026-12-13 med egen grense i Better Auth-hook)
 - [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Bruker uten rollen `admin` får øktcookie før innloggingen avvises (`requireAdmin()` avviser den; slik bruker finnes ikke)
 - [ ] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Fokus havner på siden etter innlogging og utlogging med tastatur; flytt det til `h1` eller `main`
 - [x] 2026-12-11 [story-5-1-logge-inn](959-2026-12-11-20-10-00-story-5-1-logge-inn.md) — Sett 4.1, 4.2, 4.5 og `epic-4` til `done` i sprint-status, siden PR #27 er flettet (løst 2026-12-11)
@@ -301,3 +301,4 @@
 - [x] 2026-12-13 [rydding-av-repoet](949-2026-12-13-19-16-16-rydding-av-repoet.md) — PR-en fra `innlevering/logger` må flettes før fristen (løst 2026-12-13)
 - [x] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Kunden har godtatt sletting innen 12 måneder, men ingenting i appen sletter: gjøre det for hånd eller bygge det (løst 2026-12-13: bygget som `npm run delete-old`)
 - [ ] 2026-12-13 [tilbakemelding-fra-kunden](948-2026-12-13-19-49-06-tilbakemelding-fra-kunden.md) — Flette PR-en fra `fix/tilbakemelding-kunden`, og bygge visningen på nytt hvis kunden skal se rettelsene (PR #43 flettet 2026-12-13; visningen gjenstår hvis kunden skal se rettelsene)
+- [ ] 2026-12-13 [grense-paa-innloggingsforsok](946-2026-12-13-20-18-37-grense-paa-innloggingsforsok.md) — før lansering: telleren ligger i minnet og er felles; flytt til databasen og vurder grense per IP
