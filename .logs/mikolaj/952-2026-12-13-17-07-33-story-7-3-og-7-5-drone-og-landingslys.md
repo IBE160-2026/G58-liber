@@ -22,7 +22,7 @@ ekstra storyene 7.3 og 7.5, siden det var tid til overs.
 - `DESIGN.md`, `EXPERIENCE.md` og `epics.md` oppdatert for drone uten strek; sprint-status:
   7.3, 7.5 og epic 7 er `done`.
 - Commits på grenen `epic/7-drone-og-landingslys`: a505869 (kode), 8b73c1b og én liten
-  docs-commit. Ikke pushet.
+  docs-commit. Etter MLs «ja» ble grenen pushet og PR #38 åpnet mot `main`; ML fletter selv.
 - Ingen server lyttet på port 3200 under økten, så den midlertidige visningen for kunden
   så ut til å være stoppet. Tunnelen er ikke sjekket.
 
@@ -35,13 +35,14 @@ Ordrett fra ML (ingenting fjernet):
 - «jeg likte ikke dronen pluss uiunderstrekk på menyvalg, vi må gå kun en av de»
 - «prøv med bare drone først»
 - «ok»
+- «ja» (til push og PR)
 
 Claude anbefalte å ikke bygge mer og heller bruke tiden på refleksjonsrapporten; ML valgte å
 bygge. ML godtok at lysene ligger over overgangen (anbefalt) og én underagent. ML avviste drone
 og strek sammen, slik storyen og DESIGN sa, og godkjente bare drone etter å ha sett det.
 
 ### Åpne punkter
-- 7.3 og 7.5 kommer ikke med i innleveringen før grenen er pushet og PR-en er flettet til `main`.
+- 7.3 og 7.5 kommer ikke med i innleveringen før PR #38 er flettet til `main`.
 - Prøve propellene (finger) og landingslysene på en ekte telefon.
 - Med «reduser bevegelse» skjer det ingenting ved et langt trykk på logoen (slik storyen er
   skrevet). Avgjøre om det skal være slik.
