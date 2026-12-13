@@ -38,7 +38,7 @@ FR-19 og FR-26 er utgått i PRD-en og brukes ikke. Krav merket *(Should)* bygges
 
 **Tjenester og pris**
 
-- FR-4: Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto med navn, kort beskrivelse, pris per oppdrag og lenke til tjenestesiden, og et bilde der det finnes. Foto koster 2 000 kr og Video 3 000 kr, med teksten «Ingen mva. i tillegg» (ikke «inkl.» eller «eks. mva»). Prisene står bare i Innholdsfilen.
+- FR-4: Tjenester viser Boligfoto, Video, Tomt/næringsbygg og Annet dronefoto med navn, kort beskrivelse, pris per oppdrag og lenke til tjenestesiden, og et bilde der det finnes. Foto koster 2 000 kr og Video 3 000 kr, uten at mva. nevnes (endret av Andreas 2026-12-13). Prisene står bare i Innholdsfilen.
 - FR-5: For hver tjeneste står hva som er inkludert («alt inkludert»; Boligfoto «Eks. 10–20 bilder»; Video «innholdet avtales på forhånd»; ingen antall for de to andre), leveringstid «1–3 dager etter at bildene er tatt», bruksretten «Du kan bruke bildene så lenge du vil, til det du ønsker.», dekningsområdet (Oslo, Asker, Drammen, Lillestrøm) og forbeholdet om luftrom nær flyplasser og restriksjonsområder. Siden nevner ikke reisetillegg, redigering, forsikring, tillatelser eller operatørregistrering.
 - FR-6: Fra en tjenesteside åpner både bestillingslenken og bestillingsknappen bestillingsvisningen med den tjenesten valgt. Fra andre sider er Boligfoto valgt. Kunden kan bytte tjeneste i bestillingsvisningen.
 - FR-7 *(Should)*: Tjenester og priser finnes som strukturert data som validerer uten feil. Ingen `LocalBusiness` eller adresse før foretak finnes.
@@ -210,7 +210,7 @@ Kilden står i parentes. «A11y» er `review-accessibility.md`, «UX-rubrikk» e
   - **Sidetopp på undersidene**: eyebrow, `h1` i to linjer, ingress og en skillelinje.
 
   (DESIGN Components; UX-PRD lav.)
-- UX-DR24: Tjenesteseksjonen har bilde og tekst i to kolonner på PC, med bildet på annenhver side. Video bruker et stillbilde i versjon 1. Teksten har navn, ingress, en liste med haker og en prisboks med prisen, «per oppdrag. Ingen mva. i tillegg.» og «Bestill <tjeneste>» (uten fyll) til `/bestill?service=<slug>`. «Les mer» går til tjenestesiden (DESIGN Tjenesteseksjon; EXPERIENCE; review-reconcile R-24).
+- UX-DR24: Tjenesteseksjonen har bilde og tekst i to kolonner på PC, med bildet på annenhver side. Video bruker et stillbilde i versjon 1. Teksten har navn, ingress, en liste med haker og en prisboks med prisen, «per oppdrag» og «Bestill <tjeneste>» (uten fyll) til `/bestill?service=<slug>`. «Les mer» går til tjenestesiden (DESIGN Tjenesteseksjon; EXPERIENCE; review-reconcile R-24).
 - UX-DR25: Hurtiglenkene på Tjenester er én pille per tjeneste med navn og pris i `accent`, som ankre til seksjonene. Raden kan skrolles sidelengs på mobil (DESIGN Hurtiglenker).
 - UX-DR26: Faktalisten (`spec`) viser etikett og tekst med skillelinjer, i to kolonner fra 700 px. Innholdet hentes per tjeneste fra Innholdsfilen: inkludert, antall for Boligfoto, avtale for Video, leveringstid, bruksrett, dekningsområde og luftromsforbeholdet (EXPERIENCE Faktaliste; UX-PRD høy).
 - UX-DR27: Tjenestesiden består av sidetoppen og tjenesteseksjonen, med flere bilder der de finnes, lenker til de tre andre tjenestene og en vei tilbake til Tjenester (EXPERIENCE åpent punkt 5; UX-PRD kritisk).
@@ -1055,14 +1055,14 @@ Dekker: FR-4, FR-5, FR-6 (lenker fra Tjenester), FR-29, NFR-1, NFR-7, NFR-8, AR-
 
 **Gitt** prisboksen
 **Når** den vises
-**Så** står prisen fra `content.json` (Foto 2 000 kr, Video 3 000 kr) med «per oppdrag. Ingen mva. i tillegg.»
-**Og** teksten sier aldri «inkl. mva.» eller «eks. mva.»
+**Så** står prisen fra `content.json` (Foto 2 000 kr, Video 3 000 kr) med «per oppdrag»
+**Og** teksten nevner ikke mva.
 **Og** «Bestill <tjeneste>» er en lenke uten fyll til `/bestill?service=<slug>`
 
 **Gitt** faktalisten
 **Når** den vises
 **Så** står etikett og tekst med skillelinjer, i to kolonner fra 700 px
-**Og** den har: «Alt er med i prisen», antallet per tjeneste («Eks. 10–20 bilder» for Boligfoto, «Innholdet avtales på forhånd med Andreas» for Video og «Bildene som trengs for et godt resultat» for de to andre), leveringstiden «1–3 dager etter at bildene er tatt», bruksretten «Du kan bruke bildene så lenge du vil, til det du ønsker.», dekningsområdet (Oslo, Asker, Drammen og Lillestrøm) og forbeholdet om luftrom nær flyplasser og restriksjonsområder
+**Og** den har: «Alt er med i prisen», antallet per tjeneste («Eks. 10–20 bilder» for Boligfoto, «Innholdet avtales på forhånd» for Video og «Bildene som trengs for et godt resultat» for de to andre), leveringstiden «1–3 dager etter at bildene er tatt», bruksretten «Du kan bruke bildene så lenge du vil, til det du ønsker.», dekningsområdet (Oslo, Asker, Drammen og Lillestrøm) og forbeholdet om luftrom nær flyplasser og restriksjonsområder
 **Og** siden nevner ikke reisetillegg, redigering, forsikring, tillatelser eller operatørregistrering, og bruker ikke «vi»
 
 **Gitt** at en tekst eller pris endres i `content.json`
