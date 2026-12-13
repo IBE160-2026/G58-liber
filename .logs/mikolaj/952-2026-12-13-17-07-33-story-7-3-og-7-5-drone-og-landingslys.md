@@ -38,14 +38,18 @@ Ordrett fra ML (ingenting fjernet):
 - «ja» (til push og PR)
 - «ferdig»
 - «husk hva vi har gjort»
+- «løs konflikten i PR #37»
 
 Claude anbefalte å ikke bygge mer og heller bruke tiden på refleksjonsrapporten; ML valgte å
 bygge. ML godtok at lysene ligger over overgangen (anbefalt) og én underagent. ML avviste drone
 og strek sammen, slik storyen og DESIGN sa, og godkjente bare drone etter å ha sett det.
 
+Etterpå: PR #37 (README) kom i konflikt med `main` i `issues.md`. `main` ble flettet inn i
+grenen, linjene fra begge sider beholdt, og resultatet pushet. Skjermbildene av forsiden og
+galleriet i PR-en viser fortsatt strek under menyvalget, fra før 7.3.
+
 ### Åpne punkter
-- PR #37 (README med skjermbilder, fra en annen økt) er åpen. Den ble laget før 7.3, så menyen
-  i skjermbildene kan fortsatt ha strek.
+- PR #37 er åpen. Skjermbildene av forsiden og galleriet bør tas på nytt, siden menyen er endret.
 - Prøve propellene (finger) og landingslysene på en ekte telefon.
 - Med «reduser bevegelse» skjer det ingenting ved et langt trykk på logoen (slik storyen er
   skrevet). Avgjøre om det skal være slik.
