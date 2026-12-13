@@ -26,3 +26,24 @@ ML godtok forslaget om de tre endringene. Resultatet er ikke sett eller godkjent
 
 ### Åpne punkter
 - Lese gjennom «Endringer fra product brief» og sjekke begrunnelsene, og så flette grenen før fristen.
+
+## 2026-12-13 kl. 17:03 — Mikolaj
+
+### Oppgave
+Pushe endringene og lage pull request.
+
+### Plan
+- Sjekke at utgående commits ikke har lokale stier eller hemmeligheter.
+- Pushe `docs/avvik-og-skjermbilder` og lage PR mot `main`.
+
+### Resultat
+- PR #37 mot `main` er laget. Ikke flettet.
+
+### Prompter og styring
+Prompter ordrett (ingen opplysninger er fjernet):
+- «ja» (til å pushe og lage pull request)
+
+ML godtok forslaget. Ingenting ble endret eller avvist.
+
+### Åpne punkter
+Ingen nye.
