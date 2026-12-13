@@ -40,6 +40,7 @@ Ordrett fra ML (ingenting fjernet):
 - «husk hva vi har gjort»
 - «løs konflikten i PR #37»
 - «ja, ta nye skjermbilder»
+- «husk det vi har gjort»
 
 Claude anbefalte å ikke bygge mer og heller bruke tiden på refleksjonsrapporten; ML valgte å
 bygge. ML godtok at lysene ligger over overgangen (anbefalt) og én underagent. ML avviste drone
@@ -48,10 +49,9 @@ og strek sammen, slik storyen og DESIGN sa, og godkjente bare drone etter å ha 
 Etterpå: PR #37 (README) kom i konflikt med `main` i `issues.md`. `main` ble flettet inn i
 grenen, linjene fra begge sider beholdt, og resultatet pushet. Skjermbildene av forsiden og
 galleriet i PR-en viste fortsatt strek under menyvalget, fra før 7.3. ML ba om nye bilder:
-`forside.jpg` og `galleri.jpg` er tatt på nytt (1280 × 800) og lagt i PR-en.
+`forside.jpg` og `galleri.jpg` er tatt på nytt (1280 × 800) og lagt i PR-en. ML flettet PR #37 2026-12-13 kl. 17:32.
 
 ### Åpne punkter
-- PR #37 er åpen og må flettes av ML før fristen.
 - Prøve propellene (finger) og landingslysene på en ekte telefon.
 - Med «reduser bevegelse» skjer det ingenting ved et langt trykk på logoen (slik storyen er
   skrevet). Avgjøre om det skal være slik.
