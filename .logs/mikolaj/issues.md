@@ -304,3 +304,4 @@
 - [ ] 2026-12-13 [grense-paa-innloggingsforsok](946-2026-12-13-20-18-37-grense-paa-innloggingsforsok.md) — før lansering: telleren ligger i minnet og er felles; flytt til databasen og vurder grense per IP
 - [ ] 2026-12-13 [klargjoring-for-innlevering](944-2026-12-13-20-56-47-klargjoring-for-innlevering.md) — ML leser eksemplene i README og sjekker at de stemmer og kan forklares for sensor
 - [ ] 2026-12-13 [klargjoring-for-innlevering](944-2026-12-13-20-56-47-klargjoring-for-innlevering.md) — Story 2.5 (lenker til sosiale medier, FR-30) etter innleveringen
+- [ ] 2026-12-15 [innleveringssjekk-og-rydding-av-grener](943-2026-12-15-10-32-00-innleveringssjekk-og-rydding-av-grener.md) — Skrive refleksjonsrapporten ferdig («Din tur»-bokser, dato, skjermbilder, ordtelling) og levere i Wiseflow innen 15. des. kl. 23:59
